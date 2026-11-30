@@ -1184,6 +1184,375 @@
 <!-- ==================================================
      08. GLOBAL FOOTER
 
+<<<<<<< HEAD
      Maintained in the global application layout.
      No duplicate footer markup is required.
 =================================================== -->
+=======
+<!-- ======================================
+     CTPL ANIMATED PRODUCT PORTFOLIO
+====================================== -->
+
+<app-product-slideshow></app-product-slideshow>
+
+<!-- ======================================
+     CONNECTED DIGITAL SERVICES
+====================================== -->
+
+<section class="section home-tech-bg interactive-grid-section">
+
+  <!-- INTERACTIVE GRID BACKGROUND -->
+
+  <div class="grid-hover-layer" aria-hidden="true">
+
+    @for (cell of gridCells; track cell) {
+
+      <span class="grid-cell"></span>
+
+    }
+
+  </div>
+
+
+  <div class="container">
+
+    <!-- SECTION HEADING -->
+
+    <div appReveal class="section-heading">
+
+      <div>
+
+        <div class="eyebrow">
+          CONNECTED DIGITAL SERVICES
+        </div>
+
+        <h2>
+          Platforms built to<br>
+          <span>support your operations.</span>
+        </h2>
+
+      </div>
+
+    </div>
+
+
+    <!-- SERVICE GRID -->
+
+    <div class="service-grid">
+
+      @for (
+        s of services.slice(0, 6);
+        track s.slug;
+        let i = $index
+      ) {
+
+        <a
+          appReveal
+          class="service-card"
+          [style.--delay]="(i % 3) * 90 + 'ms'"
+          [routerLink]="getServiceRoute(s.slug)">
+
+          <!-- SERVICE ICON -->
+
+          <div class="service-icon">
+
+            {{ ['◎', '◇', '▤', '◈', '⌘', '◉'][i] }}
+
+          </div>
+
+
+          <!-- SERVICE CONTENT -->
+
+          <div>
+
+            <span class="card-tag">
+              {{ s.eyebrow }}
+            </span>
+
+            <h3>{{ s.title }}</h3>
+
+            <p>{{ s.summary }}</p>
+
+            <span class="card-link">
+              Read more... ↗
+            </span>
+
+          </div>
+
+        </a>
+
+      }
+
+    </div>
+
+
+    <!-- VLTD INTEGRATION LINK -->
+
+    <div class="section-cta">
+
+      <a
+        class="text-link"
+        routerLink="/services/vltd">
+
+        Explore VLTD state integrations ↗
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ==========================================
+     SAFETY FIRST — PREMIUM PURPLE SECTION
+========================================== -->
+
+<section class="feature ctpl-safety-section">
+
+  <div class="ctpl-safety-glow"></div>
+  <div class="ctpl-safety-wave"></div>
+
+  <div class="ctpl-safety-container">
+
+    <!-- LEFT: CONTENT -->
+
+    <div class="ctpl-safety-content">
+
+      <div class="ctpl-safety-badge">
+        <span class="safety-shield">♢</span>
+        SAFETY FIRST
+      </div>
+
+      <h2 class="ctpl-safety-heading">
+        Technology that helps
+        <br>
+        protect every journey.
+      </h2>
+
+      <div class="ctpl-safety-line"></div>
+
+      <p class="ctpl-safety-description">
+        AIS-140 compliant vehicle tracking and
+        panic-button solutions can connect
+        emergency alerts and vehicle location
+        information to designated response systems.
+      </p>
+
+      <!-- Keep the route used by your existing button -->
+      <a
+        routerLink="/products/ais"
+        class="ctpl-safety-button"
+      >
+        Explore VLTD technology
+        <span>↗</span>
+      </a>
+
+    </div>
+
+    <!-- RIGHT: GLASS CARD + PRODUCT -->
+
+    <div class="ctpl-safety-visual">
+
+      <div class="ctpl-safety-orbit"></div>
+
+      <div class="ctpl-safety-glass-card">
+
+        <!-- DEVICE -->
+
+        <div class="ctpl-safety-device-area">
+
+          <img
+            src="assets/images/tranopro.png"
+            alt="Trano vehicle tracking and panic button device"
+            class="ctpl-safety-device"
+          >
+
+        </div>
+
+        <!-- FEATURES -->
+
+        <div class="ctpl-safety-benefits">
+
+          <div class="ctpl-safety-benefit">
+
+            <div class="ctpl-safety-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"
+                />
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+            </div>
+
+            <span>
+              Real-time<br>
+              Vehicle Tracking
+            </span>
+
+          </div>
+
+          <div class="ctpl-safety-benefit">
+
+            <div class="ctpl-safety-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                <path d="M10 21h4"/>
+                <path d="M12 2v1"/>
+              </svg>
+            </div>
+
+            <span>
+              Instant<br>
+              Emergency Alerts
+            </span>
+
+          </div>
+
+          <div class="ctpl-safety-benefit">
+
+            <div class="ctpl-safety-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"
+                />
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+
+            <span>
+              AIS-140<br>
+              Compliant
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================
+     EXPLORE CTPL
+====================================== -->
+
+<section class="pathways-section stakeholder-bg">
+
+  <div class="container">
+
+    <!-- SECTION HEADING -->
+
+    <div appReveal class="section-heading">
+
+      <div>
+
+        <div class="eyebrow">
+          EXPLORE CTPL
+        </div>
+
+        <h2>
+          Information for every stakeholder.
+        </h2>
+
+      </div>
+
+    </div>
+
+
+    <!-- STAKEHOLDER GRID -->
+
+    <div class="pathway-grid">
+
+      @for (item of pathways; track item.slug) {
+
+        <a
+          appReveal
+          [routerLink]="['/page', item.slug]"
+          class="pathway">
+
+          <span>{{ item.no }}</span>
+
+          <h3>{{ item.name }}</h3>
+
+          <p>{{ item.desc }}</p>
+
+          <span class="card-link">
+            View section ↗
+          </span>
+
+        </a>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ======================================
+     CONTACT SECTION
+====================================== -->
+
+<section class="cta-section home-tech-bg">
+
+  <div class="container cta-inner" appReveal>
+
+    <div>
+
+      <div class="eyebrow eyebrow-light">
+        LET’S CONNECT
+      </div>
+
+      <h2>
+        Let’s build safer mobility together.
+      </h2>
+
+      <p>
+        Explore our solutions or connect with CTPL
+        to discuss your requirements.
+      </p>
+
+    </div>
+
+    <a
+      class="btn btn-primary"
+      routerLink="/page/customer-centre">
+
+      Contact CTPL ↗
+
+    </a>
+
+  </div>
+
+</section>
+>>>>>>> cb0717b2ba9e2717cc758eb544d0253fe21c772d
