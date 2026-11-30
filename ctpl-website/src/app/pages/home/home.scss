@@ -77,9 +77,11 @@
   box-sizing: border-box;
 }
 
-<<<<<<< HEAD
+
 :host a {
-=======
+  text-decoration: none;
+}
+
 .hero-photo {
   position: absolute;
   inset: 0;
@@ -548,7 +550,7 @@
   color: var(--home-teal);
   font-size: 13px;
   font-weight: 700;
->>>>>>> cb0717b2ba9e2717cc758eb544d0253fe21c772d
+
   text-decoration: none;
 }
 
@@ -562,11 +564,11 @@
 }
 
 
-<<<<<<< HEAD
+
 /* =========================================================
    02. HERO SECTION
 ========================================================= */
-=======
+
 /* ==========================================
    SAFETY FIRST
 ========================================== */
@@ -1167,7 +1169,7 @@
 /* ==========================================
    1. HERO — FIT DESKTOP SCREEN
 ========================================== */
->>>>>>> cb0717b2ba9e2717cc758eb544d0253fe21c772d
+
 
 .hero {
   position: relative;
@@ -1193,16 +1195,16 @@
   inset: 0;
   z-index: -2;
 
-<<<<<<< HEAD
+
   background-image: url('/assets/images/vehicle-hero.png');
   background-size: cover;
   background-position: 65% center;
-=======
+
   background-image: url('../../../assets/images/vehicle-hero.png');
 
   background-size: cover !important;
   background-position: 65% center !important;
->>>>>>> cb0717b2ba9e2717cc758eb544d0253fe21c772d
+
   background-repeat: no-repeat;
 
   animation:
@@ -5724,9 +5726,9 @@ section.explore-ctpl-section::after {
     align-items: flex-start;
 
     gap: 20px;
+    padding: 25px;
+  }
 
-<<<<<<< HEAD
-=======
   .stat-figure {
     min-width: 0;
   }
@@ -6583,7 +6585,7 @@ section.stat-strip .experience-about:hover {
   section.stat-strip .experience-glass-card {
     flex-direction: column !important;
     align-items: flex-start !important;
->>>>>>> cb0717b2ba9e2717cc758eb544d0253fe21c772d
+
     padding: 25px;
   }
 
@@ -7062,6 +7064,67 @@ section.stat-strip .experience-about:hover {
 
     transform: none !important;
     transition: none !important;
+  }
+
+}
+
+/* ==========================================
+   DIGITAL SERVICES — EQUAL SIZE CARDS
+========================================== */
+
+.digital-services .service-cards {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+
+  align-items: stretch;
+  gap: 24px;
+}
+
+.digital-services .service-card {
+  width: 100%;
+  height: 100%;
+
+  min-height: 290px !important;
+
+  box-sizing: border-box;
+}
+
+/* Placeholder cards */
+
+.digital-services .placeholder-card {
+  width: 100%;
+  height: 100%;
+
+  min-height: 290px !important;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1050px) {
+
+  .digital-services .service-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 767px) {
+
+  .digital-services .service-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .digital-services .service-card,
+  .digital-services .placeholder-card {
+    min-height: 250px !important;
   }
 
 }
