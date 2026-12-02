@@ -314,12 +314,46 @@
          RIGHT SIDE — ORIGINAL ENQUIRY FORM
     ====================================== -->
 
-    <form
-      class="cc-form"
-      [formGroup]="contactForm"
-      (ngSubmit)="submitContact()"
-      novalidate
-    >
+    
+<!-- ==========================================
+     CTPL CUSTOMER ENQUIRY FORM
+========================================== -->
+
+<form
+  class="cc-form"
+  [formGroup]="contactForm"
+  (ngSubmit)="submitContact()"
+  novalidate
+>
+
+  <!-- FORM EMAIL SETTINGS -->
+
+  <input
+    type="hidden"
+    name="_subject"
+    value="New Customer Enquiry - CTPL Website"
+  />
+
+  <input
+    type="hidden"
+    name="_template"
+    value="table"
+  />
+
+  <!-- SPAM PROTECTION -->
+
+  <input
+    type="text"
+    name="_honey"
+    class="cc-honeypot"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+
+  <!-- KEEP YOUR EXISTING FORM GRID HERE -->
+
+
 
       <div class="cc-form-grid">
 
@@ -482,14 +516,30 @@
       </div>
 
 
-      <!-- SUBMIT BUTTON -->
+      
 
-      <button
-        class="cc-submit"
-        type="submit"
-      >
-        Submit
-      </button>
+<!-- SUBMIT BUTTON -->
+
+<button
+  class="cc-submit"
+  type="submit"
+  [disabled]="isSubmitting"
+>
+  {{ isSubmitting ? 'Sending...' : 'Submit' }}
+</button>
+
+<!-- FORM STATUS MESSAGE -->
+
+@if (formNotice) {
+  <p
+    class="cc-form-notice"
+    role="status"
+    aria-live="polite"
+  >
+    {{ formNotice }}
+  </p>
+}
+
 
 
       <!-- FORM NOTICE -->
