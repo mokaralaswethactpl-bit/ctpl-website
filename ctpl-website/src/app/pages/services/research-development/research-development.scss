@@ -1,0 +1,1978 @@
+/* ======================================================
+   CTPL RESEARCH & DEVELOPMENT
+
+   Header     : Obsidian Amethyst
+   Cards      : Prism Cut Glass
+   Technology : Engineering Dashboard
+   Animation  : 3D Flip + Circuit Signal Flow
+   Theme      : Light Only
+====================================================== */
+
+
+/* ======================================================
+   01. CENTRALIZED THEME VARIABLES
+====================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  color-scheme: light;
+
+  --rd-primary: #7C3AED;
+  --rd-primary-hover: #5B21B6;
+
+  --rd-heading: #28183E;
+  --rd-text: #51465F;
+  --rd-muted: #745998;
+
+  --rd-background: #F8F5FC;
+  --rd-surface: #FFFFFF;
+  --rd-border: #E1D2F5;
+  --rd-hover-border: #B69AF2;
+
+  --rd-gap: 24px;
+  --rd-radius: 16px;
+
+  --rd-prism: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+  --rd-icon-gradient: linear-gradient(
+    145deg,
+    #FFFFFF,
+    #F1E7FF 45%,
+    #E5D5F9
+  );
+
+  --rd-title-gradient: linear-gradient(
+    115deg,
+    #28183E,
+    #7C3AED 65%,
+    #9666E3
+  );
+
+  --rd-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --rd-hover-shadow:
+    0 18px 36px rgba(82, 42, 142, .15);
+
+  --rd-animation-duration: 1000ms;
+  --rd-animation-delay: 160ms;
+
+  --rd-easing:
+    cubic-bezier(.2, .75, .2, 1);
+}
+
+
+/* ======================================================
+   02. COMMON PAGE STYLES
+====================================================== */
+
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+.rd-page {
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--rd-background);
+
+  color: var(--rd-heading);
+
+  overflow-x: clip;
+}
+
+.rd-container {
+  width: 90%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+  padding: 0;
+}
+
+.rd-page h1,
+.rd-page h2,
+.rd-page h3,
+.rd-page p {
+  overflow-wrap: break-word;
+}
+
+
+/* ======================================================
+   03. PAGE HEADER — OBSIDIAN AMETHYST
+
+   Static Header
+   No Animation
+====================================================== */
+
+.rd-hero {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 370px;
+
+  padding: 50px 0;
+
+  background: linear-gradient(
+    110deg,
+    #322C48 0%,
+    #38264F 50%,
+    #745998 100%
+  );
+
+  color: #FFFFFF;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* STATIC DIAGONAL HEADER PANELS */
+
+  &::before,
+  &::after {
+    content: '';
+
+    position: absolute;
+    z-index: 0;
+
+    top: -50%;
+    right: -18%;
+
+    height: 200%;
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    animation: none !important;
+  }
+
+  &::before {
+    width: 48%;
+
+    background: rgba(28, 24, 41, .30);
+
+    border-left:
+      2px solid rgba(216, 180, 254, .65);
+  }
+
+  &::after {
+    width: calc(48% - 55px);
+
+    border-left:
+      1px solid rgba(216, 180, 254, .40);
+  }
+
+  .rd-container {
+    position: relative;
+    z-index: 2;
+
+    max-width: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* HEADER CONTENT */
+
+.rd-hero-content {
+  max-width: 1100px;
+
+  h1 {
+    margin: 0 0 16px;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(34px, 4.5vw, 56px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+  }
+
+  p {
+    margin: 0 0 25px;
+
+    color: #F0E6FA !important;
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+.rd-hero-label {
+  display: block;
+
+  margin-bottom: 14px;
+
+  color: #DED3EE;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  line-height: 1.6;
+  letter-spacing: 1.7px;
+}
+
+
+/* ======================================================
+   04. BACK TO SERVICES BUTTON
+====================================================== */
+
+.rd-back-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 40px;
+
+  padding: 10px 18px;
+
+  background: rgba(255, 255, 255, .08);
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid rgba(255, 255, 255, .45);
+
+  border-radius: 6px;
+
+  backdrop-filter: blur(12px);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  span {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, .20);
+
+    border-color: #D8B4FE;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
+}
+
+
+/* ======================================================
+   05. COMMON SECTION TYPOGRAPHY
+====================================================== */
+
+.rd-eyebrow {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: var(--rd-primary);
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  letter-spacing: 1.8px;
+
+  text-transform: uppercase;
+}
+
+.rd-heading-line {
+  display: block;
+
+  width: 80px;
+  height: 4px;
+
+  margin: 20px 0;
+
+  background: linear-gradient(
+    90deg,
+    #5B21B6,
+    #7C3AED,
+    #C4B5FD
+  );
+
+  border-radius: 5px;
+}
+
+.rd-gradient-text {
+  display: block;
+
+  color: var(--rd-primary);
+
+  @supports (
+    (background-clip: text) or
+    (-webkit-background-clip: text)
+  ) {
+
+    background: var(--rd-title-gradient);
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.rd-section-heading {
+  width: 100%;
+  max-width: 1000px;
+
+  margin: 0 auto 40px;
+
+  text-align: center;
+
+  h2 {
+    margin: 0;
+
+    color: var(--rd-heading);
+
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    letter-spacing: -1px;
+  }
+
+  .rd-heading-line {
+    margin: 18px auto;
+  }
+
+  p {
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    color: var(--rd-text);
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+
+/* ======================================================
+   06. RESEARCH INTRODUCTION
+====================================================== */
+
+.rd-intro-section {
+  padding: 75px 0;
+
+  background: #FFFFFF;
+}
+
+.rd-intro-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 60px;
+}
+
+.rd-intro-content {
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+
+    color: var(--rd-heading);
+
+    font-size: clamp(30px, 3.8vw, 48px);
+    font-weight: 800;
+    line-height: 1.25;
+
+    letter-spacing: -1.5px;
+  }
+
+  p {
+    margin: 0 0 18px;
+
+    color: var(--rd-text);
+
+    font-size: 15px;
+    line-height: 1.9;
+  }
+}
+
+
+/* ======================================================
+   07. PRIMARY BUTTON
+====================================================== */
+
+.rd-primary-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  min-height: 46px;
+
+  margin-top: 10px;
+  padding: 12px 22px;
+
+  background: var(--rd-primary);
+
+  color: #FFFFFF !important;
+
+  border: 1px solid var(--rd-primary);
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition:
+    background .3s ease,
+    box-shadow .3s ease;
+
+  span {
+    font-size: 18px;
+  }
+
+  &:hover {
+    background: var(--rd-primary-hover);
+
+    box-shadow:
+      0 8px 20px rgba(124, 58, 237, .20);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--rd-primary-hover);
+    outline-offset: 3px;
+  }
+}
+
+
+/* ======================================================
+   08. RESEARCH TECHNOLOGY ILLUSTRATION
+====================================================== */
+
+.rd-intro-visual {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 420px;
+
+  padding: 30px;
+
+  background: linear-gradient(
+    145deg,
+    #FFFFFF,
+    #F0E7FC 55%,
+    #E5D5F9
+  );
+
+  border: 1px solid var(--rd-border);
+  border-radius: 20px;
+
+  box-shadow: var(--rd-shadow);
+}
+
+.rd-technology-art {
+  display: block;
+
+  width: 100%;
+  max-width: 500px;
+
+  height: auto;
+
+  overflow: visible;
+}
+
+.rd-visual-label {
+  display: block;
+
+  margin-top: 20px;
+
+  color: var(--rd-primary-hover);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  line-height: 1.6;
+  letter-spacing: 1.5px;
+
+  text-align: center;
+}
+
+
+/* ======================================================
+   09. RESEARCH TECHNOLOGY ANIMATIONS
+
+   Finite Animations
+   Static After Completion
+====================================================== */
+
+.rd-circuit-signal {
+  animation:
+    rdCircuitFlow 1.6s linear 3;
+}
+
+.rd-central-chip {
+  animation:
+    rdProcessorFloat 2.4s ease-in-out 2;
+}
+
+.rd-signal-indicators {
+  animation:
+    rdSignalPulse 1.2s ease-in-out 4;
+}
+
+
+/* CIRCUIT SIGNAL FLOW */
+
+@keyframes rdCircuitFlow {
+
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -32;
+  }
+
+}
+
+
+/* PROCESSOR FLOATING MOTION */
+
+@keyframes rdProcessorFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+
+}
+
+
+/* SIGNAL PULSE */
+
+@keyframes rdSignalPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .45;
+  }
+
+}
+
+
+/* ======================================================
+   10. RESEARCH PROJECTS SECTION
+====================================================== */
+
+.rd-projects-section {
+  padding: 65px 0 75px;
+
+  background: var(--rd-background);
+}
+
+.rd-projects-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: var(--rd-gap);
+}
+
+
+/* ======================================================
+   11. SEQUENTIAL 3D FLIP ANIMATION
+====================================================== */
+
+.rd-animation-wrapper {
+  display: flex;
+
+  width: 100%;
+  min-width: 0;
+
+  backface-visibility: hidden;
+
+  animation:
+    rdCardFlip
+    var(--rd-animation-duration)
+    var(--rd-easing)
+    backwards;
+
+  animation-delay: calc(
+    var(--card-index, 0) *
+    var(--rd-animation-delay)
+  );
+
+  &:focus-within {
+    animation: none !important;
+
+    opacity: 1 !important;
+
+    transform: none !important;
+  }
+}
+
+
+@keyframes rdCardFlip {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      perspective(1400px)
+      rotateY(-65deg)
+      translateY(25px)
+      scale(.94);
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+
+    transform: none;
+  }
+
+}
+
+
+/* ======================================================
+   12. PRISM CUT GLASS PROJECT CARD
+====================================================== */
+
+.rd-project-card {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+
+  flex-direction: column;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 390px;
+
+  padding: 30px;
+
+  background: var(--rd-prism);
+
+  border: 1px solid var(--rd-border);
+  border-radius: var(--rd-radius);
+
+  box-shadow: var(--rd-shadow);
+
+  transition:
+    transform .4s var(--rd-easing),
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* DIAGONAL PRISM REFLECTION */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -30%;
+    right: -30%;
+
+    width: 65%;
+    height: 170%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56),
+      rgba(182, 149, 237, .25),
+      rgba(255, 255, 255, .63)
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform .6s var(--rd-easing);
+  }
+
+
+  /* SURFACE HIGHLIGHT */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 1px;
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    border-radius: 15px;
+
+    pointer-events: none;
+  }
+
+
+  /* PROJECT TITLE */
+
+  h3 {
+    margin: 0 0 14px;
+
+    color: var(--rd-heading);
+
+    font-size: 23px;
+    font-weight: 750;
+    line-height: 1.4;
+
+    letter-spacing: -.5px;
+  }
+
+
+  /* PROJECT DESCRIPTION */
+
+  p {
+    margin: 0 0 24px;
+
+    color: var(--rd-text);
+
+    font-size: 14px;
+    line-height: 1.85;
+
+    white-space: normal;
+
+    overflow: visible;
+  }
+
+
+  /* CARD HOVER */
+
+  &:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--rd-hover-border);
+
+    box-shadow: var(--rd-hover-shadow);
+
+    &::before {
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+    }
+
+    .rd-card-icon {
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
+
+      transform:
+        translateY(-3px)
+        rotate(-5deg);
+    }
+
+    .rd-card-number {
+      color: var(--rd-primary);
+    }
+  }
+}
+
+
+/* ======================================================
+   13. PROJECT CARD HEADER
+====================================================== */
+
+.rd-card-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 24px;
+}
+
+.rd-card-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 64px;
+  height: 64px;
+
+  background: var(--rd-icon-gradient);
+
+  color: var(--rd-primary);
+
+  border: 1px solid #FFFFFF;
+  border-radius: 13px;
+
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, .10);
+
+  transition:
+    background .35s ease,
+    transform .35s ease;
+
+  svg {
+    display: block;
+
+    width: 32px;
+    height: 32px;
+
+    fill: none;
+
+    stroke: currentColor;
+    stroke-width: 1.6;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.rd-card-number {
+  color: var(--rd-muted);
+
+  font-size: 32px;
+  font-weight: 750;
+  line-height: 1;
+
+  letter-spacing: -1px;
+
+  transition: color .3s ease;
+}
+
+.rd-card-category {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: var(--rd-primary-hover);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  line-height: 1.6;
+  letter-spacing: 1.4px;
+
+  text-transform: uppercase;
+}
+
+
+/* ======================================================
+   14. PROJECT FEATURE LIST
+====================================================== */
+
+.rd-feature-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  margin: auto 0 0;
+  padding: 20px 0 0;
+
+  border-top:
+    1px solid rgba(255, 255, 255, .90);
+
+  list-style: none;
+
+  li {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    color: var(--rd-text);
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+}
+
+.rd-feature-check {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 20px;
+  height: 20px;
+
+  background: #EDE3FA;
+
+  color: var(--rd-primary-hover);
+
+  border-radius: 50%;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* ======================================================
+   15. CORE ENGINEERING CAPABILITIES
+====================================================== */
+
+.rd-capabilities-section {
+  padding: 65px 0;
+
+  background: #FFFFFF;
+}
+
+.rd-capabilities-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: var(--rd-gap);
+}
+
+.rd-capability-card {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  padding: 28px;
+
+  background: var(--rd-prism);
+
+  border: 1px solid var(--rd-border);
+  border-radius: 14px;
+
+  box-shadow: var(--rd-shadow);
+
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+  h3 {
+    margin: 20px 0 12px;
+
+    color: var(--rd-heading);
+
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.4;
+  }
+
+  p {
+    margin: 0;
+
+    color: var(--rd-text);
+
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--rd-hover-border);
+
+    box-shadow: var(--rd-hover-shadow);
+  }
+}
+
+.rd-capability-code {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 80px;
+  min-height: 65px;
+
+  padding: 12px 18px;
+
+  background: var(--rd-icon-gradient);
+
+  color: var(--rd-primary-hover);
+
+  border: 1px solid #FFFFFF;
+  border-radius: 12px;
+
+  font-size: 25px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+
+/* ======================================================
+   16. HARDWARE & FIRMWARE ENGINEERING
+
+   Corporate Monolith Panel
+====================================================== */
+
+.rd-engineering-section {
+  padding: 65px 0;
+
+  background: var(--rd-background);
+}
+
+.rd-engineering-panel {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 40px;
+
+  padding: 50px;
+
+  background: #32264A;
+
+  color: #FFFFFF;
+
+  border-radius: 16px;
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: 0;
+    right: 0;
+
+    width: 32%;
+    height: 100%;
+
+    background: #493663;
+
+    pointer-events: none;
+  }
+}
+
+.rd-engineering-content {
+  min-width: 0;
+
+  .rd-eyebrow {
+    color: #D8B4FE;
+  }
+
+  h2 {
+    margin: 0;
+
+    color: #FFFFFF;
+
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    letter-spacing: -1px;
+  }
+
+  p {
+    margin: 0 0 18px;
+
+    color: #E8DEF6;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+
+/* ======================================================
+   17. HARDWARE & FIRMWARE VISUAL
+====================================================== */
+
+.rd-engineering-visual {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  svg {
+    display: block;
+
+    width: 100%;
+    max-width: 480px;
+
+    height: auto;
+  }
+}
+
+.rd-hardware-module,
+.rd-firmware-module {
+  transform-origin: center;
+}
+
+.rd-engineering-visual:hover {
+
+  .rd-integration-signal {
+    animation:
+      rdIntegrationFlow 1.5s linear 3;
+  }
+
+}
+
+@keyframes rdIntegrationFlow {
+
+  to {
+    stroke-dashoffset: -34;
+  }
+
+}
+
+
+/* ======================================================
+   18. ENGINEERING AREAS
+====================================================== */
+
+.rd-engineering-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 20px;
+
+  margin-top: 24px;
+}
+
+.rd-engineering-card {
+  min-width: 0;
+
+  padding: 26px;
+
+  background: #FFFFFF;
+
+  border: 1px solid var(--rd-border);
+  border-radius: 12px;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+
+  > span {
+    color: var(--rd-primary);
+
+    font-size: 28px;
+    font-weight: 750;
+  }
+
+  h3 {
+    margin: 14px 0 12px;
+
+    color: var(--rd-heading);
+
+    font-size: 18px;
+    font-weight: 750;
+    line-height: 1.4;
+  }
+
+  p {
+    margin: 0;
+
+    color: var(--rd-text);
+
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+
+    box-shadow: var(--rd-hover-shadow);
+  }
+}
+
+
+/* ======================================================
+   19. DEVELOPMENT WORKFLOW SECTION
+====================================================== */
+
+.rd-process-section {
+  padding: 65px 0 75px;
+
+  background: #FFFFFF;
+}
+
+.rd-process-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 30px;
+
+  padding: 40px 25px;
+
+  background: linear-gradient(
+    135deg,
+    #FAF7FF,
+    #EDE3FA
+  );
+
+  border: 1px solid var(--rd-border);
+  border-radius: 16px;
+}
+
+.rd-process-step {
+  position: relative;
+
+  min-width: 0;
+
+  padding: 0 10px;
+
+  text-align: center;
+
+  h3 {
+    margin: 20px 0 12px;
+
+    color: var(--rd-heading);
+
+    font-size: 20px;
+    font-weight: 750;
+    line-height: 1.4;
+  }
+
+  p {
+    margin: 0;
+
+    color: var(--rd-text);
+
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+
+  /* CONNECTION BETWEEN DEVELOPMENT STAGES */
+
+  &:not(:last-child)::after {
+    content: '';
+
+    position: absolute;
+
+    top: 30px;
+    left: calc(50% + 38px);
+
+    width: calc(100% - 46px);
+    height: 2px;
+
+    background: linear-gradient(
+      90deg,
+      #C4B5FD,
+      #7C3AED,
+      #C4B5FD
+    );
+
+    background-size: 200% 100%;
+
+    border-radius: 2px;
+
+    pointer-events: none;
+  }
+}
+
+.rd-step-number {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 62px;
+  height: 62px;
+
+  margin: 0 auto;
+
+  background: var(--rd-icon-gradient);
+
+  color: var(--rd-primary-hover);
+
+  border: 1px solid #C4B5FD;
+  border-radius: 50%;
+
+  box-shadow:
+    0 6px 16px rgba(124, 58, 237, .12);
+
+  font-size: 23px;
+  font-weight: 800;
+}
+
+
+/* SIGNAL FLOW ON WORKFLOW HOVER */
+
+.rd-process-grid:hover {
+
+  .rd-process-step:not(:last-child)::after {
+    animation:
+      rdProcessFlow 1.5s linear 3;
+  }
+
+}
+
+@keyframes rdProcessFlow {
+
+  to {
+    background-position: 200% 0;
+  }
+
+}
+
+
+/* ======================================================
+   20. CLOSING CALL TO ACTION
+====================================================== */
+
+.rd-cta-section {
+  padding: 50px 0 70px;
+
+  background: var(--rd-background);
+}
+
+.rd-cta-panel {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 60px 35px;
+
+  background: linear-gradient(
+    110deg,
+    #32264A,
+    #493663,
+    #745998
+  );
+
+  color: #FFFFFF;
+
+  border-radius: 16px;
+
+  text-align: center;
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -50%;
+    right: -15%;
+
+    width: 45%;
+    height: 200%;
+
+    background: rgba(255, 255, 255, .05);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+  }
+
+  h2 {
+    margin: 15px 0 18px;
+
+    color: #FFFFFF;
+
+    font-size: clamp(28px, 3.8vw, 44px);
+    font-weight: 800;
+    line-height: 1.4;
+
+    letter-spacing: -1px;
+
+    span {
+      display: block;
+
+      color: #E9D5FF;
+    }
+  }
+
+  p {
+    max-width: 760px;
+
+    margin: 0 auto 28px;
+
+    color: #F0E6FA;
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+.rd-cta-label {
+  color: #D8B4FE;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+
+/* ======================================================
+   21. CALL TO ACTION BUTTONS
+====================================================== */
+
+.rd-cta-actions {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 14px;
+}
+
+.rd-cta-primary,
+.rd-cta-secondary {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  min-height: 45px;
+
+  padding: 12px 22px;
+
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  transition:
+    background .3s ease,
+    border-color .3s ease;
+
+  span {
+    font-size: 17px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
+}
+
+.rd-cta-primary {
+  background: #FFFFFF;
+
+  color: var(--rd-primary-hover) !important;
+
+  border: 1px solid #FFFFFF;
+
+  &:hover {
+    background: #EDE3FA;
+  }
+}
+
+.rd-cta-secondary {
+  background: transparent;
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid rgba(255, 255, 255, .60);
+
+  &:hover {
+    background: rgba(255, 255, 255, .12);
+
+    border-color: #FFFFFF;
+  }
+}
+
+
+/* ======================================================
+   22. LARGE TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1200px) {
+
+  .rd-intro-grid {
+    gap: 35px;
+  }
+
+  .rd-engineering-panel {
+    padding: 35px;
+
+    gap: 25px;
+  }
+
+  .rd-capabilities-grid,
+  .rd-engineering-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .rd-intro-visual {
+    min-height: 350px;
+
+    padding: 25px;
+  }
+
+}
+
+
+/* ======================================================
+   23. TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1024px) {
+
+  :host {
+    --rd-gap: 20px;
+  }
+
+  .rd-hero {
+    min-height: 330px;
+
+    &::before,
+    &::after {
+      right: -30%;
+    }
+  }
+
+  .rd-intro-section,
+  .rd-projects-section,
+  .rd-capabilities-section,
+  .rd-engineering-section,
+  .rd-process-section {
+    padding: 50px 0;
+  }
+
+  .rd-project-card {
+    padding: 24px;
+
+    h3 {
+      font-size: 21px;
+    }
+  }
+
+  .rd-process-grid {
+    gap: 20px;
+
+    padding: 32px 20px;
+  }
+
+  .rd-process-step {
+
+    h3 {
+      font-size: 18px;
+    }
+
+    &:not(:last-child)::after {
+      width: calc(100% - 56px);
+    }
+  }
+
+}
+
+
+/* ======================================================
+   24. MOBILE RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 768px) {
+
+  :host {
+    --rd-gap: 18px;
+
+    --rd-animation-duration: 850ms;
+    --rd-animation-delay: 110ms;
+  }
+
+  .rd-container {
+    width: 92%;
+  }
+
+  .rd-hero {
+    min-height: 280px;
+
+    padding: 35px 0;
+
+    &::before,
+    &::after {
+      right: -45%;
+
+      opacity: .55;
+    }
+  }
+
+  .rd-hero-content {
+
+    h1 {
+      font-size: 34px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .rd-hero-label {
+    font-size: 10px;
+  }
+
+  .rd-intro-section,
+  .rd-projects-section,
+  .rd-capabilities-section,
+  .rd-engineering-section,
+  .rd-process-section {
+    padding: 40px 0;
+  }
+
+  .rd-intro-grid,
+  .rd-engineering-panel {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 28px;
+  }
+
+  .rd-intro-content {
+
+    h2 {
+      font-size: 34px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+  .rd-section-heading {
+    margin-bottom: 28px;
+
+    h2 {
+      font-size: 30px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .rd-projects-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .rd-project-card {
+    min-height: 0;
+
+    padding: 25px;
+  }
+
+  .rd-card-icon {
+    width: 56px;
+    height: 56px;
+
+    svg {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  .rd-card-number {
+    font-size: 28px;
+  }
+
+  .rd-capability-card {
+    padding: 22px;
+  }
+
+  .rd-engineering-panel {
+    padding: 30px;
+  }
+
+  .rd-engineering-content h2 {
+    font-size: 30px;
+  }
+
+  .rd-process-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 35px 20px;
+  }
+
+  .rd-process-step:nth-child(2)::after {
+    display: none;
+  }
+
+  .rd-cta-section {
+    padding: 35px 0 45px;
+  }
+
+  .rd-cta-panel {
+    padding: 40px 24px;
+  }
+
+}
+
+
+/* ======================================================
+   25. SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 480px) {
+
+  .rd-hero-content h1 {
+    font-size: 29px;
+  }
+
+  .rd-intro-content h2 {
+    font-size: 29px;
+  }
+
+  .rd-section-heading h2 {
+    font-size: 26px;
+  }
+
+  .rd-intro-visual {
+    min-height: 250px;
+
+    padding: 16px;
+  }
+
+  .rd-visual-label {
+    font-size: 9px;
+  }
+
+  .rd-project-card {
+    padding: 21px;
+
+    h3 {
+      font-size: 20px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .rd-capabilities-grid,
+  .rd-engineering-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .rd-engineering-panel {
+    padding: 24px;
+  }
+
+  .rd-engineering-content h2 {
+    font-size: 26px;
+  }
+
+  .rd-process-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 25px;
+
+    padding: 28px 18px;
+  }
+
+  .rd-process-step:not(:last-child)::after {
+    display: none;
+  }
+
+  .rd-process-step {
+    padding-bottom: 15px;
+  }
+
+  .rd-cta-panel h2 {
+    font-size: 26px;
+  }
+
+  .rd-cta-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .rd-cta-primary,
+  .rd-cta-secondary {
+    width: 100%;
+  }
+
+}
+
+
+/* ======================================================
+   26. HIGH CONTRAST ACCESSIBILITY
+====================================================== */
+
+@media (forced-colors: active) {
+
+  .rd-gradient-text {
+    background: none;
+
+    color: CanvasText;
+
+    -webkit-text-fill-color: CanvasText;
+  }
+
+  .rd-project-card,
+  .rd-capability-card,
+  .rd-engineering-card,
+  .rd-process-grid {
+    border: 1px solid CanvasText;
+  }
+
+}
+
+
+/* ======================================================
+   27. REDUCED MOTION ACCESSIBILITY
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :host *,
+  :host *::before,
+  :host *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .rd-animation-wrapper {
+    opacity: 1 !important;
+
+    transform: none !important;
+  }
+
+  .rd-project-card:hover,
+  .rd-capability-card:hover,
+  .rd-engineering-card:hover {
+    transform: none;
+  }
+
+  .rd-project-card:hover::before {
+    transform: skewX(-35deg);
+  }
+
+  .rd-project-card:hover .rd-card-icon {
+    transform: none;
+  }
+
+}
+
+
+/* ======================================================
+   END — CTPL RESEARCH & DEVELOPMENT
+====================================================== */

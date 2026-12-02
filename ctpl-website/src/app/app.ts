@@ -1,18 +1,49 @@
+/* ======================================================
+   CTPL MAIN APPLICATION
 
-import { Component, HostListener } from '@angular/core';
+   Navigation
+   Dynamic Services Menu
+   Mobile Navigation
+   Search Integration
+   Footer Functionality
+====================================================== */
 
+
+// ======================================================
+// 01. ANGULAR IMPORTS
+// ======================================================
+
+import {
+  Component,
+  HostListener
+} from '@angular/core';
+
+import {
+  RouterOutlet,
+  RouterLink,
+  RouterLinkActive
+} from '@angular/router';
+
+
+// ======================================================
+// 02. COMPONENT IMPORTS
+// ======================================================
 
 import { CtplIntro } from './pages/components/ctpl-intro/ctpl-intro';
 
 import { SearchComponent } from './pages/search/search';
 
-import {
-  RouterOutlet,
-  RouterLink,
-  RouterLinkActive,
-  
-} from '@angular/router';
 
+// ======================================================
+// 03. CENTRALIZED WEBSITE CONTENT
+// ======================================================
+
+import { services } from './content';
+
+
+// ======================================================
+// 04. ROOT APPLICATION COMPONENT
+// ======================================================
 
 @Component({
   selector: 'app-root',
@@ -26,14 +57,17 @@ import {
   ],
 
   templateUrl: './app.html',
+
   styleUrl: './app.scss'
 })
 
+
 export class App {
 
-  // ==========================================
-  // NAVIGATION PROPERTIES
-  // ==========================================
+
+  // ====================================================
+  // 05. NAVIGATION PROPERTIES
+  // ====================================================
 
   activeMenu: string = '';
 
@@ -42,219 +76,251 @@ export class App {
   currentYear = new Date().getFullYear();
 
 
-  // ==========================================
-  // MAIN NAVIGATION MENU
-  // ==========================================
+  // ====================================================
+  // 06. MAIN NAVIGATION MENU
+  // ====================================================
 
   menus = [
 
+
+    // ==========================================
     // ABOUT
+    // ==========================================
 
     {
       name: 'About',
+
       path: '/page/about',
 
       children: [
+
         {
           name: 'Our Story',
           path: '/page/our-story'
         },
+
         {
           name: 'Vision, Mission & Values',
           path: '/page/vision-mission-values'
         },
+
         {
           name: 'Strength & Infrastructure',
           path: '/page/strength-infrastructure'
         },
+
         {
           name: 'Market Presence',
           path: '/page/market-presence'
         }
+
       ]
     },
 
 
+    // ==========================================
     // PRODUCTS
+    // ==========================================
 
     {
       name: 'Products',
+
       path: '/products',
 
       children: [
+
         {
           name: 'AIS-140 / IS 16833',
           path: '/products/ais'
         },
+
         {
           name: 'Embedded e-SIM',
           path: '/products/e-sim'
         },
+
         {
           name: 'GSLD',
           path: '/products/gsld'
         },
+
         {
           name: 'LIMITS',
           path: '/products/limits'
         },
+
         {
           name: 'Motoreye',
           path: '/products/motoreye'
         },
+
         {
           name: 'TRANOGO-4G',
           path: '/products/tranogo-4g'
         }
+
       ]
     },
 
 
-    // SERVICES
+    // ==========================================
+    // SERVICES — DYNAMIC MENU
+    //
+    // Service names and slugs are retrieved
+    // directly from content.ts.
+    //
+    // No duplicate service data required.
+    // ==========================================
 
     {
       name: 'Services',
+
       path: '/services',
 
-      children: [
-        {
-          name: 'TRANO',
-          path: '/services/trano'
-        },
-        {
-          name: 'TRANOPRO',
-          path: '/services/trano-pro'
-        },
-        {
-          name: 'CTPL ERP',
-          path: '/services/erp'
-        },
-        {
-          name: 'MIS - CONVERTZ',
-          path: '/services/mis'
-        },
-        {
-          name: 'Unified Management System',
-          path: '/services/ums'
-        },
-        {
-          name: 'CTPL Dialer',
-          path: '/services/dialer'
-        },
-        {
-          name: 'VLTD State Integrations',
-          path: '/services/vltd'
-        },
-        {
-          name: 'SLD Services',
-          path: '/services/sld'
-        }
-      ]
+      children: services.map(service => ({
+
+        name: service.title,
+
+        path: `/services/${service.slug}`
+
+      }))
     },
 
 
+    // ==========================================
     // INVESTORS
+    // ==========================================
 
     {
       name: 'Investors',
+
       path: '/page/investors',
 
       children: [
+
         {
           name: 'Corporate Governance',
           path: '/page/corporate-governance'
         },
+
         {
           name: 'Corporate Information',
           path: '/page/corporate-information'
         },
+
         {
           name: 'IPO',
           path: '/page/ipo'
         },
+
         {
           name: 'Results',
           path: '/page/results-reports'
         },
+
         {
           name: 'Rights Issue',
           path: '/page/rights-issue'
         },
+
         {
           name: 'Shareholdings',
           path: '/page/shareholdings'
         }
+
       ]
     },
 
 
+    // ==========================================
     // DEALER CENTRE
+    // ==========================================
 
     {
       name: 'Dealer Centre',
+
       path: '/page/dealer-centre',
 
       children: [
+
         {
           name: 'Approvals',
           path: '/page/approvals-sop'
         },
+
         {
           name: 'Dealer Enquiry',
           path: '/page/dealer-enquiry'
         },
+
         {
           name: 'e-SIM Validity',
           path: '/page/esim-validity'
         },
+
         {
           name: 'RFC',
           path: '/page/rfc'
         },
+
         {
           name: 'SMS Commands',
           path: '/page/tranopro-sms-commands'
         },
+
         {
           name: 'VLT Data Validity',
           path: '/page/vltd-data-validity'
         }
+
       ]
     },
 
 
+    // ==========================================
     // CUSTOMER CENTRE
+    // ==========================================
 
     {
       name: 'Customer Centre',
+
       path: '/page/customer-centre',
+
       children: []
     },
 
 
+    // ==========================================
     // CAREERS
+    // ==========================================
 
     {
       name: 'Careers',
+
       path: '/careers',
+
       children: []
     },
 
 
+    // ==========================================
     // BLOGS
+    // ==========================================
 
     {
       name: 'Blogs',
+
       path: '/blogs',
+
       children: []
     }
 
   ];
 
 
-  // ==========================================
-  // TOGGLE MEGA DROPDOWN MENU
-  // ==========================================
+  // ====================================================
+  // 07. TOGGLE MEGA DROPDOWN MENU
+  // ====================================================
 
   toggleMenu(path: string, event: MouseEvent): void {
 
@@ -275,9 +341,9 @@ export class App {
   }
 
 
-  // ==========================================
-  // OPEN MEGA MENU
-  // ==========================================
+  // ====================================================
+  // 08. OPEN MEGA MENU
+  // ====================================================
 
   openMenu(path: string): void {
 
@@ -286,9 +352,9 @@ export class App {
   }
 
 
-  // ==========================================
-  // CLOSE MEGA MENU
-  // ==========================================
+  // ====================================================
+  // 09. CLOSE MEGA MENU
+  // ====================================================
 
   closeMenu(): void {
 
@@ -297,9 +363,9 @@ export class App {
   }
 
 
-  // ==========================================
-  // TOGGLE MOBILE MENU
-  // ==========================================
+  // ====================================================
+  // 10. TOGGLE MOBILE MENU
+  // ====================================================
 
   toggleMobileMenu(): void {
 
@@ -314,9 +380,9 @@ export class App {
   }
 
 
-  // ==========================================
-  // CLOSE COMPLETE NAVIGATION
-  // ==========================================
+  // ====================================================
+  // 11. CLOSE COMPLETE NAVIGATION
+  // ====================================================
 
   closeNavigation(): void {
 
@@ -327,9 +393,9 @@ export class App {
   }
 
 
-  // ==========================================
-  // CLOSE MENU WHEN CLICKING OUTSIDE HEADER
-  // ==========================================
+  // ====================================================
+  // 12. CLOSE MENU WHEN CLICKING OUTSIDE HEADER
+  // ====================================================
 
   @HostListener('document:click', ['$event'])
 
@@ -349,9 +415,9 @@ export class App {
   }
 
 
-  // ==========================================
-  // CLOSE MENU ON ESCAPE KEY
-  // ==========================================
+  // ====================================================
+  // 13. CLOSE MENU ON ESCAPE KEY
+  // ====================================================
 
   @HostListener('document:keydown.escape')
 
@@ -362,9 +428,9 @@ export class App {
   }
 
 
-  // ==========================================
-  // FOOTER - BACK TO TOP FUNCTIONALITY
-  // ==========================================
+  // ====================================================
+  // 14. FOOTER — BACK TO TOP FUNCTIONALITY
+  // ====================================================
 
   scrollToTop(): void {
 
@@ -383,3 +449,8 @@ export class App {
   }
 
 }
+
+
+/* ======================================================
+   END — CTPL MAIN APPLICATION
+====================================================== */

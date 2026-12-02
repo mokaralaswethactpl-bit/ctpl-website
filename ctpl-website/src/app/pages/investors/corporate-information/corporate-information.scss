@@ -1,186 +1,555 @@
-
-/* =========================================
+/* ======================================================
    CTPL CORPORATE INFORMATION
-========================================= */
+   Header: Titanium Purple
+   Mode: Light Only
+   Header Animation: None
+====================================================== */
+
+/* 01. THEME VARIABLES */
+
+:host {
+  display: block;
+  color-scheme: light;
+
+  --ci-primary: #7C3AED;
+  --ci-primary-hover: #6D28D9;
+  --ci-heading: #24183F;
+  --ci-text: #5D5872;
+  --ci-background: #F8F5FC;
+  --ci-surface: #FFFFFF;
+  --ci-border: #E9E1F7;
+  --ci-soft: #F1EAFE;
+
+  /* Titanium Purple Header */
+
+  --ci-hero-start: #252135;
+  --ci-hero-middle: #514363;
+  --ci-hero-end: #A097B4;
+  --ci-hero-text: #FFFFFF;
+  --ci-hero-muted: #DED3EE;
+}
+
+
+/* ======================================================
+   02. COMMON CONTAINER
+====================================================== */
 
 .ci-container {
   width: min(1240px, calc(100% - 48px));
   margin: 0 auto;
+  box-sizing: border-box;
 }
 
-/* PAGE HEADER */
+
+/* ======================================================
+   03. CORPORATE INFORMATION HEADER
+   TITANIUM PURPLE
+====================================================== */
 
 .ci-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 280px;
+  padding: 45px 0;
+
+  box-sizing: border-box;
+
   background: linear-gradient(
     110deg,
-    #D354CE 0%,
-    #B83CDD 55%,
-    #A329EA 100%
+    var(--ci-hero-start) 0%,
+    var(--ci-hero-middle) 50%,
+    var(--ci-hero-end) 100%
   ) !important;
-  padding: 45px 0;
-  color: #fff;
+
+  color: var(--ci-hero-text);
+  text-align: left;
+
+  animation: none !important;
+  transition: none !important;
+
+  /* Static Brushed Metallic Texture */
+
+  &::before {
+    content: '' !important;
+    display: block !important;
+
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background: repeating-linear-gradient(
+      -3deg,
+      rgba(255, 255, 255, .035) 0px,
+      rgba(255, 255, 255, .035) 1px,
+      transparent 1px,
+      transparent 4px
+    ) !important;
+
+    mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    opacity: 1 !important;
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Static Diagonal Glass Panel */
+
+  &::after {
+    content: '' !important;
+    display: block !important;
+
+    position: absolute;
+    z-index: 0;
+
+    top: -45%;
+    right: -15%;
+    bottom: auto;
+    left: auto;
+
+    width: 44%;
+    height: 200%;
+
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .13),
+      rgba(255, 255, 255, .04)
+    ) !important;
+
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, .38);
+
+    box-shadow: -10px 0 0 rgba(255, 255, 255, .06);
+
+    transform: skewX(-30deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Header Container */
+
+  .ci-container,
+  .container {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    box-sizing: border-box;
+    text-align: left !important;
+  }
+
+  /* Header Label */
+
+  .ci-eyebrow,
+  .eyebrow {
+    display: block;
+
+    margin: 0 0 18px;
+
+    color: var(--ci-hero-muted) !important;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+  }
+
+  /* Header Title */
+
+  h1 {
+    margin: 0 0 24px;
+    padding: 0;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+
+    text-align: left;
+  }
+
+  /* Optional Header Description */
+
+  p {
+    max-width: 800px;
+    margin: 0 0 20px;
+
+    color: var(--ci-hero-muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* Disable Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
-.ci-heading h1 {
-  color: #fff;
-  font-size: clamp(32px, 4vw, 48px);
-  margin: 18px 0 0;
-}
+
+/* ======================================================
+   04. BACK TO HOME — GLASS BUTTON
+====================================================== */
 
 .ci-back {
-  color: #9bd8e5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: fit-content;
+  min-height: 42px;
+  padding: 10px 20px;
+
+  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, .08);
+  color: #FFFFFF !important;
+
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 7px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+
   text-decoration: none;
-  font-size: 14px;
+  cursor: pointer;
+
+  animation: none !important;
+  transition: none !important;
+
+  .back-arrow {
+    display: inline-block;
+
+    font-size: 18px;
+    line-height: 1;
+
+    transform: none !important;
+    transition: none !important;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, .16);
+    border-color: rgba(255, 255, 255, .55);
+    color: #FFFFFF !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
 }
 
-.ci-back:hover {
-  color: #fff;
-}
 
-/* CHAIRMAN'S MESSAGE */
+/* ======================================================
+   05. CHAIRMAN'S MESSAGE
+====================================================== */
 
 .ci-chairman {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 285px;
+
+  align-items: start;
+
   gap: 46px;
   padding: 70px 0;
-  align-items: start;
 }
 
-.ci-message h2 {
-  font-size: 30px;
-  color: #26163D;
-  margin: 0 0 12px;
+.ci-message {
+  min-width: 0;
+
+  h2 {
+    margin: 0 0 12px;
+
+    color: var(--ci-heading);
+
+    font-size: 30px;
+  }
+
+  h2 + h2 {
+    margin-bottom: 30px;
+  }
+
+  p {
+    margin: 0 0 20px;
+
+    color: var(--ci-text);
+
+    font-size: 16px;
+    line-height: 1.85;
+
+    overflow-wrap: break-word;
+  }
+
+  .ci-signature {
+    color: var(--ci-heading);
+  }
 }
 
-.ci-message h2 + h2 {
-  margin-bottom: 30px;
-}
 
-.ci-message p {
-  font-size: 16px;
-  line-height: 1.85;
-  color: #40556a;
-  margin: 0 0 20px;
-}
-
-.ci-message .ci-signature {
-  color: #26163D;
-}
+/* Chairman Photo */
 
 .ci-chairman-photo {
   position: sticky;
   top: 110px;
+
   text-align: center;
+
+  img {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+
+    object-fit: contain;
+  }
 }
 
-.ci-chairman-photo img {
-  width: 100%;
-  max-width: 280px;
-  height: auto;
-  object-fit: contain;
-}
 
-/* BOARD OF DIRECTORS */
+/* ======================================================
+   06. BOARD OF DIRECTORS
+====================================================== */
 
 .ci-directors {
   padding: 40px 0 70px;
-}
 
-.ci-directors > h2 {
-  color: #26163D;
-  text-align: center;
-  font-size: 32px;
-  margin-bottom: 40px;
+  > h2 {
+    margin-bottom: 40px;
+
+    color: var(--ci-heading);
+
+    font-size: 32px;
+    text-align: center;
+  }
 }
 
 .ci-director-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 300px));
+
   justify-content: center;
+
   gap: 50px;
 }
 
 .ci-director {
   text-align: center;
+
+  img {
+    width: 220px;
+    max-width: 100%;
+    height: 220px;
+
+    object-fit: contain;
+    border-radius: 50%;
+  }
+
+  h5 {
+    margin: 18px 0 8px;
+
+    color: var(--ci-heading);
+
+    font-size: 16px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--ci-text);
+  }
 }
 
-.ci-director img {
-  width: 220px;
-  max-width: 100%;
-  height: 220px;
-  object-fit: contain;
-  border-radius: 50%;
-}
 
-.ci-director h5 {
-  font-size: 16px;
-  color: #26163D;
-  margin: 18px 0 8px;
-}
-
-.ci-director p {
-  color: #607184;
-  margin: 0;
-}
-
-/* CORPORATE TABS */
+/* ======================================================
+   07. CORPORATE TABS — WHITE GLASS
+====================================================== */
 
 .ci-tabs-section {
   margin: 20px 0 90px;
   padding: 48px 30px;
-  background: #fff;
-  border: 1px solid #e2e7eb;
-  border-radius: 14px;
-  box-shadow: 0 2px 14px rgba(15, 35, 55, 0.10);
+
+  background: rgba(255, 255, 255, .94);
+
+  border: 1px solid var(--ci-border);
+  border-radius: 16px;
+
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+
+  box-shadow: 0 12px 30px rgba(62, 30, 113, .075);
+
+  box-sizing: border-box;
 }
+
+
+/* Tabs Layout */
 
 .ci-tabs-layout {
   display: grid;
-  grid-template-columns: minmax(280px, 40%) minmax(0, 1fr);
-  gap: 30px;
+
+  grid-template-columns:
+    minmax(280px, 40%)
+    minmax(0, 1fr);
+
   align-items: start;
+
+  gap: 30px;
 }
+
+
+/* ======================================================
+   08. LEFT SIDE TAB BUTTONS
+====================================================== */
 
 .ci-tabs {
   display: flex;
   flex-direction: column;
+
   gap: 10px;
+
+  button {
+    width: 100%;
+    min-height: 54px;
+
+    padding: 16px 19px;
+
+    background: var(--ci-soft);
+    color: var(--ci-heading);
+
+    border: 1px solid var(--ci-border);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    text-align: left;
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+      background .25s ease,
+      color .25s ease,
+      border-color .25s ease;
+
+    &:hover {
+      background: #EDE5FC;
+      border-color: #B69AF2;
+      color: var(--ci-primary);
+    }
+
+    /* Active Tab */
+
+    &.active {
+      background: linear-gradient(
+        110deg,
+        #6D28D9,
+        #8B5CF6
+      );
+
+      color: #FFFFFF;
+      border-color: #8B5CF6;
+
+      box-shadow: 0 6px 18px rgba(124, 58, 237, .18);
+
+      &:hover {
+        background: linear-gradient(
+          110deg,
+          #5B21B6,
+          #7C3AED
+        );
+
+        color: #FFFFFF;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ci-primary);
+      outline-offset: 4px;
+    }
+  }
 }
 
-.ci-tabs button {
-  width: 100%;
-  padding: 16px 19px;
-  border: 0;
-  border-radius: 0;
-  background: #F8F4FF;
-  color: #0095d6;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.4;
-  text-align: left;
-  cursor: pointer;
-  transition: background 180ms ease, color 180ms ease;
-}
 
-.ci-tabs button:hover,
-.ci-tabs button.active {
-  background: #7C3AED;
-  color: #fff;
-}
-
-.ci-tabs button:focus-visible {
-  outline: 3px solid #291740;
-  outline-offset: 2px;
-}
+/* ======================================================
+   09. RIGHT SIDE TAB CONTENT
+====================================================== */
 
 .ci-tab-content {
   min-width: 0;
   padding-top: 2px;
+
+  color: var(--ci-text);
+
+  h2,
+  h3,
+  h4,
+  h5,
+  strong {
+    color: var(--ci-heading);
+  }
+
+  p {
+    color: var(--ci-text);
+    line-height: 1.8;
+  }
 }
 
-/* TABLES */
+
+/* ======================================================
+   10. CORPORATE INFORMATION TABLES
+====================================================== */
 
 .ci-table-scroll {
   width: 100%;
@@ -188,102 +557,163 @@
 }
 
 .ci-table {
-  border-collapse: collapse;
   width: 100%;
-  color: #111;
+
+  border-collapse: collapse;
+
+  background: var(--ci-surface);
+  color: var(--ci-heading);
+
   font-size: 15px;
   line-height: 1.5;
-}
 
-.ci-table th,
-.ci-table td {
-  border: 1px solid #cbd4de;
-  padding: 13px 15px;
-  vertical-align: middle;
-  text-align: left;
-}
+  th,
+  td {
+    padding: 13px 15px;
 
-.ci-table thead th {
-  font-weight: 700;
-}
+    border: 1px solid var(--ci-border);
 
-.ci-table thead th:first-child {
-  width: 60px;
+    vertical-align: middle;
+    text-align: left;
+
+    overflow-wrap: break-word;
+  }
+
+  thead th {
+    background: var(--ci-soft);
+    color: var(--ci-heading);
+
+    font-weight: 700;
+  }
+
+  thead th:first-child {
+    width: 60px;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #FAF8FF;
+  }
 }
 
 .ci-info-table th {
   width: 30%;
+
+  background: #FAF8FF;
+
   font-weight: 700;
 }
 
+
+/* Table & Contact Links */
+
 .ci-table a,
 .ci-contact a {
-  color: #007bdf;
+  color: var(--ci-primary);
+
   text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    color: var(--ci-primary-hover);
+    text-decoration: underline;
+  }
 }
 
-.ci-table a:hover,
-.ci-contact a:hover {
-  text-decoration: underline;
-}
 
-/* POLICIES */
+/* ======================================================
+   11. CORPORATE POLICIES
+====================================================== */
 
 .ci-policies {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+
   gap: 18px;
 }
 
 .ci-policy {
   display: flex;
   align-items: center;
+
   gap: 15px;
+
+  min-width: 0;
   min-height: 67px;
   padding: 15px;
-  border: 1px solid #EDE3FF;
+
+  background: var(--ci-surface);
+  color: var(--ci-heading);
+
+  border: 1px solid var(--ci-border);
   border-radius: 12px;
-  color: #25354a;
-  text-decoration: none;
+
   font-size: 13px;
   line-height: 1.5;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+
+  text-decoration: none;
+  box-sizing: border-box;
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease;
+
+  span {
+    flex-shrink: 0;
+
+    color: var(--ci-primary);
+    font-size: 20px;
+  }
+
+  strong {
+    font-weight: 600;
+    overflow-wrap: break-word;
+  }
+
+  &:hover {
+    border-color: var(--ci-primary);
+
+    box-shadow:
+      0 8px 20px rgba(124, 58, 237, .08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ci-primary);
+    outline-offset: 3px;
+  }
 }
 
-.ci-policy:hover {
-  border-color: #7C3AED;
-  box-shadow: 0 8px 20px rgba(0, 75, 115, 0.08);
-}
 
-.ci-policy span {
-  font-size: 20px;
-}
-
-.ci-policy strong {
-  font-weight: 600;
-}
-
-/* CONTACT INFORMATION */
+/* ======================================================
+   12. CONTACT INFORMATION
+====================================================== */
 
 .ci-contact {
-  color: #111;
+  color: var(--ci-text);
+
   font-size: 16px;
   line-height: 1.5;
+
+  strong {
+    color: var(--ci-heading);
+    font-weight: 700;
+  }
+
+  p {
+    margin: 3px 0 13px;
+    overflow-wrap: break-word;
+  }
 }
 
-.ci-contact strong {
-  font-weight: 700;
-}
 
-.ci-contact p {
-  margin: 3px 0 13px;
-}
-
-/* LISTING DOCUMENTS */
+/* ======================================================
+   13. LISTING DOCUMENTS
+====================================================== */
 
 .ci-list {
   padding-left: 19px;
-  color: #111;
+
+  color: var(--ci-text);
+
   font-size: 15px;
   line-height: 1.75;
 }
@@ -292,123 +722,210 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+
   gap: 12px;
+
   margin: 15px 0 0 18px;
+
+  a {
+    display: inline-block;
+
+    max-width: 100%;
+    padding: 18px;
+
+    background: var(--ci-primary);
+    color: #FFFFFF;
+
+    border-radius: 6px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    text-decoration: none;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+
+    transition: background .2s ease;
+
+    &:hover {
+      background: var(--ci-primary-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ci-primary);
+      outline-offset: 3px;
+    }
+  }
 }
 
-.ci-downloads a {
-  display: inline-block;
-  padding: 18px;
-  background: #7C3AED;
-  color: white;
-  border-radius: 4px;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-}
 
-.ci-downloads a:hover {
-  background: #007bb2;
-}
-
-/* BANKERS */
+/* ======================================================
+   14. BANKERS SECTION
+====================================================== */
 
 .ci-banks {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+
   gap: 20px;
 }
 
 .ci-bank {
-  min-height: 170px;
-  padding: 20px 12px;
-  border: 1px solid #EDE3FF;
-  border-radius: 12px;
-  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
   gap: 18px;
+
+  min-width: 0;
+  min-height: 170px;
+  padding: 20px 12px;
+
+  background: var(--ci-surface);
+
+  border: 1px solid var(--ci-border);
+  border-radius: 12px;
+
+  text-align: center;
+  box-sizing: border-box;
+
+  img {
+    display: block;
+
+    width: 135px;
+    max-width: 100%;
+    height: 75px;
+
+    object-fit: contain;
+  }
+
+  strong {
+    color: var(--ci-heading);
+
+    font-size: 14px;
+    overflow-wrap: break-word;
+  }
 }
 
-.ci-bank img {
-  display: block;
-  max-width: 100%;
-  width: 135px;
-  height: 75px;
-  object-fit: contain;
-}
 
-.ci-bank strong {
-  font-size: 14px;
-  color: #33465d;
-}
-
-/* NEWS ROOM */
+/* ======================================================
+   15. NEWS ROOM
+====================================================== */
 
 .ci-news-empty {
   min-height: 220px;
 }
 
-/* ANNOUNCEMENTS */
+
+/* ======================================================
+   16. ANNOUNCEMENTS
+====================================================== */
 
 .ci-announcements {
   display: flex;
   flex-direction: column;
+
   gap: 14px;
 }
 
+
+/* Announcement Year Card */
+
 .ci-year {
   overflow: hidden;
-  border: 1px solid #EDE3FF;
-  border-radius: 9px;
+
+  background: var(--ci-surface);
+
+  border: 1px solid var(--ci-border);
+  border-radius: 10px;
 }
+
+
+/* Year Heading */
 
 .ci-year-title {
   padding: 16px;
-  background: #dff1fb;
-  color: #00649d;
+
+  background: var(--ci-soft);
+  color: var(--ci-primary);
+
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
 }
+
+
+/* Individual Announcement */
 
 .ci-announcement {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 12px;
+
   padding: 14px 16px;
-  border-top: 1px solid #e3edf5;
+
+  border-top: 1px solid var(--ci-border);
+
+  span {
+    min-width: 0;
+
+    color: var(--ci-heading);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    overflow-wrap: break-word;
+  }
+
+  a {
+    flex-shrink: 0;
+
+    padding: 7px 12px;
+
+    background: #FAF8FF;
+    color: var(--ci-primary);
+
+    border: 1px solid var(--ci-border);
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+      background .2s ease,
+      color .2s ease;
+
+    &:hover {
+      background: var(--ci-primary);
+      color: #FFFFFF;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ci-primary);
+      outline-offset: 2px;
+    }
+  }
 }
 
-.ci-announcement span {
-  color: #172638;
-  font-size: 13px;
-  line-height: 1.5;
-}
 
-.ci-announcement a {
-  flex-shrink: 0;
-  padding: 7px 12px;
-  border: 1px solid #EDE3FF;
-  border-radius: 5px;
-  color: #006ba8;
-  font-size: 11px;
-  font-weight: 700;
-  text-decoration: none;
-}
+/* ======================================================
+   17. TABLET RESPONSIVE DESIGN
+====================================================== */
 
-.ci-announcement a:hover {
-  background: #7C3AED;
-  color: #fff;
+@media (max-width: 1024px) {
+  .ci-heading::after {
+    right: -25%;
+    width: 48%;
+  }
 }
-
-/* RESPONSIVE LAYOUT */
 
 @media (max-width: 960px) {
   .ci-chairman {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ci-chairman-photo {
@@ -417,7 +934,7 @@
   }
 
   .ci-tabs-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ci-tabs {
@@ -430,9 +947,60 @@
   }
 }
 
+
+/* ======================================================
+   18. MOBILE RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 768px) {
+
+  /* Titanium Purple Header */
+
+  .ci-heading {
+    min-height: 240px;
+    padding: 32px 0;
+
+    &::after {
+      right: -35%;
+      width: 55%;
+
+      opacity: .65 !important;
+    }
+
+    .ci-eyebrow,
+    .eyebrow {
+      font-size: 11px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+
+      font-size: clamp(30px, 6vw, 42px);
+      letter-spacing: -1px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .ci-back {
+    min-height: 38px;
+    padding: 9px 15px;
+
+    font-size: 12px;
+  }
+}
+
+
+/* ======================================================
+   19. SMALL MOBILE SCREENS
+====================================================== */
+
 @media (max-width: 600px) {
   .ci-container {
-    width: min(100% - 30px, 1240px);
+    width: min(1240px, calc(100% - 30px));
   }
 
   .ci-chairman {
@@ -440,44 +1008,73 @@
     gap: 20px;
   }
 
+  .ci-message h2 {
+    font-size: 25px;
+  }
+
   .ci-director-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 35px;
   }
 
   .ci-tabs-section {
     padding: 20px 12px;
+    margin-bottom: 60px;
   }
 
   .ci-tabs,
   .ci-policies {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ci-tabs button {
+    font-size: 13px;
+    padding: 14px 16px;
   }
 
   .ci-banks {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .ci-announcement {
     align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .ci-table {
+    font-size: 13px;
+
+    th,
+    td {
+      padding: 10px 12px;
+    }
   }
 }
 
-/* REDUCED MOTION */
+@media (max-width: 480px) {
+  .ci-heading h1 {
+    font-size: clamp(28px, 7vw, 34px);
+  }
+}
+
+
+/* ======================================================
+   20. REDUCED MOTION ACCESSIBILITY
+====================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  :host * {
+    scroll-behavior: auto;
+  }
+
   .ci-tabs button,
-  .ci-policy {
+  .ci-policy,
+  .ci-downloads a,
+  .ci-announcement a {
     transition: none;
+    animation: none;
   }
 }
 
-/* ================================================
-   INTRA LIGHT PALETTE — CTPL page-specific overrides
-   White cards + blue/cyan actions + lavender icons
-   Original structure and images retained.
-=============================================== */
-
-
-@media(prefers-reduced-motion:reduce){:host *{scroll-behavior:auto;}}
-
+/* END — CTPL CORPORATE INFORMATION */

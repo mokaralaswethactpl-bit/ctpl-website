@@ -1,297 +1,1930 @@
-
-/* =========================================
+/* ======================================================
    CTPL CUSTOMER CENTRE
-========================================= */
 
-/* FULL WIDTH IMAGE BANNER */
+   Theme         : Quartz & Muted Violet
+   Header        : Obsidian Amethyst
+   Office Cards  : Prism Cut Glass
+   Contact Icons : Crystal Glass
+   Google Map    : Prism Cut Glass Map
+   Mode          : Light Only
+====================================================== */
+
+
+/* ======================================================
+   01. HOST & THEME VARIABLES
+====================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color-scheme: light;
+
+  /* Brand Colours */
+
+  --cc-primary: #7C3AED;
+  --cc-primary-hover: #6D28D9;
+
+  --cc-heading: #24183F;
+  --cc-text: #5D5872;
+  --cc-muted: #77698E;
+
+  --cc-background: #FBF9FF;
+  --cc-white: #FFFFFF;
+  --cc-border: #E9E1F7;
+  --cc-icon-background: #F1EAFE;
+
+
+  /* Obsidian Amethyst Header */
+
+  --obsidian-dark: #322C48;
+  --obsidian-medium: #38264F;
+  --obsidian-light: #745998;
+
+  --obsidian-text: #F0E6FA;
+  --obsidian-accent: #D8B4FE;
+
+  --cc-header-gradient: linear-gradient(
+    110deg,
+    var(--obsidian-dark) 0%,
+    var(--obsidian-medium) 50%,
+    var(--obsidian-light) 100%
+  );
+
+
+  /* Prism Cut Glass Colours */
+
+  --cc-prism-border: #E1D2F5;
+  --cc-prism-hover-border: #B69AF2;
+
+  --cc-prism-gradient: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+  --cc-prism-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --cc-prism-hover-shadow:
+    0 18px 36px rgba(82, 42, 142, .15),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+
+  /* Crystal Glass Contact Icons */
+
+  --cc-contact-icon-gradient: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #F1E7FF 45%,
+    #DDCBF9 100%
+  );
+
+  --cc-contact-icon-border: #DDCBF5;
+
+  --cc-contact-icon-shadow:
+    0 5px 15px rgba(124, 58, 237, .10),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+
+  /* Prism Cut Glass Map */
+
+  --cc-map-border: #E7DEF4;
+
+  --cc-map-gradient: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 24%,
+    #F2EBFF 55%,
+    #FCFBFF 100%
+  );
+
+  --cc-map-shadow:
+    0 18px 40px rgba(84, 42, 142, .10);
+
+  --cc-map-glass:
+    rgba(255, 255, 255, .74);
+}
+
+
+/* ======================================================
+   02. HEADER — OBSIDIAN AMETHYST
+====================================================== */
 
 .cc-hero {
-  width: 100%;
-  min-height: 400px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
 
-  background-image:
-    linear-gradient(
-      rgba(0, 0, 0, 0.25),
-      rgba(0, 0, 0, 0.25)
-    ),
-    url('../../../assets/images/ctpl-dialer.png');
+  isolation: isolate;
+  overflow: hidden;
 
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
 
-  animation: ccBannerMotion 24s ease-in-out infinite alternate;
+  width: 100%;
+  min-height: 280px;
+  height: auto;
+
+  padding: 40px 0 35px;
+
+  background: var(--cc-header-gradient) !important;
+
+  color: var(--cc-white);
+
+  text-align: left;
+
+  box-sizing: border-box;
+
+  animation: none !important;
+
+
+  /* Static Diagonal Background Panel */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    z-index: -2;
+
+    top: -50%;
+    right: -18%;
+
+    width: 48%;
+    height: 200%;
+
+    background: rgba(28, 24, 41, .30);
+
+    border-left:
+      2px solid rgba(216, 180, 254, .65);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    animation: none !important;
+  }
+
+
+  /* Static Illuminated Diagonal Edges */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: -50%;
+    right: -18%;
+
+    width: calc(48% - 55px);
+    height: 200%;
+
+    background: transparent;
+
+    border-left:
+      1px solid rgba(216, 180, 254, .40);
+
+    box-shadow:
+      -30px 0 0 -29px rgba(216, 180, 254, .22);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    animation: none !important;
+  }
+
+
+  /* Header Container */
+
+  .container {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 90%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0;
+  }
+
+
+  /* Header Label */
+
+  .cc-hero-label {
+    display: block;
+
+    color: #DED3EE !important;
+
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+  }
+
+
+  /* Header Title */
+
+  h1 {
+    margin: 12px 0 18px;
+    padding: 0;
+
+    color: var(--cc-white) !important;
+
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 800;
+    line-height: 1.15;
+
+    letter-spacing: -1.5px;
+
+    text-align: left !important;
+    text-shadow: none;
+  }
+
+
+  /* Header Description */
+
+  p {
+    max-width: 800px;
+
+    margin: 0;
+
+    color: var(--obsidian-text) !important;
+
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+
+  /* Disable Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
-.cc-hero h1 {
-  color: #ffffff;
-  text-align: center;
-  font-size: clamp(34px, 4vw, 48px);
+
+/* ======================================================
+   03. BACK TO HOME — OBSIDIAN GLASS BUTTON
+====================================================== */
+
+.cc-back-home-btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: fit-content;
+  min-height: 42px;
+
+  margin-top: 24px;
+  padding: 10px 18px;
+
+  background: rgba(255, 255, 255, .10);
+
+  color: var(--cc-white) !important;
+
+  border:
+    1px solid rgba(255, 255, 255, .35);
+
+  border-radius: 7px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  font-size: 13px;
   font-weight: 700;
-  line-height: 1.2;
-  margin: 0;
-  padding: 20px;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
-}
+  line-height: 1.5;
 
-@keyframes ccBannerMotion {
-  from {
-    background-position: 48% center;
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* Static Hover Effect */
+
+  &:hover {
+    background: rgba(255, 255, 255, .20);
+
+    border-color: var(--obsidian-accent);
+
+    color: var(--cc-white) !important;
+
+    transform: none;
   }
 
-  to {
-    background-position: 53% center;
+
+  /* Active State */
+
+  &:active {
+    transform: none;
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid var(--obsidian-accent);
+    outline-offset: 4px;
   }
 }
 
-/* OFFICE LOCATION CARDS */
+
+/* Back Arrow */
+
+.cc-back-arrow {
+  display: inline-block;
+
+  font-size: 20px;
+  line-height: 1;
+
+  color: var(--cc-white);
+
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+
+/* ======================================================
+   04. OFFICE LOCATION SECTION
+====================================================== */
 
 .cc-office-section {
   padding: 60px 0 75px;
-  background: #ffffff;
+
+  background: var(--cc-background);
 }
+
+
+/* ======================================================
+   05. OFFICE CARDS GRID
+====================================================== */
 
 .cc-office-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 990px;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  width: 90%;
+  max-width: 1200px;
+
+  gap: 22px;
+
+  margin: 0 auto;
 }
+
+
+/* ======================================================
+   06. OFFICE LOCATION — PRISM CUT GLASS CARDS
+====================================================== */
 
 .cc-office-card {
-  min-height: 170px;
-  border: 1px solid #dddddd;
-  border-radius: 16px;
-  padding: 22px 18px;
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 210px;
+
+  padding: 28px 24px;
+
+  box-sizing: border-box;
+
   text-align: center;
-  background: #ffffff;
+
+  background: var(--cc-prism-gradient);
+
+  color: var(--cc-heading);
+
+  border: 1px solid var(--cc-prism-border);
+  border-radius: 16px;
+
+  backdrop-filter:
+    blur(20px) saturate(150%);
+
+  -webkit-backdrop-filter:
+    blur(20px) saturate(150%);
+
+  box-shadow: var(--cc-prism-shadow);
 
   transition:
-    transform 350ms ease,
-    box-shadow 350ms ease;
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* ==========================================
+     DIAGONAL PRISM GLASS PANEL
+  ========================================== */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    top: -30%;
+    right: -30%;
+
+    width: 65%;
+    height: 170%;
+
+    z-index: -1;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56) 0%,
+      rgba(182, 149, 237, .25) 50%,
+      rgba(255, 255, 255, .63) 100%
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    transition:
+      transform .6s cubic-bezier(.2, .75, .2, 1);
+
+    pointer-events: none;
+  }
+
+
+  /* ==========================================
+     CRYSTAL SURFACE REFLECTION
+  ========================================== */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    inset: 1px;
+
+    z-index: -1;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .40) 0%,
+      rgba(255, 255, 255, .10) 40%,
+      transparent 70%
+    );
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    pointer-events: none;
+  }
+
+
+  /* Office Heading */
+
+  h2,
+  h3,
+  h4,
+  strong {
+    position: relative;
+
+    z-index: 1;
+
+    color: var(--cc-heading);
+  }
+
+  h3 {
+    width: 100%;
+
+    margin: 0 0 14px;
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Office Address */
+
+  p,
+  li {
+    position: relative;
+
+    z-index: 1;
+
+    color: var(--cc-text);
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    overflow-wrap: break-word;
+  }
+
+  p {
+    width: 100%;
+
+    margin: 0;
+  }
+
+
+  /* Office Navigation Links */
+
+  a,
+  .card-link {
+    position: relative;
+
+    z-index: 1;
+
+    color: var(--cc-primary);
+
+    text-decoration: none;
+
+    &:hover {
+      color: var(--cc-primary-hover);
+
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--cc-primary);
+      outline-offset: 4px;
+    }
+  }
+
+
+  /* ==========================================
+     PREMIUM PRISM HOVER EFFECT
+  ========================================== */
+
+  &:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--cc-prism-hover-border);
+
+    box-shadow: var(--cc-prism-hover-shadow);
+
+
+    /* Smooth Diagonal Glass Movement */
+
+    &::before {
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+    }
+
+
+    /* Location Icon Glass Highlight */
+
+    .cc-location-icon {
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
+
+      border-color: #C4B5FD;
+
+      box-shadow:
+        0 6px 18px rgba(124, 58, 237, .18),
+        inset 0 1px 2px #FFFFFF;
+    }
+  }
 }
 
-.cc-office-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(10, 50, 80, 0.08);
-}
+
+/* ======================================================
+   07. OFFICE LOCATION ICON — CRYSTAL GLASS
+====================================================== */
 
 .cc-location-icon {
-  color: #7C3AED;
-  font-size: 24px;
-  margin-bottom: 12px;
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 54px;
+  height: 54px;
+
+  margin: 0 auto 20px;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #F1E7FF 45%,
+    #E5D5F9 100%
+  );
+
+  color: var(--cc-primary);
+
+  border:
+    1px solid rgba(255, 255, 255, .95);
+
+  border-radius: 14px;
+
+  font-size: 26px;
+  line-height: 1;
+
+  box-shadow:
+    0 4px 12px rgba(124, 58, 237, .10),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    background .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* Existing Font Icons */
+
+  i,
+  span {
+    color: var(--cc-primary);
+
+    font-size: 26px;
+    line-height: 1;
+  }
+
+
+  /* SVG Location Icons */
+
+  svg {
+    display: block;
+
+    width: 26px;
+    height: 26px;
+
+    color: var(--cc-primary);
+
+    fill: currentColor;
+
+    path {
+      fill: currentColor;
+    }
+
+    circle {
+      fill: #FFFFFF;
+    }
+  }
+
+
+  /* Existing Image Icons */
+
+  img {
+    display: block;
+
+    width: 26px;
+    height: 26px;
+
+    object-fit: contain;
+  }
 }
 
-.cc-office-card h3 {
-  font-size: 14px;
-  font-weight: 700;
-  color: #111111;
-  margin: 0 0 10px;
-}
 
-.cc-office-card p {
-  color: #667587;
-  font-size: 11px;
-  line-height: 1.7;
-  margin: 0;
-}
-
-/* CONTACT DETAILS AND FORM */
+/* ======================================================
+   08. CONTACT DETAILS SECTION
+====================================================== */
 
 .cc-contact-section {
   padding: 65px 0 70px;
-  background: #ffffff;
+
+  background: var(--cc-background);
 }
+
+
+/* Contact Layout */
 
 .cc-contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 55px;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
   align-items: start;
+
+  gap: 55px;
+
   max-width: 1130px;
 }
 
+
+/* Contact Section Label */
+
 .cc-eyebrow {
-  color: #7C3AED;
+  margin-bottom: 20px;
+
+  color: var(--cc-primary);
+
   font-size: 14px;
   font-weight: 700;
-  margin-bottom: 20px;
 }
+
+
+/* Contact Heading */
 
 .cc-contact-info h2 {
-  color: #071b42;
+  margin: 0 0 22px;
+
+  color: var(--cc-heading);
+
   font-size: clamp(30px, 3vw, 39px);
   line-height: 1.2;
-  margin: 0 0 22px;
 }
 
+
+/* Contact Introduction */
+
 .cc-intro {
-  font-size: 13px;
-  color: #77698E;
-  line-height: 1.7;
-  margin-bottom: 35px;
   max-width: 450px;
+
+  margin-bottom: 35px;
+
+  color: var(--cc-muted);
+
+  font-size: 13px;
+  line-height: 1.7;
 }
+
+
+/* ======================================================
+   09. CONTACT INFORMATION ITEMS
+====================================================== */
 
 .cc-contact-item {
   display: flex;
+
   gap: 14px;
+
   margin-bottom: 24px;
+
+
+  /* Contact Title */
+
+  h3 {
+    margin: 0 0 4px;
+
+    color: var(--cc-heading);
+
+    font-size: 19px;
+  }
+
+
+  /* Contact Details */
+
+  p,
+  a {
+    margin: 0;
+
+    color: var(--cc-muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    text-decoration: none;
+  }
+
+
+  /* Contact Link Hover */
+
+  a:hover {
+    color: var(--cc-primary);
+
+    text-decoration: underline;
+  }
 }
+
+
+/* ======================================================
+   10. CALL & EMAIL ICONS — CRYSTAL GLASS
+====================================================== */
 
 .cc-contact-icon {
-  color: #7C3AED;
-  font-size: 23px;
-  min-width: 24px;
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+
+  flex-shrink: 0;
+
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+
+  box-sizing: border-box;
+
+  background: var(--cc-contact-icon-gradient);
+
+  color: var(--cc-primary);
+
+  border: 1px solid var(--cc-contact-icon-border);
+  border-radius: 13px;
+
+  box-shadow: var(--cc-contact-icon-shadow);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
+
+
+  /* Glass Surface Highlight */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    top: 1px;
+    left: 8px;
+    right: 8px;
+
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #FFFFFF,
+      transparent
+    );
+
+    pointer-events: none;
+  }
+
+
+  /* Phone and Email SVG Icons */
+
+  svg {
+    position: relative;
+
+    display: block;
+
+    width: 24px;
+    height: 24px;
+
+    flex-shrink: 0;
+
+    color: var(--cc-primary);
+
+    fill: none;
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: transform .3s ease;
+  }
 }
 
-.cc-contact-item h3 {
-  font-size: 19px;
-  color: #111111;
-  margin: 0 0 4px;
+
+/* Contact Icon Hover Effect */
+
+.cc-contact-item:hover .cc-contact-icon {
+  transform: translateY(-3px);
+
+  border-color: #B69AF2;
+
+  box-shadow:
+    0 8px 20px rgba(124, 58, 237, .18),
+    inset 0 1px 2px #FFFFFF;
+
+  svg {
+    transform: scale(1.08);
+  }
 }
 
-.cc-contact-item p,
-.cc-contact-item a {
-  font-size: 13px;
-  color: #77698E;
-  line-height: 1.7;
-  text-decoration: none;
-  margin: 0;
-}
 
-.cc-contact-item a:hover {
-  color: #7C3AED;
-  text-decoration: underline;
-}
-
-/* ENQUIRY FORM */
+/* ======================================================
+   11. ENQUIRY FORM GRID
+====================================================== */
 
 .cc-form-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
   gap: 20px 12px;
 }
 
+
+/* ======================================================
+   12. FORM FIELDS
+====================================================== */
+
 .cc-field {
   display: flex;
+
   flex-direction: column;
+
   gap: 7px;
+
   min-width: 0;
+
+
+  /* Field Label */
+
+  label {
+    color: var(--cc-heading);
+
+    font-size: 12px;
+
+    span {
+      color: #E04444;
+    }
+  }
+
+
+  /* Input, Select and Textarea */
+
+  input,
+  select,
+  textarea {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-height: 34px;
+
+    padding: 9px 12px;
+
+    background: var(--cc-white);
+
+    color: var(--cc-heading);
+
+    border: 1px solid #D2D7DE;
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 13px;
+
+
+    /* Focus State */
+
+    &:focus {
+      outline: 2px solid var(--cc-primary);
+      outline-offset: 1px;
+    }
+  }
+
+
+  /* Message Textarea */
+
+  textarea {
+    min-height: 73px;
+
+    resize: vertical;
+  }
+
+
+  /* Validation Message */
+
+  small {
+    color: #C32F2F;
+
+    font-size: 11px;
+  }
 }
 
-.cc-field label {
-  font-size: 12px;
-  color: #0e2945;
-}
 
-.cc-field label span {
-  color: #e04444;
-}
-
-.cc-field input,
-.cc-field select,
-.cc-field textarea {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 34px;
-  background: #ffffff;
-  border: 1px solid #d2d7de;
-  border-radius: 5px;
-  padding: 9px 12px;
-  font-family: inherit;
-  font-size: 13px;
-  color: #20364a;
-}
-
-.cc-field textarea {
-  min-height: 73px;
-  resize: vertical;
-}
-
-.cc-field input:focus,
-.cc-field select:focus,
-.cc-field textarea:focus {
-  outline: 2px solid #7C3AED;
-  outline-offset: 1px;
-}
-
-.cc-field small {
-  color: #c32f2f;
-  font-size: 11px;
-}
+/* Full Width Form Field */
 
 .cc-field-full {
   grid-column: 1 / -1;
 }
 
+
+/* ======================================================
+   13. SUBMIT BUTTON
+====================================================== */
+
 .cc-submit {
   margin-top: 16px;
+  padding: 10px 18px;
+
+  background: var(--cc-primary);
+
+  color: var(--cc-white);
+
   border: 0;
   border-radius: 5px;
-  background: #7C3AED;
-  color: #ffffff;
-  padding: 10px 18px;
+
   font-family: inherit;
   font-size: 13px;
+
   cursor: pointer;
+
+
+  /* Button Hover */
+
+  &:hover {
+    background: var(--cc-primary-hover);
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid var(--cc-primary);
+    outline-offset: 4px;
+  }
 }
 
-.cc-submit:hover {
-  background: #007bb0;
-}
+
+/* Form Notice */
 
 .cc-form-notice {
+  margin-top: 15px;
+
   color: #915315;
+
   font-size: 13px;
   line-height: 1.6;
-  margin-top: 15px;
 }
 
-/* GOOGLE MAP */
+
+/* ======================================================
+   14. GOOGLE MAP SECTION — PRISM CUT GLASS
+====================================================== */
 
 .cc-map-section {
+  position: relative;
+
   width: 100%;
-  background: #e8f1f2;
+  min-width: 0;
+
+  padding: 20px 0 50px;
+
+  background: var(--cc-background);
+
+  box-sizing: border-box;
+
+
+  /* Map Section Container */
+
+  > .container {
+    width: 90%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0;
+
+    box-sizing: border-box;
+  }
 }
+
+
+/* ======================================================
+   15. PREMIUM PRISM GLASS MAP FRAME
+====================================================== */
+
+.cc-map-shell {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  min-width: 0;
+
+  background: var(--cc-map-gradient);
+
+  border: 1px solid var(--cc-map-border);
+  border-radius: 24px;
+
+  box-sizing: border-box;
+
+  box-shadow: var(--cc-map-shadow);
+
+
+  /* ==========================================
+     MAIN DIAGONAL PRISM GLASS SHEET
+  ========================================== */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    z-index: 2;
+
+    top: -20%;
+    right: 8%;
+
+    width: 210px;
+    height: 160%;
+
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .26) 0%,
+      rgba(255, 255, 255, .08) 100%
+    );
+
+    border-left:
+      1px solid rgba(255, 255, 255, .65);
+
+    transform: skewX(-33deg);
+
+    pointer-events: none;
+
+    animation: none;
+    transition: none;
+  }
+
+
+  /* ==========================================
+     SECONDARY CRYSTAL HIGHLIGHT
+  ========================================== */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    z-index: 2;
+
+    top: -20%;
+    right: 18%;
+
+    width: 90px;
+    height: 160%;
+
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .18) 0%,
+      rgba(255, 255, 255, .04) 100%
+    );
+
+    border-left:
+      1px solid rgba(255, 255, 255, .42);
+
+    transform: skewX(-33deg);
+
+    pointer-events: none;
+
+    animation: none;
+    transition: none;
+  }
+}
+
+
+/* ======================================================
+   16. GOOGLE MAP IFRAME
+====================================================== */
 
 .cc-map-section iframe {
   display: block;
+
   width: 100%;
-  height: 400px;
+  height: 430px;
+
+  margin: 0;
+  padding: 0;
+
   border: 0;
+
+  box-sizing: border-box;
 }
 
-/* RESPONSIVE */
+.cc-map-shell iframe {
+  position: relative;
+
+  z-index: 1;
+
+  width: 100%;
+  height: 430px;
+
+  border-radius: 23px;
+
+  filter:
+    saturate(1.02)
+    contrast(1.01);
+}
+
+
+/* ======================================================
+   17. FLOATING GLASS LOCATION INFORMATION
+====================================================== */
+
+.cc-map-info-card {
+  position: absolute;
+
+  z-index: 3;
+
+  left: 28px;
+  bottom: 28px;
+
+  width: min(420px, calc(100% - 56px));
+
+  min-width: 0;
+
+  padding: 24px 24px 22px;
+
+  box-sizing: border-box;
+
+  background: var(--cc-map-glass);
+
+  border:
+    1px solid rgba(255, 255, 255, .62);
+
+  border-radius: 20px;
+
+  backdrop-filter:
+    blur(18px) saturate(140%);
+
+  -webkit-backdrop-filter:
+    blur(18px) saturate(140%);
+
+  box-shadow:
+    0 14px 34px rgba(62, 30, 113, .16),
+    inset 0 1px 2px rgba(255, 255, 255, .85);
+
+
+  /* Glass Surface Reflection */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    top: 1px;
+    left: 15%;
+    right: 15%;
+
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #FFFFFF,
+      transparent
+    );
+
+    pointer-events: none;
+  }
+
+
+  /* Location Heading */
+
+  h2 {
+    margin: 0 0 12px;
+
+    color: var(--cc-heading);
+
+    font-size: clamp(24px, 2.5vw, 34px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -.8px;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Corporate Office Address */
+
+  p {
+    margin: 0 0 18px;
+
+    color: var(--cc-text);
+
+    font-size: 15px;
+    line-height: 1.75;
+
+    overflow-wrap: break-word;
+  }
+}
+
+
+/* ======================================================
+   18. MAP SECTION LABEL
+====================================================== */
+
+.cc-map-label {
+  display: inline-block;
+
+  margin-bottom: 10px;
+
+  color: var(--cc-primary);
+
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.5;
+
+  letter-spacing: 1.8px;
+
+  text-transform: uppercase;
+}
+
+
+/* ======================================================
+   19. MAP ACTION BUTTONS
+====================================================== */
+
+.cc-map-actions {
+  display: flex;
+
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+
+/* Common Map Button Styling */
+
+.cc-map-btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 42px;
+  max-width: 100%;
+
+  padding: 11px 16px;
+
+  box-sizing: border-box;
+
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    color .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease;
+
+
+  /* Button Arrow */
+
+  span {
+    display: inline-block;
+
+    font-size: 15px;
+    line-height: 1;
+
+    transition: transform .25s ease;
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid var(--cc-primary);
+    outline-offset: 4px;
+  }
+}
+
+
+/* ======================================================
+   20. PRIMARY MAP BUTTON
+       VIEW ON GOOGLE MAPS
+====================================================== */
+
+.cc-map-btn-primary {
+  background: linear-gradient(
+    135deg,
+    #7C3AED 0%,
+    #8B5CF6 100%
+  );
+
+  color: #FFFFFF;
+
+  border: 1px solid transparent;
+
+  box-shadow:
+    0 10px 22px rgba(124, 58, 237, .22);
+
+
+  /* Hover Effect */
+
+  &:hover {
+    transform: translateY(-2px);
+
+    background: linear-gradient(
+      135deg,
+      #6D28D9,
+      #7C3AED
+    );
+
+    color: #FFFFFF;
+
+    box-shadow:
+      0 14px 28px rgba(124, 58, 237, .28);
+
+    span {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+
+/* ======================================================
+   21. SECONDARY MAP BUTTON
+       CONTACT CTPL
+====================================================== */
+
+.cc-map-btn-secondary {
+  background: rgba(255, 255, 255, .68);
+
+  color: var(--cc-heading);
+
+  border: 1px solid #DDD2F3;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+
+  /* Hover Effect */
+
+  &:hover {
+    transform: translateY(-2px);
+
+    background: #FFFFFF;
+
+    border-color: #C8B4EF;
+
+    color: var(--cc-primary);
+  }
+}
+
+
+/* ======================================================
+   22. LARGE TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1024px) {
+
+  /* Original Obsidian Header */
+
+  .cc-hero {
+
+    &::before,
+    &::after {
+      right: -30%;
+    }
+  }
+
+
+  /* Office Cards Grid */
+
+  .cc-office-grid {
+    gap: 18px;
+  }
+
+
+  /* Prism Cut Glass Cards */
+
+  .cc-office-card {
+    padding: 25px 18px;
+
+    h3 {
+      font-size: 16px;
+    }
+
+    p,
+    li {
+      font-size: 12px;
+    }
+  }
+
+
+  /* ==========================================
+     PRISM CUT GLASS MAP
+  ========================================== */
+
+  .cc-map-shell {
+
+    &::before {
+      right: 4%;
+
+      width: 170px;
+    }
+
+    &::after {
+      right: 13%;
+
+      width: 70px;
+    }
+  }
+
+
+  /* Floating Map Information */
+
+  .cc-map-info-card {
+    width: min(390px, calc(100% - 40px));
+
+    left: 20px;
+    bottom: 20px;
+
+    padding: 22px;
+  }
+}
+
+
+/* ======================================================
+   23. TABLET RESPONSIVE DESIGN
+====================================================== */
 
 @media (max-width: 900px) {
+
+  /* Office Cards */
+
   .cc-office-grid {
     grid-template-columns: 1fr;
+
     max-width: 500px;
+
+    gap: 18px;
   }
+
+
+  /* Prism Cut Glass Cards */
+
+  .cc-office-card {
+    min-height: 195px;
+
+    padding: 26px 22px;
+
+    h3 {
+      font-size: 18px;
+    }
+
+    p,
+    li {
+      font-size: 13px;
+    }
+  }
+
+
+  /* Original Contact Grid */
 
   .cc-contact-grid {
     grid-template-columns: 1fr;
+
     gap: 35px;
+  }
+
+
+  /* Map Section */
+
+  .cc-map-section {
+    padding-bottom: 40px;
   }
 }
 
-@media (max-width: 600px) {
+
+/* ======================================================
+   24. MOBILE RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 768px) {
+
+  /* ==========================================
+     OBSIDIAN HEADER
+  ========================================== */
+
   .cc-hero {
-    min-height: 270px;
+    min-height: 240px;
+
+    padding: 30px 0 25px;
+
+    &::before,
+    &::after {
+      right: -45%;
+
+      opacity: .55;
+    }
+
+    h1 {
+      font-size: 36px;
+
+      letter-spacing: -1px;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.7;
+    }
   }
+
+
+  /* Back to Home Button */
+
+  .cc-back-home-btn {
+    min-height: 40px;
+
+    margin-top: 20px;
+
+    padding: 9px 15px;
+
+    font-size: 12px;
+  }
+
+
+  /* Office Location Icon */
+
+  .cc-location-icon {
+    width: 50px;
+    height: 50px;
+
+    margin-bottom: 18px;
+
+    border-radius: 13px;
+
+    font-size: 24px;
+
+    i,
+    span {
+      font-size: 24px;
+    }
+
+    svg,
+    img {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+
+  /* Call and Email Glass Icons */
+
+  .cc-contact-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+
+    border-radius: 11px;
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+
+  /* ==========================================
+     PRISM CUT GLASS MAP
+  ========================================== */
+
+  .cc-map-section {
+    padding: 14px 0 35px;
+  }
+
+
+  /* Map Glass Frame */
+
+  .cc-map-shell {
+    border-radius: 18px;
+
+
+    /* Main Prism Sheet */
+
+    &::before {
+      right: -2%;
+
+      width: 120px;
+
+      opacity: .65;
+    }
+
+
+    /* Secondary Prism Sheet */
+
+    &::after {
+      right: 8%;
+
+      width: 48px;
+
+      opacity: .45;
+    }
+  }
+
+
+  /* Google Maps Height */
+
+  .cc-map-section iframe {
+    height: 300px;
+  }
+
+  .cc-map-shell iframe {
+    height: 300px;
+
+    border-radius: 17px 17px 0 0;
+  }
+
+
+  /* ==========================================
+     MAP INFORMATION — MOBILE LAYOUT
+  ========================================== */
+
+  .cc-map-info-card {
+    position: relative;
+
+    left: auto;
+    bottom: auto;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 22px 20px;
+
+    border-radius: 0 0 18px 18px;
+
+    border-top:
+      1px solid rgba(255, 255, 255, .56);
+
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+
+    box-shadow: none;
+
+
+    /* Map Heading */
+
+    h2 {
+      font-size: 24px;
+    }
+
+
+    /* Map Address */
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+
+  /* Map Action Buttons */
+
+  .cc-map-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 10px;
+  }
+
+  .cc-map-btn {
+    width: 100%;
+  }
+}
+
+
+/* ======================================================
+   25. SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 600px) {
+
+  /* Original Header */
+
+  .cc-hero {
+    min-height: 220px;
+
+    h1 {
+      font-size: clamp(30px, 7vw, 36px);
+    }
+  }
+
+
+  /* Office Section */
 
   .cc-office-section {
     padding: 40px 0;
   }
 
+
+  /* Office Cards Grid */
+
+  .cc-office-grid {
+    gap: 16px;
+  }
+
+
+  /* Prism Cut Glass Cards */
+
+  .cc-office-card {
+    min-height: 185px;
+
+    padding: 24px 20px;
+
+    border-radius: 14px;
+
+    &::after {
+      border-radius: 13px;
+    }
+
+    h3 {
+      margin-bottom: 12px;
+
+      font-size: 16px;
+    }
+
+    p,
+    li {
+      font-size: 13px;
+      line-height: 1.75;
+    }
+  }
+
+
+  /* Office Location Icon */
+
+  .cc-location-icon {
+    width: 46px;
+    height: 46px;
+
+    margin-bottom: 16px;
+
+    border-radius: 12px;
+
+    font-size: 23px;
+  }
+
+
+  /* Original Contact Section */
+
   .cc-contact-section {
     padding: 40px 0 50px;
   }
+
+
+  /* Original Form Layout */
 
   .cc-form-grid {
     grid-template-columns: 1fr;
@@ -301,25 +1934,156 @@
     grid-column: auto;
   }
 
+
+  /* ==========================================
+     PRISM GLASS MAP — SMALL MOBILE
+  ========================================== */
+
+  .cc-map-section {
+    padding-bottom: 30px;
+  }
+
   .cc-map-section iframe {
-    height: 320px;
+    height: 280px;
+  }
+
+  .cc-map-shell {
+    border-radius: 16px;
+
+    iframe {
+      border-radius: 15px 15px 0 0;
+    }
+  }
+
+
+  /* Map Information Panel */
+
+  .cc-map-info-card {
+    padding: 20px 18px;
+
+    border-radius: 0 0 16px 16px;
+
+    h2 {
+      font-size: 23px;
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 1.75;
+    }
+  }
+
+
+  /* Map Label */
+
+  .cc-map-label {
+    font-size: 10px;
+
+    letter-spacing: 1.3px;
+  }
+
+
+  /* Map Buttons */
+
+  .cc-map-btn {
+    min-height: 40px;
+
+    padding: 10px 14px;
+
+    font-size: 12px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cc-hero {
-    animation: none;
-  }
+
+/* ======================================================
+   26. EXTRA SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 380px) {
+
+  /* Office Cards */
 
   .cc-office-card {
-    transition: none;
+    min-height: auto;
+
+    padding: 22px 16px;
+
+    h3 {
+      font-size: 15px;
+    }
+
+    p,
+    li {
+      font-size: 12px;
+    }
   }
+
+
+  /* Office Location Icon */
+
+  .cc-location-icon {
+    width: 44px;
+    height: 44px;
+
+    margin-bottom: 15px;
+  }
+
+
+  /* Map Height */
+
+  .cc-map-section iframe {
+    height: 250px;
+  }
+
+
+  /* Map Information */
+
+  .cc-map-info-card {
+    padding: 18px 15px;
+
+    h2 {
+      font-size: 21px;
+    }
+
+    p {
+      font-size: 12px;
+    }
+  }
+}
+
+
+/* ======================================================
+   27. REDUCED MOTION ACCESSIBILITY
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :host * {
+    scroll-behavior: auto;
+  }
+
+
+  /* Disable Glass Animations */
+
+  .cc-office-card,
+  .cc-office-card::before,
+  .cc-office-card::after,
+  .cc-location-icon,
+  .cc-contact-icon,
+  .cc-contact-icon svg,
+  .cc-map-btn,
+  .cc-map-btn span {
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Keep Prism Glass Cards Static */
 
   .cc-office-card:hover {
     transform: none;
-  }
-}
 
+<<<<<<< HEAD
 
 /* CTPL premium purple theme — page-specific refinements */
 
@@ -590,40 +2354,34 @@ a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
 
   .cc-hero {
     padding: 30px 0 25px !important;
+=======
+    &::before {
+      transform: skewX(-35deg);
+    }
+>>>>>>> 6b8c4de8 (website updated)
   }
 
-  .cc-hero h1 {
-    font-size: 36px;
+
+  /* Disable Contact Icon Movement */
+
+  .cc-contact-item:hover .cc-contact-icon {
+    transform: none;
+
+    svg {
+      transform: none;
+    }
   }
 
-  .cc-hero p {
-    font-size: 14px;
-  }
 
-  .cc-back-home-btn {
-    margin-top: 20px;
-    padding: 9px 15px;
-    font-size: 12px;
-  }
+  /* Disable Map Button Movement */
 
+  .cc-map-btn:hover,
+  .cc-map-btn:hover span {
+    transform: none;
+  }
 }
 
 
 /* ======================================================
-   REDUCED MOTION
+   END — CTPL CUSTOMER CENTRE STYLES
 ====================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .cc-back-home-btn,
-  .cc-back-arrow {
-    transition: none;
-  }
-
-  .cc-back-home-btn:active,
-  .cc-back-home-btn:hover .cc-back-arrow {
-    transform: none;
-  }
-
-}
-

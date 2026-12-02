@@ -1,19 +1,23 @@
-
-<!-- ======================================
+<!-- ======================================================
      CTPL SERVICES PAGE
-====================================== -->
+
+     Header : Obsidian Amethyst
+     Cards  : Prism Cut Glass
+     Theme  : Light Only
+====================================================== -->
 
 <div class="ctpl-services-page">
 
-  <!-- ======================================
-       SERVICES PAGE HEADER
-  ====================================== -->
+
+  <!-- ==================================================
+       01. SERVICES PAGE HEADER
+  ================================================== -->
 
   <section class="ctpl-services-page-header">
 
     <div class="container">
 
-      <div class="ctpl-services-heading" appReveal>
+      <div class="ctpl-services-heading">
 
         <span class="ctpl-services-label">
           CTPL / SERVICES
@@ -22,18 +26,18 @@
         <h1>Services</h1>
 
         <p>
-          Explore our connected digital platforms and
-          services designed to support your operations.
+          Engineering Intelligent Mobility.
+          Connecting the Future.
         </p>
-
-        <!-- BACK TO HOME BUTTON -->
 
         <a
           routerLink="/"
           class="ctpl-services-back-btn"
         >
 
-          <span class="back-arrow">←</span>
+          <span class="back-arrow" aria-hidden="true">
+            ←
+          </span>
 
           Back to Home
 
@@ -46,17 +50,71 @@
   </section>
 
 
-  <!-- ======================================
-       SERVICES PAGE BODY
-  ====================================== -->
+  <!-- ==================================================
+       02. SERVICES PAGE BODY
+  ================================================== -->
 
   <section class="ctpl-services-section">
 
     <div class="container">
 
-      <!-- ======================================
-           SERVICE CARDS
-      ====================================== -->
+
+      <!-- ==========================================
+           COMPANY SERVICES INTRODUCTION
+      ========================================== -->
+
+      <div class="ctpl-services-intro">
+
+        <span class="ctpl-services-intro-label">
+          OUR CAPABILITIES
+        </span>
+
+        <h2>
+          Engineering Intelligent Mobility.
+
+          <span>
+            Connecting the Future.
+          </span>
+        </h2>
+
+        <span
+          class="ctpl-services-heading-line"
+          aria-hidden="true"
+        ></span>
+
+        <p>
+          At Containe Technologies Limited (CTPL),
+          we specialize in the design, development,
+          manufacturing, and support of advanced
+          automotive electronics, vehicle telematics,
+          speed management systems, and IoT
+          connectivity solutions.
+        </p>
+
+        <p>
+          With in-house manufacturing infrastructure,
+          a dedicated research and development team,
+          and a growing international presence,
+          we deliver technology solutions tailored
+          to the evolving requirements of vehicle
+          manufacturers, OEMs, fleet operators,
+          and global business partners.
+        </p>
+
+        <p>
+          From concept development and electronic
+          manufacturing to system integration,
+          connectivity, and technical support,
+          CTPL provides comprehensive solutions
+          under one roof.
+        </p>
+
+      </div>
+
+
+      <!-- ==========================================
+           03. SERVICES CARDS GRID
+      ========================================== -->
 
       <div class="ctpl-services-grid">
 
@@ -66,69 +124,282 @@
           let i = $index
         ) {
 
-          <a
-            appReveal
-            class="ctpl-service-card"
-            [style.--delay]="(i % 2) * 90 + 'ms'"
-            [routerLink]="getServiceRoute(s.slug)"
+          <div
+            class="ctpl-service-animation"
+            [style.--service-index]="i"
           >
 
+            <a
+              class="ctpl-service-card"
+              [routerLink]="getServiceRoute(s.slug)"
+            >
 
-            <!-- SERVICE IMAGE / ICON -->
 
-            <div class="ctpl-service-visual">
+              <!-- ======================================
+                   SERVICE NUMBER AND ICON
+              ====================================== -->
+
+              <div class="ctpl-service-top">
+
+                <div
+                  class="ctpl-service-icon"
+                  aria-hidden="true"
+                >
+
+                  @switch (s.slug) {
+
+
+                    <!-- MANUFACTURING -->
+
+                    @case ('manufacturing-esim') {
+
+                      <svg viewBox="0 0 24 24">
+
+                        <path
+                          d="M2 22V10L9 5V12L16 7V12L22 8V22Z"
+                        />
+
+                        <path
+                          d="M4 9V2H8V6M5 17H8M11 17H14M17 17H20"
+                        />
+
+                      </svg>
+
+                    }
+
+
+                    <!-- RESEARCH & DEVELOPMENT -->
+
+                    @case ('research-development') {
+
+                      <svg viewBox="0 0 24 24">
+
+                        <rect
+                          x="5"
+                          y="5"
+                          width="14"
+                          height="14"
+                          rx="2"
+                        />
+
+                        <rect
+                          x="9"
+                          y="9"
+                          width="6"
+                          height="6"
+                        />
+
+                        <path
+                          d="M8 1V5M16 1V5M8 19V23M16 19V23"
+                        />
+
+                        <path
+                          d="M1 8H5M1 16H5M19 8H23M19 16H23"
+                        />
+
+                      </svg>
+
+                    }
+
+
+                    <!-- TECHNICAL SUPPORT -->
+
+                    @case ('technical-support') {
+
+                      <svg viewBox="0 0 24 24">
+
+                        <path
+                          d="M3 14V11A9 9 0 0 1 21 11V18Q21 23 14 23H11"
+                        />
+
+                        <rect
+                          x="1"
+                          y="11"
+                          width="6"
+                          height="9"
+                          rx="3"
+                        />
+
+                        <rect
+                          x="17"
+                          y="11"
+                          width="6"
+                          height="9"
+                          rx="3"
+                        />
+
+                      </svg>
+
+                    }
+
+
+                    <!-- USER APPLICATIONS -->
+
+                    @case ('user-applications') {
+
+                      <svg viewBox="0 0 24 24">
+
+                        <rect
+                          x="5"
+                          y="1"
+                          width="14"
+                          height="22"
+                          rx="3"
+                        />
+
+                        <path
+                          d="M10 4H14M10 20H14M8 11L11 14L16 9"
+                        />
+
+                      </svg>
+
+                    }
+
+
+                    <!-- ITMS -->
+
+                    @case ('itms') {
+
+                      <svg viewBox="0 0 24 24">
+
+                        <rect
+                          x="6"
+                          y="1"
+                          width="12"
+                          height="22"
+                          rx="4"
+                        />
+
+                        <circle cx="12" cy="6" r="2.5" />
+
+                        <circle cx="12" cy="12" r="2.5" />
+
+                        <circle cx="12" cy="18" r="2.5" />
+
+                      </svg>
+
+                    }
+
+
+                    <!-- CUSTOMER SUPPORT TIMINGS -->
+
+                    @case ('support-timings') {
+
+                      <svg viewBox="0 0 24 24">
+
+                        <circle cx="12" cy="12" r="10" />
+
+                        <path d="M12 5V12L17 15" />
+
+                      </svg>
+
+                    }
+
+
+                    <!-- DEFAULT SERVICE ICON -->
+
+                    @default {
+
+                      <svg viewBox="0 0 24 24">
+
+                        <rect
+                          x="3"
+                          y="3"
+                          width="18"
+                          height="18"
+                          rx="4"
+                        />
+
+                        <path
+                          d="M8 12H16M12 8V16"
+                        />
+
+                      </svg>
+
+                    }
+
+                  }
+
+                </div>
+
+
+                <span class="ctpl-service-number">
+
+                  {{ i < 9 ? '0' + (i + 1) : i + 1 }}
+
+                </span>
+
+              </div>
+
+
+              <!-- ======================================
+                   OPTIONAL ORIGINAL SERVICE IMAGE
+              ====================================== -->
 
               @if (s.image) {
 
-                <img
-                  [src]="s.image"
-                  [alt]="s.title"
-                  loading="lazy"
-                />
+                <div class="ctpl-service-visual">
 
-              } @else {
-
-                <div class="ctpl-service-symbol">
-
-                  {{ serviceIcons[i % serviceIcons.length] }}
+                  <img
+                    [src]="s.image"
+                    [alt]="s.title"
+                    loading="lazy"
+                  />
 
                 </div>
 
               }
 
-            </div>
 
+              <!-- ======================================
+                   SERVICE CONTENT
+              ====================================== -->
 
-            <!-- SERVICE INFORMATION -->
+              <div class="ctpl-service-content">
 
-            <div class="ctpl-service-content">
+                <span class="ctpl-service-category">
 
-              <span class="ctpl-service-category">
+                  {{ s.eyebrow }}
 
-                {{ s.eyebrow }}
-
-              </span>
-
-              <h2>{{ s.title }}</h2>
-
-              <p>{{ s.summary }}</p>
-
-
-              <!-- READ MORE LINK -->
-
-              <span class="ctpl-service-link">
-
-                Read more...
-
-                <span class="ctpl-service-arrow">
-                  ↗
                 </span>
 
-              </span>
+                <h2>{{ s.title }}</h2>
 
-            </div>
+                <p>{{ s.summary }}</p>
 
-          </a>
+
+                <!-- ITMS COMING SOON -->
+
+                @if (s.slug === 'itms') {
+
+                  <span class="ctpl-service-coming-soon">
+
+                    COMING SOON
+
+                  </span>
+
+                } @else {
+
+                  <span class="ctpl-service-link">
+
+                    Explore service
+
+                    <span
+                      class="ctpl-service-arrow"
+                      aria-hidden="true"
+                    >
+                      ↗
+                    </span>
+
+                  </span>
+
+                }
+
+              </div>
+
+            </a>
+
+          </div>
 
         }
 

@@ -1,88 +1,81 @@
-
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+
 import { services } from '../../content';
-import { RevealDirective } from '../../reveal.directive';
+
 
 @Component({
   selector: 'app-services',
+
   standalone: true,
 
   imports: [
-    RouterLink,
-    RevealDirective
+    RouterLink
   ],
 
   templateUrl: './services.html',
+
   styleUrl: './services.scss'
 })
+
+
 export class Services {
 
-  // ======================================
-  // ORIGINAL SERVICE DATA
-  // ======================================
 
-  services = services;
+  // ==========================================
+  // 01. CTPL SERVICES DATA
+  // ==========================================
 
-
-  // ======================================
-  // SERVICE ICONS
-  // ======================================
-
-  serviceIcons = [
-    '◎',
-    '◇',
-    '▤',
-    '◈',
-    '⌘',
-    '◉',
-    '⊕',
-    '▣'
-  ];
+  readonly services = services;
 
 
-  // ======================================
-  // SERVICE PAGE NAVIGATION
-  // ======================================
+  // ==========================================
+  // 02. SERVICE PAGE ROUTES
+  // ==========================================
 
-  serviceRoutes: Record<string, string> = {
+  private readonly serviceRoutes: Record<string, string> = {
 
-    'trano': '/services/trano',
+    // Manufacturing & eSIM Solutions
 
-    'tranopro': '/services/trano-pro',
+    'manufacturing-esim':
+      '/services/manufacturing-esim',
 
-    'trano-pro': '/services/trano-pro',
 
-    'ctpl-erp': '/services/erp',
+    // Research & Development
 
-    'erp': '/services/erp',
+    'research-development':
+      '/services/research-development',
 
-    'mis-convertz': '/services/mis',
 
-    'mis': '/services/mis',
+    // Technical & Customer Support Services
 
-    'unified-management-system': '/services/ums',
+    'technical-support':
+      '/services/technical-support',
 
-    'ums': '/services/ums',
 
-    'ctpl-dialer': '/services/dialer',
+    // User Applications
 
-    'dialer': '/services/dialer',
+    'user-applications':
+      '/services/user-applications',
 
-    'vltd': '/services/vltd',
 
-    'vltd-state-integrations': '/services/vltd',
+    // ITMS — Coming Soon
 
-    'sld-services': '/services/sld',
+    'itms':
+      '/services/itms',
 
-    'sld': '/services/sld'
+
+    // Customer Support Timings
+
+    'support-timings':
+      '/services/support-timings'
 
   };
 
 
-  // ======================================
-  // GET SERVICE ROUTE
-  // ======================================
+  // ==========================================
+  // 03. GET SERVICE PAGE ROUTE
+  // ==========================================
 
   getServiceRoute(slug: string): string {
 

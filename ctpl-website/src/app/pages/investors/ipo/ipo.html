@@ -1,7 +1,16 @@
+<!-- ======================================================
+     CTPL INITIAL PUBLIC OFFER PAGE
 
-<!-- ======================================
-     IPO PAGE HEADER
-====================================== -->
+     Header    : Obsidian Amethyst
+     Heading   : Amethyst Gradient Typography
+     Cards     : Prism Cut Glass
+     Animation : Sequential 3D Flip
+====================================================== -->
+
+
+<!-- ======================================================
+     01. IPO PAGE HEADER
+====================================================== -->
 
 <section class="page-hero ctpl-ipo-hero">
 
@@ -20,7 +29,9 @@
         class="ipo-back-btn"
       >
 
-        <span class="back-arrow">←</span>
+        <span class="back-arrow" aria-hidden="true">
+          ←
+        </span>
 
         Back to Home
 
@@ -33,16 +44,18 @@
 </section>
 
 
-<!-- ======================================
-     IPO DOCUMENTS BODY SECTION
-====================================== -->
+<!-- ======================================================
+     02. IPO DOCUMENTS BODY SECTION
+====================================================== -->
 
 <section class="ctpl-ipo-section">
 
   <div class="container ipo-content">
 
 
-    <!-- SECTION HEADING -->
+    <!-- ==========================================
+         AMETHYST GRADIENT SECTION HEADING
+    ========================================== -->
 
     <div class="ipo-section-heading">
 
@@ -50,9 +63,12 @@
         INVESTOR RESOURCES
       </span>
 
-      <h2 class="ipo-heading-fall">
-        IPO <span>Documents.</span>
-      </h2>
+      <h2>IPO Documents.</h2>
+
+      <span
+        class="ipo-heading-line"
+        aria-hidden="true"
+      ></span>
 
       <p>
         Access prospectuses, application forms and
@@ -63,9 +79,9 @@
     </div>
 
 
-    <!-- ======================================
-         IPO DOCUMENT CARDS
-    ====================================== -->
+    <!-- ==========================================
+         PRISM CUT GLASS DOCUMENT GRID
+    ========================================== -->
 
     <div class="ipo-grid">
 
@@ -75,62 +91,115 @@
         let i = $index
       ) {
 
-        <article
-          class="ipo-card ipo-card-fall"
-          [attr.data-card-index]="i"
+        <!-- 3D FLIP ANIMATION WRAPPER -->
+
+        <div
+          class="ipo-card-animation"
+          [style.--ipo-card-index]="i"
         >
 
+          <article
+            class="ipo-card"
+            [attr.data-card-index]="i"
+          >
 
-          <!-- CARD HEADER -->
 
-          <div class="ipo-card-top">
+            <!-- ======================================
+                 DOCUMENT ICON AND CARD NUMBER
+            ====================================== -->
 
-            <div class="ipo-card-icon">
+            <div class="ipo-card-top">
 
-              <span
-                class="material-symbols-outlined"
+              <div
+                class="ipo-card-icon"
                 aria-hidden="true"
               >
-                description
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+
+                  <path d="M5 2H15L20 7V22H5Z" />
+
+                  <path d="M14 2V8H20" />
+
+                  <path d="M8 12H17" />
+
+                  <path d="M8 16H17" />
+
+                  <path d="M8 19H13" />
+
+                </svg>
+
+              </div>
+
+
+              <!-- ORIGINAL CARD NUMBER -->
+
+              <span class="ipo-card-number">
+
+                {{ i < 9 ? '0' + (i + 1) : i + 1 }}
+
               </span>
 
             </div>
 
-            <span class="ipo-card-number">
-              {{ i < 9 ? '0' + (i + 1) : i + 1 }}
-            </span>
 
-          </div>
+            <!-- ======================================
+                 ORIGINAL DOCUMENT INFORMATION
+            ====================================== -->
+
+            <div class="ipo-card-body">
+
+              <h3>{{ item.title }}</h3>
+
+              <p>{{ item.description }}</p>
+
+            </div>
 
 
-          <!-- DOCUMENT INFORMATION -->
+            <!-- ======================================
+                 ORIGINAL DOWNLOAD FUNCTIONALITY
+            ====================================== -->
 
-          <h3>{{ item.title }}</h3>
-
-          <p>{{ item.description }}</p>
-
-
-          <!-- DOWNLOAD BUTTON -->
-
-          <a
-            class="ipo-download ipo-download-btn"
-            [href]="item.url"
-            [attr.aria-label]="'Download ' + item.title"
-            download
-          >
-
-            <span
-              class="material-symbols-outlined"
-              aria-hidden="true"
-            >
+            <a
+              class="ipo-download ipo-download-btn"
+              [href]="item.url"
+              [attr.aria-label]="'Download ' + item.title"
               download
-            </span>
+            >
 
-            Download
+              <svg
+                class="ipo-download-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
 
-          </a>
+                <path d="M12 3V15" />
 
-        </article>
+                <path d="M7 10L12 15L17 10" />
+
+                <path d="M4 16V21H20V16" />
+
+              </svg>
+
+              <span>Download</span>
+
+            </a>
+
+          </article>
+
+        </div>
 
       }
 
@@ -139,3 +208,8 @@
   </div>
 
 </section>
+
+
+<!-- ======================================================
+     END — CTPL IPO PAGE
+====================================================== -->

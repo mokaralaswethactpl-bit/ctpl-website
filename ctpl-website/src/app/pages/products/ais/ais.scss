@@ -1,24 +1,43 @@
-
-/* ==========================================
+/* ======================================================
    CTPL AIS-140 PRODUCT PAGE
-========================================== */
+   Header: Titanium Purple
+   Mode: Light Only
+   Header Animation: None
+====================================================== */
+
+/* 01. THEME VARIABLES */
 
 :host {
   display: block;
   width: 100%;
   min-width: 0;
+  color-scheme: light;
 
-  --ais-background: hsl(264, 19%, 89%);
-  --ais-section-bg: hsl(264, 19%, 89%);
-  --ais-surface: #241438;
-  --ais-image-bg: #241438;
-  --ais-border: #493568;
-  --ais-heading: #f1f5f9;
-  --ais-text: #CBBBE5;
+  --ais-background: #FAF8FF;
+  --ais-section-bg: #F8F5FC;
+  --ais-surface: #FFFFFF;
+  --ais-image-bg: #FAF8FF;
+  --ais-border: #DFD1F8;
+  --ais-heading: #24183F;
+  --ais-text: #635B70;
   --ais-accent: #7C3AED;
-  --ais-accent-light: #C4B5FD;
-  --ais-icon-bg: #3B2359;
+  --ais-accent-hover: #6D28D9;
+  --ais-accent-light: #A78BFA;
+  --ais-icon-bg: #F1EAFE;
+
+  /* Titanium Purple Header */
+
+  --ais-hero-start: #252135;
+  --ais-hero-middle: #514363;
+  --ais-hero-end: #A097B4;
+  --ais-hero-text: #FFFFFF;
+  --ais-hero-muted: #DED3EE;
 }
+
+
+/* ======================================================
+   02. COMMON PAGE STYLING
+====================================================== */
 
 .ais-page,
 .ais-page * {
@@ -28,55 +47,278 @@
 .ais-page {
   width: 100%;
   min-width: 0;
-
   overflow: hidden;
-
   color: var(--ais-heading);
   background: var(--ais-background);
 }
 
-
-/* ==========================================
-   COMMON CONTAINER
-========================================== */
-
 .ais-container {
   width: calc(100% - 2 * var(--container-spacing, 5%));
   max-width: var(--container-width, 1440px);
-
   margin: 0 auto;
   padding: 0;
-
   box-sizing: border-box;
 }
 
 
-/* ==========================================
-   HERO SECTION
-========================================== */
+/* ======================================================
+   03. PRODUCT PAGE HEADER — TITANIUM PURPLE
+====================================================== */
 
-.ais-hero {
+.ais-page-header {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
 
-  padding: 40px 0 60px;
+  display: flex !important;
+  align-items: center;
 
-  background:
-    radial-gradient(
-      circle at 85% 40%,
-      rgba(124, 58, 237, 0.12),
-      transparent 40%
-    ),
-    linear-gradient(
-      135deg,
-      #140B24,
-      #241438
+  width: 100%;
+  height: auto !important;
+  min-height: 280px !important;
+  padding: 45px 0 !important;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    110deg,
+    var(--ais-hero-start) 0%,
+    var(--ais-hero-middle) 50%,
+    var(--ais-hero-end) 100%
+  ) !important;
+
+  color: var(--ais-hero-text);
+  text-align: left !important;
+
+  animation: none !important;
+  transition: none !important;
+
+  /* Static Brushed Metallic Texture */
+
+  &::before {
+    content: '' !important;
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background: repeating-linear-gradient(
+      -3deg,
+      rgba(255, 255, 255, .035) 0px,
+      rgba(255, 255, 255, .035) 1px,
+      transparent 1px,
+      transparent 4px
+    ) !important;
+
+    mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
     );
 
-  border-bottom: 1px solid var(--ais-border);
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    opacity: 1 !important;
+    pointer-events: none;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Static Diagonal Glass Panel */
+
+  &::after {
+    content: '' !important;
+    display: block !important;
+    position: absolute;
+    z-index: 0;
+
+    top: -45%;
+    right: -15%;
+    bottom: auto;
+    left: auto;
+
+    width: 44%;
+    height: 200%;
+
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .13),
+      rgba(255, 255, 255, .04)
+    ) !important;
+
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, .38);
+
+    box-shadow: -10px 0 0 rgba(255, 255, 255, .06);
+
+    transform: skewX(-30deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Header Container — Consistent Alignment */
+
+  .ais-container {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    box-sizing: border-box;
+    text-align: left !important;
+  }
+
+  /* Header Label */
+
+  .ais-page-header-label {
+    display: block;
+    margin: 0 0 18px;
+
+    color: var(--ais-hero-muted) !important;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* Header Title */
+
+  h1 {
+    margin: 0 0 24px;
+    padding: 0;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+
+    text-align: left;
+  }
+
+  /* Optional Header Description */
+
+  p {
+    max-width: 800px;
+    margin: 0 0 20px;
+
+    color: var(--ais-hero-muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* Disable Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 
-/* BREADCRUMB */
+/* ======================================================
+   04. BACK TO HOME — GLASS BUTTON
+====================================================== */
+
+.ais-page-header .back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: fit-content;
+  min-height: 42px;
+
+  margin: 0;
+  padding: 10px 20px;
+
+  background: rgba(255, 255, 255, .08);
+  color: #FFFFFF !important;
+
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 7px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+
+  .back-arrow {
+    display: inline-block;
+    font-size: 18px;
+    line-height: 1;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, .16);
+    border-color: rgba(255, 255, 255, .55);
+    color: #FFFFFF !important;
+    transform: none !important;
+  }
+
+  &:active {
+    transform: none !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
+}
+
+
+/* ======================================================
+   05. PRODUCT HERO SECTION
+====================================================== */
+
+.ais-hero {
+  position: relative;
+  padding: 50px 0 60px;
+
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--ais-border);
+}
 
 .ais-breadcrumb {
   margin-bottom: 35px;
@@ -89,27 +331,71 @@
   line-height: 1.6;
 }
 
-
-/* HERO GRID */
-
 .ais-hero-grid {
   display: grid;
 
-  grid-template-columns:
-    minmax(0, 1.1fr)
-    minmax(0, 0.9fr);
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
 
-  gap: 45px;
+  gap: 40px;
 }
+
+
+/* ======================================================
+   06. PRODUCT CONTENT
+====================================================== */
 
 .ais-content {
   min-width: 0;
+
+  h1 {
+    margin: 15px 0;
+
+    color: var(--ais-heading);
+
+    font-size: clamp(42px, 5.5vw, 72px);
+    font-weight: 800;
+    letter-spacing: -2.5px;
+    line-height: 1.08;
+
+    span {
+      display: block;
+      color: var(--ais-accent);
+      font-size: .7em;
+      letter-spacing: -1px;
+    }
+  }
+
+  h2 {
+    max-width: 650px;
+    margin: 15px 0 20px;
+
+    color: var(--ais-heading);
+
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 750;
+    line-height: 1.3;
+
+    span {
+      color: var(--ais-accent);
+    }
+  }
+
+  p {
+    max-width: 100%;
+    margin: 0 0 14px;
+
+    color: var(--ais-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    overflow-wrap: break-word;
+  }
 }
 
 
-/* COMMON SECTION LABELS */
+/* Common Section Labels */
 
 .ais-eyebrow,
 .ais-section-label {
@@ -124,82 +410,22 @@
 }
 
 
-/* PRODUCT TITLE */
-
-.ais-content h1 {
-  margin: 15px 0;
-
-  color: var(--ais-heading);
-
-  font-size: clamp(42px, 5.5vw, 72px);
-  font-weight: 800;
-  letter-spacing: -2.5px;
-  line-height: 1.08;
-}
-
-.ais-content h1 span {
-  display: block;
-
-  color: var(--ais-accent);
-
-  font-size: 0.7em;
-  letter-spacing: -1px;
-}
-
-
-/* PRODUCT SUBTITLE */
-
-.ais-content h2 {
-  max-width: 650px;
-
-  margin: 22px 0 18px;
-
-  color: var(--ais-heading);
-
-  font-size: clamp(25px, 3vw, 36px);
-  font-weight: 750;
-  line-height: 1.3;
-}
-
-.ais-content h2 span {
-  color: var(--ais-accent);
-}
-
-
-/* PRODUCT DESCRIPTION */
-
-.ais-content p {
-  max-width: 650px;
-
-  margin: 0;
-
-  color: var(--ais-text);
-
-  font-size: 15px;
-  line-height: 1.85;
-
-  overflow-wrap: break-word;
-}
-
-
-/* DECORATIVE LINE */
+/* Decorative Line */
 
 .ais-line {
   width: 65px;
   height: 3px;
-
   margin: 25px 0 15px;
 
-  border-radius: 10px;
-
   background: var(--ais-accent);
+  border-radius: 10px;
 }
 
 
-/* COMPANY LABEL */
+/* Company Label */
 
 .ais-company {
-  color: #A899BD;
+  color: var(--ais-accent);
 
   font-size: 11px;
   font-weight: 700;
@@ -208,36 +434,24 @@
 }
 
 
-/* ==========================================
-   HERO PRODUCT IMAGE
-========================================== */
+/* ======================================================
+   07. PRODUCT IMAGE SECTION
+====================================================== */
 
 .ais-visual {
   position: relative;
-
   width: 100%;
   min-width: 0;
 }
 
-
-/* IMAGE GLOW */
+/* Remove Old Image Glow */
 
 .ais-glow {
-  position: absolute;
-
-  inset: 10%;
-
-  border-radius: 50%;
-
-  background: hsl(264, 19%, 89%);
-
-  filter: blur(65px);
-
-  pointer-events: none;
+  display: none;
 }
 
 
-/* IMAGE FRAME */
+/* Product Image Frame */
 
 .ais-image-frame {
   position: relative;
@@ -248,54 +462,47 @@
 
   width: 100%;
   min-height: 330px;
-
   padding: 22px;
 
   overflow: hidden;
 
+  background: #FFFFFF;
+
   border: 1px solid var(--ais-border);
-  border-radius: 18px;
+  border-radius: 12px;
 
-  background: linear-gradient(
-    145deg,
-    
-    hsl(264, 19%, 89%),
-  );
+  box-shadow: 0 8px 25px rgba(124, 58, 237, .08);
 
-  box-shadow:
-    0 18px 40px hsl(264, 19%, 89%);
-}
+  img {
+    display: block;
 
-.ais-image-frame img {
-  display: block;
+    width: auto;
+    height: auto;
 
-  width: auto;
-  height: auto;
+    max-width: 100%;
+    max-height: 300px;
 
-  max-width: 100%;
-  max-height: 300px;
+    object-fit: contain;
+    object-position: center;
 
-  object-fit: contain;
-  object-position: center;
+    color: var(--ais-text);
 
-  color: var(--ais-text);
+    transition: transform .6s ease;
+  }
 
-  transition: transform 0.6s ease;
-}
-
-.ais-image-frame:hover img {
-  transform: scale(1.05);
+  &:hover img {
+    transform: scale(1.05);
+  }
 }
 
 
-/* IMAGE LABEL */
+/* Product Image Label */
 
 .ais-image-label {
   display: flex;
   align-items: center;
 
   gap: 10px;
-
   margin-top: 15px;
 
   color: var(--ais-text);
@@ -306,7 +513,7 @@
 }
 
 
-/* STATUS DOT */
+/* Status Dot */
 
 .ais-dot {
   flex-shrink: 0;
@@ -314,139 +521,141 @@
   width: 9px;
   height: 9px;
 
+  background: #00B78A;
   border-radius: 50%;
 
-  background: #00b78a;
-
-  box-shadow:
-    0 0 12px rgba(0, 183, 138, 0.5);
+  box-shadow: 0 0 12px rgba(0, 183, 138, .5);
 }
 
 
-/* ==========================================
-   PRODUCT OVERVIEW
-========================================== */
+/* ======================================================
+   08. PRODUCT OVERVIEW SECTION
+====================================================== */
 
 .ais-overview {
   padding: 60px 0;
-
   background: var(--ais-background);
 }
 
 
-/* COMMON SECTION HEADING */
+/* Common Section Heading */
 
 .ais-heading {
   max-width: 850px;
-
   margin-bottom: 30px;
+
+  h2 {
+    margin: 14px 0;
+
+    color: var(--ais-heading);
+
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -1px;
+
+    span {
+      color: var(--ais-accent);
+    }
+  }
+
+  p {
+    margin: 0 0 12px;
+
+    color: var(--ais-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
 }
 
-.ais-heading h2 {
-  margin: 14px 0;
 
+/* ======================================================
+   09. COMMON WHITE GLASS CARD STYLING
+====================================================== */
+
+.ais-overview-card,
+.ais-card {
+  background: var(--ais-surface);
   color: var(--ais-heading);
 
-  font-size: clamp(28px, 3.5vw, 42px);
-  font-weight: 750;
-  line-height: 1.25;
-  letter-spacing: -1px;
+  border: 1px solid var(--ais-border);
+  border-radius: 16px;
+
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+
+  box-shadow: 0 12px 30px rgba(62, 30, 113, .075);
+
+  transition:
+    transform .25s cubic-bezier(.2, .75, .2, 1),
+    box-shadow .25s ease,
+    border-color .25s ease;
+
+  h2,
+  h3,
+  h4,
+  strong {
+    color: var(--ais-heading);
+  }
+
+  p,
+  li {
+    color: var(--ais-text);
+  }
+
+  a {
+    color: var(--ais-accent);
+  }
+
+  &:hover {
+    border-color: #B69AF2;
+    box-shadow: 0 18px 38px rgba(82, 42, 142, .12);
+  }
 }
 
-.ais-heading h2 span {
-  color: var(--ais-accent);
-}
 
-.ais-heading p {
-  margin: 0;
-
-  color: var(--ais-text);
-
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-
-/* ==========================================
-   OVERVIEW CARD
-========================================== */
+/* ======================================================
+   10. PRODUCT OVERVIEW CARD
+====================================================== */
 
 .ais-overview-card {
   display: grid;
 
-  grid-template-columns:
-    55px minmax(0, 1fr);
-
+  grid-template-columns: 55px minmax(0, 1fr);
   align-items: start;
 
   gap: 20px;
 
   width: 100%;
-
   padding: 24px;
 
-  border: 1px solid var(--ais-border);
-  border-radius: 14px;
+  h3 {
+    margin: 0 0 10px;
 
-  background: var(--ais-surface);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
 
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
+  p {
+    margin: 0;
 
-.ais-overview-card:hover {
-  border-color: var(--ais-accent);
+    font-size: 14px;
+    line-height: 1.85;
 
-  box-shadow:
-    0 10px 25px rgba(0, 0, 0, 0.12);
-}
+    overflow-wrap: break-word;
+  }
 
-
-/* OVERVIEW ICON */
-
-.ais-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 55px;
-  height: 55px;
-
-  border-radius: 12px;
-
-  background: var(--ais-icon-bg);
-
-  color: var(--ais-accent);
-
-  font-size: 29px;
-}
-
-.ais-overview-card h3 {
-  margin: 0 0 10px;
-
-  color: var(--ais-heading);
-
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.ais-overview-card p {
-  margin: 0;
-
-  color: var(--ais-text);
-
-  font-size: 14px;
-  line-height: 1.85;
-
-  overflow-wrap: break-word;
+  &:hover {
+    transform: translateY(-3px);
+  }
 }
 
 
-/* ==========================================
-   TECHNOLOGY APPLICATIONS
-========================================== */
+/* ======================================================
+   11. TECHNOLOGY APPLICATIONS SECTION
+====================================================== */
 
 .ais-applications {
   padding: 60px 0;
@@ -457,24 +666,20 @@
   border-bottom: 1px solid var(--ais-border);
 }
 
-
-/* APPLICATION GRID */
-
 .ais-card-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
 
-  gap: 20px;
-
   width: 100%;
+  gap: 18px;
 }
 
 
-/* APPLICATION CARD */
+/* ======================================================
+   12. APPLICATION CARDS
+====================================================== */
 
 .ais-card {
   position: relative;
@@ -483,38 +688,46 @@
   flex-direction: column;
 
   width: 100%;
+  height: 100%;
+
   min-width: 0;
   min-height: 0;
 
   padding: 24px;
-
   overflow: hidden;
 
-  border: 1px solid var(--ais-border);
-  border-radius: 14px;
+  h3 {
+    margin: 0 0 12px;
 
-  background: var(--ais-surface);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
 
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.08);
+  p {
+    flex: 1;
+    margin: 0 0 20px;
 
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    font-size: 14px;
+    line-height: 1.75;
+
+    overflow-wrap: break-word;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: #8B5CF6;
+
+    box-shadow: 0 10px 25px rgba(124, 58, 237, .13);
+  }
+
+  &:hover .ais-card-line {
+    width: 48px;
+  }
 }
 
-.ais-card:hover {
-  transform: translateY(-5px);
 
-  border-color: var(--ais-accent);
-
-  box-shadow:
-    0 15px 35px rgba(0, 0, 0, 0.2);
-}
-
-
-/* APPLICATION NUMBER */
+/* Application Number */
 
 .ais-card-number {
   position: absolute;
@@ -530,89 +743,83 @@
 }
 
 
-/* APPLICATION ICON */
-
-.ais-card-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 50px;
-  height: 50px;
-
-  margin-bottom: 20px;
-
-  border-radius: 12px;
-
-  background: var(--ais-icon-bg);
-  color: var(--ais-accent);
-
-  font-size: 25px;
-}
-
-
-/* APPLICATION TITLE */
-
-.ais-card h3 {
-  margin: 0 0 12px;
-
-  color: var(--ais-heading);
-
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-
-/* APPLICATION DESCRIPTION */
-
-.ais-card p {
-  flex: 1;
-
-  margin: 0;
-
-  color: var(--ais-text);
-
-  font-size: 14px;
-  line-height: 1.75;
-
-  overflow-wrap: break-word;
-}
-
-
-/* APPLICATION DECORATIVE LINE */
+/* Decorative Card Line */
 
 .ais-card-line {
   width: 40px;
   height: 3px;
 
-  margin-top: 20px;
-
-  border-radius: 10px;
+  margin-top: auto;
 
   background: var(--ais-accent);
+  border-radius: 10px;
+
+  transition: width .3s ease;
 }
 
 
-/* ==========================================
-   CONNECTED MOBILITY
-========================================== */
+/* ======================================================
+   13. OVERVIEW & APPLICATION ICONS
+====================================================== */
+
+.ais-icon,
+.ais-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--ais-icon-bg);
+  color: var(--ais-accent);
+
+  border-radius: 12px;
+
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important;
+
+    font-size: 22px;
+    font-weight: normal !important;
+    font-style: normal;
+
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+
+    color: var(--ais-accent);
+  }
+}
+
+.ais-icon {
+  width: 55px;
+  height: 55px;
+  font-size: 29px;
+}
+
+.ais-card-icon {
+  width: 50px;
+  height: 50px;
+
+  margin-bottom: 20px;
+  font-size: 25px;
+}
+
+
+/* ======================================================
+   14. CONNECTED MOBILITY SECTION
+====================================================== */
 
 .ais-ecosystem {
   padding: 60px 0;
-
   background: var(--ais-background);
 }
-
-
-/* ECOSYSTEM GRID */
 
 .ais-ecosystem-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
 
   gap: 40px;
@@ -620,51 +827,46 @@
 
 .ais-ecosystem-content {
   min-width: 0;
+
+  h2 {
+    margin: 16px 0 20px;
+
+    color: var(--ais-heading);
+
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -1px;
+
+    span {
+      color: var(--ais-accent);
+    }
+  }
+
+  p {
+    margin: 0 0 16px;
+
+    color: var(--ais-text);
+
+    font-size: 15px;
+    line-height: 1.85;
+
+    overflow-wrap: break-word;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
 }
 
 
-/* ECOSYSTEM HEADING */
-
-.ais-ecosystem-content h2 {
-  margin: 16px 0 20px;
-
-  color: var(--ais-heading);
-
-  font-size: clamp(28px, 3.5vw, 42px);
-  font-weight: 750;
-  line-height: 1.3;
-  letter-spacing: -1px;
-}
-
-.ais-ecosystem-content h2 span {
-  color: var(--ais-accent);
-}
-
-
-/* ECOSYSTEM DESCRIPTION */
-
-.ais-ecosystem-content p {
-  margin: 0 0 16px;
-
-  color: var(--ais-text);
-
-  font-size: 15px;
-  line-height: 1.85;
-}
-
-.ais-ecosystem-content p:last-child {
-  margin-bottom: 0;
-}
-
-
-/* ==========================================
-   CONNECTED VEHICLE NETWORK DIAGRAM
-========================================== */
+/* ======================================================
+   15. CONNECTED VEHICLE NETWORK VISUAL
+====================================================== */
 
 .ais-ecosystem-visual {
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
 
@@ -673,29 +875,20 @@
   min-height: 335px;
 
   padding: 24px;
-
   overflow: hidden;
+
+  background: var(--ais-image-bg);
 
   border: 1px solid var(--ais-border);
   border-radius: 18px;
 
-  background:
-    linear-gradient(
-      rgba(0, 155, 190, 0.07) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(0, 155, 190, 0.07) 1px,
-      transparent 1px
-    ),
-    var(--ais-image-bg);
-
-  background-size: 28px 28px;
+  box-shadow: 0 8px 25px rgba(124, 58, 237, .06);
 }
 
 
-/* OUTER NETWORK RING */
+/* ======================================================
+   16. NETWORK DIAGRAM
+====================================================== */
 
 .ais-network {
   position: relative;
@@ -709,17 +902,17 @@
 
   max-width: 100%;
 
-  border: 2px dashed rgba(124, 58, 237, 0.4);
+  border: 2px dashed rgba(124, 58, 237, .4);
   border-radius: 50%;
 }
 
 
-/* INTERNAL NETWORK RINGS */
+/* Internal Network Rings */
 
 .ais-network-ring {
   position: absolute;
 
-  border: 1px solid rgba(124, 58, 237, 0.25);
+  border: 1px solid rgba(124, 58, 237, .25);
   border-radius: 50%;
 
   pointer-events: none;
@@ -734,54 +927,52 @@
 }
 
 
-/* NETWORK CENTER */
+/* Network Center */
 
 .ais-network-center {
   position: relative;
-
   z-index: 2;
 
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
 
   width: 90px;
   height: 90px;
 
-  border-radius: 50%;
-
   background: linear-gradient(
     135deg,
     #6D28D9,
-    #6D28D9
+    #7C3AED
   );
 
-  box-shadow:
-    0 0 30px rgba(124, 58, 237, 0.2);
+  color: #FFFFFF;
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 30px rgba(124, 58, 237, .2);
+
+  span {
+    font-size: 32px;
+  }
+
+  small {
+    margin-top: 3px;
+
+    color: #FFFFFF;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
 }
 
-.ais-network-center span {
-  font-size: 32px;
-}
 
-.ais-network-center small {
-  margin-top: 3px;
-
-  color: #ffffff;
-
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-
-/* NETWORK NODES */
+/* Network Nodes */
 
 .ais-network-node {
   position: absolute;
-
   z-index: 2;
 
   display: flex;
@@ -791,37 +982,35 @@
   width: 42px;
   height: 42px;
 
-  border: 1px solid rgba(124, 58, 237, 0.4);
-  border-radius: 50%;
-
-  background: #3B2359;
-
+  background: #FFFFFF;
   color: var(--ais-accent);
+
+  border: 1px solid rgba(124, 58, 237, .4);
+  border-radius: 50%;
 
   font-size: 21px;
 
-  box-shadow:
-    0 5px 15px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 5px 15px rgba(124, 58, 237, .12);
 
   transition:
-    background 0.3s ease,
-    box-shadow 0.3s ease;
+    background .3s ease,
+    color .3s ease,
+    box-shadow .3s ease;
+
+  &:hover {
+    background: var(--ais-accent);
+    color: #FFFFFF;
+
+    box-shadow: 0 0 18px rgba(124, 58, 237, .3);
+  }
 }
 
-.ais-network-node:hover {
-  background: #20566b;
 
-  box-shadow:
-    0 0 18px rgba(124, 58, 237, 0.3);
-}
-
-
-/* NODE POSITIONING */
+/* Network Node Positions */
 
 .ais-node-one {
   top: 12px;
   left: 50%;
-
   transform: translateX(-50%);
 }
 
@@ -836,12 +1025,12 @@
 }
 
 
-/* NETWORK CAPTION */
+/* Network Caption */
 
 .ais-network-caption {
   margin-top: 20px;
 
-  color: var(--ais-accent-light);
+  color: var(--ais-accent-hover);
 
   font-size: 11px;
   font-weight: 700;
@@ -852,17 +1041,36 @@
 }
 
 
-/* ==========================================
-   CONTACT SECTION
-========================================== */
+/* ======================================================
+   17. CONTACT SECTION
+====================================================== */
 
 .ais-contact {
   padding: 45px 0;
 
-  background:  #ffffff,
-  ;
-
+  background: #FFFFFF;
   border-top: 1px solid var(--ais-border);
+
+  h2 {
+    max-width: 800px;
+    margin: 12px 0;
+
+    color: var(--ais-heading);
+
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 750;
+    line-height: 1.3;
+  }
+
+  p {
+    max-width: 700px;
+    margin: 0;
+
+    color: var(--ais-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
 }
 
 .ais-contact-inner {
@@ -872,52 +1080,25 @@
   justify-content: space-between;
 
   gap: 35px;
-}
 
-.ais-contact-inner > div {
-  flex: 1;
-  min-width: 0;
-}
-
-.ais-contact h2 {
-  max-width: 800px;
-
-  margin: 12px 0;
-
-  color: var(--ais-heading);
-
-  font-size: clamp(26px, 3vw, 38px);
-  font-weight: 750;
-  line-height: 1.3;
-}
-
-.ais-contact p {
-  max-width: 700px;
-
-  margin: 0;
-
-  color: var(--ais-text);
-
-  font-size: 15px;
-  line-height: 1.8;
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
 }
 
 
-/* CONTACT BUTTON */
+/* Contact Button */
 
 .ais-contact a {
   display: inline-flex;
 
   flex-shrink: 0;
-
   align-items: center;
   justify-content: center;
 
   gap: 12px;
-
   padding: 13px 22px;
-
-  border-radius: 7px;
 
   background: linear-gradient(
     120deg,
@@ -925,7 +1106,8 @@
     #7C3AED
   );
 
-  color: #ffffff;
+  color: #FFFFFF;
+  border-radius: 7px;
 
   font-size: 14px;
   font-weight: 700;
@@ -933,38 +1115,42 @@
   text-decoration: none;
 
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
+    transform .3s ease,
+    box-shadow .3s ease;
 
-.ais-contact a:hover {
-  transform: translateY(-3px);
-
-  box-shadow:
-    0 8px 20px rgba(124, 58, 237, 0.25);
-}
-
-.ais-contact a span {
-  display: inline-block;
-
-  transition: transform 0.3s ease;
-}
-
-.ais-contact a:hover span {
-  transform: translate(3px, -3px);
-}
-
-
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
-
-@media (max-width: 1024px) {
-
-  .ais-hero-grid {
-    gap: 30px;
+  span {
+    display: inline-block;
+    transition: transform .3s ease;
   }
 
+  &:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(124, 58, 237, .25);
+
+    span {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ais-accent);
+    outline-offset: 4px;
+  }
+}
+
+
+/* ======================================================
+   18. TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1024px) {
+  .ais-page-header::after {
+    right: -25%;
+    width: 48%;
+  }
+
+  .ais-hero-grid,
   .ais-ecosystem-grid {
     gap: 30px;
   }
@@ -979,102 +1165,126 @@
 
   .ais-image-frame {
     min-height: 300px;
-  }
 
-  .ais-image-frame img {
-    max-height: 270px;
+    img {
+      max-height: 270px;
+    }
   }
-
 }
 
-
-/* ==========================================
-   SMALL TABLET RESPONSIVE
-========================================== */
+@media (max-width: 992px) {
+  .ais-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 900px) {
-
   .ais-hero-grid,
   .ais-ecosystem-grid {
-
-    grid-template-columns:
-      minmax(0, 1fr);
-
+    grid-template-columns: minmax(0, 1fr);
     gap: 30px;
-  }
-
-  .ais-content p {
-    max-width: 100%;
-  }
-
-  .ais-card-grid {
-
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
   }
 
   .ais-contact-inner {
     align-items: flex-start;
     flex-direction: column;
-
     gap: 25px;
   }
-
 }
 
 
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
+/* ======================================================
+   19. MOBILE RESPONSIVE DESIGN
+====================================================== */
 
 @media (max-width: 768px) {
+
+  /* Titanium Purple Header */
+
+  .ais-page-header {
+    min-height: 240px !important;
+    padding: 32px 0 !important;
+
+    &::after {
+      right: -35%;
+      width: 55%;
+      opacity: .65 !important;
+    }
+
+    .ais-page-header-label {
+      font-size: 11px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+
+      font-size: clamp(30px, 6vw, 42px);
+      letter-spacing: -1px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+
+    .back-home-btn {
+      min-height: 38px;
+      padding: 9px 15px;
+      font-size: 12px;
+    }
+  }
+
+  /* Common Container */
 
   .ais-container {
     width: 90%;
   }
 
+  /* Product Hero */
+
   .ais-hero {
-    padding: 30px 0 40px;
+    padding: 35px 0 40px;
   }
 
   .ais-breadcrumb {
     margin-bottom: 25px;
-
     font-size: 10px;
     letter-spacing: 1.2px;
   }
 
-  .ais-content h1 {
-    font-size: clamp(38px, 8vw, 55px);
+  .ais-content {
+    h1 {
+      font-size: clamp(38px, 8vw, 55px);
+      letter-spacing: -1.5px;
+    }
 
-    letter-spacing: -1.5px;
+    h2 {
+      margin: 18px 0 15px;
+      font-size: 28px;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.8;
+    }
   }
 
-  .ais-content h2 {
-    margin: 18px 0 15px;
-
-    font-size: 26px;
-  }
-
-  .ais-content p {
-    font-size: 14px;
-    line-height: 1.8;
-  }
+  /* Product Image */
 
   .ais-image-frame {
     min-height: 260px;
-
     padding: 15px;
+
+    img {
+      max-height: 230px;
+    }
   }
 
-  .ais-image-frame img {
-    max-height: 230px;
-  }
+  /* Body Sections */
 
   .ais-overview,
   .ais-applications,
   .ais-ecosystem {
-
     padding: 40px 0;
   }
 
@@ -1084,19 +1294,18 @@
 
   .ais-heading h2,
   .ais-ecosystem-content h2 {
-
     font-size: 29px;
   }
 
   .ais-heading p,
   .ais-ecosystem-content p {
-
     font-size: 14px;
   }
 
+  /* Cards */
+
   .ais-overview-card {
     padding: 20px;
-
     gap: 15px;
   }
 
@@ -1104,37 +1313,33 @@
     padding: 20px;
   }
 
+  /* Ecosystem Visual */
+
   .ais-ecosystem-visual {
     min-height: 310px;
-
     padding: 20px;
   }
+
+  /* Contact */
 
   .ais-contact {
     padding: 35px 0;
   }
-
 }
 
 
-/* ==========================================
-   SMALL MOBILE RESPONSIVE
-========================================== */
+/* ======================================================
+   20. SMALL MOBILE SCREENS
+====================================================== */
 
 @media (max-width: 600px) {
-
   .ais-card-grid {
-
-    grid-template-columns:
-      minmax(0, 1fr);
-
+    grid-template-columns: minmax(0, 1fr);
     gap: 15px;
   }
 
   .ais-overview-card {
-
-    grid-template-columns:
-      minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ais-card h3 {
@@ -1174,26 +1379,27 @@
   .ais-network-node {
     width: 36px;
     height: 36px;
-
     font-size: 19px;
   }
 
   .ais-ecosystem-visual {
     min-height: 290px;
-
     padding: 15px;
   }
 
   .ais-network-caption {
     font-size: 10px;
-
     letter-spacing: 1px;
   }
+}
 
+@media (max-width: 480px) {
+  .ais-page-header h1 {
+    font-size: clamp(28px, 7vw, 34px);
+  }
 }
 
 @media (max-width: 320px) {
-
   .ais-network {
     width: 190px;
     height: 190px;
@@ -1207,30 +1413,37 @@
     width: 70px;
     height: 70px;
   }
-
 }
 
 
-/* ==========================================
-   REDUCED MOTION ACCESSIBILITY
-========================================== */
+/* ======================================================
+   21. REDUCED MOTION ACCESSIBILITY
+====================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  :host * {
+    scroll-behavior: auto;
+  }
 
   .ais-image-frame img,
   .ais-overview-card,
   .ais-card,
+  .ais-card-line,
   .ais-network-node,
   .ais-contact a,
-  .ais-contact a span {
-
-    transition: none;
+  .ais-contact a span,
+  .back-home-btn,
+  .back-arrow {
+    transition: none !important;
+    animation: none !important;
   }
 
   .ais-image-frame:hover img,
+  .ais-overview-card:hover,
   .ais-card:hover,
   .ais-contact a:hover,
   .ais-contact a:hover span {
+<<<<<<< HEAD
 
     transform: none;
   }
@@ -1338,404 +1551,10 @@
   &:focus-visible {
     outline: 2px solid #C4B5FD;
     outline-offset: 4px;
+=======
+    transform: none !important;
+>>>>>>> 6b8c4de8 (website updated)
   }
 }
 
-.ais-page-header .back-arrow {
-  display: inline-block;
-
-  font-size: 20px;
-  line-height: 1;
-
-  transition: transform 0.3s ease;
-}
-
-
-/* ==========================================
-   PRODUCT HERO ALIGNMENT
-========================================== */
-
-.ais-hero {
-  padding: 50px 0 60px;
-
-  background: var(--ais-background);
-}
-
-.ais-hero-grid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
-  align-items: center;
-
-  gap: 40px;
-}
-
-.ais-content h2 {
-  margin: 15px 0 20px;
-
-  font-size: clamp(28px, 3.5vw, 42px);
-  line-height: 1.3;
-
-  color: var(--ais-heading);
-}
-
-.ais-content h2 span {
-  color: var(--ais-accent);
-}
-
-.ais-content p {
-  max-width: 100%;
-}
-
-
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
-
-@media (max-width: 900px) {
-
-  .ais-hero-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-  }
-
-}
-
-
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
-
-@media (max-width: 768px) {
-
-  .ais-page-header {
-    padding: 40px 0;
-  }
-
-  .ais-page-header h1 {
-    font-size: 36px;
-  }
-
-  .ais-page-header .back-home-btn {
-    padding: 9px 15px;
-    font-size: 12px;
-  }
-
-  .ais-hero {
-    padding: 35px 0 40px;
-  }
-
-  .ais-content h2 {
-    font-size: 28px;
-  }
-
-}
-
-
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .ais-page-header .back-home-btn,
-  .ais-page-header .back-arrow {
-    transition: none;
-  }
-
-}
-
-
-/* CTPL premium purple theme — page-specific refinements */
-
-.ais-page { background:#FBF9FF; color:#281742; }
-.ais-page-header { background:linear-gradient(115deg,#391955,#7134A9 70%,#9C6ADA); }
-.ais-hero { background:linear-gradient(130deg,#FCFAFF,#F1E6FD); }
-.ais-eyebrow, .ais-section-label { color:#7C3AED; }
-
-
-/* ================================================
-   INTRA LIGHT PALETTE — CTPL page-specific overrides
-   White cards + blue/cyan actions + lavender icons
-   Original structure and images retained.
-=============================================== */
-
-
-.ais-card,.ais-overview-card {background:#FFFFFF;border:1px solid #DCE7F2;color:#0F1830;box-shadow:0 8px 26px rgba(20,65,120,.065);}
-
-.ais-card h2,.ais-card h3,.ais-card h4,.ais-card strong,.ais-overview-card h2,.ais-overview-card h3,.ais-overview-card h4,.ais-overview-card strong{color:#0F1830;}
-.ais-card p,.ais-card li,.ais-overview-card p,.ais-overview-card li{color:#475569;}
-.ais-card a,.ais-card .card-link,.ais-card .ctpl-service-link,.ais-card .ctpl-investor-link,.ais-overview-card a,.ais-overview-card .card-link,.ais-overview-card .ctpl-service-link,.ais-overview-card .ctpl-investor-link{color:#0877E8;}
-
-.ais-card:hover,.ais-overview-card:hover{background:#F8FBFF;border-color:#A78BFA;box-shadow:0 14px 34px rgba(22,67,135,.11);}
-
-.ais-card-icon,.ais-icon{color:#885CF6;background:#EDE9FE;border-color:#DDD6FE;}
-
-.ais-hero{background:linear-gradient(112deg,#163D70 0%,#2563EB 55%,#7751D9 100%);}
-
-
-@media(prefers-reduced-motion:reduce){:host *{scroll-behavior:auto;}}
-
-
-/* CTPL WHITE GLASS / PURPLE ICONS • APPROVED DESIGN SYSTEM */
-:host {--dealer-blue:#7C3AED;--dealer-blue-hover:#6D28D9;--de-primary:#7C3AED;--de-primary-hover:#6D28D9;--sop-blue:#7C3AED;--sop-blue-hover:#6D28D9;--esim-primary:#7C3AED;--vlt-primary:#7C3AED;--sms-primary:#7C3AED;--sms-primary-hover:#6D28D9;--rfc-blue:#7C3AED;}
-.ais-card,
-.ais-overview-card {
- background:rgba(255,255,255,.94)!important; color:#21183B; border:1px solid #E9E1F7; border-radius:16px; box-shadow:0 12px 30px rgba(62,30,113,.075);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);}
-.ais-card,
-.ais-overview-card h2, .ais-card,
-.ais-overview-card h3 {color:#24183F;}
-.ais-card,
-.ais-overview-card p {color:#5D5872;}
-.ais-card, .ais-overview-card {transition:transform .25s cubic-bezier(.2,.75,.2,1),box-shadow .25s ease,border-color .25s ease;}
-.ais-card, .ais-overview-card:hover {transform:translateY(-3px);background:#FFFFFF!important;border-color:#B69AF2;box-shadow:0 18px 38px rgba(82,42,142,.12);}
-@media(prefers-reduced-motion:reduce){.ais-card, .ais-overview-card:hover{transform:none;}}
-.ais-card-icon,
-.ais-icon {color:#7C3AED!important;}
-.ais-card-icon, .ais-icon {background-color:#F1EAFE!important;}
-a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
-
-/* Consistent CTPL light surfaces and purple tokens */
-:host {
-  --ais-accent: #7C3AED;
-  --ais-accent-light: #A78BFA;
-  --ais-background: #FAF8FF;
-  --ais-border: #E7DEFA;
-  --ais-heading: #24183F;
-  --ais-icon-bg: #FAF8FF;
-  --ais-image-bg: #FAF8FF;
-  --ais-section-bg: #FAF8FF;
-  --ais-surface: #FFFFFF;
-  --ais-text: #5D5872;
-  --de-primary: #7C3AED;
-  --dealer-blue: #7C3AED;
-  --esim-primary: #7C3AED;
-  --rfc-blue: #7C3AED;
-  --sms-primary: #7C3AED;
-  --sop-blue: #7C3AED;
-  --vlt-primary: #7C3AED;
-}
-
-
-/* ==========================================
-   MATERIAL SYMBOLS ICONS
-========================================== */
-
-.ais-icon,
-.ais-card-icon {
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: #f0e7ff;
-  color: #7c3aed;
-
-  .material-symbols-outlined {
-
-    font-family: 'Material Symbols Outlined' !important;
-    font-size: 22px;
-    font-weight: normal !important;
-    font-style: normal;
-    line-height: 1;
-    letter-spacing: normal;
-    text-transform: none;
-    white-space: nowrap;
-
-    font-feature-settings: 'liga';
-    -webkit-font-smoothing: antialiased;
-
-    color: #7c3aed;
-  }
-}
-
-
-/* ==========================================
-   HERO TEXT SPACING
-========================================== */
-
-.ais-content {
-
-  p {
-    margin-bottom: 14px;
-    line-height: 1.8;
-  }
-
-}
-
-
-/* ==========================================
-   PRODUCT OVERVIEW SPACING
-========================================== */
-
-.ais-heading {
-
-  p {
-    margin-bottom: 12px;
-    line-height: 1.8;
-  }
-
-}
-
-
-/* ==========================================
-   CARD GRID
-========================================== */
-
-.ais-card-grid {
-
-  display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
-  gap: 18px;
-  align-items: stretch;
-
-}
-
-
-/* ==========================================
-   CARD DESIGN
-========================================== */
-
-.ais-card {
-
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-
-  height: 100%;
-
-  background: #ffffff;
-
-  border: 1px solid #dfd1f8;
-
-  transition: all 0.3s ease;
-
-  &:hover {
-
-    transform: translateY(-5px);
-
-    border-color: #8b5cf6;
-
-    box-shadow:
-      0 10px 25px rgba(124, 58, 237, 0.13);
-
-  }
-
-  .ais-card-line {
-
-    margin-top: auto;
-
-    transition: width 0.3s ease;
-
-  }
-
-  &:hover .ais-card-line {
-
-    width: 48px;
-
-  }
-
-}
-
-
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
-
-@media (max-width: 992px) {
-
-  .ais-card-grid {
-
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-
-  }
-
-}
-
-
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
-
-@media (max-width: 600px) {
-
-  .ais-card-grid {
-
-    grid-template-columns: 1fr;
-
-  }
-
-}
-
-/* ==========================================
-   PRODUCT HERO WHITE BACKGROUND
-========================================== */
-
-.ais-hero {
-
-  background: #ffffff !important;
-
-  .ais-content {
-
-    h2 {
-      color: #28183e !important;
-
-      span {
-        color: #7c3aed !important;
-      }
-    }
-
-    p {
-      color: #635b70 !important;
-    }
-  }
-
-  .ais-eyebrow {
-    color: #7c3aed !important;
-  }
-
-  .ais-company {
-    color: #7c3aed !important;
-  }
-
-  .ais-line {
-    background: #7c3aed;
-  }
-}
-
-
-/* ==========================================
-   PRODUCT IMAGE FRAME
-========================================== */
-
-.ais-image-frame {
-
-  background: #ffffff !important;
-
-  border: 1px solid #dfd1f8;
-
-  border-radius: 12px;
-
-  box-shadow: 0 8px 25px
-    rgba(124, 58, 237, 0.08) !important;
-
-}
-
-
-/* REMOVE EXISTING IMAGE GLOW */
-
-.ais-glow {
-  display: none;
-}
-
-
-/* PRODUCT IMAGE LABEL */
-
-.ais-image-label {
-  color: #635b70 !important;
-}
+/* END — CTPL AIS-140 PRODUCT PAGE */

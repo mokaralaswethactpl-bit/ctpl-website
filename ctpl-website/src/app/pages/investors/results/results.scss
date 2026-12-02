@@ -1,362 +1,312 @@
+/* ======================================================
+   CTPL RESULTS & REPORTS PAGE
 
-/* =========================================
-   CTPL RESULTS & REPORTS
-========================================= */
-
-.rr-section {
-  background: #f1f1f1;
-  padding: 50px 0 90px;
-}
-
-.rr-card {
-  background: #ffffff;
-  border: 1px solid #dedede;
-  border-radius: 10px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
-  padding: 40px 24px;
-  min-height: 450px;
-}
-
-.rr-layout {
-  display: grid;
-  grid-template-columns: 203px minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-
-/* =========================================
-   LEFT NAVIGATION MENU
-========================================= */
-
-.rr-tabs {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.rr-tabs button {
-  width: 100%;
-  display: block;
-  background: #F8F4FF;
-  border: 0;
-  border-radius: 0;
-  padding: 14px 16px;
-  min-height: 41px;
-  color: #008fd0;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background-color 180ms ease,
-    color 180ms ease;
-}
-
-.rr-tabs button.active,
-.rr-tabs button:hover {
-  background: #7C3AED;
-  color: #ffffff;
-}
-
-.rr-tabs button:focus-visible {
-  outline: 2px solid #291740;
-  outline-offset: 2px;
-}
-
-/* =========================================
-   RIGHT CONTENT
-========================================= */
-
-.rr-content {
-  min-width: 0;
-  min-height: 340px;
-}
-
-.rr-empty {
-  min-height: 340px;
-  background: #ffffff;
-}
-
-/* =========================================
-   TABLE BACKGROUND
-========================================= */
-
-.rr-table-panel {
-  background: #FAF8FF;
-  border-radius: 16px;
-  padding: 24px;
-  overflow-x: auto;
-}
-
-/* =========================================
-   REPORT TABLE
-========================================= */
-
-.rr-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  background: #ffffff;
-  overflow: hidden;
-  border-radius: 12px;
-  box-shadow: 0 7px 15px rgba(22, 55, 75, 0.09);
-  color: #445671;
-  font-size: 13px;
-}
-
-.rr-table th {
-  background: #ecf7fb;
-  padding: 17px 14px;
-  font-size: 12px;
-  font-weight: 500;
-  color: #243448;
-  letter-spacing: 0.3px;
-  text-align: center;
-  border-bottom: 1px solid #cddde6;
-}
-
-.rr-table th + th,
-.rr-table td + td {
-  border-left: 1px solid #d3dde5;
-}
-
-.rr-table td {
-  height: 64px;
-  padding: 13px 12px;
-  text-align: center;
-  border-bottom: 1px solid #e3edf4;
-}
-
-.rr-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.rr-table th:last-child,
-.rr-table td:last-child {
-  width: 160px;
-}
-
-/* =========================================
-   PDF BUTTONS
-========================================= */
-
-.rr-pdf-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-width: 103px;
-  min-height: 34px;
-  padding: 8px 12px;
-  background: #ffffff;
-  border: 1px solid #d5eaf6;
-  border-radius: 6px;
-  color: #0079bc;
-  font-family: inherit;
-  font-size: 10px;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.rr-pdf-button:hover:not(:disabled) {
-  background: #7C3AED;
-  color: #ffffff;
-}
-
-.rr-pdf-button:disabled {
-  opacity: 0.75;
-  cursor: not-allowed;
-}
-
-.rr-dot {
-  font-size: 11px;
-  line-height: 1;
-}
-
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
-
-@media (max-width: 900px) {
-
-  .rr-layout {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .rr-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .rr-content,
-  .rr-empty {
-    min-height: 280px;
-  }
-
-}
-
-@media (max-width: 600px) {
-
-  .rr-section {
-    padding: 30px 0 60px;
-  }
-
-  .rr-card {
-    padding: 20px 14px;
-  }
-
-  .rr-tabs {
-    grid-template-columns: 1fr;
-  }
-
-  .rr-table-panel {
-    padding: 10px;
-  }
-
-  .rr-table th:last-child,
-  .rr-table td:last-child {
-    width: 125px;
-  }
-
-}
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .rr-tabs button {
-    transition: none;
-  }
-
-}
-
-/* ================================================
-   INTRA LIGHT PALETTE — CTPL page-specific overrides
-   White cards + blue/cyan actions + lavender icons
-   Original structure and images retained.
-=============================================== */
+   Page Header : Obsidian Amethyst
+   Heading     : Amethyst Gradient Typography
+   Sidebar     : Prism Cut Glass
+   Report Rows : Prism Cut Glass
+   Theme       : Light Only
+====================================================== */
 
 
-.rr-card {background:#FFFFFF;border:1px solid #DCE7F2;color:#0F1830;box-shadow:0 8px 26px rgba(20,65,120,.065);}
+/* ======================================================
+   01. CENTRALIZED THEME VARIABLES
+====================================================== */
 
-.rr-card h2,.rr-card h3,.rr-card h4,.rr-card strong{color:#0F1830;}
-.rr-card p,.rr-card li{color:#475569;}
-.rr-card a,.rr-card .card-link,.rr-card .ctpl-service-link,.rr-card .ctpl-investor-link{color:#0877E8;}
-
-.rr-card:hover{background:#F8FBFF;border-color:#A78BFA;box-shadow:0 14px 34px rgba(22,67,135,.11);}
-
-
-@media(prefers-reduced-motion:reduce){:host *{scroll-behavior:auto;}}
-
-
-/* CTPL WHITE GLASS / PURPLE ICONS • APPROVED DESIGN SYSTEM */
-:host {--dealer-blue:#7C3AED;--dealer-blue-hover:#6D28D9;--de-primary:#7C3AED;--de-primary-hover:#6D28D9;--sop-blue:#7C3AED;--sop-blue-hover:#6D28D9;--esim-primary:#7C3AED;--vlt-primary:#7C3AED;--sms-primary:#7C3AED;--sms-primary-hover:#6D28D9;--rfc-blue:#7C3AED;}
-.rr-card,
-.rr-table-panel {
- background:rgba(255,255,255,.94)!important; color:#21183B; border:1px solid #E9E1F7; border-radius:16px; box-shadow:0 12px 30px rgba(62,30,113,.075);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);}
-.rr-card,
-.rr-table-panel h2, .rr-card,
-.rr-table-panel h3 {color:#24183F;}
-.rr-card,
-.rr-table-panel p {color:#5D5872;}
-.rr-card {transition:transform .25s cubic-bezier(.2,.75,.2,1),box-shadow .25s ease,border-color .25s ease;}
-.rr-card:hover {transform:translateY(-3px);background:#FFFFFF!important;border-color:#B69AF2;box-shadow:0 18px 38px rgba(82,42,142,.12);}
-@media(prefers-reduced-motion:reduce){.rr-card:hover{transform:none;}}
-a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
-
-/* Consistent CTPL light surfaces and purple tokens */
 :host {
-  --de-primary: #7C3AED;
-  --dealer-blue: #7C3AED;
-  --esim-primary: #7C3AED;
-  --rfc-blue: #7C3AED;
-  --sms-primary: #7C3AED;
-  --sop-blue: #7C3AED;
-  --vlt-primary: #7C3AED;
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  color-scheme: light;
+
+
+  /* Primary Colours */
+
+  --rr-primary: #7C3AED;
+  --rr-primary-hover: #5B21B6;
+
+  --rr-heading: #28183E;
+  --rr-text: #51465F;
+  --rr-muted: #635B70;
+
+  --rr-background: #F8F5FC;
+  --rr-surface: #FFFFFF;
+
+  --rr-border: #E1D2F5;
+  --rr-hover-border: #B69AF2;
+
+
+  /* Obsidian Amethyst Header */
+
+  --rr-hero-dark: #322C48;
+  --rr-hero-medium: #38264F;
+  --rr-hero-light: #745998;
+
+  --rr-hero-text: #FFFFFF;
+  --rr-hero-muted: #F0E6FA;
+
+
+  /* Amethyst Gradient Heading */
+
+  --rr-title-gradient: linear-gradient(
+    115deg,
+    #28183E 15%,
+    #7C3AED 65%,
+    #9666E3 100%
+  );
+
+
+  /* Prism Cut Glass Surface */
+
+  --rr-prism-gradient: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+
+  /* Icon Glass Surface */
+
+  --rr-icon-gradient: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #F1E7FF 45%,
+    #E5D5F9 100%
+  );
+
+
+  /* Glass Shadows */
+
+  --rr-glass-shadow:
+    0 8px 24px rgba(73, 49, 103, .07),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --rr-glass-hover-shadow:
+    0 14px 30px rgba(82, 42, 142, .12),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+
+  /* Dashboard Layout */
+
+  --rr-sidebar-width: 260px;
+  --rr-layout-gap: 26px;
+  --rr-row-gap: 14px;
 }
 
 
 /* ======================================================
-   CTPL RESULTS & REPORTS — FINAL HEADER DESIGN
+   02. COMMON BOX SIZING
+====================================================== */
+
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+
+/* ======================================================
+   03. PAGE HEADER — OBSIDIAN AMETHYST
+
+   Static Header
+   No Animations
 ====================================================== */
 
 :host .page-hero.ci-heading {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex !important;
+  align-items: center;
+
   width: 100%;
 
   height: auto !important;
-  min-height: 0 !important;
+  min-height: 280px !important;
 
-  padding: 40px 0 35px !important;
+  padding: 45px 0 !important;
 
   background: linear-gradient(
-    90deg,
-    #D164D5 0%,
-    #B74CE0 50%,
-    #A53BE4 100%
+    110deg,
+    var(--rr-hero-dark) 0%,
+    var(--rr-hero-medium) 50%,
+    var(--rr-hero-light) 100%
   ) !important;
 
-  color: #FFFFFF;
+  color: var(--rr-hero-text);
+
   text-align: left !important;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* ==========================================
+     STATIC DIAGONAL HEADER PANELS
+  ========================================== */
+
+  &::before,
+  &::after {
+    content: '' !important;
+
+    display: block !important;
+
+    position: absolute;
+
+    z-index: 0;
+
+    top: -50%;
+    right: -18%;
+
+    bottom: auto;
+    left: auto;
+
+    height: 200%;
+
+    border: none;
+    border-radius: 0;
+
+    transform: skewX(-35deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Main Diagonal Panel */
+
+  &::before {
+    width: 48%;
+
+    background:
+      rgba(28, 24, 41, .30) !important;
+
+    border-left:
+      2px solid rgba(216, 180, 254, .65);
+  }
+
+
+  /* Secondary Diagonal Edge */
+
+  &::after {
+    width: calc(48% - 55px);
+
+    background: transparent !important;
+
+    border-left:
+      1px solid rgba(216, 180, 254, .40);
+  }
+
+
+  /* Header Container */
+
+  .container {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    text-align: left !important;
+  }
+
+
+  /* Header Label */
+
+  .eyebrow {
+    display: block;
+
+    margin: 0 0 14px;
+
+    color: #DED3EE !important;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+  }
+
+
+  /* Header Title */
+
+  h1 {
+    margin: 0 0 22px;
+    padding: 0;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(34px, 4.5vw, 56px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+
+    text-align: left !important;
+  }
+
+
+  /* Header Actions */
+
+  .page-hero-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 0;
+  }
+
+
+  /* Disable Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Keep Header Text Visible */
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 
-/* ==========================================
-   HEADER CONTAINER
-========================================== */
-
-.page-hero.ci-heading .container {
-  width: 90%;
-  max-width: 1440px;
-  margin: 0 auto;
-
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-
-/* HEADER LABEL */
-
-.page-hero.ci-heading .eyebrow {
-  color: #FFFFFF !important;
-
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-
-/* HEADER TITLE */
-
-.page-hero.ci-heading h1 {
-  margin: 12px 0;
-
-  color: #FFFFFF !important;
-
-  font-size: clamp(34px, 4.5vw, 56px);
-  font-weight: 750;
-  line-height: 1.15;
-}
-
-
-/* BUTTON CONTAINER */
-
-.page-hero.ci-heading .page-hero-actions {
-  display: flex;
-  justify-content: flex-start;
-
-  margin-top: 12px;
-}
-
-
-/* ==========================================
-   TRANSPARENT BACK TO HOME BUTTON
-========================================== */
+/* ======================================================
+   04. BACK TO HOMEPAGE BUTTON
+====================================================== */
 
 .page-hero.ci-heading .btn-outline-light {
   display: inline-flex;
@@ -365,86 +315,2048 @@ a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
   justify-content: center;
 
   gap: 10px;
+
   width: fit-content;
+
+  min-height: 40px;
 
   padding: 10px 18px;
 
-  background: rgba(255, 255, 255, 0.12) !important;
+  background:
+    rgba(255, 255, 255, .08) !important;
+
   color: #FFFFFF !important;
 
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border:
+    1px solid rgba(255, 255, 255, .45) !important;
+
   border-radius: 6px;
 
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.5;
 
   text-decoration: none;
+
+  cursor: pointer;
+
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+
+
+  .rr-back-arrow {
+    display: inline-block;
+
+    font-size: 18px;
+    line-height: 1;
+  }
+
+
+  &:hover {
+    background:
+      rgba(255, 255, 255, .20) !important;
+
+    border-color: #D8B4FE !important;
+
+    color: #FFFFFF !important;
+
+    transform: none !important;
+  }
+
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
+}
+
+
+/* ======================================================
+   05. RESULTS & REPORTS MAIN SECTION
+====================================================== */
+
+.rr-section {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+
+  padding: 55px 0 80px;
+
+  background: var(--rr-background);
+
+  color: var(--rr-heading);
+
+
+  /* Remove Unnecessary Decorations */
+
+  &::before,
+  &::after {
+    content: none;
+    display: none;
+  }
+
+
+  /* Main Container */
+
+  > .container {
+    width: 92%;
+    max-width: 1600px;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 0;
+  }
+}
+
+
+/* ======================================================
+   06. AMETHYST GRADIENT SECTION HEADING
+====================================================== */
+
+.rr-section-heading {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  margin: 0 auto 42px;
+
+  padding: 0;
+
+  text-align: center;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* Investors Label */
+
+  .rr-section-label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--rr-primary);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+
+    text-transform: uppercase;
+  }
+
+
+  /* Gradient Heading */
+
+  h2 {
+    display: inline-block;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0 4px;
+
+    color: var(--rr-heading);
+
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -2px;
+
+    text-align: center;
+
+    animation: none !important;
+    transition: none !important;
+
+    opacity: 1 !important;
+    transform: none !important;
+
+
+    &::before,
+    &::after {
+      content: none !important;
+      display: none !important;
+    }
+  }
+
+
+  /* Gradient Text Support */
+
+  @supports (
+    (background-clip: text) or
+    (-webkit-background-clip: text)
+  ) {
+
+    h2 {
+      background: var(--rr-title-gradient);
+
+      background-clip: text;
+      -webkit-background-clip: text;
+
+      color: transparent !important;
+
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+
+  /* Signature Underline */
+
+  .rr-heading-line {
+    display: block;
+
+    width: 80px;
+    height: 4px;
+
+    margin: 18px auto 0;
+
+    background: linear-gradient(
+      90deg,
+      #5B21B6,
+      #7C3AED,
+      #C4B5FD
+    );
+
+    border-radius: 5px;
+  }
+}
+
+
+/* ======================================================
+   07. MAIN DASHBOARD CONTAINER
+====================================================== */
+
+.rr-card {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 26px;
+
+  background: var(--rr-surface);
+
+  border: 1px solid var(--rr-border);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 12px 32px rgba(56, 38, 79, .07);
+}
+
+
+/* ======================================================
+   08. DASHBOARD TWO COLUMN LAYOUT
+====================================================== */
+
+.rr-layout {
+  display: grid;
+
+  grid-template-columns:
+    var(--rr-sidebar-width)
+    minmax(0, 1fr);
+
+  align-items: start;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: var(--rr-layout-gap);
+}
+
+
+/* ======================================================
+   09. PRISM CUT GLASS SIDEBAR
+====================================================== */
+
+.rr-tabs {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: 9px;
+
+  padding: 16px;
+
+  background: var(--rr-prism-gradient);
+
+  border: 1px solid var(--rr-border);
+
+  border-radius: 14px;
+
+  box-shadow: var(--rr-glass-shadow);
+
+
+  /* Static Prism Reflection */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: -25%;
+    right: -65%;
+
+    width: 100%;
+    height: 150%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .50),
+      rgba(182, 149, 237, .18),
+      rgba(255, 255, 255, .50)
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -10px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+  }
+}
+
+
+/* ======================================================
+   10. SIDEBAR HEADING
+====================================================== */
+
+.rr-sidebar-heading {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin: 0 0 8px;
+
+  padding: 10px 5px 16px;
+
+  color: var(--rr-heading);
+
+  border-bottom:
+    1px solid rgba(124, 58, 237, .15);
+
+  font-size: 11px;
+  font-weight: 800;
+
+  line-height: 1.5;
+
+  letter-spacing: .7px;
+
+  text-transform: uppercase;
+}
+
+
+.rr-sidebar-icon {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  color: var(--rr-primary);
+
+
+  svg {
+    display: block;
+
+    width: 22px;
+    height: 22px;
+  }
+}
+
+
+/* ======================================================
+   11. SIDEBAR NAVIGATION BUTTONS
+====================================================== */
+
+.rr-tabs button {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-start;
+
+  width: 100%;
+  min-width: 0;
+
+  min-height: 54px;
+
+  gap: 11px;
+
+  padding: 13px 12px;
+
+  margin: 0;
+
+  background:
+    rgba(255, 255, 255, .65);
+
+  color: var(--rr-heading);
+
+  border:
+    1px solid rgba(255, 255, 255, .90);
+
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  text-align: left;
+
   cursor: pointer;
 
   transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s ease;
+    background .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+
+
+  /* Inactive Tab Hover */
+
+  &:not(.active):hover {
+    background: #E8DBFA;
+
+    color: var(--rr-primary-hover);
+
+    border-color: #C4B5FD;
+  }
+
+
+  /* ==========================================
+     ACTIVE NAVIGATION BUTTON
+  ========================================== */
+
+  &.active {
+    background: var(--rr-primary) !important;
+
+    color: #FFFFFF !important;
+
+    border-color: var(--rr-primary);
+
+    box-shadow:
+      0 6px 15px rgba(124, 58, 237, .20);
+
+
+    .rr-tab-icon,
+    .rr-tab-text,
+    .rr-tab-arrow {
+      color: #FFFFFF !important;
+    }
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid var(--rr-primary-hover);
+
+    outline-offset: 3px;
+  }
 }
 
 
-/* BUTTON HOVER */
+/* ======================================================
+   12. SIDEBAR BUTTON ICONS
+====================================================== */
 
-.page-hero.ci-heading .btn-outline-light:hover {
-  background: rgba(255, 255, 255, 0.22) !important;
-  border-color: rgba(255, 255, 255, 0.7) !important;
+.rr-tab-icon {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 20px;
+  height: 22px;
+
+  color: var(--rr-primary);
+
+
+  svg {
+    display: block;
+
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+
+    stroke: currentColor;
+    stroke-width: 1.6;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+
+/* Sidebar Text */
+
+.rr-tab-text {
+  flex: 1;
+
+  min-width: 0;
+
+  overflow-wrap: break-word;
+}
+
+
+/* Sidebar Arrow */
+
+.rr-tab-arrow {
+  display: inline-block;
+
+  flex-shrink: 0;
+
+  color: var(--rr-primary);
+
+  font-size: 22px;
+  font-weight: 400;
+
+  line-height: 1;
+}
+
+
+/* ======================================================
+   13. RIGHT SIDE REPORT CONTENT
+====================================================== */
+
+.rr-content {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+
+  padding: 10px 0 0;
+
+  background: transparent;
+}
+
+
+/* ======================================================
+   14. ACTIVE CATEGORY HEADING
+====================================================== */
+
+.rr-content-heading {
+  width: 100%;
+
+  margin: 0 0 26px;
+
+
+  /* Category Label */
+
+  .rr-content-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--rr-primary);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+  }
+
+
+  /* Active Category Title */
+
+  h3 {
+    margin: 0 0 8px;
+
+    color: var(--rr-heading);
+
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 800;
+    line-height: 1.35;
+
+    letter-spacing: -.7px;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Category Description */
+
+  p {
+    margin: 0;
+
+    color: var(--rr-muted);
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.75;
+  }
+}
+
+
+/* ======================================================
+   15. REPORT TABLE PANEL
+====================================================== */
+
+.rr-table-panel {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+
+  overflow-x: auto;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    #B69AF2 #F1EAFE;
+}
+
+
+/* ======================================================
+   16. COMMON REPORT TABLE DESIGN
+====================================================== */
+
+.rr-table {
+  width: 100%;
+
+  min-width: 0;
+
+  table-layout: fixed;
+
+  border-collapse: separate;
+
+  border-spacing:
+    0 var(--rr-row-gap);
+
+  background: transparent;
+
+  font-family: inherit;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+
+  /* ==========================================
+     TABLE COLUMN HEADINGS
+  ========================================== */
+
+  thead th {
+    padding: 0 18px 5px;
+
+    background: transparent;
+
+    color: var(--rr-muted) !important;
+
+    border: none;
+
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    letter-spacing: 1px;
+
+    text-align: left;
+
+    text-transform: uppercase;
+  }
+
+
+  /* Year Column */
+
+  thead th:first-child {
+    width: 65%;
+  }
+
+
+  /* Document Column */
+
+  thead th:last-child {
+    width: 35%;
+
+    text-align: right;
+  }
+
+
+  /* ==========================================
+     COMMON BODY CELLS
+  ========================================== */
+
+  tbody td {
+    position: relative;
+
+    padding: 19px 18px;
+
+    background: transparent;
+
+    color: var(--rr-heading);
+
+    border: none;
+
+    vertical-align: middle;
+
+    text-align: left;
+
+    white-space: normal;
+
+    overflow-wrap: break-word;
+
+
+    &:last-child {
+      text-align: right;
+    }
+  }
+}
+
+
+/* ======================================================
+   17. PRISM CUT GLASS REPORT ROWS
+
+   Individual Glass Document Surfaces
+====================================================== */
+
+.rr-table tbody tr {
+  position: relative;
+
+  isolation: isolate;
+
+  background: var(--rr-prism-gradient);
+
+  border-radius: 12px;
+
+  box-shadow: var(--rr-glass-shadow);
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+
+
+  /* Glass Reflection */
+
+  td:last-child {
+    isolation: isolate;
+    overflow: hidden;
+
+
+    &::before {
+      content: '';
+
+      position: absolute;
+
+      z-index: -1;
+
+      inset: 0;
+
+      background: linear-gradient(
+        125deg,
+        transparent 10%,
+        rgba(255, 255, 255, .12) 20%,
+        rgba(255, 255, 255, .85) 21%,
+        rgba(255, 255, 255, .15) 23%,
+        rgba(182, 149, 237, .16) 45%,
+        rgba(255, 255, 255, .45) 100%
+      );
+
+      background-size: 130% 100%;
+
+      background-position: right center;
+
+      pointer-events: none;
+
+      transition:
+        background-position .6s ease;
+    }
+  }
+
+
+  /* Glass Row Borders */
+
+  > td {
+    border-top:
+      1px solid var(--rr-border);
+
+    border-bottom:
+      1px solid var(--rr-border);
+
+
+    &:first-child {
+      border-left:
+        1px solid var(--rr-border);
+
+      border-radius:
+        12px 0 0 12px;
+    }
+
+
+    &:last-child {
+      border-right:
+        1px solid var(--rr-border);
+
+      border-radius:
+        0 12px 12px 0;
+    }
+  }
+
+
+  /* ==========================================
+     GLASS ROW HOVER
+  ========================================== */
+
+  &:hover,
+  &:focus-within {
+    box-shadow: var(--rr-glass-hover-shadow);
+
+
+    > td {
+      border-color: var(--rr-hover-border);
+    }
+
+
+    td:last-child::before {
+      background-position: left center;
+    }
+
+
+    .rr-document-icon {
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
+
+      border-color: #C4B5FD;
+    }
+  }
+
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+
+/* ======================================================
+   18. DOCUMENT INFORMATION LAYOUT
+====================================================== */
+
+.rr-document-info {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ======================================================
+   19. PRISM GLASS DOCUMENT ICON
+====================================================== */
+
+.rr-document-icon {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 56px;
+  height: 58px;
+
+  background: var(--rr-icon-gradient);
+
+  color: var(--rr-primary);
+
+  border:
+    1px solid rgba(255, 255, 255, .95);
+
+  border-radius: 11px;
+
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, .09),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  transition:
+    background .35s ease,
+    border-color .35s ease;
+
+
+  svg {
+    display: block;
+
+    width: 28px;
+    height: 30px;
+
+    fill: none;
+
+    stroke: currentColor;
+    stroke-width: 1.6;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+
+/* ======================================================
+   20. DOCUMENT YEAR & DESCRIPTION
+====================================================== */
+
+.rr-document-text {
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: 5px;
+
+  flex: 1;
+
+  min-width: 0;
+}
+
+
+/* Financial Year */
+
+.rr-year {
+  display: block;
+
+  color: var(--rr-heading) !important;
+
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.4;
+
+  letter-spacing: -.3px;
+
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: break-word;
+}
+
+
+/* Document Description */
+
+.rr-document-type {
+  display: block;
+
+  color: var(--rr-text) !important;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+
+  overflow-wrap: break-word;
+}
+
+
+/* ======================================================
+   21. VIEW PDF BUTTON
+
+   High Contrast
+   Royal Violet
+====================================================== */
+
+.rr-action-cell {
+  text-align: right !important;
+}
+
+
+.rr-pdf-button {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  min-width: 130px;
+  max-width: 100%;
+
+  min-height: 42px;
+
+  margin: 0;
+
+  padding: 11px 16px;
+
+  background: var(--rr-primary) !important;
+
   color: #FFFFFF !important;
 
-  transform: translateX(-3px);
+  border:
+    1px solid var(--rr-primary);
+
+  border-radius: 7px;
+
+  box-shadow:
+    0 5px 12px rgba(124, 58, 237, .12);
+
+  font-family: inherit;
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  letter-spacing: .3px;
+
+  text-align: center;
+
+  text-decoration: none;
+  text-transform: uppercase;
+
+  white-space: normal;
+
+  cursor: pointer;
+
+  opacity: 1;
+
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+
+
+  /* Visible Button Text */
+
+  span {
+    color: #FFFFFF !important;
+  }
+
+
+  /* Button Hover */
+
+  &:not(:disabled):hover {
+    background:
+      var(--rr-primary-hover) !important;
+
+    border-color:
+      var(--rr-primary-hover);
+
+    box-shadow:
+      0 8px 16px rgba(91, 33, 182, .18);
+
+
+    .rr-button-arrow {
+      transform:
+        translate(2px, -2px);
+    }
+  }
+
+
+  /* Remove Previous Decorative Elements */
+
+  &::before,
+  &::after {
+    content: none;
+    display: none;
+  }
+
+
+  /* Keyboard Focus */
+
+  &:focus-visible {
+    outline: 2px solid var(--rr-primary-hover);
+
+    outline-offset: 3px;
+  }
 }
 
 
-/* KEYBOARD ACCESSIBILITY */
+/* ======================================================
+   22. PDF BUTTON ARROW
+====================================================== */
 
-.page-hero.ci-heading .btn-outline-light:focus-visible {
-  outline: 2px solid #FFFFFF;
-  outline-offset: 4px;
+.rr-button-arrow {
+  display: inline-block;
+
+  flex-shrink: 0;
+
+  color: #FFFFFF !important;
+
+  font-size: 18px;
+  line-height: 1;
+
+  transition:
+    transform .3s ease;
 }
 
 
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
+/* ======================================================
+   23. DISABLED PDF BUTTONS
 
-@media (max-width: 768px) {
+   Clearly Visible
+   No Fake Download Functionality
+====================================================== */
+
+.rr-pdf-button:disabled {
+  background: #F1EBF8 !important;
+
+  color: #5D526E !important;
+
+  border-color: #D5C8E8;
+
+  box-shadow: none;
+
+  cursor: not-allowed;
+
+  opacity: 1 !important;
+
+
+  span {
+    color: #5D526E !important;
+  }
+
+
+  &:hover {
+    transform: none;
+  }
+}
+
+
+/* Remove Previous Button Dot */
+
+.rr-dot {
+  display: none;
+}
+
+
+/* ======================================================
+   24. FINANCIAL RESULTS TABLE
+
+   Three Column Layout
+====================================================== */
+
+.rr-financial-table {
+  table-layout: fixed;
+
+
+  /* Financial Year */
+
+  thead th:first-child {
+    width: 38%;
+  }
+
+
+  /* Six Months Financial Results */
+
+  thead th:nth-child(2) {
+    width: 31%;
+
+    text-align: center;
+  }
+
+
+  /* Full Year Financial Results */
+
+  thead th:nth-child(3) {
+    width: 31%;
+
+    text-align: center;
+  }
+
+
+  /* Financial Document Buttons */
+
+  tbody td:nth-child(2),
+  tbody td:nth-child(3) {
+    text-align: center !important;
+  }
+
+
+  .rr-pdf-button {
+    min-width: 110px;
+
+    padding: 10px 12px;
+  }
+}
+
+
+/* ======================================================
+   25. EMPTY DOCUMENT CATEGORY
+
+   Replaces Previously Blank Content Areas
+====================================================== */
+
+.rr-empty {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 330px;
+
+  padding: 35px 25px;
+
+  background: var(--rr-prism-gradient);
+
+  border: 1px solid var(--rr-border);
+
+  border-radius: 14px;
+
+  box-shadow: var(--rr-glass-shadow);
+
+  text-align: center;
+
+
+  /* Static Glass Reflection */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: -30%;
+    right: -25%;
+
+    width: 65%;
+    height: 170%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .50),
+      rgba(182, 149, 237, .20),
+      rgba(255, 255, 255, .50)
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+  }
+
+
+  /* Empty Category Title */
+
+  h4 {
+    margin: 0 0 10px;
+
+    color: var(--rr-heading);
+
+    font-size: 21px;
+    font-weight: 750;
+
+    line-height: 1.4;
+  }
+
+
+  /* Empty Category Description */
+
+  p {
+    margin: 0;
+
+    color: var(--rr-text);
+
+    font-size: 13px;
+
+    line-height: 1.75;
+  }
+}
+
+
+/* ======================================================
+   26. EMPTY CATEGORY ICON
+====================================================== */
+
+.rr-empty-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 76px;
+  height: 76px;
+
+  margin-bottom: 22px;
+
+  background: var(--rr-icon-gradient);
+
+  color: var(--rr-primary);
+
+  border: 1px solid #FFFFFF;
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 6px 18px rgba(124, 58, 237, .12);
+
+
+  svg {
+    display: block;
+
+    width: 36px;
+    height: 36px;
+
+    fill: none;
+
+    stroke: currentColor;
+    stroke-width: 1.5;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+
+/* ======================================================
+   27. LARGE DESKTOP RESPONSIVE DESIGN
+====================================================== */
+
+@media (min-width: 1600px) {
+
+  :host {
+    --rr-sidebar-width: 285px;
+    --rr-layout-gap: 30px;
+  }
+
+
+  .rr-card {
+    padding: 30px;
+  }
+
+
+  .rr-tabs button {
+    font-size: 14px;
+
+    min-height: 58px;
+  }
+
+
+  .rr-table tbody td {
+    padding: 22px;
+  }
+
+
+  .rr-year {
+    font-size: 18px;
+  }
+}
+
+
+/* ======================================================
+   28. LARGE TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1200px) {
+
+  :host {
+    --rr-sidebar-width: 230px;
+    --rr-layout-gap: 20px;
+  }
+
+
+  .rr-card {
+    padding: 22px;
+  }
+
+
+  .rr-tabs {
+    padding: 12px;
+  }
+
+
+  .rr-tabs button {
+    font-size: 12px;
+
+    gap: 9px;
+  }
+
+
+  .rr-table tbody td {
+    padding: 16px 14px;
+  }
+
+
+  .rr-document-info {
+    gap: 12px;
+  }
+
+
+  .rr-document-icon {
+    width: 50px;
+    height: 52px;
+  }
+
+
+  .rr-year {
+    font-size: 16px;
+  }
+
+
+  .rr-pdf-button {
+    min-width: 115px;
+
+    padding: 10px 12px;
+  }
+}
+
+
+/* ======================================================
+   29. TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1024px) {
+
+  :host {
+    --rr-sidebar-width: 215px;
+    --rr-layout-gap: 18px;
+  }
+
+
+  /* Page Header */
 
   :host .page-hero.ci-heading {
-    padding: 30px 0 25px !important;
+
+    &::before,
+    &::after {
+      right: -30%;
+    }
   }
 
-  .page-hero.ci-heading h1 {
-    font-size: clamp(28px, 6vw, 36px);
+
+  /* Main Body */
+
+  .rr-section {
+    padding: 45px 0 65px;
   }
 
-  .page-hero.ci-heading .btn-outline-light {
-    padding: 9px 15px;
+
+  .rr-section-heading {
+    margin-bottom: 34px;
+
+
+    h2 {
+      font-size: 46px;
+    }
+  }
+
+
+  .rr-card {
+    padding: 18px;
+  }
+
+
+  /* Navigation */
+
+  .rr-tabs {
+    padding: 10px;
+  }
+
+
+  .rr-tabs button {
+    padding: 12px 9px;
+
+    min-height: 50px;
+
+    gap: 8px;
+
     font-size: 12px;
   }
 
+
+  .rr-tab-icon {
+    width: 17px;
+
+
+    svg {
+      width: 17px;
+      height: 17px;
+    }
+  }
+
+
+  /* Document Rows */
+
+  .rr-table thead th {
+    padding: 0 12px 5px;
+
+    font-size: 10px;
+  }
+
+
+  .rr-table tbody td {
+    padding: 15px 12px;
+  }
+
+
+  .rr-document-icon {
+    width: 46px;
+    height: 48px;
+
+
+    svg {
+      width: 24px;
+      height: 25px;
+    }
+  }
+
+
+  .rr-year {
+    font-size: 15px;
+  }
+
+
+  .rr-document-type {
+    font-size: 11px;
+  }
+
+
+  .rr-financial-table .rr-pdf-button {
+    min-width: 0;
+
+    width: 100%;
+
+    font-size: 10px;
+  }
 }
 
 
-/* ==========================================
-   REDUCED MOTION
-========================================== */
+/* ======================================================
+   30. SMALL TABLET & MOBILE RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 768px) {
+
+  :host {
+    --rr-layout-gap: 22px;
+    --rr-row-gap: 12px;
+  }
+
+
+  /* ==========================================
+     PAGE HEADER
+  ========================================== */
+
+  :host .page-hero.ci-heading {
+    min-height: 240px !important;
+
+    padding: 32px 0 !important;
+
+
+    &::before,
+    &::after {
+      right: -45%;
+
+      opacity: .55 !important;
+    }
+
+
+    h1 {
+      font-size: 36px;
+
+      letter-spacing: -1px;
+    }
+  }
+
+
+  .page-hero.ci-heading .btn-outline-light {
+    min-height: 38px;
+
+    padding: 9px 15px;
+  }
+
+
+  /* ==========================================
+     MAIN CONTENT
+  ========================================== */
+
+  .rr-section {
+    padding: 35px 0 50px;
+
+
+    > .container {
+      width: 94%;
+    }
+  }
+
+
+  .rr-section-heading {
+    margin-bottom: 28px;
+
+
+    h2 {
+      font-size: 38px;
+
+      letter-spacing: -1.2px;
+    }
+
+
+    .rr-section-label {
+      font-size: 10px;
+
+      letter-spacing: 2px;
+    }
+
+
+    .rr-heading-line {
+      width: 65px;
+      height: 3px;
+
+      margin-top: 15px;
+    }
+  }
+
+
+  /* Dashboard Container */
+
+  .rr-card {
+    padding: 16px;
+
+    border-radius: 14px;
+  }
+
+
+  /* Single Column Dashboard */
+
+  .rr-layout {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+
+  /* ==========================================
+     MOBILE CATEGORY NAVIGATION
+  ========================================== */
+
+  .rr-tabs {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+
+    padding: 12px;
+
+    border-radius: 12px;
+  }
+
+
+  .rr-sidebar-heading {
+    grid-column: 1 / -1;
+
+    margin-bottom: 4px;
+
+    padding: 5px 4px 12px;
+  }
+
+
+  .rr-tabs button {
+    min-height: 48px;
+
+    padding: 11px 10px;
+
+    font-size: 12px;
+  }
+
+
+  /* ==========================================
+     REPORT CONTENT
+  ========================================== */
+
+  .rr-content {
+    padding-top: 0;
+  }
+
+
+  .rr-content-heading {
+    margin-bottom: 18px;
+
+
+    h3 {
+      font-size: 24px;
+    }
+
+
+    p {
+      font-size: 12px;
+    }
+  }
+
+
+  /* Report Rows */
+
+  .rr-table tbody td {
+    padding: 14px 12px;
+  }
+
+
+  .rr-document-info {
+    gap: 10px;
+  }
+
+
+  .rr-document-icon {
+    width: 44px;
+    height: 46px;
+  }
+
+
+  .rr-year {
+    font-size: 15px;
+  }
+
+
+  .rr-document-type {
+    font-size: 11px;
+  }
+
+
+  /* PDF Buttons */
+
+  .rr-pdf-button {
+    min-width: 105px;
+
+    min-height: 39px;
+
+    padding: 9px 12px;
+
+    gap: 8px;
+
+    font-size: 10px;
+  }
+
+
+  .rr-button-arrow {
+    font-size: 16px;
+  }
+
+
+  /* Financial Results */
+
+  .rr-financial-table {
+
+    thead th:first-child {
+      width: 40%;
+    }
+
+
+    thead th:nth-child(2),
+    thead th:nth-child(3) {
+      width: 30%;
+    }
+
+
+    .rr-pdf-button {
+      min-width: 0;
+
+      padding: 9px 8px;
+
+      gap: 6px;
+
+      font-size: 10px;
+    }
+  }
+
+
+  /* Empty Category */
+
+  .rr-empty {
+    min-height: 260px;
+  }
+}
+
+
+/* ======================================================
+   31. SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 480px) {
+
+  .rr-section-heading h2 {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+
+  .rr-card {
+    padding: 11px;
+  }
+
+
+  .rr-tabs {
+    padding: 10px;
+
+    gap: 7px;
+  }
+
+
+  .rr-tabs button {
+    padding: 10px 8px;
+
+    font-size: 11px;
+
+    gap: 6px;
+  }
+
+
+  .rr-tab-arrow {
+    display: none;
+  }
+
+
+  .rr-tab-icon {
+    width: 15px;
+
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+
+  .rr-content-heading h3 {
+    font-size: 22px;
+  }
+
+
+  /* Compact Report Table */
+
+  .rr-table {
+
+    thead th {
+      padding: 0 9px 4px;
+
+      font-size: 9px;
+
+      letter-spacing: .5px;
+    }
+
+
+    thead th:first-child {
+      width: 55%;
+    }
+
+
+    thead th:last-child {
+      width: 45%;
+    }
+
+
+    tbody td {
+      padding: 13px 9px;
+    }
+  }
+
+
+  .rr-document-info {
+    gap: 8px;
+  }
+
+
+  .rr-document-icon {
+    width: 34px;
+    height: 38px;
+
+    border-radius: 7px;
+
+
+    svg {
+      width: 20px;
+      height: 22px;
+    }
+  }
+
+
+  .rr-year {
+    font-size: 13px;
+  }
+
+
+  .rr-document-type {
+    font-size: 10px;
+  }
+
+
+  .rr-pdf-button {
+    min-width: 0;
+
+    min-height: 36px;
+
+    padding: 9px 10px;
+
+    font-size: 9px;
+
+    gap: 6px;
+  }
+
+
+  /* Financial Results */
+
+  .rr-financial-table {
+
+    thead th:first-child {
+      width: 36%;
+    }
+
+
+    thead th:nth-child(2),
+    thead th:nth-child(3) {
+      width: 32%;
+    }
+
+
+    .rr-document-icon {
+      display: none;
+    }
+
+
+    .rr-pdf-button {
+      padding: 8px 6px;
+
+      font-size: 9px;
+    }
+
+
+    .rr-button-arrow {
+      display: none;
+    }
+  }
+
+
+  .rr-empty {
+    min-height: 240px;
+
+    padding: 25px 18px;
+  }
+
+
+  .rr-empty h4 {
+    font-size: 18px;
+  }
+}
+
+
+/* ======================================================
+   32. HIGH CONTRAST ACCESSIBILITY
+====================================================== */
+
+@media (forced-colors: active) {
+
+  .rr-section-heading h2 {
+    background: none;
+
+    color: CanvasText !important;
+
+    -webkit-text-fill-color: CanvasText;
+  }
+
+
+  .rr-tabs,
+  .rr-card,
+  .rr-pdf-button,
+  .rr-table tbody td {
+    border: 1px solid CanvasText;
+  }
+}
+
+
+/* ======================================================
+   33. REDUCED MOTION ACCESSIBILITY
+====================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .page-hero.ci-heading .btn-outline-light {
-    transition: none;
+  :host * {
+    scroll-behavior: auto;
   }
 
-  .page-hero.ci-heading .btn-outline-light:hover {
+
+  .rr-tabs button,
+  .rr-table tbody tr,
+  .rr-table tbody td,
+  .rr-table tbody td::before,
+  .rr-document-icon,
+  .rr-pdf-button,
+  .rr-button-arrow {
+    animation: none !important;
+
+    transition: none !important;
+  }
+
+
+  .rr-table tbody tr:hover {
     transform: none;
   }
 
+
+  .rr-pdf-button:hover .rr-button-arrow {
+    transform: none;
+  }
 }
+
+
+/* ======================================================
+   END — CTPL RESULTS & REPORTS PAGE STYLES
+====================================================== */

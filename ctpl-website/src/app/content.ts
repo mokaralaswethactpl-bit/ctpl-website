@@ -96,114 +96,346 @@ export const products: ContentPage[] = [
 ];
 
 /* =========================================
-   CTPL SERVICES - EXPANDED CONTENT
+   CTPL SERVICES - UPDATED CONTENT
    ========================================= */
 
 export const services: ContentPage[] = [
 
-  // 1. TRANO
-  {
-    slug: 'trano',
-    title: 'TRANO',
-    group: 'Services',
-    eyebrow: 'VTS tracking',
-    summary:
-      'TRANO is a vehicle tracking platform designed to support connected mobility and fleet monitoring operations. It helps organizations manage vehicle-related information through a centralized digital environment, providing better visibility into day-to-day fleet activities. The platform supports the operational needs of businesses that depend on vehicle tracking technology, helping improve coordination, monitoring efficiency and access to information for transport and fleet management teams.',
-    source: 'https://containe.in/services/',
-    image: 'assets/images/trano.jpg'
-  },
+  // ==========================================
+  // 01. MANUFACTURING & ESIM SOLUTIONS
+  // ==========================================
 
-  // 2. TRANOPRO
   {
-    slug: 'tranopro',
-    title: 'TRANOPRO',
-    group: 'Services',
-    eyebrow: 'AIS-140 tracking',
-    summary:
-      'TRANOPRO is a tracking platform developed to support vehicle location tracking devices associated with AIS-140 applications. It provides a digital environment for managing vehicle tracking information and monitoring connected transport operations. Designed for organizations working with commercial and regulated vehicle fleets, TRANOPRO helps bring vehicle-related information into an organized platform for operational oversight, reporting workflows and day-to-day tracking requirements.',
-    source: 'https://containe.in/services/',
-    image: 'assets/images/tranopro-service.jpg'
-  },
+    slug: 'manufacturing-esim',
 
-  // 3. CTPL ERP
-  {
-    slug: 'ctpl-erp',
-    title: 'CTPL ERP',
-    group: 'Services',
-    eyebrow: 'Business systems',
-    summary:
-      'CTPL ERP is an enterprise resource planning solution intended to support business processes associated with Speed Limiting Devices and Vehicle Location Tracking Devices. It brings operational activities into a structured digital environment, helping teams coordinate information across device-related workflows and business functions. The system is positioned to assist with organizational efficiency, information management and coordination between departments involved in connected mobility products and services.',
-    source: 'https://containe.in/services/',
-    image: 'assets/images/ctpl-erp.jpg'
-  },
+    title: 'Manufacturing & eSIM Solutions',
 
-  // 4. MIS CONVERTZ
-  {
-    slug: 'mis-convertz',
-    title: 'MIS · CONVERTZ',
     group: 'Services',
-    eyebrow: 'Installation management',
-    summary:
-      'MIS · CONVERTZ is a management information system focused on device installations and renewal-related activities. It supports the organization of operational information used by teams responsible for managing these processes. By bringing installation and renewal records into a structured workflow, the platform is intended to improve visibility, coordination and consistency across service activities, helping businesses manage recurring administrative and operational requirements more efficiently.',
-    source: 'https://containe.in/services/',
-    image: 'assets/images/mis-convertz.jpg'
-  },
 
-  // 5. UMIS
-  {
-    slug: 'umis',
-    title: 'Unified Management System',
-    group: 'Services',
-    eyebrow: 'Unified management',
-    summary:
-      'UMIS is a unified management platform designed to support connected operations through a centralized approach to information and workflow management. It is intended to help organizations organize operational activities and improve coordination between processes that would otherwise require separate management efforts. By providing a common digital environment for relevant operational information, UMIS supports more structured monitoring, administrative efficiency and management oversight.',
-    source: 'https://containe.in/services/',
-    image: 'assets/images/umis.jpg'
-  },
+    eyebrow: 'Manufacturing & Connectivity',
 
-  // 6. CTPL DIALER
-  {
-    slug: 'ctpl-dialer',
-    title: 'CTPL Dialer',
-    group: 'Services',
-    eyebrow: 'Customer support',
     summary:
-      'CTPL Dialer supports customer communication and technical assistance activities associated with CTPL products and services. The solution is intended to help support teams manage communication workflows and coordinate customer interactions in an organized manner. It contributes to a structured service environment in which product enquiries, technical assistance requirements and customer support activities can be handled through established operational processes.',
-    source: 'https://containe.in/services/',
-    image: 'assets/images/ctpl-dialer.png'
-  },
+      'Automotive electronics manufacturing, vehicle tracking, speed limiters and IoT connectivity.',
 
-  // 7. VLTD STATE INTEGRATIONS
-  {
-    slug: 'vltd',
-    title: 'VLTD State Integrations',
-    group: 'Services',
-    eyebrow: 'Government integrations',
-    summary:
-      'CTPL VLTD State Integrations services focus on the coordination of AIS-140 Vehicle Location Tracking Device requirements across government and departmental applications. These services relate to transport, mining and other sectors where vehicle tracking information is integrated with relevant operational systems. The integration framework supports the needs of organizations and authorized stakeholders working with state-level vehicle monitoring requirements, subject to the applicable technical specifications and approvals.',
-    source: 'https://containe.in/vltd/',
-    image: 'assets/images/vltd-service.jpg',
+    source: 'https://containe.in/services/',
+
+    image: '',
+
     bullets: [
-      'Mining: Andhra Pradesh, Telangana and Rajasthan',
-      'Transport: Delhi, Himachal Pradesh, Kerala, Karnataka, Ladakh, Madhya Pradesh, Maharashtra, Nagaland, Odisha, Punjab, Tripura, Tamil Nadu, Uttarakhand, Uttar Pradesh and West Bengal',
-      'Food Corporation: West Bengal',
-      'State backend links and portal access must be checked individually before migration.'
+
+      'Precision Manufacturing. Reliable Connectivity. Global Reach.',
+
+      'CTPL manufactures automotive electronic systems designed to support vehicle safety, regulatory compliance, operational efficiency and connected mobility.',
+
+      'Our product portfolio includes Vehicle Location Tracking Devices (VLTD), Speed Limiting Devices (SLD), electronic and mechanical throttle control solutions, OBD-based vehicle interfaces and IoT connectivity products.',
+
+
+      // VEHICLE LOCATION TRACKING DEVICES
+
+      'Vehicle Location Tracking Devices (VLTD): CTPL manufactures vehicle tracking solutions for the Indian market, supporting vehicle location monitoring and connected fleet operations across India.',
+
+
+      // SPEED LIMITING DEVICES
+
+      'Speed Limiting Devices (SLD): Our speed management product portfolio addresses different vehicle throttle configurations.',
+
+      'EPI: Designed for vehicles equipped with electronic throttle systems.',
+
+      'EFRT: Designed for vehicles with mechanical throttle systems. These solutions support speed management for commercial and specialized vehicle applications.',
+
+
+      // OBD & CAN COMMUNICATION
+
+      'OBD & CAN Communication Solutions: CTPL develops OBD-based interfaces to read vehicle CAN identifiers (CAN IDs) and related communication data. These solutions support automotive integration, diagnostic applications and vehicle data connectivity, subject to vehicle compatibility.',
+
+
+      // EMBEDDED SIM & IOT SIM
+
+      'Embedded SIM & IoT SIM Solutions: We supply embedded SIM and plastic IoT SIM solutions to OEMs for connected-device applications. CTPL also provides SIM-related technical assistance and connectivity support for the SIM products supplied to customers.',
+
+
+      // IN-HOUSE SMT MANUFACTURING
+
+      'In-house SMT Manufacturing: Our dedicated Surface Mount Technology (SMT) production line enables in-house surface-mount PCB assembly for the devices we manufacture, supporting closer oversight of electronic assembly, production quality and coordination between engineering and production teams.',
+
+      'From PCB Assembly to Finished Automotive Electronics — Manufacturing Under One Roof.',
+
+
+      // INTERNATIONAL PRODUCT PORTFOLIO
+
+      'International Product Portfolio: CTPL serves overseas customers through its international speed management product portfolio, including SLD and throttle control devices.',
+
+      'ETL01 - Universal Application: A speed management solution for compatible vehicle platforms.',
+
+      'ETL01-IZ - ISUZU-Specific Application: A dedicated product designed for specified ISUZU vehicle applications.',
+
+      'MTL01 - Mechanical Throttle: Designed for compatible mechanical throttle systems.',
+
+
+      // INTERNATIONAL MARKETS
+
+      'International Markets: CTPL supplies and dispatches automotive electronic products to customers across Singapore, the Philippines, Malaysia, Saudi Arabia, the United Arab Emirates (Dubai), North Africa and European markets.',
+
+      'Our international operations focus on products suited to varying vehicle platforms and customer requirements.'
+
     ]
   },
 
-  // 8. SLD SERVICES
-  {
-    slug: 'sld',
-    title: 'SLD Services',
-    group: 'Services',
-    eyebrow: 'Speed limiting devices',
-    summary:
-      'CTPL SLD Services are associated with the deployment and support of Speed Limiting Devices used in commercial vehicle applications. These services address operational requirements surrounding speed management technology, including device-related assistance and service coordination. The objective is to support customers, dealers and fleet operators in managing their speed limiting device requirements through an organized technical service ecosystem.',
-    source: 'https://containe.in/sld/',
-    image: 'assets/images/sld-service.jpg'
-  }
-];
 
+  // ==========================================
+  // 02. RESEARCH & DEVELOPMENT
+  // ==========================================
+
+  {
+    slug: 'research-development',
+
+    title: 'Research & Development',
+
+    group: 'Services',
+
+    eyebrow: 'Engineering & Innovation',
+
+    summary:
+      'Product innovation, automotive engineering, CAN-based integration, RFID and customized projects.',
+
+    source: 'https://containe.in/services/',
+
+    image: '',
+
+    bullets: [
+
+      'Innovation Driven by Real-World Automotive Challenges.',
+
+      'Research and development is a key part of CTPL’s technology strategy.',
+
+      'Our engineering efforts focus on practical, adaptable automotive electronics and intelligent vehicle systems for Indian and international markets.',
+
+      'We work on customized product development, vehicle communication interfaces, electronic control systems and integrated mobility solutions.',
+
+
+      // CNG AUTO LOCK SYSTEM
+
+      'CNG Auto Lock System - Nigeria: Development of a CNG auto lock system for vehicle applications in the Nigerian market, focusing on a specialized electronic control solution adapted to intended vehicle requirements.',
+
+
+      // OBD, SLD & VLTD INTEGRATION
+
+      'OBD, SLD & VLTD Integration: Development and integration of vehicle diagnostic interfaces, speed management systems and vehicle location tracking technologies for applications involving manufacturers such as Olectra and JBM.',
+
+
+      // RFID INTEGRATION
+
+      'RFID Integration with VLTD: Research into combining RFID technology with vehicle location tracking systems to enable identification-based functions, potentially including driver identification, authorized vehicle usage and improved operational records.',
+
+
+      // CUSTOM ELECTRONICS
+
+      'Vehicle Communication & Custom Electronics: Engineering solutions for vehicle CAN communication, hardware and firmware integration, electronic interfaces and application-specific product development.',
+
+      'Designed for Today’s Vehicles. Engineered for Tomorrow’s Mobility.'
+
+    ]
+  },
+
+
+  // ==========================================
+  // 03. TECHNICAL & CUSTOMER SUPPORT SERVICES
+  // ==========================================
+
+  {
+    slug: 'technical-support',
+
+    title: 'Technical & Customer Support Services',
+
+    group: 'Services',
+
+    eyebrow: 'Customer Assistance',
+
+    summary:
+      'Device fitment, VAHAN certificate generation assistance, troubleshooting and after-sales support.',
+
+    source: 'https://containe.in/services/',
+
+    image: '',
+
+    bullets: [
+
+      'Reliable Technology. Expert Assistance. Complete Customer Support.',
+
+      'At CTPL, our commitment extends beyond product manufacturing and delivery.',
+
+      'We provide comprehensive technical and customer support throughout the product lifecycle, from device fitment and activation to certificate generation, troubleshooting and after-sales assistance.',
+
+      'Our team assists customers, OEMs, dealers and fitment partners with installation and operation of our devices.',
+
+
+      // DEVICE FITMENT
+
+      'Device Fitment & Installation Support: End-to-end technical guidance during the fitment and installation of all CTPL-supplied devices, including VLTD, SLD, OBD and electronic and mechanical throttle control systems.',
+
+
+      // CERTIFICATE GENERATION
+
+      'Certificate Generation & Government Portal Support: Assistance with device fitment certificate generation, device registration, data submission and related processes through the VAHAN portal and other applicable government portals, in accordance with relevant requirements.',
+
+
+      // DEVICE ACTIVATION
+
+      'Device Activation & Configuration: Technical assistance with device activation, initial configuration, parameter settings and communication setup to support proper device functionality.',
+
+
+      // ESIM CONNECTIVITY SUPPORT
+
+      'eSIM & IoT Connectivity Support: Dedicated assistance with embedded SIM and plastic IoT SIM activation, network connectivity, communication issues and SIM-related technical queries.',
+
+
+      // TECHNICAL TROUBLESHOOTING
+
+      'Technical Troubleshooting & Issue Resolution: Assistance in identifying and resolving device-related issues, communication failures, configuration challenges and vehicle integration concerns.',
+
+
+      // AFTER-SALES SUPPORT
+
+      'After-Sales & Customer Assistance: Continued product support for domestic and international customers, including operational guidance, technical documentation and coordination with our engineering teams.',
+
+
+      // CUSTOMER SUPPORT JOURNEY
+
+      'Customer Support Journey: Supporting You at Every Step.',
+
+      'Step 01 - Product Delivery: Customer receives the device.',
+
+      'Step 02 - Fitment Assistance: Technical guidance during device installation.',
+
+      'Step 03 - Activation & Configuration: Device setup and connectivity assistance.',
+
+      'Step 04 - Certificate Generation: VAHAN and applicable government portal assistance.',
+
+      'Step 05 - Operational Support: Device functionality and troubleshooting.',
+
+      'Step 06 - After-Sales Support: Continued technical and customer assistance.',
+
+
+      // OUR COMMITMENT
+
+      'Our Commitment: At CTPL, we believe that delivering a quality product is only the beginning.',
+
+      'Our goal is to ensure a seamless customer experience through dependable technical assistance, streamlined fitment processes, regulatory documentation support and continued after-sales service.',
+
+      'From Fitment to Certification, From Activation to After-Sales — Supporting You at Every Step.'
+
+    ]
+  },
+
+
+  // ==========================================
+  // 04. USER APPLICATIONS
+  // ==========================================
+
+  {
+    slug: 'user-applications',
+
+    title: 'User Applications',
+
+    group: 'Services',
+
+    eyebrow: 'Digital Solutions',
+
+    summary:
+      'Digital tools supporting connected vehicle information and user convenience.',
+
+    source: 'https://containe.in/services/',
+
+    image: '',
+
+    bullets: [
+
+      'Simplifying Connected Vehicle Technology.',
+
+      'CTPL’s user application offering is focused on making automotive device information more accessible and useful for customers.',
+
+      'Depending on the application and connected hardware, potential functions may include the following:',
+
+      'Vehicle Location Visibility: Access to vehicle location information through compatible connected devices.',
+
+      'Device Status Information: Visibility into available connected-device status information.',
+
+      'Alerts: Potential access to relevant device and vehicle alerts.',
+
+      'User Access: Convenient access to supported vehicle and device information.',
+
+      'Operational Reporting: Access to available operational information and reports.',
+
+      'Connected Devices. Accessible Information. Smarter Operations.'
+
+    ]
+  },
+
+
+  // ==========================================
+  // 05. ITMS — COMING SOON
+  // ==========================================
+
+  {
+    slug: 'itms',
+
+    title: 'ITMS - Coming Soon',
+
+    group: 'Services',
+
+    eyebrow: 'Future Technology',
+
+    summary:
+      'An upcoming smart mobility technology initiative.',
+
+    source: 'https://containe.in/services/',
+
+    image: '',
+
+    bullets: [
+
+      'Coming Soon.',
+
+      'As part of its future technology initiatives, CTPL is exploring opportunities in intelligent traffic management and connected transportation infrastructure.',
+
+      'The ITMS initiative represents a potential expansion into solutions that support smarter traffic operations, technology-enabled monitoring and improved transportation management.'
+
+    ]
+  },
+
+
+  // ==========================================
+  // 06. CUSTOMER SUPPORT TIMINGS
+  // ==========================================
+
+  {
+    slug: 'support-timings',
+
+    title: 'Customer Support Timings',
+
+    group: 'Services',
+
+    eyebrow: 'Service Availability',
+
+    summary:
+      'Designated service hours and customer assistance channels.',
+
+    source: 'https://containe.in/services/',
+
+    image: '',
+
+    bullets: [
+
+      'We’re Here to Support Your Operations.',
+
+      'At CTPL, we understand the importance of timely assistance for automotive electronics and connected-device solutions.',
+
+      'Our customer support team assists with product inquiries, technical issues, SIM connectivity and after-sales coordination during designated service hours.'
+
+    ]
+  }
+
+];
 /* =========================================
    ABOUT, INVESTORS, DEALER & CUSTOMER
    ========================================= */

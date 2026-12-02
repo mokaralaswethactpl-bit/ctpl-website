@@ -1,8 +1,11 @@
+<!-- ==========================================
+     CTPL ABOUT OVERVIEW PAGE
+========================================== -->
 
 <section class="ctpl-about-overview">
 
   <!-- ==========================================
-       ABOUT PAGE HEADER
+       01. ABOUT PAGE HEADER
   ========================================== -->
 
   <section class="ctpl-about-page-header">
@@ -24,9 +27,14 @@
 
         <!-- BACK TO HOME BUTTON -->
 
-        <a routerLink="/" class="ctpl-about-back-btn">
+        <a
+          routerLink="/"
+          class="ctpl-about-back-btn"
+        >
 
-          <span class="back-arrow">←</span>
+          <span class="back-arrow" aria-hidden="true">
+            ←
+          </span>
 
           Back to Home
 
@@ -40,12 +48,14 @@
 
 
   <!-- ==========================================
-       ABOUT PAGE BODY
+       02. ABOUT PAGE BODY
   ========================================== -->
 
   <section class="ctpl-about-page-body">
 
     <div class="container">
+
+      <!-- PRISM CUT GLASS ABOUT CARDS -->
 
       <div class="ctpl-about-cards">
 
@@ -56,7 +66,10 @@
             [routerLink]="['/page', page.slug]"
           >
 
-            <!-- CARD IMAGE -->
+
+            <!-- ======================================
+                 ORIGINAL CARD PHOTOGRAPH
+            ====================================== -->
 
             <div class="ctpl-about-card-image">
 
@@ -73,20 +86,36 @@
             </div>
 
 
-            <!-- CARD CONTENT -->
+            <!-- ======================================
+                 PRISM GLASS CARD CONTENT
+            ====================================== -->
 
             <div class="ctpl-about-card-body">
 
               <span class="ctpl-about-card-label">
+
                 {{ page.eyebrow }}
+
               </span>
 
               <h2>{{ page.title }}</h2>
 
               <p>{{ page.summary }}</p>
 
+
+              <!-- READ MORE LINK -->
+
               <span class="ctpl-about-card-link">
-                Read more ↗
+
+                Read more
+
+                <span
+                  class="ctpl-about-card-arrow"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+
               </span>
 
             </div>

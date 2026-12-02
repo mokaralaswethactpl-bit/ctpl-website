@@ -1,147 +1,453 @@
-
-/* ==========================================
+/* ======================================================
    CTPL CORPORATE GOVERNANCE
-   LIGHT BLUE-PURPLE GLASSMORPHISM DESIGN
-========================================== */
+   Header: Titanium Purple
+   Mode: Light Only
+   Header Animation: None
+====================================================== */
 
-.cg-section {
-  padding: 55px 0 85px;
-  background: transparent;
-  color: var(--text-primary);
-  transition: background 0.3s ease, color 0.3s ease;
+/* 01. THEME VARIABLES */
+
+:host {
+  display: block;
+  color-scheme: light;
+
+  --cg-primary: #7C3AED;
+  --cg-primary-hover: #6D28D9;
+  --cg-heading: #24183F;
+  --cg-text: #5D5872;
+  --cg-background: #F8F5FC;
+  --cg-surface: #FFFFFF;
+  --cg-border: #E9E1F7;
+  --cg-soft: #F1EAFE;
+
+  /* Titanium Purple Header */
+
+  --cg-hero-start: #252135;
+  --cg-hero-middle: #514363;
+  --cg-hero-end: #A097B4;
+  --cg-hero-text: #FFFFFF;
+  --cg-hero-muted: #DED3EE;
 }
 
-/* MAIN CONTAINER */
 
-.cg-section .container {
-  width: calc(100% - 48px);
-  max-width: 1200px;
-  margin: 0 auto;
-}
+/* ======================================================
+   02. CORPORATE GOVERNANCE HEADER
+   TITANIUM PURPLE
+====================================================== */
 
-/* ==========================================
-   MAIN CARD
-========================================== */
-
-.cg-card {
+.cg-page-header {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-
-  padding: 40px;
-  min-height: 380px;
-
-  background: rgba(35, 55, 80, 0.88);
-  border: 1px solid rgba(100, 160, 210, 0.25);
-  border-radius: 22px;
-
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-
-  box-shadow:
-    0 10px 35px rgba(0, 0, 0, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-
-  transition: all 0.3s ease;
-}
-
-/* ==========================================
-   LAYOUT
-========================================== */
-
-.cg-layout {
-  display: grid;
-  grid-template-columns: 310px minmax(0, 1fr);
-  gap: 35px;
-  align-items: stretch;
-  min-height: 300px;
-}
-
-/* ==========================================
-   LEFT SIDE TABS
-========================================== */
-
-.cg-tabs {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-}
-
-/* TAB BUTTONS */
-
-.cg-tabs button {
-  position: relative;
 
   display: flex;
   align-items: center;
 
   width: 100%;
-  min-height: 60px;
-  padding: 16px 20px;
+  min-height: 280px;
+  padding: 45px 0;
 
-  border: 1px solid rgba(130, 175, 215, 0.22);
-  border-radius: 12px;
+  box-sizing: border-box;
 
-  background: rgba(49, 72, 100, 0.75);
-  color: #eaf4ff;
+  background: linear-gradient(
+    110deg,
+    var(--cg-hero-start) 0%,
+    var(--cg-hero-middle) 50%,
+    var(--cg-hero-end) 100%
+  ) !important;
 
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  color: var(--cg-hero-text);
   text-align: left;
 
+  animation: none !important;
+  transition: none !important;
+
+  /* Static Brushed Metallic Texture */
+
+  &::before {
+    content: '' !important;
+    display: block !important;
+
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background: repeating-linear-gradient(
+      -3deg,
+      rgba(255, 255, 255, .035) 0px,
+      rgba(255, 255, 255, .035) 1px,
+      transparent 1px,
+      transparent 4px
+    ) !important;
+
+    mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    opacity: 1 !important;
+    pointer-events: none;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Static Diagonal Glass Panel */
+
+  &::after {
+    content: '' !important;
+    display: block !important;
+
+    position: absolute;
+    z-index: 0;
+
+    top: -45%;
+    right: -15%;
+    bottom: auto;
+    left: auto;
+
+    width: 44%;
+    height: 200%;
+
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .13),
+      rgba(255, 255, 255, .04)
+    ) !important;
+
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, .38);
+
+    box-shadow: -10px 0 0 rgba(255, 255, 255, .06);
+
+    transform: skewX(-30deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Header Container — Consistent Left Alignment */
+
+  .container {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    box-sizing: border-box;
+    text-align: left !important;
+  }
+
+  /* Header Label */
+
+  .cg-eyebrow {
+    display: block;
+    margin: 0 0 18px;
+
+    color: var(--cg-hero-muted) !important;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+  }
+
+  /* Header Title */
+
+  h1 {
+    margin: 0 0 24px;
+    padding: 0;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+
+    text-align: left;
+  }
+
+  /* Optional Header Description */
+
+  p {
+    max-width: 800px;
+    margin: 0 0 20px;
+
+    color: var(--cg-hero-muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* Disable Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+/* ======================================================
+   03. BACK TO HOME — GLASS BUTTON
+====================================================== */
+
+.cg-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: fit-content;
+  min-height: 42px;
+  padding: 10px 20px;
+
+  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, .08);
+  color: #FFFFFF !important;
+
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 7px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  text-decoration: none;
   cursor: pointer;
 
-  transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  animation: none !important;
+  transition: none !important;
+
+  .back-arrow {
+    display: inline-block;
+
+    font-size: 18px;
+    line-height: 1;
+
+    transform: none !important;
+    transition: none !important;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, .16);
+    border-color: rgba(255, 255, 255, .55);
+
+    color: #FFFFFF !important;
+    transform: none !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
 }
 
-/* HOVER EFFECT */
 
-.cg-tabs button:hover {
-  transform: translateX(5px);
+/* ======================================================
+   04. CORPORATE GOVERNANCE BODY
+====================================================== */
 
-  background: rgba(67, 96, 130, 0.9);
-  border-color: #C4B5FD;
+.cg-section {
+  width: 100%;
+  padding: 55px 0 85px;
 
-  box-shadow:
-    0 6px 20px rgba(86, 207, 232, 0.15);
+  background: var(--cg-background);
+  color: var(--cg-heading);
+
+  box-sizing: border-box;
+
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+
+    box-sizing: border-box;
+  }
 }
 
-/* ACTIVE TAB */
 
-.cg-tabs button.active {
-  background: linear-gradient(
-    120deg,
-    #6D28D9,
-    #176b9b
-  );
+/* ======================================================
+   05. MAIN WHITE GLASS CARD
+====================================================== */
 
-  color: #ffffff;
-  border-color: #C4B5FD;
+.cg-card {
+  position: relative;
+  overflow: hidden;
 
-  box-shadow:
-    0 8px 25px rgba(8, 126, 156, 0.30);
+  min-height: 380px;
+  padding: 40px;
+
+  background: rgba(255, 255, 255, .94);
+  color: var(--cg-heading);
+
+  border: 1px solid var(--cg-border);
+  border-radius: 16px;
+
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+
+  box-shadow: 0 12px 30px rgba(62, 30, 113, .075);
+
+  box-sizing: border-box;
+
+  h2,
+  h3,
+  h4,
+  strong {
+    color: var(--cg-heading);
+  }
+
+  p,
+  li {
+    color: var(--cg-text);
+  }
+
+  a {
+    color: var(--cg-primary);
+
+    &:hover {
+      color: var(--cg-primary-hover);
+      text-decoration-color: var(--cg-primary);
+    }
+  }
 }
 
-/* ACTIVE TAB HOVER */
 
-.cg-tabs button.active:hover {
-  background: linear-gradient(
-    120deg,
-    #0798b8,
-    #6D28D9
-  );
+/* ======================================================
+   06. GOVERNANCE LAYOUT
+====================================================== */
 
-  color: #ffffff;
+.cg-layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+
+  align-items: stretch;
+
+  gap: 35px;
+  min-height: 300px;
 }
 
-/* ==========================================
-   RIGHT CONTENT AREA
-========================================== */
+
+/* ======================================================
+   07. LEFT SIDE TABS
+====================================================== */
+
+.cg-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  button {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 60px;
+    padding: 16px 20px;
+
+    background: var(--cg-soft);
+    color: var(--cg-heading);
+
+    border: 1px solid var(--cg-border);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+      background .25s ease,
+      color .25s ease,
+      border-color .25s ease,
+      box-shadow .25s ease;
+
+    /* Tab Hover */
+
+    &:hover {
+      background: #EDE5FC;
+      border-color: #B69AF2;
+      color: var(--cg-primary);
+    }
+
+    /* Active Tab */
+
+    &.active {
+      background: linear-gradient(
+        110deg,
+        #6D28D9,
+        #8B5CF6
+      );
+
+      color: #FFFFFF;
+      border-color: #8B5CF6;
+
+      box-shadow: 0 6px 18px rgba(124, 58, 237, .18);
+
+      &:hover {
+        background: linear-gradient(
+          110deg,
+          #5B21B6,
+          #7C3AED
+        );
+
+        color: #FFFFFF;
+      }
+    }
+
+    /* Keyboard Accessibility */
+
+    &:focus-visible {
+      outline: 2px solid var(--cg-primary);
+      outline-offset: 4px;
+    }
+  }
+}
+
+
+/* ======================================================
+   08. RIGHT CONTENT AREA
+====================================================== */
 
 .cg-content {
   min-width: 0;
@@ -149,52 +455,51 @@
 
   padding: 30px;
 
-  border: 1px solid rgba(100, 160, 210, 0.25);
-  border-radius: 15px;
+  background: #FAF8FF;
 
-  background: rgba(35, 55, 80, 0.65);
+  border: 1px solid var(--cg-border);
+  border-radius: 12px;
 
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
+  box-sizing: border-box;
 
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease;
+  h2 {
+    margin: 0 0 20px;
+
+    color: var(--cg-heading);
+
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    overflow-wrap: break-word;
+  }
+
+  p {
+    margin: 0;
+
+    color: var(--cg-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    overflow-wrap: break-word;
+  }
 }
 
-/* CONTENT PANEL */
+
+/* ======================================================
+   09. CONTENT PANEL
+====================================================== */
 
 .cg-panel {
   width: 100%;
-  animation: cgFadeIn 0.35s ease;
+  min-width: 0;
+
+  background: transparent;
+  color: var(--cg-heading);
+
+  animation: cgFadeIn .35s ease;
 }
-
-/* CONTENT HEADING */
-
-.cg-content h2 {
-  margin: 0 0 20px;
-
-  color: #ffffff;
-
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-/* CONTENT PARAGRAPH */
-
-.cg-content p {
-  margin: 0;
-
-  color: #c5d6e7;
-
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-/* ==========================================
-   CONTENT ANIMATION
-========================================== */
 
 @keyframes cgFadeIn {
   from {
@@ -208,21 +513,19 @@
   }
 }
 
-/* ==========================================
-   KEYBOARD ACCESSIBILITY
-========================================== */
 
-.cg-tabs button:focus-visible {
-  outline: 3px solid #C4B5FD;
-  outline-offset: 4px;
+/* ======================================================
+   10. TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1024px) {
+  .cg-page-header::after {
+    right: -25%;
+    width: 48%;
+  }
 }
 
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
-
 @media (max-width: 900px) {
-
   .cg-layout {
     grid-template-columns: 250px minmax(0, 1fr);
     gap: 22px;
@@ -235,89 +538,136 @@
   .cg-content {
     padding: 24px;
   }
-
 }
 
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
+
+/* ======================================================
+   11. MOBILE RESPONSIVE DESIGN
+====================================================== */
 
 @media (max-width: 768px) {
 
-  .cg-section {
-    padding: 35px 0 60px;
+  /* Titanium Purple Header */
+
+  .cg-page-header {
+    min-height: 240px;
+    padding: 32px 0;
+
+    &::after {
+      right: -35%;
+      width: 55%;
+      opacity: .65 !important;
+    }
+
+    .cg-eyebrow {
+      font-size: 11px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 6vw, 42px);
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 13px;
+    }
   }
 
-  .cg-section .container {
-    width: calc(100% - 30px);
+  .cg-back-btn {
+    min-height: 38px;
+    padding: 9px 15px;
+    font-size: 12px;
   }
+
+  /* Page Body */
+
+  .cg-section {
+    padding: 35px 0 60px;
+
+    .container {
+      width: calc(100% - 30px);
+    }
+  }
+
+  /* Main Card */
 
   .cg-card {
     padding: 20px;
-    border-radius: 17px;
+    min-height: auto;
+    border-radius: 14px;
   }
 
+  /* Single Column Layout */
+
   .cg-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 22px;
     min-height: auto;
   }
 
+  /* Tabs */
+
   .cg-tabs {
     gap: 10px;
+
+    button {
+      min-height: 54px;
+      padding: 14px 16px;
+      font-size: 13px;
+    }
   }
 
-  .cg-tabs button {
-    min-height: 54px;
-    padding: 14px 16px;
-    font-size: 13px;
-  }
-
-  .cg-tabs button:hover {
-    transform: translateX(3px);
-  }
+  /* Content */
 
   .cg-content {
     min-height: 180px;
     padding: 20px;
-  }
 
-  .cg-content h2 {
-    font-size: 20px;
+    h2 {
+      font-size: 20px;
+    }
   }
-
 }
 
-/* ==========================================
-   SMALL MOBILE
-========================================== */
+
+/* ======================================================
+   12. SMALL MOBILE SCREENS
+====================================================== */
 
 @media (max-width: 480px) {
+  .cg-page-header h1 {
+    font-size: clamp(28px, 7vw, 34px);
+  }
 
   .cg-card {
     padding: 15px;
   }
 
   .cg-tabs button {
-    font-size: 12px;
     padding: 13px;
+    font-size: 12px;
   }
 
   .cg-content {
     padding: 17px;
-  }
 
-  .cg-content h2 {
-    font-size: 18px;
+    h2 {
+      font-size: 18px;
+    }
   }
-
 }
 
-/* ==========================================
-   REDUCED MOTION
-========================================== */
+
+/* ======================================================
+   13. REDUCED MOTION ACCESSIBILITY
+====================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  :host * {
+    scroll-behavior: auto;
+  }
 
   .cg-card,
   .cg-tabs button,
@@ -325,164 +675,8 @@
   .cg-panel {
     transition: none;
     animation: none;
-  }
-
-  .cg-tabs button:hover {
     transform: none;
   }
-
 }
 
-/* ================================================
-   INTRA LIGHT PALETTE — CTPL page-specific overrides
-   White cards + blue/cyan actions + lavender icons
-   Original structure and images retained.
-=============================================== */
-
-
-.cg-card {background:#FFFFFF;border:1px solid #DCE7F2;color:#0F1830;box-shadow:0 8px 26px rgba(20,65,120,.065);}
-
-.cg-card h2,.cg-card h3,.cg-card h4,.cg-card strong{color:#0F1830;}
-.cg-card p,.cg-card li{color:#475569;}
-.cg-card a,.cg-card .card-link,.cg-card .ctpl-service-link,.cg-card .ctpl-investor-link{color:#0877E8;}
-
-.cg-card:hover{background:#F8FBFF;border-color:#A78BFA;box-shadow:0 14px 34px rgba(22,67,135,.11);}
-
-
-@media(prefers-reduced-motion:reduce){:host *{scroll-behavior:auto;}}
-
-
-/* CTPL WHITE GLASS / PURPLE ICONS • APPROVED DESIGN SYSTEM */
-:host {--dealer-blue:#7C3AED;--dealer-blue-hover:#6D28D9;--de-primary:#7C3AED;--de-primary-hover:#6D28D9;--sop-blue:#7C3AED;--sop-blue-hover:#6D28D9;--esim-primary:#7C3AED;--vlt-primary:#7C3AED;--sms-primary:#7C3AED;--sms-primary-hover:#6D28D9;--rfc-blue:#7C3AED;}
-.cg-card,
-.cg-panel {
- background:rgba(255,255,255,.94)!important; color:#21183B; border:1px solid #E9E1F7; border-radius:16px; box-shadow:0 12px 30px rgba(62,30,113,.075);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);}
-.cg-card,
-.cg-panel h2, .cg-card,
-.cg-panel h3 {color:#24183F;}
-.cg-card,
-.cg-panel p {color:#5D5872;}
-.cg-card {transition:transform .25s cubic-bezier(.2,.75,.2,1),box-shadow .25s ease,border-color .25s ease;}
-.cg-card:hover {transform:translateY(-3px);background:#FFFFFF!important;border-color:#B69AF2;box-shadow:0 18px 38px rgba(82,42,142,.12);}
-@media(prefers-reduced-motion:reduce){.cg-card:hover{transform:none;}}
-a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
-
-/* Consistent CTPL light surfaces and purple tokens */
-:host {
-  --de-primary: #7C3AED;
-  --dealer-blue: #7C3AED;
-  --esim-primary: #7C3AED;
-  --rfc-blue: #7C3AED;
-  --sms-primary: #7C3AED;
-  --sop-blue: #7C3AED;
-  --vlt-primary: #7C3AED;
-}
-
-/* ==========================================
-   CORPORATE GOVERNANCE HEADER
-========================================== */
-
-.cg-page-header {
-
-  width: 100%;
-  padding: 45px 0;
-
-  background: linear-gradient(
-    110deg,
-    #D354CE 0%,
-    #B83CDD 55%,
-    #A329EA 100%
-  ) !important;
-
-  color: #ffffff;
-
-  h1 {
-    margin: 12px 0 20px;
-
-    font-size: clamp(32px, 4vw, 48px);
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -1.5px;
-
-    color: #ffffff !important;
-  }
-
-}
-
-.cg-eyebrow {
-
-  display: block;
-
-  color: #d8b4fe;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-
-}
-
-
-/* ==========================================
-   BACK TO HOME BUTTON
-========================================== */
-
-.cg-back-btn {
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 10px;
-  padding: 10px 16px;
-
-  background: rgba(255, 255, 255, 0.08);
-
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 5px;
-
-  color: #ffffff !important;
-
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-
-  transition: all 0.3s ease;
-
-  .back-arrow {
-    font-size: 17px;
-    transition: transform 0.3s ease;
-  }
-
-  &:hover {
-
-    background: #ffffff;
-    color: #7c3aed !important;
-
-    .back-arrow {
-      transform: translateX(-4px);
-    }
-
-  }
-
-  &:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 4px;
-  }
-
-}
-
-
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
-
-@media (max-width: 768px) {
-
-  .cg-page-header {
-    padding: 32px 0;
-
-    h1 {
-      font-size: 32px;
-    }
-  }
-
-}
+/* END — CORPORATE GOVERNANCE */

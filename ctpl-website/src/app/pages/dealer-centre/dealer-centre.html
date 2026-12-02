@@ -1,5 +1,5 @@
 <!-- ======================================
-     CTPL DEALER CENTRE HERO
+     01. CTPL DEALER CENTRE HERO
 ====================================== -->
 
 <section class="dealer-hero">
@@ -32,7 +32,7 @@
 
 
 <!-- ======================================
-     DEALER CENTRE INTRODUCTION
+     02. DEALER CENTRE INTRODUCTION
 ====================================== -->
 
 <section class="dealer-intro-section">
@@ -63,7 +63,7 @@
 
 
     <!-- ======================================
-         DEALER SERVICES CARDS
+         PRISM CUT GLASS SERVICE CARDS
     ====================================== -->
 
     <div class="dealer-services-grid">
@@ -92,13 +92,9 @@
 
           <div class="dealer-card-body">
 
-            <h3>
-              {{ service.title }}
-            </h3>
+            <h3>{{ service.title }}</h3>
 
-            <p>
-              {{ service.description }}
-            </p>
+            <p>{{ service.description }}</p>
 
           </div>
 
@@ -122,12 +118,16 @@
 
 
 <!-- ======================================
-     DEALER PARTNERSHIP INFORMATION
+     03. DEALER PARTNERSHIP
+         CORPORATE MONOLITH
 ====================================== -->
 
 <section class="dealer-partner-section">
 
   <div class="container dealer-partner-grid">
+
+
+    <!-- LEFT SIDE — ORIGINAL INFORMATION -->
 
     <div class="dealer-partner-content">
 
@@ -163,13 +163,118 @@
 
     </div>
 
+
+    <!-- RIGHT SIDE — CORPORATE MONOLITH -->
+
     <div class="dealer-partner-visual">
 
       <div class="dealer-visual-content">
 
-        <span class="dealer-visual-icon" aria-hidden="true">
-          🤝
-        </span>
+
+        <!-- ARCHITECTURAL SVG ILLUSTRATION -->
+
+        <div
+          class="dealer-monolith-art"
+          aria-hidden="true"
+        >
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 400 220"
+            fill="none"
+          >
+
+            <!-- Ground Line -->
+
+            <path
+              d="M35 200H365"
+              stroke="#8369B2"
+              stroke-width="1.5"
+            />
+
+
+            <!-- First Building — Front Face -->
+
+            <path
+              d="M65 200V105L155 70V200Z"
+              fill="#8D6AC4"
+            />
+
+
+            <!-- First Building — Side Face -->
+
+            <path
+              d="M155 70L195 94V200H155Z"
+              fill="#64448F"
+            />
+
+
+            <!-- First Building Windows -->
+
+            <g fill="#C4AFE5">
+
+              <path d="M88 113H137V121H88Z"/>
+              <path d="M88 139H137V147H88Z"/>
+              <path d="M88 165H137V173H88Z"/>
+
+            </g>
+
+
+            <!-- Second Building — Front Face -->
+
+            <path
+              d="M180 200V48L285 15V200Z"
+              fill="#B39ADC"
+            />
+
+
+            <!-- Second Building — Side Face -->
+
+            <path
+              d="M285 15L325 48V200H285Z"
+              fill="#7B58B2"
+            />
+
+
+            <!-- Second Building Windows -->
+
+            <g fill="#E5D8FC">
+
+              <rect x="207" y="59" width="51" height="9"/>
+              <rect x="207" y="88" width="51" height="9"/>
+              <rect x="207" y="117" width="51" height="9"/>
+              <rect x="207" y="146" width="51" height="9"/>
+              <rect x="207" y="175" width="51" height="9"/>
+
+            </g>
+
+
+            <!-- BUSINESS GROWTH LINE -->
+
+            <path
+              class="dealer-growth-line"
+              d="M52 140L110 108L190 65L302 5"
+              stroke="#FFFFFF"
+              stroke-width="2.5"
+              stroke-dasharray="6 6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <path
+              d="M280 5H302V27"
+              stroke="#FFFFFF"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+          </svg>
+
+        </div>
+
+
+        <!-- ORIGINAL PARTNERSHIP INFORMATION -->
 
         <h3>Building Stronger Partnerships</h3>
 
@@ -189,77 +294,122 @@
 
 
 <!-- ======================================
-     DEALER SUPPORT CTA
+     04. DEALER SUPPORT
+         LIGHT CORPORATE MONOLITH
 ====================================== -->
 
 <section class="dealer-support-section">
 
+
+  <!-- LEFT ARCHITECTURAL BACKGROUND -->
+
   <div
-    class="dealer-network-background"
+    class="dealer-support-architecture
+           dealer-support-architecture-left"
     aria-hidden="true"
   >
 
     <svg
-      viewBox="0 0 1200 320"
-      preserveAspectRatio="xMidYMid slice"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 240 400"
+      preserveAspectRatio="xMinYMax meet"
     >
 
-      <g
-        fill="none"
-        stroke="#66818c"
-        stroke-width="0.8"
-        opacity="0.48"
-      >
+      <!-- Main Architectural Block -->
 
-        <path d="M40 40 L150 20 L120 95 L70 130 L40 40"/>
-        <path d="M40 40 L120 95 L150 20"/>
+      <path
+        d="M0 115L105 35V400H0Z"
+        fill="#E1D5F0"
+      />
 
-        <path d="M330 20 L450 55 L650 30 L720 125"/>
+      <!-- Dimensional Side -->
 
-        <path d="M790 15 L900 65 L840 160 L790 15"/>
+      <path
+        d="M105 35L155 72V400H105Z"
+        fill="#D4C4E7"
+      />
 
-        <path d="M900 65 L850 220 L940 285 L840 160"/>
+      <!-- Foreground Block -->
 
-        <path d="M45 210 L130 250 L85 310 L45 210"/>
+      <path
+        d="M0 245L57 200V400H0Z"
+        fill="#CBB8E2"
+      />
 
-        <path d="M1030 20 L1150 60"/>
-        <path d="M1140 190 L1130 270"/>
+      <!-- Architectural Window Details -->
 
-        <path d="M150 20 L210 90 L120 95"/>
-        <path d="M330 20 L370 130 L450 55"/>
-        <path d="M650 30 L620 180 L720 125"/>
-        <path d="M790 15 L840 160 L720 125"/>
-        <path d="M940 285 L1030 220 L1130 270"/>
+      <g fill="#F0EAF7">
 
-      </g>
-
-      <g fill="#66818c" opacity="0.65">
-
-        <circle cx="40" cy="40" r="2"/>
-        <circle cx="150" cy="20" r="2"/>
-        <circle cx="120" cy="95" r="2"/>
-        <circle cx="70" cy="130" r="2"/>
-
-        <circle cx="330" cy="20" r="2"/>
-        <circle cx="450" cy="55" r="2"/>
-        <circle cx="650" cy="30" r="2"/>
-
-        <circle cx="790" cy="15" r="2"/>
-        <circle cx="900" cy="65" r="2"/>
-        <circle cx="850" cy="220" r="2"/>
-        <circle cx="940" cy="285" r="2"/>
-
-        <circle cx="45" cy="210" r="2"/>
-        <circle cx="130" cy="250" r="2"/>
-
-        <circle cx="1030" cy="20" r="2"/>
-        <circle cx="1150" cy="60" r="2"/>
+        <rect x="32" y="130" width="40" height="7"/>
+        <rect x="32" y="165" width="40" height="7"/>
+        <rect x="32" y="200" width="40" height="7"/>
+        <rect x="72" y="235" width="19" height="7"/>
+        <rect x="72" y="270" width="19" height="7"/>
+        <rect x="72" y="305" width="19" height="7"/>
+        <rect x="72" y="340" width="19" height="7"/>
 
       </g>
 
     </svg>
 
   </div>
+
+
+  <!-- RIGHT ARCHITECTURAL BACKGROUND -->
+
+  <div
+    class="dealer-support-architecture
+           dealer-support-architecture-right"
+    aria-hidden="true"
+  >
+
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 240 400"
+      preserveAspectRatio="xMaxYMax meet"
+    >
+
+      <!-- Main Architectural Block -->
+
+      <path
+        d="M55 120L155 40V400H55Z"
+        fill="#E1D5F0"
+      />
+
+      <!-- Dimensional Side -->
+
+      <path
+        d="M155 40L205 80V400H155Z"
+        fill="#D4C4E7"
+      />
+
+      <!-- Foreground Block -->
+
+      <path
+        d="M180 225L240 175V400H180Z"
+        fill="#CBB8E2"
+      />
+
+      <!-- Architectural Window Details -->
+
+      <g fill="#F0EAF7">
+
+        <rect x="83" y="135" width="43" height="7"/>
+        <rect x="83" y="170" width="43" height="7"/>
+        <rect x="83" y="205" width="43" height="7"/>
+        <rect x="83" y="240" width="43" height="7"/>
+        <rect x="83" y="275" width="43" height="7"/>
+        <rect x="83" y="310" width="43" height="7"/>
+        <rect x="83" y="345" width="43" height="7"/>
+
+      </g>
+
+    </svg>
+
+  </div>
+
+
+  <!-- ORIGINAL SUPPORT CONTENT -->
 
   <div class="container dealer-support-content">
 

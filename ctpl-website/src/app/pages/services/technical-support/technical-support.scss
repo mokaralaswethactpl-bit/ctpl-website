@@ -1,0 +1,2581 @@
+/* ======================================================
+   CTPL TECHNICAL & CUSTOMER SUPPORT SERVICES
+
+   Header    : Obsidian Amethyst
+   Cards     : Prism Cut Glass
+   Journey   : Connected Timeline
+   Timings   : Premium Glass Dashboard
+   Clock     : Amethyst Analog Clock
+   Theme     : Light Only
+====================================================== */
+
+
+/* ======================================================
+   01. CENTRALIZED THEME VARIABLES
+====================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  color-scheme: light;
+
+  --ts-primary: #7C3AED;
+  --ts-primary-hover: #5B21B6;
+
+  --ts-heading: #28183E;
+  --ts-text: #51465F;
+  --ts-muted: #745998;
+
+  --ts-background: #F8F5FC;
+  --ts-surface: #FFFFFF;
+  --ts-border: #E1D2F5;
+  --ts-hover-border: #B69AF2;
+
+  --ts-gap: 24px;
+  --ts-radius: 16px;
+
+  --ts-prism: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+  --ts-icon-gradient: linear-gradient(
+    145deg,
+    #FFFFFF,
+    #F1E7FF 45%,
+    #E5D5F9
+  );
+
+  --ts-title-gradient: linear-gradient(
+    115deg,
+    #28183E 15%,
+    #7C3AED 65%,
+    #8750CE 100%
+  );
+
+  --ts-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --ts-hover-shadow:
+    0 18px 36px rgba(82, 42, 142, .15);
+
+  --ts-animation-duration: 1000ms;
+  --ts-animation-delay: 160ms;
+
+  --ts-easing:
+    cubic-bezier(.2, .75, .2, 1);
+}
+
+
+/* ======================================================
+   02. COMMON PAGE STYLES
+====================================================== */
+
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+.ts-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--ts-background);
+
+  color: var(--ts-heading);
+
+  overflow-x: clip;
+
+  h1,
+  h2,
+  h3,
+  p {
+    overflow-wrap: break-word;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--ts-primary-hover);
+    outline-offset: 4px;
+  }
+}
+
+.ts-container {
+  width: 90%;
+
+  max-width: 1440px;
+
+  margin: 0 auto;
+  padding: 0;
+}
+
+
+/* ======================================================
+   03. OBSIDIAN AMETHYST HEADER
+
+   Static Header — No Animation
+====================================================== */
+
+.ts-hero {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 370px;
+
+  padding: 50px 0;
+
+  background: linear-gradient(
+    110deg,
+    #322C48 0%,
+    #38264F 50%,
+    #745998 100%
+  );
+
+  color: #FFFFFF;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* STATIC DIAGONAL PANELS */
+
+  &::before,
+  &::after {
+    content: '';
+
+    position: absolute;
+    z-index: 0;
+
+    top: -50%;
+    right: -18%;
+
+    height: 200%;
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    animation: none !important;
+  }
+
+  &::before {
+    width: 48%;
+
+    background:
+      rgba(28, 24, 41, .30);
+
+    border-left:
+      2px solid rgba(216, 180, 254, .65);
+  }
+
+  &::after {
+    width: calc(48% - 55px);
+
+    border-left:
+      1px solid rgba(216, 180, 254, .40);
+  }
+
+  .ts-container {
+    position: relative;
+    z-index: 2;
+
+    max-width: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.ts-hero-content {
+  max-width: 1200px;
+
+  h1 {
+    margin: 0 0 16px;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(32px, 4.5vw, 54px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+  }
+
+  p {
+    margin: 0 0 25px;
+
+    color: #F0E6FA !important;
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+.ts-hero-label {
+  display: block;
+
+  margin-bottom: 14px;
+
+  color: #DED3EE;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 1.7px;
+  line-height: 1.6;
+}
+
+
+/* ======================================================
+   04. BACK TO SERVICES BUTTON
+====================================================== */
+
+.ts-back-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 40px;
+
+  padding: 10px 18px;
+
+  background:
+    rgba(255, 255, 255, .08);
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid rgba(255, 255, 255, .45);
+
+  border-radius: 6px;
+
+  backdrop-filter: blur(12px);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  span {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  &:hover {
+    background:
+      rgba(255, 255, 255, .20);
+
+    border-color: #D8B4FE;
+  }
+
+  &:focus-visible {
+    outline-color: #FFFFFF;
+  }
+}
+
+
+/* ======================================================
+   05. COMMON TYPOGRAPHY
+====================================================== */
+
+.ts-eyebrow {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: var(--ts-primary-hover);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  line-height: 1.6;
+  letter-spacing: 1.8px;
+
+  text-transform: uppercase;
+}
+
+.ts-heading-line {
+  display: block;
+
+  width: 80px;
+  height: 4px;
+
+  margin: 20px 0;
+
+  background: linear-gradient(
+    90deg,
+    #5B21B6,
+    #7C3AED,
+    #C4B5FD
+  );
+
+  border-radius: 5px;
+}
+
+.ts-gradient-text {
+  display: block;
+
+  color: var(--ts-primary);
+
+  @supports (
+    (background-clip: text) or
+    (-webkit-background-clip: text)
+  ) {
+
+    background: var(--ts-title-gradient);
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.ts-section-heading {
+  width: 100%;
+  max-width: 1000px;
+
+  margin: 0 auto 40px;
+
+  text-align: center;
+
+  h2 {
+    margin: 0;
+
+    color: var(--ts-heading);
+
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    letter-spacing: -1px;
+  }
+
+  .ts-heading-line {
+    margin: 18px auto;
+  }
+
+  p {
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    color: var(--ts-text);
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+
+/* ======================================================
+   06. COMMON ACTION BUTTONS
+====================================================== */
+
+.ts-primary-button,
+.ts-secondary-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  min-height: 46px;
+
+  padding: 12px 22px;
+
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+
+  span {
+    font-size: 18px;
+  }
+}
+
+.ts-primary-button {
+  background: var(--ts-primary);
+
+  color: #FFFFFF !important;
+
+  border: 1px solid var(--ts-primary);
+
+  &:hover {
+    background: var(--ts-primary-hover);
+
+    border-color: var(--ts-primary-hover);
+
+    box-shadow:
+      0 8px 20px rgba(124, 58, 237, .20);
+  }
+}
+
+.ts-secondary-button {
+  background:
+    rgba(255, 255, 255, .75);
+
+  color: var(--ts-primary-hover) !important;
+
+  border: 1px solid #C4B5FD;
+
+  &:hover {
+    background: #FFFFFF;
+
+    border-color: var(--ts-primary);
+  }
+}
+
+
+/* ======================================================
+   07. CUSTOMER SUPPORT INTRODUCTION
+====================================================== */
+
+.ts-intro-section {
+  padding: 75px 0;
+
+  background: #FFFFFF;
+}
+
+.ts-intro-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 60px;
+}
+
+.ts-intro-content {
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+
+    color: var(--ts-heading);
+
+    font-size: clamp(30px, 3.8vw, 48px);
+    font-weight: 800;
+    line-height: 1.25;
+
+    letter-spacing: -1.5px;
+  }
+
+  p {
+    margin: 0 0 18px;
+
+    color: var(--ts-text);
+
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .ts-primary-button {
+    margin-top: 10px;
+  }
+}
+
+
+/* ======================================================
+   08. CUSTOMER SUPPORT ILLUSTRATION
+====================================================== */
+
+.ts-intro-visual {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 420px;
+
+  padding: 30px;
+
+  background: linear-gradient(
+    145deg,
+    #FFFFFF,
+    #F0E7FC 55%,
+    #E5D5F9
+  );
+
+  border: 1px solid var(--ts-border);
+  border-radius: 20px;
+
+  box-shadow: var(--ts-shadow);
+}
+
+.ts-support-art {
+  display: block;
+
+  width: 100%;
+  max-width: 500px;
+
+  height: auto;
+
+  overflow: visible;
+}
+
+.ts-visual-label {
+  display: block;
+
+  margin-top: 20px;
+
+  color: var(--ts-primary-hover);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  line-height: 1.6;
+  letter-spacing: 1.5px;
+
+  text-align: center;
+}
+
+
+/* ======================================================
+   09. SUPPORT ILLUSTRATION ANIMATIONS
+====================================================== */
+
+.ts-intro-visual.ts-animation-visible {
+
+  .ts-headset-motion {
+    animation:
+      tsHeadsetFloat 2.4s ease-in-out 2;
+  }
+
+  .ts-signal-flow {
+    animation:
+      tsSignalFlow 1.6s linear 3;
+  }
+
+  .ts-signal-indicators {
+    animation:
+      tsSignalPulse 1.2s ease-in-out 4;
+  }
+}
+
+@keyframes tsHeadsetFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes tsSignalFlow {
+
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes tsSignalPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .40;
+  }
+}
+
+
+/* ======================================================
+   10. TECHNICAL SUPPORT SERVICES
+====================================================== */
+
+.ts-services-section {
+  padding: 65px 0 75px;
+
+  background: var(--ts-background);
+}
+
+.ts-services-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: var(--ts-gap);
+}
+
+.ts-animation-wrapper {
+  display: flex;
+
+  width: 100%;
+  min-width: 0;
+
+  opacity: 1;
+
+  backface-visibility: hidden;
+}
+
+
+/* ======================================================
+   11. SEQUENTIAL 3D FLIP ANIMATION
+====================================================== */
+
+.ts-services-grid.ts-animation-visible {
+
+  .ts-animation-wrapper {
+    animation:
+      tsCardFlip
+      var(--ts-animation-duration)
+      var(--ts-easing)
+      backwards;
+
+    animation-delay: calc(
+      var(--card-index, 0) *
+      var(--ts-animation-delay)
+    );
+  }
+}
+
+@keyframes tsCardFlip {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      perspective(1400px)
+      rotateY(-65deg)
+      translateY(25px)
+      scale(.94);
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+
+    transform: none;
+  }
+}
+
+
+/* ======================================================
+   12. COMMON PRISM CUT GLASS CARDS
+====================================================== */
+
+.ts-service-card,
+.ts-customer-card,
+.ts-assistance-card {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  min-width: 0;
+
+  background: var(--ts-prism);
+
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-radius);
+
+  box-shadow: var(--ts-shadow);
+
+  transition:
+    transform .4s var(--ts-easing),
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* DIAGONAL CRYSTAL REFLECTION */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -30%;
+    right: -30%;
+
+    width: 65%;
+    height: 170%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56),
+      rgba(182, 149, 237, .25),
+      rgba(255, 255, 255, .63)
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform .6s var(--ts-easing);
+  }
+
+
+  /* CRYSTAL SURFACE HIGHLIGHT */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 1px;
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    border-radius: 15px;
+
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--ts-hover-border);
+
+    box-shadow: var(--ts-hover-shadow);
+
+    &::before {
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+    }
+
+    .ts-card-icon {
+      transform:
+        translateY(-3px)
+        rotate(-5deg);
+    }
+
+    .ts-card-number {
+      color: var(--ts-primary);
+    }
+  }
+}
+
+
+/* ======================================================
+   13. TECHNICAL SERVICE CARD CONTENT
+====================================================== */
+
+.ts-service-card {
+  display: flex;
+
+  flex-direction: column;
+
+  flex: 1;
+
+  width: 100%;
+  min-height: 400px;
+
+  padding: 30px;
+
+  h3 {
+    margin: 0 0 14px;
+
+    color: var(--ts-heading);
+
+    font-size: 23px;
+    font-weight: 750;
+    line-height: 1.4;
+
+    letter-spacing: -.5px;
+  }
+
+  p {
+    display: block;
+
+    max-height: none;
+
+    margin: 0 0 24px;
+
+    color: var(--ts-text);
+
+    font-size: 14px;
+    line-height: 1.85;
+
+    white-space: normal;
+    overflow: visible;
+
+    -webkit-line-clamp: unset;
+line-clamp: unset;
+  }
+}
+
+.ts-card-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 24px;
+}
+
+.ts-card-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 64px;
+  height: 64px;
+
+  background: var(--ts-icon-gradient);
+
+  color: var(--ts-primary);
+
+  border: 1px solid #FFFFFF;
+  border-radius: 13px;
+
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, .10);
+
+  transition: transform .35s ease;
+
+  .material-symbols-outlined {
+    font-size: 32px;
+    font-weight: normal;
+
+    line-height: 1;
+  }
+}
+
+.ts-card-number {
+  color: var(--ts-muted);
+
+  font-size: 32px;
+  font-weight: 750;
+  line-height: 1;
+
+  letter-spacing: -1px;
+
+  transition: color .3s ease;
+}
+
+.ts-card-category {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: var(--ts-primary-hover);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  line-height: 1.6;
+  letter-spacing: 1.4px;
+
+  text-transform: uppercase;
+}
+
+
+/* ======================================================
+   14. SERVICE FEATURE LIST
+====================================================== */
+
+.ts-feature-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  margin: auto 0 0;
+
+  padding: 20px 0 0;
+
+  border-top:
+    1px solid rgba(255, 255, 255, .90);
+
+  list-style: none;
+
+  li {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    color: var(--ts-text);
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+}
+
+.ts-feature-check {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 20px;
+  height: 20px;
+
+  background: #EDE3FA;
+
+  color: var(--ts-primary-hover);
+
+  border-radius: 50%;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* ======================================================
+   15. CUSTOMER GROUP SECTION
+====================================================== */
+
+.ts-customer-section {
+  padding: 65px 0;
+
+  background: #FFFFFF;
+}
+
+.ts-customer-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: var(--ts-gap);
+}
+
+.ts-customer-card {
+  padding: 26px;
+
+  h3 {
+    margin: 0 0 12px;
+
+    color: var(--ts-heading);
+
+    font-size: 21px;
+    font-weight: 750;
+    line-height: 1.4;
+  }
+
+  p {
+    margin: 0;
+
+    color: var(--ts-text);
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .ts-card-icon {
+    width: 56px;
+    height: 56px;
+
+    .material-symbols-outlined {
+      font-size: 28px;
+    }
+  }
+
+  .ts-card-number {
+    font-size: 25px;
+  }
+}
+
+
+/* ======================================================
+   16. CUSTOMER SUPPORT JOURNEY
+====================================================== */
+
+.ts-journey-section {
+  padding: 65px 0 75px;
+
+  background: var(--ts-background);
+}
+
+.ts-journey-timeline {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 25px;
+
+  width: 100%;
+  max-width: 1000px;
+
+  margin: 0 auto;
+  padding: 0;
+
+  list-style: none;
+
+
+  /* VERTICAL TIMELINE */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    top: 32px;
+    bottom: 32px;
+
+    left: 31px;
+
+    width: 3px;
+
+    background: linear-gradient(
+      180deg,
+      #C4B5FD,
+      #7C3AED 50%,
+      #C4B5FD
+    );
+
+    border-radius: 5px;
+
+    pointer-events: none;
+  }
+}
+
+
+/* ======================================================
+   17. CUSTOMER JOURNEY STEPS
+====================================================== */
+
+.ts-journey-step {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    65px minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 26px;
+
+  min-width: 0;
+
+  opacity: 1;
+}
+
+.ts-journey-number {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 65px;
+  height: 65px;
+
+  background: var(--ts-primary);
+
+  color: #FFFFFF;
+
+  border: 5px solid #F0E7FC;
+  border-radius: 50%;
+
+  box-shadow:
+    0 6px 18px rgba(124, 58, 237, .15);
+
+  font-size: 20px;
+  font-weight: 800;
+
+  transition:
+    transform .35s ease,
+    background .35s ease;
+}
+
+.ts-journey-card {
+  position: relative;
+
+  min-width: 0;
+
+  padding: 26px 30px;
+
+  background: linear-gradient(
+    135deg,
+    #FFFFFF,
+    #F7F1FE 60%,
+    #EDE3FA
+  );
+
+  border: 1px solid var(--ts-border);
+  border-radius: 14px;
+
+  box-shadow:
+    0 8px 22px rgba(73, 49, 103, .06);
+
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* TIMELINE CONNECTOR */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    top: calc(50% - 1px);
+    left: -26px;
+
+    width: 26px;
+    height: 2px;
+
+    background: #C4B5FD;
+  }
+
+  h3 {
+    margin: 7px 0 10px;
+
+    color: var(--ts-heading);
+
+    font-size: 22px;
+    font-weight: 750;
+    line-height: 1.4;
+  }
+
+  p {
+    margin: 0;
+
+    color: var(--ts-text);
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+.ts-journey-label {
+  display: block;
+
+  color: var(--ts-primary-hover);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+}
+
+.ts-journey-step:hover {
+
+  .ts-journey-number {
+    transform: scale(1.08);
+
+    background: var(--ts-primary-hover);
+  }
+
+  .ts-journey-card {
+    border-color: var(--ts-hover-border);
+
+    box-shadow: var(--ts-hover-shadow);
+
+    transform: translateX(4px);
+  }
+}
+
+
+/* ======================================================
+   18. CUSTOMER JOURNEY ANIMATIONS
+====================================================== */
+
+.ts-journey-timeline.ts-animation-visible {
+
+  .ts-journey-step {
+    animation:
+      tsJourneyReveal
+      700ms
+      var(--ts-easing)
+      backwards;
+
+    animation-delay:
+      calc(var(--step-index, 0) * 180ms);
+  }
+
+  &::before {
+    transform-origin: top;
+
+    animation:
+      tsTimelineGrow 1500ms ease-out backwards;
+  }
+}
+
+@keyframes tsJourneyReveal {
+
+  from {
+    opacity: 0;
+
+    transform: translateX(25px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: none;
+  }
+}
+
+@keyframes tsTimelineGrow {
+
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+
+/* ======================================================
+   19. CUSTOMER COMMITMENT SECTION
+
+   Corporate Monolith Design
+====================================================== */
+
+.ts-commitment-section {
+  padding: 65px 0;
+
+  background: #FFFFFF;
+}
+
+.ts-commitment-panel {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 40px;
+
+  padding: 50px;
+
+  background: #32264A;
+
+  color: #FFFFFF;
+
+  border-radius: 16px;
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: 0;
+    right: 0;
+
+    width: 32%;
+    height: 100%;
+
+    background: #493663;
+
+    pointer-events: none;
+  }
+}
+
+.ts-commitment-content {
+  min-width: 0;
+
+  .ts-eyebrow {
+    color: #D8B4FE;
+  }
+
+  h2 {
+    margin: 0;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    letter-spacing: -1px;
+  }
+
+  p {
+    margin: 0 0 18px;
+
+    color: #E8DEF6;
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.ts-commitment-visual {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  svg {
+    display: block;
+
+    width: 100%;
+    max-width: 380px;
+
+    height: auto;
+  }
+
+  > span {
+    display: block;
+
+    margin-top: 15px;
+
+    color: #DED3EE;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    line-height: 1.6;
+    letter-spacing: 1.5px;
+
+    text-align: center;
+  }
+}
+
+
+/* ======================================================
+   20. CUSTOMER SUPPORT TIMINGS SECTION
+====================================================== */
+
+.ts-timings-section {
+  padding: 65px 0 75px;
+
+  background: var(--ts-background);
+
+  scroll-margin-top: 120px;
+}
+
+
+/* ======================================================
+   21. PREMIUM GLASS TIMINGS DASHBOARD
+====================================================== */
+
+.ts-timings-dashboard {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 45px;
+
+  padding: 40px;
+
+  background: var(--ts-prism);
+
+  border: 1px solid var(--ts-border);
+  border-radius: 20px;
+
+  box-shadow: var(--ts-shadow);
+
+
+  /* STATIC DIAGONAL GLASS REFLECTION */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -40%;
+    right: -25%;
+
+    width: 65%;
+    height: 190%;
+
+    background:
+      rgba(255, 255, 255, .25);
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+  }
+}
+
+.ts-timings-content {
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+
+    color: var(--ts-heading);
+
+    font-size: clamp(28px, 3.2vw, 42px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    letter-spacing: -1px;
+  }
+}
+
+.ts-timings-description {
+  margin: 0 0 16px;
+
+  color: var(--ts-text);
+
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+
+/* ======================================================
+   22. SUPPORT TIMINGS INFORMATION TABLE
+====================================================== */
+
+.ts-timings-table {
+  display: flex;
+
+  flex-direction: column;
+
+  margin: 25px 0 0;
+  padding: 10px 20px;
+
+  background:
+    rgba(255, 255, 255, .75);
+
+  border: 1px solid #FFFFFF;
+  border-radius: 12px;
+
+  box-shadow:
+    0 5px 15px rgba(73, 49, 103, .05);
+
+  backdrop-filter: blur(12px);
+}
+
+.ts-timings-row {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  min-height: 73px;
+
+  padding: 14px 0;
+
+  border-bottom:
+    1px solid var(--ts-border);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.ts-timings-label {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  color: var(--ts-heading);
+
+  font-size: 13px;
+  font-weight: 650;
+
+  line-height: 1.5;
+}
+
+.ts-timings-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  background: var(--ts-icon-gradient);
+
+  color: var(--ts-primary);
+
+  border: 1px solid #FFFFFF;
+  border-radius: 9px;
+
+  .material-symbols-outlined {
+    font-size: 23px;
+  }
+}
+
+.ts-timings-value {
+  min-width: 0;
+
+  margin: 0;
+
+  color: var(--ts-primary-hover);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  line-height: 1.6;
+
+  text-align: right;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ======================================================
+   23. TIMINGS SEQUENTIAL REVEAL ANIMATION
+====================================================== */
+
+.ts-timings-section.ts-animation-visible {
+
+  .ts-timings-row {
+    animation:
+      tsTimingReveal
+      650ms
+      var(--ts-easing)
+      backwards;
+
+    animation-delay:
+      calc(var(--row-index, 0) * 130ms);
+  }
+}
+
+@keyframes tsTimingReveal {
+
+  from {
+    opacity: 0;
+
+    transform: translateX(-16px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: none;
+  }
+}
+
+
+/* ======================================================
+   24. LIVE CLOCK PANEL
+====================================================== */
+
+.ts-clock-panel {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  padding: 30px 22px;
+
+  background: radial-gradient(
+    ellipse at center,
+    #E4D3FA,
+    #F0E7FC 55%,
+    rgba(255, 255, 255, .75)
+  );
+
+  border:
+    1px solid rgba(255, 255, 255, .95);
+
+  border-radius: 18px;
+
+  text-align: center;
+}
+
+.ts-clock-eyebrow {
+  display: block;
+
+  margin-bottom: 22px;
+
+  color: var(--ts-primary-hover);
+
+  font-size: 11px;
+  font-weight: 750;
+
+  letter-spacing: 2px;
+  line-height: 1.6;
+}
+
+
+/* ======================================================
+   25. AMETHYST ANALOG CLOCK
+====================================================== */
+
+.ts-clock-art {
+  display: block;
+
+  width: 100%;
+  max-width: 320px;
+
+  height: auto;
+
+  margin: 0 auto 22px;
+
+  filter: drop-shadow(
+    0 18px 15px rgba(73, 49, 103, .15)
+  );
+}
+
+
+/* ======================================================
+   26. DIGITAL CLOCK AND CURRENT DATE
+====================================================== */
+
+.ts-digital-clock {
+  color: var(--ts-heading);
+
+  font-size: clamp(25px, 3.2vw, 42px);
+  font-weight: 800;
+
+  line-height: 1.3;
+
+  letter-spacing: -1px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-current-date {
+  margin-top: 9px;
+
+  color: var(--ts-text);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  line-height: 1.7;
+}
+
+.ts-time-zone {
+  display: inline-flex;
+
+  margin-top: 15px;
+  padding: 8px 14px;
+
+  background: #FFFFFF;
+
+  color: var(--ts-primary-hover);
+
+  border: 1px solid var(--ts-border);
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: .7px;
+}
+
+
+/* ======================================================
+   27. CLOCK PAUSE / RESUME CONTROL
+====================================================== */
+
+.ts-clock-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 36px;
+
+  margin-top: 20px;
+
+  padding: 9px 15px;
+
+  background:
+    rgba(255, 255, 255, .65);
+
+  color: var(--ts-primary-hover);
+
+  border: 1px solid #D8C5F2;
+  border-radius: 7px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background .3s ease,
+    border-color .3s ease;
+
+  .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  &:hover {
+    background: #FFFFFF;
+
+    border-color: var(--ts-primary);
+  }
+}
+
+.ts-clock-status {
+  margin-top: 12px;
+
+  color: var(--ts-text);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+
+/* ======================================================
+   28. CUSTOMER ASSISTANCE CATEGORY CARDS
+====================================================== */
+
+.ts-assistance-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: var(--ts-gap);
+
+  margin-top: 25px;
+}
+
+.ts-assistance-card {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  min-height: 110px;
+
+  padding: 22px;
+
+  h3 {
+    margin: 0;
+
+    color: var(--ts-heading);
+
+    font-size: 16px;
+    font-weight: 700;
+
+    line-height: 1.5;
+  }
+}
+
+.ts-assistance-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 52px;
+  height: 52px;
+
+  background: var(--ts-icon-gradient);
+
+  color: var(--ts-primary);
+
+  border: 1px solid #FFFFFF;
+  border-radius: 11px;
+
+  .material-symbols-outlined {
+    font-size: 28px;
+  }
+}
+
+
+/* ======================================================
+   29. CUSTOMER ASSISTANCE CALL TO ACTION
+====================================================== */
+
+.ts-cta-section {
+  padding: 0 0 75px;
+
+  background: var(--ts-background);
+}
+
+.ts-cta-panel {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 55px 35px;
+
+  background: var(--ts-prism);
+
+  border: 1px solid var(--ts-border);
+  border-radius: 16px;
+
+  box-shadow: var(--ts-shadow);
+
+  text-align: center;
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -50%;
+    right: -20%;
+
+    width: 50%;
+    height: 200%;
+
+    background:
+      rgba(255, 255, 255, .25);
+
+    border-left:
+      2px solid rgba(255, 255, 255, .80);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+  }
+
+  h2 {
+    margin: 12px 0 16px;
+
+    color: var(--ts-heading);
+
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+
+    line-height: 1.3;
+    letter-spacing: -1px;
+  }
+
+  .ts-heading-line {
+    margin: 20px auto;
+  }
+
+  p {
+    max-width: 800px;
+
+    margin: 0 auto 28px;
+
+    color: var(--ts-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+.ts-cta-actions {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 14px;
+}
+
+
+/* ======================================================
+   30. LARGE TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1200px) {
+
+  .ts-intro-grid {
+    gap: 35px;
+  }
+
+  .ts-intro-visual {
+    min-height: 350px;
+
+    padding: 25px;
+  }
+
+  .ts-customer-grid,
+  .ts-assistance-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .ts-commitment-panel {
+    padding: 35px;
+
+    gap: 25px;
+  }
+
+  .ts-timings-dashboard {
+    padding: 30px;
+
+    gap: 25px;
+  }
+
+  .ts-timings-table {
+    padding: 10px 15px;
+  }
+
+}
+
+
+/* ======================================================
+   31. TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1024px) {
+
+  :host {
+    --ts-gap: 20px;
+  }
+
+  .ts-hero {
+    min-height: 330px;
+
+    &::before,
+    &::after {
+      right: -30%;
+    }
+  }
+
+  .ts-intro-section,
+  .ts-services-section,
+  .ts-customer-section,
+  .ts-journey-section,
+  .ts-commitment-section,
+  .ts-timings-section {
+    padding: 50px 0;
+  }
+
+  .ts-service-card {
+    padding: 24px;
+
+    h3 {
+      font-size: 21px;
+    }
+  }
+
+  .ts-journey-timeline {
+    max-width: 850px;
+  }
+
+  .ts-timings-dashboard {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ts-clock-panel {
+    max-width: 550px;
+
+    width: 100%;
+
+    margin: 0 auto;
+  }
+
+  .ts-cta-section {
+    padding-bottom: 55px;
+  }
+
+}
+
+
+/* ======================================================
+   32. MOBILE RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 768px) {
+
+  :host {
+    --ts-gap: 18px;
+
+    --ts-animation-duration: 850ms;
+    --ts-animation-delay: 110ms;
+  }
+
+  .ts-container {
+    width: 92%;
+  }
+
+
+  /* HEADER */
+
+  .ts-hero {
+    min-height: 280px;
+
+    padding: 35px 0;
+
+    &::before,
+    &::after {
+      right: -45%;
+
+      opacity: .55;
+    }
+  }
+
+  .ts-hero-content {
+
+    h1 {
+      font-size: 34px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .ts-hero-label {
+    font-size: 10px;
+  }
+
+
+  /* COMMON SECTION SPACING */
+
+  .ts-intro-section,
+  .ts-services-section,
+  .ts-customer-section,
+  .ts-journey-section,
+  .ts-commitment-section,
+  .ts-timings-section {
+    padding: 40px 0;
+  }
+
+
+  /* INTRODUCTION */
+
+  .ts-intro-grid,
+  .ts-commitment-panel {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 28px;
+  }
+
+  .ts-intro-content {
+
+    h2 {
+      font-size: 34px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+  .ts-section-heading {
+    margin-bottom: 28px;
+
+    h2 {
+      font-size: 30px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+
+  /* SERVICES CARDS */
+
+  .ts-services-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ts-service-card {
+    min-height: 0;
+
+    padding: 25px;
+  }
+
+  .ts-card-icon {
+    width: 56px;
+    height: 56px;
+
+    .material-symbols-outlined {
+      font-size: 28px;
+    }
+  }
+
+  .ts-card-number {
+    font-size: 28px;
+  }
+
+  .ts-customer-card {
+    padding: 22px;
+  }
+
+
+  /* CUSTOMER JOURNEY */
+
+  .ts-journey-timeline {
+    gap: 20px;
+
+    &::before {
+      left: 25px;
+    }
+  }
+
+  .ts-journey-step {
+    grid-template-columns:
+      52px minmax(0, 1fr);
+
+    gap: 18px;
+  }
+
+  .ts-journey-number {
+    width: 52px;
+    height: 52px;
+
+    font-size: 17px;
+
+    border-width: 4px;
+  }
+
+  .ts-journey-card {
+    padding: 21px;
+
+    &::before {
+      left: -18px;
+
+      width: 18px;
+    }
+
+    h3 {
+      font-size: 19px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+
+  /* CUSTOMER COMMITMENT */
+
+  .ts-commitment-panel {
+    padding: 30px;
+  }
+
+  .ts-commitment-content h2 {
+    font-size: 30px;
+  }
+
+
+  /* SUPPORT TIMINGS */
+
+  .ts-timings-section {
+    scroll-margin-top: 90px;
+  }
+
+  .ts-timings-dashboard {
+    padding: 25px;
+
+    gap: 25px;
+  }
+
+  .ts-timings-content h2 {
+    font-size: 30px;
+  }
+
+  .ts-clock-art {
+    max-width: 280px;
+  }
+
+  .ts-digital-clock {
+    font-size: 32px;
+  }
+
+
+  /* CALL TO ACTION */
+
+  .ts-cta-section {
+    padding-bottom: 45px;
+  }
+
+  .ts-cta-panel {
+    padding: 40px 24px;
+  }
+
+}
+
+
+/* ======================================================
+   33. SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 480px) {
+
+  .ts-hero-content h1 {
+    font-size: 28px;
+  }
+
+  .ts-intro-content h2 {
+    font-size: 29px;
+  }
+
+  .ts-section-heading h2 {
+    font-size: 26px;
+  }
+
+  .ts-intro-visual {
+    min-height: 250px;
+
+    padding: 16px;
+  }
+
+  .ts-visual-label {
+    font-size: 9px;
+  }
+
+  .ts-service-card {
+    padding: 21px;
+
+    h3 {
+      font-size: 20px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+
+  /* SINGLE COLUMN CUSTOMER CARDS */
+
+  .ts-customer-grid,
+  .ts-assistance-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+
+  /* COMPACT CUSTOMER JOURNEY */
+
+  .ts-journey-timeline {
+
+    &::before {
+      left: 21px;
+
+      width: 2px;
+    }
+  }
+
+  .ts-journey-step {
+    grid-template-columns:
+      44px minmax(0, 1fr);
+
+    gap: 14px;
+  }
+
+  .ts-journey-number {
+    width: 44px;
+    height: 44px;
+
+    font-size: 15px;
+  }
+
+  .ts-journey-card {
+    padding: 18px;
+
+    &::before {
+      left: -14px;
+
+      width: 14px;
+    }
+
+    h3 {
+      font-size: 17px;
+    }
+  }
+
+
+  /* CUSTOMER COMMITMENT */
+
+  .ts-commitment-panel {
+    padding: 24px;
+  }
+
+  .ts-commitment-content h2 {
+    font-size: 26px;
+  }
+
+
+  /* SUPPORT TIMINGS DASHBOARD */
+
+  .ts-timings-dashboard {
+    padding: 20px;
+
+    border-radius: 16px;
+  }
+
+  .ts-timings-content h2 {
+    font-size: 26px;
+  }
+
+  .ts-timings-description {
+    font-size: 13px;
+  }
+
+  .ts-timings-table {
+    padding: 10px 12px;
+  }
+
+  .ts-timings-row {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 8px;
+
+    padding: 12px 0;
+  }
+
+  .ts-timings-label,
+  .ts-timings-value {
+    font-size: 12px;
+  }
+
+  .ts-timings-value {
+    padding-left: 46px;
+
+    text-align: left;
+  }
+
+  .ts-timings-icon {
+    width: 34px;
+    height: 34px;
+
+    .material-symbols-outlined {
+      font-size: 20px;
+    }
+  }
+
+
+  /* CLOCK */
+
+  .ts-clock-panel {
+    padding: 24px 15px;
+  }
+
+  .ts-clock-art {
+    max-width: 240px;
+  }
+
+  .ts-clock-eyebrow {
+    font-size: 10px;
+
+    letter-spacing: 1.3px;
+  }
+
+  .ts-digital-clock {
+    font-size: 26px;
+  }
+
+  .ts-current-date {
+    font-size: 11px;
+  }
+
+  .ts-assistance-card {
+    min-height: 90px;
+
+    padding: 18px;
+  }
+
+
+  /* CALL TO ACTION */
+
+  .ts-cta-panel h2 {
+    font-size: 26px;
+  }
+
+  .ts-cta-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .ts-cta-actions .ts-primary-button,
+  .ts-cta-actions .ts-secondary-button {
+    width: 100%;
+  }
+
+  .ts-primary-button {
+    max-width: 100%;
+
+    flex-wrap: wrap;
+  }
+
+}
+
+
+/* ======================================================
+   34. HIGH CONTRAST ACCESSIBILITY
+====================================================== */
+
+@media (forced-colors: active) {
+
+  .ts-gradient-text {
+    background: none;
+
+    color: CanvasText;
+
+    -webkit-text-fill-color: CanvasText;
+  }
+
+  .ts-service-card,
+  .ts-customer-card,
+  .ts-journey-card,
+  .ts-timings-dashboard,
+  .ts-clock-panel,
+  .ts-assistance-card,
+  .ts-cta-panel {
+    border: 1px solid CanvasText;
+  }
+}
+
+
+/* ======================================================
+   35. REDUCED MOTION ACCESSIBILITY
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :host *,
+  :host *::before,
+  :host *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ts-animation-wrapper,
+  .ts-journey-step,
+  .ts-timings-row {
+    opacity: 1 !important;
+
+    transform: none !important;
+  }
+
+  .ts-service-card:hover,
+  .ts-customer-card:hover,
+  .ts-assistance-card:hover,
+  .ts-journey-step:hover .ts-journey-card,
+  .ts-journey-step:hover .ts-journey-number,
+  .ts-card-icon {
+    transform: none;
+  }
+
+  .ts-service-card:hover::before,
+  .ts-customer-card:hover::before,
+  .ts-assistance-card:hover::before {
+    transform: skewX(-35deg);
+  }
+}
+
+
+/* ======================================================
+   END — CTPL TECHNICAL & CUSTOMER SUPPORT SERVICES
+====================================================== */

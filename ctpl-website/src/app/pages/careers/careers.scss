@@ -1,32 +1,98 @@
-
-/* ==========================================
+/* ======================================================
    CTPL CAREERS PAGE
-========================================== */
+
+   Theme   : Quartz & Muted Violet
+   Header  : Obsidian Amethyst
+   Cards   : Prism Cut Glass
+   Openings: Sculpted Liquid Glass
+   Contact : Sculpted Liquid Glass
+   Mode    : Light Only
+====================================================== */
+
+
+/* ======================================================
+   01. HOST & THEME VARIABLES
+====================================================== */
 
 :host {
   display: block;
+  color-scheme: light;
 
-  --careers-navy: #241438;
+  /* Brand Colours */
+
+  --careers-navy: #432B66;
   --careers-blue: #7C3AED;
   --careers-teal: #7C3AED;
-  --careers-text: #475569;
-  --careers-bg: #ffffff;
-  --careers-soft: #F8F5FF;
-  --careers-card: #ffffff;
-  --careers-border: #E7DEF4;
+  --careers-primary-hover: #6D28D9;
+
+  --careers-text: #635B70;
+  --careers-bg: #FFFFFF;
+  --careers-soft: #F8F5FC;
+  --careers-card: #FFFFFF;
+  --careers-border: #DFD1F8;
+  --careers-icon-bg: #F0E7FF;
+
+
+  /* Obsidian Amethyst Header */
+
+  --obsidian-dark: #322C48;
+  --obsidian-medium: #38264F;
+  --obsidian-light: #745998;
+
+  --obsidian-text: #F0E6FA;
+  --obsidian-accent: #D8B4FE;
+
+  --careers-header-gradient: linear-gradient(
+    110deg,
+    var(--obsidian-dark) 0%,
+    var(--obsidian-medium) 50%,
+    var(--obsidian-light) 100%
+  );
+
+
+  /* Sculpted Liquid Glass Colours */
+
+  --liquid-glass-dark: #28183E;
+  --liquid-glass-medium: #4A2D69;
+  --liquid-glass-light: #6F4CA1;
+
+  --liquid-glass-border: #DACBF5;
+
+  --liquid-glass-shadow:
+    0 20px 60px rgba(86, 53, 142, .08);
+
+  --liquid-glass-highlight:
+    inset 0 1px 0 rgba(255, 255, 255, .9);
 }
 
-/* ==========================================
-   HERO SECTION
-========================================== */
+
+/* ======================================================
+   02. CAREERS PAGE
+====================================================== */
+
+.careers-page {
+  background: var(--careers-bg);
+  color: var(--careers-navy);
+}
+
+
+/* ======================================================
+   03. HERO HEADER — OBSIDIAN AMETHYST
+====================================================== */
 
 .ctpl-careers-hero {
   position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
   display: flex;
   align-items: center;
-  min-height: 370px;
-  padding: 75px 20px;
 
+  width: 100%;
+  min-height: 370px;
+
+<<<<<<< HEAD
   background:  linear-gradient(
     110deg,
     #8953D7 0%,
@@ -34,79 +100,270 @@
     #667FEA 65%,
     #43B5F5 100%
   ) !important;
+=======
+  padding: 45px 0;
+>>>>>>> 6b8c4de8 (website updated)
 
-  overflow: hidden;
+  box-sizing: border-box;
+
+  background:
+    var(--careers-header-gradient) !important;
+
+  color: #FFFFFF;
+
+  animation: none !important;
+
+
+  /* Static Diagonal Background Panel */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -2;
+
+    top: -50%;
+    right: -18%;
+
+    width: 48%;
+    height: 200%;
+
+    background: rgba(28, 24, 41, .30);
+
+    border-left:
+      2px solid rgba(216, 180, 254, .65);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    animation: none !important;
+  }
+
+
+  /* Static Illuminated Diagonal Edges */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -50%;
+    right: -18%;
+
+    width: calc(48% - 55px);
+    height: 200%;
+
+    background: transparent;
+
+    border-left:
+      1px solid rgba(216, 180, 254, .40);
+
+    box-shadow:
+      -30px 0 0 -29px rgba(216, 180, 254, .22);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    animation: none !important;
+  }
+
+
+  /* Header Content Container */
+
+  .container {
+    position: relative;
+    z-index: 2;
+  }
+
+
+  /* Header Label */
+
+  .ctpl-careers-eyebrow {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #DED3EE !important;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+
+  /* Main Header Heading */
+
+  h1 {
+    margin: 0 0 12px;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+  }
+
+
+  /* Header Description */
+
+  p {
+    max-width: 730px;
+
+    margin: 0 0 20px;
+
+    color: var(--obsidian-text) !important;
+
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+
+  /* Disable All Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
-.ctpl-careers-hero .container {
-  position: relative;
-  z-index: 1;
+
+/* ======================================================
+   04. HERO ACTION BUTTONS
+====================================================== */
+
+.ctpl-careers-hero-actions {
+  display: flex;
+
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 14px;
 }
 
-.ctpl-careers-eyebrow {
-  margin-bottom: 16px;
 
-  color: #C4B5FD;
-  font-size: 12px;
-  font-weight: 700;
+/* ======================================================
+   05. OBSIDIAN GLASS BUTTONS
 
-  letter-spacing: 2px;
-}
+   Back to Home
+   Explore Opportunities
+====================================================== */
 
-.ctpl-careers-hero h1 {
-  color: #ffffff;
-
-  font-size: clamp(36px, 4.5vw, 64px);
-  line-height: 1.15;
-
-  margin: 0 0 20px;
-}
-
-.ctpl-careers-hero p {
-  max-width: 730px;
-
-  color: #dce9f2;
-  font-size: 17px;
-  line-height: 1.8;
-
-  margin: 0 0 30px;
-}
-
+.ctpl-careers-back-btn,
 .ctpl-careers-hero-button {
   display: inline-flex;
-  justify-content: center;
+
   align-items: center;
-  gap: 15px;
+  justify-content: center;
 
-  min-height: 48px;
-  padding: 12px 24px;
+  gap: 10px;
 
-  background: var(--careers-blue);
-  color: #ffffff;
+  width: fit-content;
+  min-height: 38px;
 
+  padding: 10px 16px;
+
+  background: rgba(255, 255, 255, .08);
+
+  color: #FFFFFF !important;
+
+  border: 1px solid rgba(255, 255, 255, .45);
   border-radius: 6px;
 
-  font-size: 14px;
-  font-weight: 700;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
 
   text-decoration: none;
+  box-sizing: border-box;
 
-  transition: background-color 0.25s ease;
+  cursor: pointer;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* Button Arrow */
+
+  .back-arrow {
+    display: inline-block;
+
+    font-size: 17px;
+    line-height: 1;
+
+    transform: none !important;
+    transition: none !important;
+  }
+
+
+  /* Static Hover Effect */
+
+  &:hover {
+    background: rgba(255, 255, 255, .20);
+
+    border-color: var(--obsidian-accent);
+
+    color: #FFFFFF !important;
+
+    transform: none !important;
+  }
+
+
+  /* Active State */
+
+  &:active {
+    transform: none !important;
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
 }
 
-.ctpl-careers-hero-button:hover {
-  background: #ffffff;
-  color:  #6D28D9;
+
+/* Explore Opportunities Button */
+
+.ctpl-careers-hero-button {
+  background: rgba(255, 255, 255, .14);
 }
 
-/* ==========================================
-   GROW WITH INNOVATION
-========================================== */
+
+/* ======================================================
+   06. GROW WITH INNOVATION
+====================================================== */
 
 .ctpl-careers-intro {
-  padding: 80px 0;
+  padding: 50px 0;
+
   background: var(--careers-bg);
+
+  border-bottom:
+    1px solid var(--careers-border);
 }
+
+
+/* Introduction Grid */
 
 .ctpl-careers-intro-grid {
   display: grid;
@@ -115,101 +372,136 @@
     minmax(0, 1.1fr)
     minmax(0, 1fr);
 
-  gap: 50px;
   align-items: stretch;
+
+  gap: 50px;
 }
+
+
+/* Introduction Content */
 
 .ctpl-careers-intro-text {
   min-width: 0;
+
+  background: transparent;
+
+  h2 {
+    margin: 0 0 25px;
+
+    color: var(--careers-navy);
+
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0 0 20px;
+
+    color: var(--careers-text);
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
 }
+
+
+/* ======================================================
+   07. COMMON SECTION LABELS
+====================================================== */
 
 .ctpl-careers-label {
+  display: block;
+
   margin-bottom: 16px;
 
-  color: var(--careers-teal);
+  color: var(--careers-blue);
+
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
 
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
 }
 
-.ctpl-careers-intro-text h2 {
-  color: var(--careers-navy);
 
-  font-size: clamp(28px, 3vw, 42px);
-  line-height: 1.2;
-
-  margin: 0 0 25px;
-}
-
-.ctpl-careers-intro-text p {
-  color: var(--careers-text);
-
-  font-size: 16px;
-  line-height: 1.85;
-
-  margin: 0 0 20px;
-}
-
-.ctpl-careers-intro-text p:last-child {
-  margin-bottom: 0;
-}
-
-/* Team image aligned to text height */
+/* ======================================================
+   08. INTRODUCTION TEAM IMAGE
+====================================================== */
 
 .ctpl-careers-intro-image {
   position: relative;
+
   min-width: 0;
   min-height: 0;
 
   overflow: hidden;
-  border-radius: 14px;
-}
-
-.ctpl-careers-intro-image img {
-  position: absolute;
-  inset: 0;
-
-  display: block;
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-  object-position: center;
 
   border-radius: 14px;
+
+  img {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 12px;
+  }
 }
 
-/* ==========================================
-   CAREER OPPORTUNITIES
-========================================== */
+
+/* ======================================================
+   09. CAREER OPPORTUNITIES SECTION
+====================================================== */
 
 .ctpl-careers-opportunities {
-  padding: 80px 0;
+  padding: 50px 0;
 
   background: var(--careers-soft);
 
+  border-bottom:
+    1px solid var(--careers-border);
+
   scroll-margin-top: 90px;
+
+  h2 {
+    margin-bottom: 16px;
+
+    color: var(--careers-navy);
+
+    font-size: clamp(30px, 3vw, 42px);
+  }
 }
 
-.ctpl-careers-opportunities h2 {
-  color: var(--careers-navy);
 
-  font-size: clamp(30px, 3vw, 42px);
-
-  margin-bottom: 16px;
-}
+/* Section Introduction */
 
 .ctpl-careers-section-intro {
   max-width: 700px;
+
+  margin-bottom: 35px;
+
+  background: transparent;
 
   color: var(--careers-text);
 
   font-size: 16px;
   line-height: 1.8;
-
-  margin-bottom: 35px;
 }
+
+
+/* ======================================================
+   10. CAREER OPPORTUNITIES GRID
+====================================================== */
 
 .ctpl-careers-grid {
   display: grid;
@@ -220,1063 +512,1485 @@
   gap: 22px;
 }
 
+
+/* ======================================================
+   11. CAREER CARDS — PRISM CUT GLASS
+====================================================== */
+
 .ctpl-careers-card {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  min-width: 0;
+
   padding: 30px 25px;
 
-  background: var(--careers-card);
 
-  border: 1px solid var(--careers-border);
-  border-radius: 14px;
-}
-
-.ctpl-careers-card-icon {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-
-  width: 48px;
-  height: 48px;
-
-  margin-bottom: 20px;
-
-  background: rgba(124, 58, 237, 0.1);
-  color: var(--careers-blue);
-
-  border-radius: 12px;
-  font-size: 25px;
-}
-
-.ctpl-careers-card h3 {
-  color: var(--careers-navy);
-
-  font-size: 18px;
-  font-weight: 700;
-
-  margin-bottom: 12px;
-}
-
-.ctpl-careers-card p {
-  color: var(--careers-text);
-
-  font-size: 14px;
-  line-height: 1.8;
-
-  margin: 0;
-}
-
-/* ==========================================
-   CURRENT OPENINGS
-========================================== */
-
-.ctpl-careers-openings {
-  padding: 80px 0;
-
-  background: var(--careers-bg);
-}
-
-.ctpl-careers-openings-inner {
-  max-width: 880px;
-}
-
-.ctpl-careers-openings h2 {
-  color: var(--careers-navy);
-
-  font-size: clamp(30px, 3vw, 42px);
-
-  margin-bottom: 20px;
-}
-
-.ctpl-careers-openings-inner > p {
-  color: var(--careers-text);
-
-  font-size: 16px;
-  line-height: 1.8;
-
-  margin-bottom: 30px;
-}
-
-.ctpl-careers-empty {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-
-  padding: 25px;
-
-  background: var(--careers-soft);
-
-  border: 1px solid var(--careers-border);
-  border-radius: 12px;
-}
-
-.ctpl-careers-empty > span {
-  color: var(--careers-blue);
-  font-size: 32px;
-}
-
-.ctpl-careers-empty strong {
-  display: block;
-
-  color: var(--careers-navy);
-
-  font-size: 16px;
-  margin-bottom: 7px;
-}
-
-.ctpl-careers-empty p {
-  margin: 0;
-
-  color: var(--careers-text);
-
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-/* ==========================================
-   CONTACT SECTION
-========================================== */
-
-.ctpl-careers-contact {
-  padding: 75px 0;
-
-  text-align: center;
-
-  background: #241438;
-  color: #ffffff;
-}
-
-.ctpl-careers-contact h2 {
-  color: #ffffff;
-
-  font-size: clamp(28px, 3vw, 42px);
-
-  margin-bottom: 20px;
-}
-
-.ctpl-careers-contact p {
-  max-width: 700px;
-  margin: 0 auto 30px;
-
-  color: #d1e1ea;
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-.ctpl-careers-contact-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-
-  min-width: 180px;
-  min-height: 48px;
-  padding: 13px 25px;
-
-  background: var(--careers-blue);
-  color: #ffffff;
-
-  border-radius: 5px;
-
-  font-size: 13px;
-  font-weight: 700;
-
-  text-decoration: none;
-}
-
-.ctpl-careers-contact-button:hover {
-  background: #6D28D9;
-  color: #ffffff;
-}
-
-/* ==========================================
-   AUTOMATIC DARK MODE
-========================================== */
-
-@media (prefers-color-scheme: dark) {
-
-  :host {
-    --careers-navy: #f1f5f9;
-    --careers-text: #CBBBE5;
-    --careers-bg: #140B24;
-    --careers-soft: #1E1035;
-    --careers-card: #241438;
-    --careers-border: #493568;
-    --careers-teal: #C4B5FD;
-  }
-
-  .ctpl-careers-intro,
-  .ctpl-careers-openings {
-    background: #140B24;
-  }
-
-  .ctpl-careers-opportunities {
-    background: #1E1035;
-  }
-
-  .ctpl-careers-card {
-    background: #241438;
-    border-color: #493568;
-  }
-
-  .ctpl-careers-empty {
-    background: #241438;
-    border-color: #493568;
-  }
-
-  .ctpl-careers-intro-text h2,
-  .ctpl-careers-opportunities h2,
-  .ctpl-careers-openings h2,
-  .ctpl-careers-card h3,
-  .ctpl-careers-empty strong {
-    color: #f1f5f9;
-  }
-
-  .ctpl-careers-intro-text p,
-  .ctpl-careers-section-intro,
-  .ctpl-careers-card p,
-  .ctpl-careers-openings-inner > p,
-  .ctpl-careers-empty p {
-    color: #CBBBE5;
-  }
-
-}
-
-/* ==========================================
-   TABLET
-========================================== */
-
-@media (max-width: 900px) {
-
-  .ctpl-careers-intro-grid {
-    gap: 30px;
-  }
-
-  .ctpl-careers-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-  }
-
-}
-
-/* ==========================================
-   MOBILE
-========================================== */
-
-@media (max-width: 768px) {
-
-  .ctpl-careers-hero {
-    min-height: 320px;
-    padding: 60px 0;
-  }
-
-  .ctpl-careers-hero h1 {
-    font-size: 36px;
-  }
-
-  .ctpl-careers-hero p {
-    font-size: 15px;
-  }
-
-  .ctpl-careers-intro {
-    padding: 55px 0;
-  }
-
-  .ctpl-careers-intro-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .ctpl-careers-intro-image {
-    min-height: 280px;
-  }
-
-  .ctpl-careers-intro-image img {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-  }
-
-  .ctpl-careers-opportunities,
-  .ctpl-careers-openings {
-    padding: 55px 0;
-  }
-
-  .ctpl-careers-contact {
-    padding: 60px 0;
-  }
-
-}
-
-@media (max-width: 550px) {
-
-  .ctpl-careers-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .ctpl-careers-card {
-    padding: 25px 20px;
-  }
-
-  .ctpl-careers-empty {
-    align-items: flex-start;
-  }
-
-}
-
-
-/* CTPL premium purple theme — page-specific refinements */
-
-.ctpl-careers-card { background:#562677; border-color:#704490; border-radius:16px; box-shadow:0 12px 30px rgba(68,27,104,.12); color:#FFF; transition:background-color .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease; }
-.ctpl-careers-card:hover { background:#632C89; border-color:#B58BE8; transform:translateY(-3px); box-shadow:0 18px 38px rgba(68,27,104,.19); }
-.ctpl-careers-card h2, .ctpl-careers-card h3, .ctpl-careers-card h4, .ctpl-careers-card strong { color:#FFF; }
-.ctpl-careers-card p, .ctpl-careers-card li { color:#F0E6FA; }
-.ctpl-careers-card a, .ctpl-careers-card .card-link, .ctpl-careers-card .ctpl-service-link, .ctpl-careers-card .ctpl-investor-link { color:#FFF; }
-.ctpl-careers-card-icon { color:#7C3AED; background:#F2E8FF; }
-.ctpl-careers-label { color:#7C3AED; }
-.ctpl-careers-hero-button { color:#7C3AED; }
-@media (prefers-reduced-motion: reduce) { .ctpl-careers-card, .ctpl-careers-card:hover { transform:none; transition:none; } }
-
-
-/* ================================================
-   INTRA LIGHT PALETTE — CTPL page-specific overrides
-   White cards + blue/cyan actions + lavender icons
-   Original structure and images retained.
-=============================================== */
-
-
-.ctpl-careers-card {background:#FFFFFF;border:1px solid #DCE7F2;color:#0F1830;box-shadow:0 8px 26px rgba(20,65,120,.065);}
-
-.ctpl-careers-card h2,.ctpl-careers-card h3,.ctpl-careers-card h4,.ctpl-careers-card strong{color:#0F1830;}
-.ctpl-careers-card p,.ctpl-careers-card li{color:#475569;}
-.ctpl-careers-card a,.ctpl-careers-card .card-link,.ctpl-careers-card .ctpl-service-link,.ctpl-careers-card .ctpl-investor-link{color:#0877E8;}
-
-.ctpl-careers-card:hover{background:#F8FBFF;border-color:#A78BFA;box-shadow:0 14px 34px rgba(22,67,135,.11);}
-
-.ctpl-careers-card-icon{color:#885CF6;background:#EDE9FE;border-color:#DDD6FE;}
-
-.ctpl-careers-hero{background:linear-gradient(
-    110deg,
-    #D354CE 0%,
-    #B83CDD 55%,
-    #A329EA 100%
-  ) !important;
-}
-
-.ctpl-careers-section-intro{background-color:#F8FAFF;}
-
-.ctpl-careers-card h3 {color:#0F1830;}.ctpl-careers-card p{color:#475569;}
-
-
-@media(prefers-reduced-motion:reduce){:host *{scroll-behavior:auto;}}
-
-
-/* CTPL WHITE GLASS / PURPLE ICONS • APPROVED DESIGN SYSTEM */
-:host {--dealer-blue:#7C3AED;--dealer-blue-hover:#6D28D9;--de-primary:#7C3AED;--de-primary-hover:#6D28D9;--sop-blue:#7C3AED;--sop-blue-hover:#6D28D9;--esim-primary:#7C3AED;--vlt-primary:#7C3AED;--sms-primary:#7C3AED;--sms-primary-hover:#6D28D9;--rfc-blue:#7C3AED;}
-.ctpl-careers-card {
- background:rgba(255,255,255,.94)!important; color:#21183B; border:1px solid #E9E1F7; border-radius:16px; box-shadow:0 12px 30px rgba(62,30,113,.075);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);}
-.ctpl-careers-card h2, .ctpl-careers-card h3 {color:#24183F;}
-.ctpl-careers-card p {color:#5D5872;}
-.ctpl-careers-card {transition:transform .25s cubic-bezier(.2,.75,.2,1),box-shadow .25s ease,border-color .25s ease;}
-.ctpl-careers-card:hover {transform:translateY(-3px);background:#FFFFFF!important;border-color:#B69AF2;box-shadow:0 18px 38px rgba(82,42,142,.12);}
-@media(prefers-reduced-motion:reduce){.ctpl-careers-card:hover{transform:none;}}
-.ctpl-careers-card-icon {color:#7C3AED!important;}
-.ctpl-careers-card-icon {background-color:#F1EAFE!important;}
-a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
-
-/* Consistent CTPL light surfaces and purple tokens */
-:host {
-  --careers-bg: #FAF8FF;
-  --careers-blue: #7C3AED;
-  --careers-border: #E7DEFA;
-  --careers-card: #FFFFFF;
-  --careers-navy: #24183F;
-  --careers-soft: #FAF8FF;
-  --careers-teal: #7C3AED;
-  --careers-text: #5D5872;
-  --de-primary: #7C3AED;
-  --dealer-blue: #7C3AED;
-  --esim-primary: #7C3AED;
-  --rfc-blue: #7C3AED;
-  --sms-primary: #7C3AED;
-  --sop-blue: #7C3AED;
-  --vlt-primary: #7C3AED;
-}
-
-/* ==========================================
-   CAREERS PAGE WHITE BACKGROUND
-========================================== */
-
-.careers-page {
-  background: #ffffff !important;
-  color: #28183e;
-}
-
-
-/* ==========================================
-   CAREER INTRODUCTION
-========================================== */
-
-.careers-intro,
-.careers-intro-section {
-  background: #ffffff !important;
-
-  h2 {
-    color: #28183e !important;
-  }
-
-  p {
-    color: #635b70 !important;
-  }
-}
-
-
-/* ==========================================
-   CAREER AREAS
-========================================== */
-
-.careers-areas,
-.careers-areas-section {
-  background: #f8f5fc !important;
-
-  h2 {
-    color: #28183e !important;
-  }
-
-  p {
-    color: #635b70 !important;
-    background: transparent !important;
-  }
-}
-
-
-/* ==========================================
-   CAREER CARDS
-========================================== */
-
-.career-card,
-.careers-card {
-  background: #ffffff !important;
-
-  border: 1px solid #dfd1f8;
-  border-radius: 12px;
-
-  transition: all 0.3s ease;
-
-  h3 {
-    color: #28183e !important;
-  }
-
-  p {
-    color: #635b70 !important;
-  }
-
-  &:hover {
-    border-color: #7c3aed;
-
-    transform: translateY(-5px);
-
-    box-shadow:
-      0 8px 25px rgba(124, 58, 237, 0.12);
-  }
-}
-
-
-/* ==========================================
-   CAREER ICONS
-========================================== */
-
-.career-card-icon,
-.careers-card-icon {
-  background: #f0e7ff !important;
-  color: #7c3aed !important;
-}
-
-
-/* ==========================================
-   CURRENT OPENINGS
-========================================== */
-
-.careers-openings,
-.careers-openings-section {
-  background: #ffffff !important;
-
-  h2,
-  h3 {
-    color: #28183e !important;
-  }
-
-  p {
-    color: #635b70 !important;
-  }
-}
-
-
-/* ==========================================
-   BOTTOM CONTACT SECTION
-========================================== */
-
-.careers-contact,
-.careers-cta {
-  background: #29173f !important;
-
-  h2 {
-    color: #ffffff !important;
-  }
-
-  p {
-    color: #d8cbe9 !important;
-  }
-}
-
-
-/* ==========================================
-   CAREERS PAGE HERO
-========================================== */
-
-.ctpl-careers-hero {
-
-  padding: 45px 0;
+  /* Premium Prism Glass Background */
 
   background: linear-gradient(
-    110deg,
-    #D354CE 0%,
-    #B83CDD 55%,
-    #A329EA 100%
-  ) !important;
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+  color: var(--careers-navy);
+
+  border: 1px solid #E1D2F5;
+  border-radius: 12px;
+
+  backdrop-filter:
+    blur(20px) saturate(150%);
+
+  -webkit-backdrop-filter:
+    blur(20px) saturate(150%);
+
+  box-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
 
 
-  color: #ffffff;
+  /* ==========================================
+     DIAGONAL PRISM GLASS PANEL
+  ========================================== */
 
-  .ctpl-careers-eyebrow {
+  &::before {
+    content: '';
 
-    color: #d8b4fe !important;
+    position: absolute;
 
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
+    top: -30%;
+    right: -30%;
 
+    width: 65%;
+    height: 170%;
+
+    z-index: -1;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56) 0%,
+      rgba(182, 149, 237, .25) 50%,
+      rgba(255, 255, 255, .63) 100%
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    transition:
+      transform .6s cubic-bezier(.2, .75, .2, 1);
+
+    pointer-events: none;
+  }
+
+
+  /* ==========================================
+     CRYSTAL SURFACE REFLECTION
+  ========================================== */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    inset: 1px;
+
+    z-index: -1;
+
+    border-radius: 11px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .40) 0%,
+      rgba(255, 255, 255, .10) 40%,
+      transparent 70%
+    );
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    pointer-events: none;
+  }
+
+
+  /* Original Card Headings */
+
+  h2,
+  h3,
+  h4,
+  strong {
+    position: relative;
+
+    z-index: 1;
+
+    color: var(--careers-navy);
+  }
+
+  h3 {
     margin-bottom: 12px;
 
+    font-size: 18px;
+    font-weight: 700;
   }
 
-  h1 {
 
-    margin: 0 0 12px;
+  /* Original Card Description */
 
-    font-size: clamp(34px, 4vw, 48px);
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -1.5px;
+  p,
+  li {
+    position: relative;
 
-    color: #ffffff !important;
+    z-index: 1;
 
-  }
-
-  p {
-
-    margin: 0 0 20px;
-
-    color: #e5dcfa !important;
+    color: var(--careers-text);
 
     font-size: 14px;
     line-height: 1.7;
-
-  }
-
-}
-
-
-/* ==========================================
-   HERO ACTION BUTTONS
-========================================== */
-
-.ctpl-careers-hero-actions {
-
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-
-  gap: 14px;
-
-}
-
-
-/* ==========================================
-   BACK TO HOME BUTTON
-========================================== */
-
-.ctpl-careers-back-btn {
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 10px;
-  padding: 10px 16px;
-
-  min-height: 38px;
-
-  background: rgba(255, 255, 255, 0.08);
-
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 5px;
-
-  color: #ffffff !important;
-
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-
-  box-sizing: border-box;
-  cursor: pointer;
-
-  transition: all 0.3s ease;
-
-  .back-arrow {
-
-    font-size: 17px;
-    line-height: 1;
-
-    transition: transform 0.3s ease;
-
-  }
-
-  &:hover {
-
-    background: #ffffff;
-    border-color: #ffffff;
-
-    color: #7c3aed !important;
-
-    .back-arrow {
-
-      transform: translateX(-4px);
-
-    }
-
-  }
-
-  &:focus-visible {
-
-    outline: 2px solid #ffffff;
-    outline-offset: 4px;
-
-  }
-
-}
-
-
-/* ==========================================
-   EXPLORE OPPORTUNITIES BUTTON
-========================================== */
-
-.ctpl-careers-hero-actions
-.ctpl-careers-hero-button {
-
-   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 10px;
-  padding: 10px 16px;
-
-  min-height: 38px;
-
-  background: rgba(255, 255, 255, 0.08);
-
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 5px;
-
-  color: #ffffff !important;
-
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-
-  box-sizing: border-box;
-  cursor: pointer;
-
-  transition: all 0.3s ease;
-
-  .back-arrow {
-
-    font-size: 17px;
-    line-height: 1;
-
-    transition: transform 0.3s ease;
-
-  }
-
-  &:hover {
-
-    background: #ffffff;
-    border-color: #ffffff;
-
-    color: #7c3aed !important;
-
-    .back-arrow {
-
-      transform: translateX(-4px);
-
-    }
-
-  }
-
-  &:focus-visible {
-
-    outline: 2px solid #ffffff;
-    outline-offset: 4px;
-
-  }
-
-}
-
-
-
-/* ==========================================
-   GROW WITH INNOVATION
-   WHITE BACKGROUND
-========================================== */
-
-.ctpl-careers-intro {
-
-  background: #ffffff !important;
-  background-image: none !important;
-
-  border-bottom: 1px solid #dfd1f8;
-
-  padding: 50px 0;
-
-}
-
-.ctpl-careers-intro-text {
-
-  background: transparent !important;
-
-  h2 {
-
-    color: #28183e !important;
-
   }
 
   p {
-
-    color: #635b70 !important;
-
-    background: transparent !important;
-
-    line-height: 1.8;
-
+    margin: 0;
   }
 
-}
 
-.ctpl-careers-intro-image {
+  /* Card Links */
 
-  background: transparent !important;
+  a,
+  .card-link {
+    position: relative;
 
-  img {
+    z-index: 1;
 
-    border-radius: 12px;
+    color: var(--careers-blue);
 
+    &:hover {
+      text-decoration-color:
+        var(--careers-blue);
+    }
   }
 
-}
 
-
-/* ==========================================
-   COMMON SECTION LABELS
-========================================== */
-
-.ctpl-careers-label {
-
-  color: #7c3aed !important;
-
-  background: transparent !important;
-
-  font-weight: 700;
-  letter-spacing: 1.5px;
-
-}
-
-
-/* ==========================================
-   CAREER OPPORTUNITIES SECTION
-   LIGHT PURPLE BACKGROUND
-========================================== */
-
-.ctpl-careers-opportunities {
-
-  background: #f8f5fc !important;
-  background-image: none !important;
-
-  padding: 50px 0;
-
-  border-bottom: 1px solid #dfd1f8;
-
-  h2 {
-
-    color: #28183e !important;
-
-  }
-
-  .ctpl-careers-section-intro {
-
-    color: #635b70 !important;
-
-    background: transparent !important;
-
-    line-height: 1.8;
-
-  }
-
-}
-
-
-/* ==========================================
-   CAREER CARDS
-========================================== */
-
-.ctpl-careers-card {
-
-  background: #ffffff !important;
-
-  border: 1px solid #dfd1f8;
-
-  border-radius: 12px;
-
-  box-shadow:
-    0 5px 18px rgba(76, 29, 149, 0.06);
-
-  transition: all 0.3s ease;
-
-  h3 {
-
-    color: #28183e !important;
-
-    font-weight: 700;
-
-  }
-
-  p {
-
-    color: #635b70 !important;
-
-    background: transparent !important;
-
-    line-height: 1.7;
-
-  }
+  /* Premium Glass Hover Effect */
 
   &:hover {
-
-    border-color: #8b5cf6;
-
     transform: translateY(-5px);
 
+    border-color: #B69AF2;
+
     box-shadow:
-      0 10px 25px rgba(124, 58, 237, 0.13);
+      0 18px 36px rgba(82, 42, 142, .15),
+      inset 0 1px 2px rgba(255, 255, 255, .95);
 
+
+    /* Smooth Prism Movement */
+
+    &::before {
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+    }
+
+
+    /* Glass Icon Highlight */
+
+    .ctpl-careers-card-icon {
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
+
+      border-color: #C4B5FD;
+
+      box-shadow:
+        0 6px 18px rgba(124, 58, 237, .18),
+        inset 0 1px 2px #FFFFFF;
+    }
   }
-
 }
 
 
-/* ==========================================
-   CAREER CARD ICONS
-========================================== */
+/* ======================================================
+   12. CAREER CARD ICONS — CRYSTAL GLASS
+====================================================== */
 
 .ctpl-careers-card-icon {
+  position: relative;
+
+  z-index: 2;
 
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
   width: 40px;
   height: 40px;
 
-  background: #f0e7ff !important;
-
-  color: #7c3aed !important;
-
-  border-radius: 10px;
-
-}
+  margin-bottom: 20px;
 
 
-/* ==========================================
-   CURRENT OPENINGS
-   WHITE BACKGROUND
-========================================== */
-
-.ctpl-careers-openings {
-
-  background: #ffffff !important;
-  background-image: none !important;
-
-  padding: 50px 0;
-
-  border-bottom: 1px solid #dfd1f8;
-
-  h2 {
-
-    color: #28183e !important;
-
-  }
-
-  p {
-
-    color: #635b70 !important;
-
-    background: transparent !important;
-
-  }
-
-}
-
-.ctpl-careers-openings-inner {
-
-  background: transparent !important;
-
-}
-
-
-/* ==========================================
-   JOB LISTINGS CARD
-========================================== */
-
-.ctpl-careers-empty {
-
-  background: #f8f5fc !important;
-
-  border: 1px solid #dfd1f8;
-
-  border-radius: 10px;
-
-  padding: 20px;
-
-  > span {
-
-    color: #7c3aed !important;
-
-  }
-
-  strong {
-
-    color: #28183e !important;
-
-  }
-
-  p {
-
-    color: #635b70 !important;
-
-    background: transparent !important;
-
-  }
-
-}
-
-
-/* ==========================================
-   CONTACT / CAREER ENQUIRY
-========================================== */
-
-.ctpl-careers-contact {
+  /* Layered Glass Icon Background */
 
   background: linear-gradient(
-    110deg,
-    #241536,
-    #33204c
-  ) !important;
+    145deg,
+    #FFFFFF 0%,
+    #F1E7FF 45%,
+    #E5D5F9 100%
+  );
 
-  padding: 45px 0;
+  color: var(--careers-blue);
+
+  border:
+    1px solid rgba(255, 255, 255, .95);
+
+  border-radius: 10px;
+
+  font-size: 25px;
+
+  box-shadow:
+    0 4px 12px rgba(124, 58, 237, .10),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    background .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+
+/* ======================================================
+   13. CURRENT OPENINGS — SCULPTED LIQUID GLASS
+====================================================== */
+
+.ctpl-careers-openings {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+
+  padding: 70px 0 85px;
+
+
+  /* Soft Liquid Glass Background */
+
+  background:
+
+    radial-gradient(
+      circle at top left,
+      rgba(124, 58, 237, .08),
+      transparent 32%
+    ),
+
+    radial-gradient(
+      circle at bottom right,
+      rgba(168, 85, 247, .08),
+      transparent 30%
+    ),
+
+    var(--careers-soft);
+
+  border-bottom:
+    1px solid var(--careers-border);
+
+
+  /* ==========================================
+     UPPER CURVED GLASS SURFACE
+  ========================================== */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    top: -120px;
+    left: -80px;
+
+    width: 260px;
+    height: 260px;
+
+    z-index: -1;
+
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, .65),
+      rgba(124, 58, 237, .08)
+    );
+
+    border:
+      1px solid rgba(255, 255, 255, .70);
+
+    border-radius: 50%;
+
+    box-shadow:
+      inset 0 0 25px rgba(255, 255, 255, .35);
+
+    pointer-events: none;
+
+    filter: blur(6px);
+  }
+
+
+  /* ==========================================
+     LOWER CURVED GLASS SURFACE
+  ========================================== */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    right: -60px;
+    bottom: -80px;
+
+    width: 220px;
+    height: 220px;
+
+    z-index: -1;
+
+    background: linear-gradient(
+      135deg,
+      rgba(168, 85, 247, .12),
+      rgba(255, 255, 255, .50)
+    );
+
+    border:
+      1px solid rgba(255, 255, 255, .75);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    filter: blur(4px);
+  }
+
+
+  /* Current Openings Container */
+
+  > .container {
+    position: relative;
+
+    z-index: 1;
+  }
+
+
+  /* Section Label */
+
+  .ctpl-careers-label {
+    display: inline-block;
+
+    margin-bottom: 14px;
+
+    color: var(--careers-blue);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 1.9px;
+
+    text-transform: uppercase;
+  }
+
+
+  /* Join Our Team Heading */
+
+  h2 {
+    margin: 0 0 14px;
+
+    color: #24183F;
+
+    font-size: clamp(34px, 4vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+
+    letter-spacing: -1.6px;
+
+    overflow-wrap: break-word;
+  }
+}
+
+
+/* ======================================================
+   14. CURRENT OPENINGS — MAIN LIQUID GLASS PANEL
+====================================================== */
+
+.ctpl-careers-openings-inner {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+
+  margin: 0 auto;
+  padding: 42px;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, .82) 0%,
+    rgba(255, 255, 255, .58) 55%,
+    rgba(239, 229, 252, .48) 100%
+  );
+
+  border:
+    1px solid rgba(214, 197, 243, .90);
+
+  border-radius: 28px;
+
+  box-shadow:
+    var(--liquid-glass-shadow),
+    var(--liquid-glass-highlight);
+
+  backdrop-filter:
+    blur(18px) saturate(145%);
+
+  -webkit-backdrop-filter:
+    blur(18px) saturate(145%);
+
+
+  /* Glass Surface Reflection */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    inset: 1px;
+
+    z-index: -1;
+
+    border-radius: 27px;
+
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, .50),
+      transparent 45%
+    );
+
+    pointer-events: none;
+  }
+
+
+  /* Original Description */
+
+  > p {
+    max-width: 900px;
+
+    margin: 0 0 30px;
+
+    color: var(--careers-text);
+
+    font-size: 17px;
+    line-height: 1.85;
+
+    overflow-wrap: break-word;
+  }
+}
+
+
+/* ======================================================
+   15. JOB LISTINGS — LIQUID GLASS EMPTY STATE
+====================================================== */
+
+.ctpl-careers-empty {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 24px;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, .82),
+    rgba(243, 236, 254, .62)
+  );
+
+  border:
+    1px solid var(--liquid-glass-border);
+
+  border-radius: 22px;
+
+  box-shadow:
+    0 14px 34px rgba(77, 43, 126, .08),
+    inset 0 1px 0 rgba(255, 255, 255, .95);
+
+  backdrop-filter:
+    blur(16px) saturate(135%);
+
+  -webkit-backdrop-filter:
+    blur(16px) saturate(135%);
+
+
+  /* Decorative Sculpted Glass Curve */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    top: -55px;
+    right: -25px;
+
+    width: 180px;
+    height: 180px;
+
+    z-index: -1;
+
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, .50),
+      rgba(124, 58, 237, .08)
+    );
+
+    border:
+      1px solid rgba(255, 255, 255, .80);
+
+    border-radius: 50%;
+
+    box-shadow:
+      inset 0 0 15px rgba(255, 255, 255, .45),
+      0 5px 20px rgba(124, 58, 237, .05);
+
+    pointer-events: none;
+  }
+
+
+  /* ==========================================
+     JOB LISTING GLASS ICON
+  ========================================== */
+
+  > span {
+    position: relative;
+
+    z-index: 1;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 58px;
+    height: 58px;
+
+    background: linear-gradient(
+      145deg,
+      #FFFFFF,
+      #E8DAFC
+    );
+
+    color: var(--careers-blue);
+
+    border:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-radius: 18px;
+
+    font-size: 28px;
+    line-height: 1;
+
+    box-shadow:
+      0 5px 15px rgba(124, 58, 237, .10),
+      inset 0 1px 0 rgba(255, 255, 255, .90);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+
+  /* Job Listing Text Container */
+
+  > div {
+    position: relative;
+
+    z-index: 1;
+
+    flex: 1;
+
+    min-width: 0;
+  }
+
+
+  /* Job Listing Heading */
+
+  strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #2A1F45;
+
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.3;
+
+    letter-spacing: -.6px;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Job Listing Description */
+
+  p {
+    margin: 0;
+
+    color: var(--careers-text);
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    overflow-wrap: break-word;
+  }
+}
+
+
+/* ======================================================
+   16. CONTACT / CAREER ENQUIRY
+       SCULPTED LIQUID GLASS
+====================================================== */
+
+.ctpl-careers-contact {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+
+  padding: 95px 0 100px;
+
+
+  /* Premium Liquid Purple Gradient */
+
+  background: linear-gradient(
+    135deg,
+    var(--liquid-glass-dark) 0%,
+    var(--liquid-glass-medium) 52%,
+    var(--liquid-glass-light) 100%
+  );
+
+  color: #FFFFFF;
 
   text-align: center;
 
-  h2 {
 
-    color: #ffffff !important;
+  /* ==========================================
+     LEFT SCULPTED GLASS LAYER
+  ========================================== */
 
-  }
+  &::before {
+    content: '';
 
-  p {
+    position: absolute;
 
-    color: #d8cbe9 !important;
+    top: -140px;
+    left: -130px;
 
-    background: transparent !important;
+    width: 460px;
+    height: 460px;
 
-  }
+    z-index: -1;
 
-}
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, .18),
+      rgba(255, 255, 255, .03)
+    );
 
+    border:
+      1px solid rgba(255, 255, 255, .20);
 
-/* ==========================================
-   CONTACT BUTTON
-========================================== */
-
-.ctpl-careers-contact-button {
-
-  background: #7c3aed !important;
-
-  border: 1px solid #7c3aed;
-
-  color: #ffffff !important;
-
-  border-radius: 5px;
-
-  transition: all 0.3s ease;
-
-  &:hover {
-
-    background: #6d28d9 !important;
-
-    transform: translateY(-2px);
+    border-radius: 50%;
 
     box-shadow:
-      0 5px 20px rgba(124, 58, 237, 0.25);
+      inset 0 0 30px rgba(255, 255, 255, .06),
+      0 15px 45px rgba(19, 7, 36, .08);
 
+    pointer-events: none;
   }
 
+
+  /* ==========================================
+     RIGHT SCULPTED GLASS LAYER
+  ========================================== */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    right: -150px;
+    bottom: -200px;
+
+    width: 520px;
+    height: 520px;
+
+    z-index: -1;
+
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .16),
+      rgba(255, 255, 255, .025)
+    );
+
+    border:
+      1px solid rgba(255, 255, 255, .20);
+
+    border-radius: 50%;
+
+    box-shadow:
+      inset 0 0 35px rgba(255, 255, 255, .06),
+      0 15px 45px rgba(19, 7, 36, .10);
+
+    pointer-events: none;
+  }
+
+
+  /* ==========================================
+     CONTACT CONTENT CONTAINER
+  ========================================== */
+
+  .container {
+    position: relative;
+
+    z-index: 1;
+  }
+
+
+  /* Contact Heading */
+
+  h2 {
+    max-width: 1100px;
+
+    margin: 0 auto 18px;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(40px, 4vw, 62px);
+    font-weight: 800;
+    line-height: 1.12;
+
+    letter-spacing: -1.8px;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Contact Description */
+
+  p {
+    max-width: 760px;
+
+    margin: 0 auto 34px;
+
+    color: #E6DFF1 !important;
+
+    font-size: 18px;
+    line-height: 1.9;
+
+    overflow-wrap: break-word;
+  }
 }
 
 
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
+/* ======================================================
+   17. CONTACT CTPL — PREMIUM LIQUID GLASS BUTTON
+====================================================== */
 
-@media (max-width: 768px) {
+.ctpl-careers-contact-button {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-width: 210px;
+  min-height: 48px;
+
+  max-width: 100%;
+
+  padding: 15px 26px;
+
+  box-sizing: border-box;
+
+
+  /* Transparent Liquid Glass Surface */
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, .16),
+    rgba(255, 255, 255, .08)
+  );
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid rgba(255, 255, 255, .28);
+
+  border-radius: 18px;
+
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+
+  letter-spacing: .4px;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 18px 35px rgba(19, 7, 36, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .30);
+
+  backdrop-filter:
+    blur(16px) saturate(135%);
+
+  -webkit-backdrop-filter:
+    blur(16px) saturate(135%);
+
+  transition:
+    transform .28s ease,
+    border-color .28s ease,
+    background .28s ease,
+    box-shadow .28s ease;
+
+
+  /* Button Top Reflection */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    top: 0;
+    left: 12%;
+    right: 12%;
+
+    height: 1px;
+
+    z-index: -1;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, .65),
+      transparent
+    );
+
+    pointer-events: none;
+  }
+
+
+  /* Button Arrow */
+
+  span {
+    display: inline-block;
+
+    font-size: 15px;
+    line-height: 1;
+
+    transition: transform .28s ease;
+  }
+
+
+  /* ==========================================
+     PREMIUM GLASS HOVER EFFECT
+  ========================================== */
+
+  &:hover {
+    transform: translateY(-3px);
+
+    color: #FFFFFF !important;
+
+    border-color:
+      rgba(255, 255, 255, .48);
+
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, .22),
+      rgba(255, 255, 255, .10)
+    );
+
+    box-shadow:
+      0 22px 42px rgba(19, 7, 36, .28),
+      inset 0 1px 0 rgba(255, 255, 255, .35);
+
+    span {
+      transform: translate(3px, -3px);
+    }
+  }
+
+
+  /* Active State */
+
+  &:active {
+    transform: translateY(0);
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
+}
+
+
+/* ======================================================
+   18. LARGE TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1024px) {
+
+  /* Original Obsidian Header */
 
   .ctpl-careers-hero {
 
+    &::before,
+    &::after {
+      right: -30%;
+    }
+  }
+
+
+  /* Current Openings */
+
+  .ctpl-careers-openings {
+    padding: 60px 0 70px;
+  }
+
+  .ctpl-careers-openings-inner {
+    padding: 35px;
+  }
+
+
+  /* Career Enquiry */
+
+  .ctpl-careers-contact {
+    padding: 80px 0 85px;
+
+
+    /* Left Curved Glass */
+
+    &::before {
+      width: 380px;
+      height: 380px;
+    }
+
+
+    /* Right Curved Glass */
+
+    &::after {
+      width: 440px;
+      height: 440px;
+    }
+  }
+}
+
+
+/* ======================================================
+   19. TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 900px) {
+
+  /* Introduction Grid */
+
+  .ctpl-careers-intro-grid {
+    gap: 30px;
+  }
+
+
+  /* Two Column Career Cards */
+
+  .ctpl-careers-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* ======================================================
+   20. MOBILE RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 768px) {
+
+  /* ==========================================
+     ORIGINAL OBSIDIAN HEADER
+  ========================================== */
+
+  .ctpl-careers-hero {
+    min-height: 320px;
+
     padding: 32px 0;
 
-    h1 {
+    &::before,
+    &::after {
+      right: -45%;
 
+      opacity: .55;
+    }
+
+    h1 {
       font-size: 34px;
 
+      letter-spacing: -1px;
     }
 
     p {
-
       font-size: 13px;
-
     }
-
   }
 
+
+  /* Header Buttons */
+
   .ctpl-careers-hero-actions {
+    gap: 10px;
+  }
+
+  .ctpl-careers-back-btn,
+  .ctpl-careers-hero-button {
+    padding: 9px 15px;
+
+    font-size: 12px;
+  }
+
+
+  /* Original Section Spacing */
+
+  .ctpl-careers-intro,
+  .ctpl-careers-opportunities {
+    padding: 30px 0;
+  }
+
+
+  /* Introduction Layout */
+
+  .ctpl-careers-intro-grid {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+  }
+
+
+  /* Introduction Image */
+
+  .ctpl-careers-intro-image {
+    min-height: 280px;
+  }
+
+
+  /* ==========================================
+     CURRENT OPENINGS — LIQUID GLASS
+  ========================================== */
+
+  .ctpl-careers-openings {
+    padding: 50px 0 60px;
+
+
+    &::before {
+      width: 190px;
+      height: 190px;
+
+      top: -80px;
+      left: -60px;
+    }
+
+    &::after {
+      width: 170px;
+      height: 170px;
+
+      bottom: -60px;
+      right: -50px;
+    }
+
+
+    /* Current Openings Heading */
+
+    h2 {
+      font-size: 36px;
+
+      letter-spacing: -1px;
+    }
+
+
+    /* Section Label */
+
+    .ctpl-careers-label {
+      margin-bottom: 12px;
+
+      font-size: 11px;
+      letter-spacing: 1.5px;
+    }
+  }
+
+
+  /* Main Glass Panel */
+
+  .ctpl-careers-openings-inner {
+    padding: 26px 20px;
+
+    border-radius: 22px;
+
+    &::before {
+      border-radius: 21px;
+    }
+
+    > p {
+      margin-bottom: 22px;
+
+      font-size: 15px;
+      line-height: 1.8;
+    }
+  }
+
+
+  /* Job Listings Glass Card */
+
+  .ctpl-careers-empty {
+    gap: 14px;
+
+    padding: 18px 16px;
+
+    border-radius: 18px;
+
+
+    /* Job Listing Icon */
+
+    > span {
+      width: 48px;
+      height: 48px;
+
+      border-radius: 14px;
+
+      font-size: 23px;
+    }
+
+
+    /* Job Listing Heading */
+
+    strong {
+      font-size: 20px;
+    }
+
+
+    /* Job Listing Description */
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+
+  /* ==========================================
+     CAREER ENQUIRY — SCULPTED LIQUID GLASS
+  ========================================== */
+
+  .ctpl-careers-contact {
+    padding: 65px 0 70px;
+
+
+    /* Left Glass Layer */
+
+    &::before {
+      width: 300px;
+      height: 300px;
+
+      top: -110px;
+      left: -110px;
+    }
+
+
+    /* Right Glass Layer */
+
+    &::after {
+      width: 340px;
+      height: 340px;
+
+      right: -130px;
+      bottom: -150px;
+    }
+
+
+    /* Contact Heading */
+
+    h2 {
+      margin-bottom: 16px;
+
+      font-size: 36px;
+
+      letter-spacing: -1px;
+    }
+
+
+    /* Contact Description */
+
+    p {
+      margin-bottom: 24px;
+
+      font-size: 15px;
+      line-height: 1.8;
+    }
+  }
+
+
+  /* Contact CTPL Button */
+
+  .ctpl-careers-contact-button {
+    min-width: 185px;
+
+    padding: 13px 20px;
+
+    border-radius: 15px;
+
+    font-size: 13px;
+  }
+}
+
+
+/* ======================================================
+   21. SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 550px) {
+
+  /* Original Header Heading */
+
+  .ctpl-careers-hero h1 {
+    font-size: clamp(28px, 7vw, 34px);
+  }
+
+
+  /* Single Column Career Cards */
+
+  .ctpl-careers-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* Prism Cut Glass Cards */
+
+  .ctpl-careers-card {
+    padding: 25px 20px;
+  }
+
+
+  /* ==========================================
+     CURRENT OPENINGS
+  ========================================== */
+
+  .ctpl-careers-openings {
+    padding: 25px 0 30px;
+
+    h2 {
+      font-size: clamp(28px, 7vw, 34px);
+    }
+  }
+
+
+  /* Current Openings Glass Panel */
+
+  .ctpl-careers-openings-inner {
+    padding: 24px 18px;
+
+    border-radius: 20px;
+
+    &::before {
+      border-radius: 19px;
+    }
+  }
+
+
+  /* Job Listing Glass Card */
+
+  .ctpl-careers-empty {
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 16px 14px;
+
+    border-radius: 15px;
+
+    > span {
+      width: 42px;
+      height: 42px;
+
+      font-size: 21px;
+    }
+
+    strong {
+      font-size: 18px;
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 1.7;
+    }
+  }
+
+
+  /* ==========================================
+     CAREER CONTACT
+  ========================================== */
+
+  .ctpl-careers-contact {
+    padding: 55px 0 60px;
+
+    h2 {
+      font-size: clamp(28px, 7vw, 34px);
+
+      letter-spacing: -.8px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+
+  /* Contact Button */
+
+  .ctpl-careers-contact-button {
+    min-width: 175px;
+
+    font-size: 12px;
+  }
+}
+
+
+/* ======================================================
+   22. EXTRA SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 380px) {
+
+  .ctpl-careers-openings-inner {
+    padding: 20px 14px;
+  }
+
+  .ctpl-careers-empty {
+    padding: 14px 12px;
 
     gap: 10px;
 
+    > span {
+      width: 36px;
+      height: 36px;
+
+      border-radius: 10px;
+
+      font-size: 18px;
+    }
+
+    strong {
+      font-size: 17px;
+    }
   }
 
-  .ctpl-careers-intro,
-  .ctpl-careers-opportunities,
-  .ctpl-careers-openings,
   .ctpl-careers-contact {
+    padding: 45px 0 50px;
 
-    padding: 30px 0;
+    h2 {
+      font-size: 27px;
+    }
+  }
+}
 
+
+/* ======================================================
+   23. REDUCED MOTION ACCESSIBILITY
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :host * {
+    scroll-behavior: auto;
   }
 
+
+  /* Disable Card and Button Animations */
+
+  .ctpl-careers-card,
+  .ctpl-careers-card::before,
+  .ctpl-careers-card-icon,
+  .ctpl-careers-contact-button,
+  .ctpl-careers-contact-button span {
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Keep Prism Glass Static */
+
+  .ctpl-careers-card:hover {
+    transform: none;
+
+    &::before {
+      transform: skewX(-35deg);
+    }
+  }
+
+
+  /* Disable Contact Button Movement */
+
+  .ctpl-careers-contact-button:hover,
+  .ctpl-careers-contact-button:active,
+  .ctpl-careers-contact-button:hover span {
+    transform: none;
+  }
 }
+
+
+/* ======================================================
+   END — CTPL CAREERS PAGE STYLES
+====================================================== */

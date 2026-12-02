@@ -1,31 +1,135 @@
-
-/* ==========================================
+/* ======================================================
    CTPL DEALER CENTRE
-========================================== */
+
+   Theme       : Quartz & Muted Violet
+   Header      : Obsidian Amethyst
+   Cards       : Prism Cut Glass
+   Partnership : Corporate Monolith
+   Support     : Light Corporate Monolith
+   Mode        : Light Only
+====================================================== */
+
+
+/* ======================================================
+   01. HOST & CENTRALIZED THEME VARIABLES
+====================================================== */
 
 :host {
   display: block;
 
-  --dealer-blue: #7C3AED;
-  --dealer-blue-hover: #6D28D9;
-  --dealer-heading: #241438;
-  --dealer-text: #475569;
-  --dealer-bg: #F8F5FF;
-  --dealer-card: #ffffff;
-  --dealer-border: #E7DEF4;
+  width: 100%;
+  min-width: 0;
+
+  color-scheme: light;
+
+
+  /* Primary Brand Colours */
+
+  --dealer-primary: #7C3AED;
+  --dealer-primary-hover: #6D28D9;
+  --dealer-accent-light: #A78BFA;
+
+  --dealer-heading: #24183F;
+  --dealer-text: #635B70;
+  --dealer-muted: #77698E;
+
+  --dealer-background: #F8F5FC;
+  --dealer-white: #FFFFFF;
+  --dealer-border: #DFD1F8;
+
+
+  /* Obsidian Amethyst Header */
+
+  --obsidian-dark: #322C48;
+  --obsidian-medium: #38264F;
+  --obsidian-light: #745998;
+
+  --obsidian-text: #F0E6FA;
+  --obsidian-accent: #D8B4FE;
+
+  --dealer-header-gradient: linear-gradient(
+    110deg,
+    var(--obsidian-dark) 0%,
+    var(--obsidian-medium) 50%,
+    var(--obsidian-light) 100%
+  );
+
+
+  /* Prism Cut Glass Card Colours */
+
+  --prism-border: #E1D2F5;
+  --prism-hover-border: #B69AF2;
+
+  --prism-background: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+  --prism-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --prism-hover-shadow:
+    0 18px 36px rgba(82, 42, 142, .15),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+
+  /* Corporate Monolith */
+
+  --monolith-background: #32264A;
+  --monolith-side: #493663;
+  --monolith-accent: #8D6AC4;
+  --monolith-light: #B39ADC;
+  --monolith-text: #E1D8EE;
+
+
+  /* Light Corporate Monolith */
+
+  --support-background: #F0EAF7;
+  --support-surface: #E1D5F0;
+  --support-edge: #D4C4E7;
+  --support-accent: #CBB8E2;
 }
 
-/* ==========================================
-   HERO SECTION
-========================================== */
+
+/* ======================================================
+   02. COMMON PAGE STYLES
+====================================================== */
+
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+
+:host section {
+  width: 100%;
+  min-width: 0;
+}
+
+
+:host .container {
+  width: 90%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+  padding: 0;
+}
+
+
+/* ======================================================
+   03. HERO HEADER — OBSIDIAN AMETHYST
+====================================================== */
 
 .dealer-hero {
   position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 370px;
-  padding: 75px 20px;
 
+<<<<<<< HEAD
   background:  linear-gradient(
     110deg,
     #8953D7 0%,
@@ -315,265 +419,1892 @@
 
 .dealer-support-section {
   position: relative;
+=======
+>>>>>>> 6b8c4de8 (website updated)
   isolation: isolate;
-  padding: 95px 20px;
-
-  background: linear-gradient(
-    115deg,
-    #140B24 0%,
-    #3B2359 65%,
-    #5B21B6 100%
-  );
-
-  color: #ffffff;
   overflow: hidden;
-}
 
-.dealer-network-background {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
+  display: flex;
+  align-items: center;
 
-.dealer-network-background svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0.7;
-}
+  min-height: 370px;
 
-.dealer-support-content {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-}
+  padding: 45px 0;
 
-.dealer-support-content h2 {
-  max-width: 900px;
-  margin: 0 auto 22px;
-  color: #ffffff !important;
-  font-size: clamp(30px, 3.5vw, 46px);
-  font-weight: 800;
-}
+  background: var(--dealer-header-gradient) !important;
 
-.dealer-support-content p {
-  max-width: 850px;
-  margin: 0 auto 32px;
-  color: #DED4F0 !important;
-  font-size: 16px;
-  line-height: 1.9;
-}
+  color: var(--dealer-white);
 
-/* ==========================================
-   AUTOMATIC DARK MODE
-========================================== */
+  text-align: left;
 
-@media (prefers-color-scheme: dark) {
-  :host {
-    --dealer-heading: #f1f5f9;
-    --dealer-text: #CBBBE5;
-    --dealer-bg: #140B24;
-    --dealer-card: #241438;
-    --dealer-border: #493568;
+  animation: none !important;
+  transition: none !important;
+
+
+  /* Main Static Diagonal Panel */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    z-index: -2;
+
+    top: -50%;
+    right: -18%;
+
+    width: 48%;
+    height: 200%;
+
+    background: rgba(28, 24, 41, .30);
+
+    border-left:
+      2px solid rgba(216, 180, 254, .65);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    animation: none !important;
   }
 
-  .dealer-intro-section {
-    background: #140B24;
+
+  /* Secondary Diagonal Highlight */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: -50%;
+    right: -18%;
+
+    width: calc(48% - 55px);
+    height: 200%;
+
+    background: transparent;
+
+    border-left:
+      1px solid rgba(216, 180, 254, .40);
+
+    box-shadow:
+      -30px 0 0 -29px rgba(216, 180, 254, .22);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    animation: none !important;
   }
 
-  .dealer-service-card {
-    background: #241438;
-    border-color: #493568;
-    box-shadow: none;
+
+  /* Header Content */
+
+  .dealer-hero-content {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 90%;
+    max-width: none;
+
+    margin: 0 auto;
   }
 
-  .dealer-service-card:hover {
-    border-color: #7C3AED;
+
+  /* Header Heading */
+
+  h1 {
+    margin: 0 0 12px;
+
+    color: var(--dealer-white) !important;
+
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
   }
 
-  .dealer-card-body h3,
-  .dealer-intro-heading h2,
-  .dealer-partner-content h2 {
-    color: #f1f5f9;
-  }
 
-  .dealer-card-body p,
-  .dealer-intro-heading p,
-  .dealer-partner-content p {
-    color: #CBBBE5;
-  }
+  /* Header Description */
 
-  .dealer-card-icon {
-    background: #3B2857;
-  }
+  p {
+    max-width: 730px;
 
-  .dealer-partner-section {
-    background: #1E1035;
-  }
-}
+    margin: 0 0 20px;
 
-/* ==========================================
-   TABLET
-========================================== */
+    color: var(--obsidian-text) !important;
 
-@media (max-width: 1050px) {
-  .dealer-services-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .dealer-partner-grid {
-    gap: 30px;
-  }
-}
-
-/* ==========================================
-   MOBILE
-========================================== */
-
-@media (max-width: 768px) {
-  .dealer-hero {
-    min-height: 310px;
-    padding: 60px 20px;
-  }
-
-  .dealer-hero p {
-    font-size: 15px;
-  }
-
-  .dealer-intro-section {
-    padding: 55px 15px 70px;
-  }
-
-  .dealer-services-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .dealer-service-card {
-    min-height: auto;
-    padding: 25px;
-  }
-
-  .dealer-partner-section {
-    padding: 60px 15px;
-  }
-
-  .dealer-partner-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .dealer-partner-visual {
-    min-height: 280px;
-  }
-
-  .dealer-support-section {
-    padding: 65px 15px;
-  }
-
-  .dealer-support-content p {
     font-size: 14px;
+    line-height: 1.7;
   }
-}
 
-/* ==========================================
-   REDUCED MOTION
-========================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .dealer-service-card,
-  .dealer-hero-button,
-  .dealer-primary-button,
-  .dealer-support-button {
-    transition: none;
+  /* Disable Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Keep Header Content Visible */
+
+  &.will-reveal,
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
     transform: none !important;
   }
 }
 
 
-/* CTPL premium purple theme — page-specific refinements */
+/* ======================================================
+   04. HEADER EYEBROW
+====================================================== */
 
-.dealer-service-card { background:#562677; border-color:#704490; border-radius:16px; box-shadow:0 12px 30px rgba(68,27,104,.12); color:#FFF; transition:background-color .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease; }
-.dealer-service-card:hover { background:#632C89; border-color:#B58BE8; transform:translateY(-3px); box-shadow:0 18px 38px rgba(68,27,104,.19); }
-.dealer-service-card h2, .dealer-service-card h3, .dealer-service-card h4, .dealer-service-card strong { color:#FFF; }
-.dealer-service-card p, .dealer-service-card li { color:#F0E6FA; }
-.dealer-service-card a, .dealer-service-card .card-link, .dealer-service-card .ctpl-service-link, .dealer-service-card .ctpl-investor-link { color:#FFF; }
-.dealer-card-icon { color:#7C3AED; background:#F2E8FF; }
-.dealer-card-number { color:#7C3AED; }
-.dealer-card-link { color:#7C3AED; }
-@media (prefers-reduced-motion: reduce) { .dealer-service-card, .dealer-service-card:hover { transform:none; transition:none; } }
+.dealer-eyebrow {
+  display: block;
 
+  margin-bottom: 12px;
 
+  color: #DED3EE !important;
 
-/* CTPL premium purple theme — page-specific refinements */
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
 
-.dealer-card-icon { color:#7C3AED; background:#F1E6FF; }
-.dealer-card-body h3, .dealer-card-body p { color:#FFF; }
-.dealer-card-number, .dealer-card-link { color:#F2D7FF; }
-.dealer-hero { background:linear-gradient(115deg,#311751,#7135B1 78%,#9465D4); }
-.dealer-intro-section { background:#FAF7FF; }
-.dealer-partner-section { background:#F7F1FF; }
-.dealer-partner-visual { background:linear-gradient(135deg,#432064,#7C3AED); }
-.dealer-support-section { background:linear-gradient(110deg,#31164D,#6932A4); }
-
-
-/* ================================================
-   INTRA LIGHT PALETTE — CTPL page-specific overrides
-   White cards + blue/cyan actions + lavender icons
-   Original structure and images retained.
-=============================================== */
-
-
-.dealer-service-card {background:#FFFFFF;border:1px solid #DCE7F2;color:#0F1830;box-shadow:0 8px 26px rgba(20,65,120,.065);}
-
-.dealer-service-card h2,.dealer-service-card h3,.dealer-service-card h4,.dealer-service-card strong{color:#0F1830;}
-.dealer-service-card p,.dealer-service-card li{color:#475569;}
-.dealer-service-card a,.dealer-service-card .card-link,.dealer-service-card .ctpl-service-link,.dealer-service-card .ctpl-investor-link{color:#0877E8;}
-
-.dealer-service-card:hover{background:#F8FBFF;border-color:#A78BFA;box-shadow:0 14px 34px rgba(22,67,135,.11);}
-
-.dealer-card-icon{color:#885CF6;background:#EDE9FE;border-color:#DDD6FE;}
-
-.dealer-hero{background:linear-gradient(112deg,#163D70 0%,#2563EB 55%,#7751D9 100%);}
-
-.dealer-support-section{background:linear-gradient(112deg,#132C54,#155E9B 70%,#6547BE);}
-
-.dealer-intro-section,.dealer-partner-section{background-color:#F8FAFF;}
-
-.dealer-card-body h3 {color:#0F1830;}.dealer-card-body p {color:#475569;}.dealer-card-link,.dealer-card-number {color:#0877E8;}.dealer-card-icon{color:#885CF6;background:#EDE9FE;}
-
-
-@media(prefers-reduced-motion:reduce){:host *{scroll-behavior:auto;}}
-
-
-/* CTPL WHITE GLASS / PURPLE ICONS • APPROVED DESIGN SYSTEM */
-:host {--dealer-blue:#7C3AED;--dealer-blue-hover:#6D28D9;--de-primary:#7C3AED;--de-primary-hover:#6D28D9;--sop-blue:#7C3AED;--sop-blue-hover:#6D28D9;--esim-primary:#7C3AED;--vlt-primary:#7C3AED;--sms-primary:#7C3AED;--sms-primary-hover:#6D28D9;--rfc-blue:#7C3AED;}
-.dealer-service-card {
- background:rgba(255,255,255,.94)!important; color:#21183B; border:1px solid #E9E1F7; border-radius:16px; box-shadow:0 12px 30px rgba(62,30,113,.075);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);}
-.dealer-service-card h2, .dealer-service-card h3 {color:#24183F;}
-.dealer-service-card p {color:#5D5872;}
-.dealer-service-card {transition:transform .25s cubic-bezier(.2,.75,.2,1),box-shadow .25s ease,border-color .25s ease;}
-.dealer-service-card:hover {transform:translateY(-3px);background:#FFFFFF!important;border-color:#B69AF2;box-shadow:0 18px 38px rgba(82,42,142,.12);}
-@media(prefers-reduced-motion:reduce){.dealer-service-card:hover{transform:none;}}
-.dealer-card-icon,
-.dealer-visual-icon {color:#7C3AED!important;}
-.dealer-card-icon, .dealer-visual-icon {background-color:#F1EAFE!important;}
-a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
-
-/* Consistent CTPL light surfaces and purple tokens */
-:host {
-  --de-primary: #7C3AED;
-  --dealer-bg: #FAF8FF;
-  --dealer-blue: #7C3AED;
-  --dealer-border: #E7DEFA;
-  --dealer-card: #FFFFFF;
-  --dealer-heading: #24183F;
-  --dealer-text: #5D5872;
-  --esim-primary: #7C3AED;
-  --rfc-blue: #7C3AED;
-  --sms-primary: #7C3AED;
-  --sop-blue: #7C3AED;
-  --vlt-primary: #7C3AED;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
+
+/* ======================================================
+   05. HEADER BUTTON — OBSIDIAN STYLE
+====================================================== */
+
+.dealer-hero-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: fit-content;
+
+  min-height: 38px;
+
+  padding: 10px 16px;
+
+  background: rgba(255, 255, 255, .12);
+
+  color: var(--dealer-white) !important;
+
+  border:
+    1px solid rgba(255, 255, 255, .45);
+
+  border-radius: 6px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  span {
+    display: inline-block;
+
+    font-size: 15px;
+    line-height: 1;
+
+    transform: none !important;
+  }
+
+
+  &:hover {
+    background: rgba(255, 255, 255, .20);
+
+    color: var(--dealer-white) !important;
+
+    border-color: var(--obsidian-accent);
+
+    transform: none !important;
+  }
+
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
+}
+
+
+/* ======================================================
+   06. COMMON SECTION LABEL
+====================================================== */
+
+.dealer-section-label {
+  display: inline-block;
+
+  margin-bottom: 18px;
+
+  color: var(--dealer-primary);
+
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+
+  letter-spacing: 1.8px;
+
+  text-transform: uppercase;
+}
+
+
+/* ======================================================
+   07. DEALER SERVICES INTRODUCTION
+====================================================== */
+
+.dealer-intro-section {
+  padding: 60px 0 70px;
+
+  background: var(--dealer-background);
+}
+
+
+.dealer-intro-heading {
+  max-width: 950px;
+
+  margin: 0 auto 45px;
+
+  text-align: center;
+
+
+  h2 {
+    margin: 0 0 24px;
+
+    color: var(--dealer-heading);
+
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+  }
+
+
+  p {
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    color: var(--dealer-text);
+
+    font-size: 16px;
+    line-height: 1.85;
+  }
+}
+
+
+/* ======================================================
+   08. DEALER SERVICES GRID
+
+   All services from dealerServices are displayed.
+====================================================== */
+
+.dealer-services-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  width: 100%;
+
+  gap: 25px;
+}
+
+
+/* ======================================================
+   09. DEALER SERVICE CARDS — PRISM CUT GLASS
+====================================================== */
+
+.dealer-service-card {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 320px;
+
+  padding: 30px;
+
+  background: var(--prism-background);
+
+  color: var(--dealer-heading);
+
+  border: 1px solid var(--prism-border);
+  border-radius: 16px;
+
+  backdrop-filter:
+    blur(20px) saturate(150%);
+
+  -webkit-backdrop-filter:
+    blur(20px) saturate(150%);
+
+  box-shadow: var(--prism-shadow);
+
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* ==========================================
+     DIAGONAL PRISM GLASS PANEL
+  ========================================== */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    top: -30%;
+    right: -30%;
+
+    width: 65%;
+    height: 170%;
+
+    z-index: -1;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56) 0%,
+      rgba(182, 149, 237, .25) 50%,
+      rgba(255, 255, 255, .63) 100%
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform .6s cubic-bezier(.2, .75, .2, 1);
+  }
+
+
+  /* ==========================================
+     CRYSTAL SURFACE REFLECTION
+  ========================================== */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    inset: 1px;
+
+    z-index: -1;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .40) 0%,
+      rgba(255, 255, 255, .10) 40%,
+      transparent 70%
+    );
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    pointer-events: none;
+  }
+
+
+  /* ==========================================
+     PREMIUM CARD HOVER
+  ========================================== */
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-5px);
+
+    border-color: var(--prism-hover-border);
+
+    box-shadow: var(--prism-hover-shadow);
+
+
+    /* Diagonal Prism Movement */
+
+    &::before {
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+    }
+
+
+    /* Icon Surface Highlight */
+
+    .dealer-card-icon {
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
+
+      border-color: #C4B5FD;
+
+      box-shadow:
+        0 6px 18px rgba(124, 58, 237, .18),
+        inset 0 1px 2px #FFFFFF;
+    }
+
+
+    /* Explore Service Arrow */
+
+    .dealer-card-link span {
+      transform: translate(3px, -3px);
+    }
+  }
+}
+
+
+/* ======================================================
+   10. CARD TOP — SERVICE ICON & NUMBER
+====================================================== */
+
+.dealer-card-top {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+
+/* ======================================================
+   11. SERVICE ICON — CRYSTAL GLASS
+====================================================== */
+
+.dealer-card-icon {
+  position: relative;
+
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 62px;
+  height: 62px;
+
+  background: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #F1E7FF 45%,
+    #E5D5F9 100%
+  );
+
+  color: var(--dealer-primary);
+
+  border:
+    1px solid rgba(255, 255, 255, .95);
+
+  border-radius: 13px;
+
+  font-size: 27px;
+  line-height: 1;
+
+  box-shadow:
+    0 4px 12px rgba(124, 58, 237, .10),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    background .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* SVG and Image Compatibility */
+
+  svg,
+  img {
+    display: block;
+
+    width: 29px;
+    height: 29px;
+
+    object-fit: contain;
+  }
+
+
+  svg {
+    color: var(--dealer-primary);
+  }
+}
+
+
+/* ======================================================
+   12. SERVICE NUMBER
+====================================================== */
+
+.dealer-card-number {
+  color: var(--dealer-primary);
+
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+
+  letter-spacing: 1px;
+}
+
+
+/* ======================================================
+   13. SERVICE CARD CONTENT
+====================================================== */
+
+.dealer-card-body {
+  position: relative;
+
+  z-index: 1;
+
+  flex: 1;
+
+  min-width: 0;
+
+
+  h3 {
+    margin: 0 0 14px;
+
+    color: var(--dealer-heading);
+
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.35;
+
+    letter-spacing: -.4px;
+
+    overflow-wrap: break-word;
+  }
+
+
+  p {
+    margin: 0;
+
+    color: var(--dealer-text);
+
+    font-size: 14px;
+    line-height: 1.85;
+
+    overflow-wrap: break-word;
+  }
+}
+
+
+/* ======================================================
+   14. EXPLORE SERVICE LINK
+====================================================== */
+
+.dealer-card-link {
+  position: relative;
+
+  z-index: 1;
+
+  display: inline-flex;
+
+  align-items: center;
+  align-self: flex-start;
+
+  gap: 10px;
+
+  margin-top: 25px;
+
+  color: var(--dealer-primary);
+
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  transition: color .25s ease;
+
+
+  span {
+    display: inline-block;
+
+    font-size: 14px;
+
+    transition: transform .3s ease;
+  }
+
+
+  &:hover {
+    color: #5B21B6;
+
+    text-decoration: none;
+  }
+
+
+  &:focus-visible {
+    outline: 2px solid var(--dealer-primary);
+    outline-offset: 5px;
+
+    border-radius: 3px;
+  }
+}
+
+
+/* ======================================================
+   15. DEALER PARTNERSHIP SECTION
+
+   CORPORATE MONOLITH
+   Solid colours — no glass effects
+====================================================== */
+
+.dealer-partner-section {
+  padding: 65px 0 75px;
+
+  background: var(--dealer-background);
+}
+
+
+/* Partnership Two-Column Layout */
+
+.dealer-partner-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: center;
+
+  gap: 55px;
+}
+
+
+/* ======================================================
+   16. PARTNERSHIP — LEFT CONTENT
+====================================================== */
+
+.dealer-partner-content {
+  min-width: 0;
+
+
+  h2 {
+    margin: 0 0 24px;
+
+    color: var(--dealer-heading);
+
+    font-size: clamp(30px, 3.5vw, 46px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+  }
+
+
+  p {
+    max-width: 650px;
+
+    margin: 0 0 22px;
+
+    color: var(--dealer-text);
+
+    font-size: 16px;
+    line-height: 1.85;
+  }
+}
+
+
+/* ======================================================
+   17. DEALER ENQUIRY BUTTON
+====================================================== */
+
+.dealer-primary-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  width: fit-content;
+
+  min-height: 46px;
+
+  margin-top: 12px;
+
+  padding: 13px 24px;
+
+  background: var(--dealer-primary);
+
+  color: var(--dealer-white);
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background .3s ease,
+    transform .3s ease,
+    box-shadow .3s ease;
+
+
+  span {
+    display: inline-block;
+
+    transition: transform .3s ease;
+  }
+
+
+  &:hover {
+    background: var(--dealer-primary-hover);
+
+    color: var(--dealer-white);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 8px 20px rgba(124, 58, 237, .18);
+
+    span {
+      transform: translate(3px, -3px);
+    }
+  }
+
+
+  &:focus-visible {
+    outline: 2px solid var(--dealer-primary);
+    outline-offset: 4px;
+  }
+}
+
+
+/* ======================================================
+   18. CORPORATE MONOLITH VISUAL PANEL
+
+   No gradients
+   No glass
+   No transparency
+   No backdrop blur
+====================================================== */
+
+.dealer-partner-visual {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 390px;
+
+  padding: 35px 30px;
+
+  background: var(--monolith-background) !important;
+
+  background-image: none !important;
+
+  color: var(--dealer-white);
+
+  border: 0;
+
+  border-radius: 5px 20px 5px 20px;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  box-shadow:
+    0 12px 30px rgba(50, 38, 74, .10);
+
+
+  /* ==========================================
+     SOLID ARCHITECTURAL SIDE PANEL
+  ========================================== */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 29%;
+
+    z-index: -1;
+
+    background: var(--monolith-side);
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Remove Old Decorative Effects */
+
+  &::after {
+    content: none;
+  }
+}
+
+
+/* ======================================================
+   19. MONOLITH VISUAL CONTENT
+====================================================== */
+
+.dealer-visual-content {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 490px;
+
+  min-width: 0;
+
+  text-align: center;
+
+
+  /* Partnership Heading */
+
+  h3 {
+    max-width: 400px;
+
+    margin: 18px auto 15px;
+
+    color: var(--dealer-white) !important;
+
+    font-size: clamp(25px, 2.5vw, 33px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    letter-spacing: -.7px;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Partnership Description */
+
+  p {
+    max-width: 440px;
+
+    margin: 0 auto;
+
+    color: var(--monolith-text) !important;
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+
+/* ======================================================
+   20. ARCHITECTURAL MONOLITH ILLUSTRATION
+====================================================== */
+
+.dealer-monolith-art {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 420px;
+
+  margin: 0 auto 5px;
+
+  background: none;
+
+  border: 0;
+
+  box-shadow: none;
+
+  transition:
+    transform .5s cubic-bezier(.2, .75, .2, 1);
+
+
+  svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-height: 225px;
+
+    overflow: visible;
+  }
+}
+
+
+/* Subtle Illustration Hover */
+
+.dealer-partner-visual:hover .dealer-monolith-art {
+  transform: translateY(-5px);
+}
+
+
+/* Static Business Growth Line */
+
+.dealer-growth-line {
+  animation: none !important;
+}
+
+
+/* Remove the Old Handshake Icon */
+
+.dealer-visual-icon {
+  display: none;
+}
+
+
+/* ======================================================
+   21. CTPL SUPPORT SECTION
+
+   LIGHT CORPORATE MONOLITH
+====================================================== */
+
+.dealer-support-section {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 390px;
+
+  padding: 85px 0;
+
+  background: var(--support-background) !important;
+
+  background-image: none !important;
+
+  color: var(--dealer-heading);
+
+  border-top:
+    1px solid var(--support-edge);
+
+  border-bottom:
+    1px solid var(--support-edge);
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  text-align: center;
+
+
+  /* Remove Any Previous Background Effects */
+
+  &::before,
+  &::after {
+    content: none;
+  }
+}
+
+
+/* ======================================================
+   22. STATIC ARCHITECTURAL BACKGROUND
+====================================================== */
+
+.dealer-support-architecture {
+  position: absolute;
+
+  bottom: 0;
+
+  z-index: -1;
+
+  width: 21%;
+  max-width: 300px;
+
+  height: 100%;
+
+  pointer-events: none;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* Left Architecture */
+
+.dealer-support-architecture-left {
+  left: 0;
+}
+
+
+/* Right Architecture */
+
+.dealer-support-architecture-right {
+  right: 0;
+}
+
+
+/* Disable Previous Network Background */
+
+.dealer-network-background {
+  display: none;
+}
+
+
+/* ======================================================
+   23. CTPL SUPPORT CONTENT
+====================================================== */
+
+.dealer-support-content {
+  position: relative;
+
+  z-index: 2;
+
+  width: 76% !important;
+  max-width: 1000px !important;
+
+  min-width: 0;
+
+  margin: 0 auto;
+
+  text-align: center;
+
+
+  /* Main Support Heading */
+
+  h2 {
+    margin: 0 0 24px;
+
+    color: var(--dealer-heading) !important;
+
+    font-size: clamp(30px, 3.5vw, 46px);
+    font-weight: 800;
+    line-height: 1.25;
+
+    letter-spacing: -1.5px;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Original Support Description */
+
+  p {
+    max-width: 850px;
+
+    margin: 0 auto 32px;
+
+    color: var(--dealer-text) !important;
+
+    font-size: 16px;
+    line-height: 1.85;
+
+    overflow-wrap: break-word;
+  }
+}
+
+
+/* ======================================================
+   24. CTPL SUPPORT LABEL
+====================================================== */
+
+.dealer-support-eyebrow {
+  display: inline-block;
+
+  margin-bottom: 18px;
+
+  color: var(--dealer-primary) !important;
+
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+
+/* ======================================================
+   25. CONTACT SUPPORT BUTTON
+====================================================== */
+
+.dealer-support-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+
+  min-width: 190px;
+  min-height: 46px;
+
+  padding: 14px 26px;
+
+  background: var(--dealer-primary);
+
+  color: var(--dealer-white) !important;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background .3s ease,
+    transform .3s ease,
+    box-shadow .3s ease;
+
+
+  &:hover {
+    background: var(--dealer-primary-hover);
+
+    color: var(--dealer-white) !important;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 8px 22px rgba(124, 58, 237, .20);
+  }
+
+
+  &:active {
+    transform: translateY(0);
+  }
+
+
+  &:focus-visible {
+    outline: 2px solid var(--dealer-primary);
+    outline-offset: 4px;
+  }
+}
+
+
+/* ======================================================
+   26. LARGE TABLET RESPONSIVE
+====================================================== */
+
+@media (max-width: 1024px) {
+
+  /* Header */
+
+  .dealer-hero {
+
+    &::before,
+    &::after {
+      right: -30%;
+    }
+  }
+
+
+  /* Services Section */
+
+  .dealer-intro-section {
+    padding: 50px 0 60px;
+  }
+
+
+  /* Card Grid */
+
+  .dealer-services-grid {
+    gap: 20px;
+  }
+
+
+  /* Prism Cut Glass Cards */
+
+  .dealer-service-card {
+    min-height: 300px;
+
+    padding: 25px;
+  }
+
+
+  .dealer-card-icon {
+    width: 56px;
+    height: 56px;
+
+    font-size: 25px;
+  }
+
+
+  .dealer-card-body h3 {
+    font-size: 20px;
+  }
+
+
+  /* Partnership */
+
+  .dealer-partner-grid {
+    gap: 35px;
+  }
+
+
+  .dealer-partner-visual {
+    min-height: 370px;
+
+    padding: 28px 25px;
+  }
+
+
+  .dealer-monolith-art svg {
+    max-height: 200px;
+  }
+
+
+  /* Support */
+
+  .dealer-support-section {
+    min-height: 370px;
+
+    padding: 75px 0;
+  }
+
+
+  .dealer-support-architecture {
+    width: 19%;
+  }
+}
+
+
+/* ======================================================
+   27. TABLET RESPONSIVE
+====================================================== */
+
+@media (max-width: 900px) {
+
+  /* Two Column Service Cards */
+
+  .dealer-services-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+
+  /* Partnership Layout */
+
+  .dealer-partner-grid {
+    grid-template-columns: 1fr;
+
+    gap: 35px;
+  }
+
+
+  .dealer-partner-content p {
+    max-width: none;
+  }
+
+
+  .dealer-partner-visual {
+    min-height: 360px;
+  }
+
+
+  /* Support Content */
+
+  .dealer-support-content {
+    width: 80% !important;
+  }
+
+
+  .dealer-support-architecture {
+    width: 15%;
+  }
+}
+
+
+/* ======================================================
+   28. MOBILE RESPONSIVE
+====================================================== */
+
+@media (max-width: 768px) {
+
+  /* ==========================================
+     HEADER
+  ========================================== */
+
+  .dealer-hero {
+    min-height: 320px;
+
+    padding: 32px 0;
+
+
+    &::before,
+    &::after {
+      right: -45%;
+
+      opacity: .55;
+    }
+
+
+    h1 {
+      font-size: 34px;
+
+      letter-spacing: -1px;
+    }
+
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+
+  .dealer-hero-button {
+    padding: 9px 15px;
+
+    font-size: 12px;
+  }
+
+
+  /* ==========================================
+     COMMON LABELS
+  ========================================== */
+
+  .dealer-section-label {
+    margin-bottom: 14px;
+
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+
+  /* ==========================================
+     DEALER SERVICES
+  ========================================== */
+
+  .dealer-intro-section {
+    padding: 35px 0 45px;
+  }
+
+
+  .dealer-intro-heading {
+    margin-bottom: 30px;
+
+
+    h2 {
+      margin-bottom: 18px;
+
+      font-size: 32px;
+
+      letter-spacing: -1px;
+    }
+
+
+    p {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+  }
+
+
+  .dealer-services-grid {
+    gap: 18px;
+  }
+
+
+  /* Prism Cut Glass Cards */
+
+  .dealer-service-card {
+    min-height: 260px;
+
+    padding: 24px 20px;
+
+    border-radius: 14px;
+
+
+    &::after {
+      border-radius: 13px;
+    }
+  }
+
+
+  .dealer-card-top {
+    margin-bottom: 22px;
+  }
+
+
+  .dealer-card-icon {
+    width: 50px;
+    height: 50px;
+
+    border-radius: 12px;
+
+    font-size: 24px;
+
+
+    svg,
+    img {
+      width: 25px;
+      height: 25px;
+    }
+  }
+
+
+  .dealer-card-number {
+    font-size: 13px;
+  }
+
+
+  .dealer-card-body {
+
+    h3 {
+      font-size: 19px;
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 1.8;
+    }
+  }
+
+
+  .dealer-card-link {
+    margin-top: 22px;
+
+    font-size: 13px;
+  }
+
+
+  /* ==========================================
+     CORPORATE MONOLITH PARTNERSHIP
+  ========================================== */
+
+  .dealer-partner-section {
+    padding: 40px 0 50px;
+  }
+
+
+  .dealer-partner-grid {
+    gap: 30px;
+  }
+
+
+  .dealer-partner-content {
+
+    h2 {
+      margin-bottom: 20px;
+
+      font-size: 32px;
+
+      letter-spacing: -1px;
+    }
+
+
+    p {
+      margin-bottom: 18px;
+
+      font-size: 14px;
+      line-height: 1.8;
+    }
+  }
+
+
+  .dealer-primary-button {
+    min-height: 42px;
+
+    padding: 12px 20px;
+
+    font-size: 13px;
+  }
+
+
+  /* Architectural Visual Panel */
+
+  .dealer-partner-visual {
+    min-height: 340px;
+
+    padding: 28px 22px;
+
+    border-radius: 5px 16px 5px 16px;
+  }
+
+
+  .dealer-monolith-art {
+    max-width: 340px;
+
+
+    svg {
+      max-height: 190px;
+    }
+  }
+
+
+  .dealer-visual-content {
+
+    h3 {
+      margin-top: 16px;
+
+      font-size: 26px;
+    }
+
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+
+  /* ==========================================
+     LIGHT CORPORATE MONOLITH SUPPORT
+  ========================================== */
+
+  .dealer-support-section {
+    min-height: 330px;
+
+    padding: 60px 0;
+  }
+
+
+  .dealer-support-content {
+    width: 85% !important;
+
+
+    h2 {
+      margin-bottom: 18px;
+
+      font-size: 32px;
+
+      letter-spacing: -1px;
+    }
+
+
+    p {
+      margin-bottom: 25px;
+
+      font-size: 14px;
+
+      line-height: 1.8;
+    }
+  }
+
+
+  .dealer-support-eyebrow {
+    margin-bottom: 14px;
+
+    font-size: 11px;
+  }
+
+
+  /* Reduce Decorative Architecture on Mobile */
+
+  .dealer-support-architecture {
+    width: 13%;
+    height: 65%;
+  }
+
+
+  .dealer-support-button {
+    min-width: 170px;
+    min-height: 42px;
+
+    padding: 12px 22px;
+
+    font-size: 13px;
+  }
+}
+
+
+/* ======================================================
+   29. SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 550px) {
+
+  /* Header */
+
+  .dealer-hero h1 {
+    font-size: clamp(28px, 7vw, 34px);
+  }
+
+
+  /* Single Column Service Cards */
+
+  .dealer-services-grid {
+    grid-template-columns: 1fr;
+
+    gap: 16px;
+  }
+
+
+  .dealer-service-card {
+    min-height: 250px;
+
+    padding: 24px 20px;
+  }
+
+
+  .dealer-intro-heading h2 {
+    font-size: 29px;
+  }
+
+
+  /* Partnership */
+
+  .dealer-partner-content h2 {
+    font-size: 29px;
+  }
+
+
+  .dealer-partner-visual {
+    min-height: 310px;
+
+    padding: 25px 18px;
+  }
+
+
+  .dealer-monolith-art svg {
+    max-height: 170px;
+  }
+
+
+  .dealer-visual-content {
+
+    h3 {
+      font-size: 24px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+
+  /* Light Corporate Monolith Support */
+
+  .dealer-support-section {
+    min-height: auto;
+
+    padding: 50px 0 55px;
+  }
+
+
+  .dealer-support-content {
+    width: 90% !important;
+
+
+    h2 {
+      font-size: clamp(27px, 6vw, 32px);
+    }
+
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+
+  /* Keep Mobile Content Unobstructed */
+
+  .dealer-support-architecture {
+    width: 10%;
+    height: 45%;
+  }
+
+
+  .dealer-support-button {
+    min-width: 160px;
+
+    font-size: 12px;
+  }
+}
+
+
+/* ======================================================
+   30. EXTRA SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 380px) {
+
+  .dealer-service-card {
+    min-height: auto;
+
+    padding: 22px 18px;
+  }
+
+
+  .dealer-card-body h3 {
+    font-size: 18px;
+  }
+
+
+  .dealer-partner-content h2,
+  .dealer-intro-heading h2 {
+    font-size: 26px;
+  }
+
+
+  .dealer-partner-visual {
+    min-height: 285px;
+
+    padding: 22px 15px;
+  }
+
+
+  .dealer-monolith-art svg {
+    max-height: 150px;
+  }
+
+
+  .dealer-visual-content h3 {
+    font-size: 22px;
+  }
+
+
+  .dealer-support-content h2 {
+    font-size: 26px;
+  }
+
+
+  .dealer-support-architecture {
+    display: none;
+  }
+}
+
+
+/* ======================================================
+   31. REDUCED MOTION ACCESSIBILITY
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :host * {
+    scroll-behavior: auto;
+  }
+
+
+  .dealer-service-card,
+  .dealer-service-card::before,
+  .dealer-service-card::after,
+  .dealer-card-icon,
+  .dealer-card-link,
+  .dealer-card-link span,
+  .dealer-monolith-art,
+  .dealer-primary-button,
+  .dealer-primary-button span,
+  .dealer-support-button {
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Keep Prism Cut Glass Static */
+
+  .dealer-service-card:hover,
+  .dealer-service-card:focus-within {
+    transform: none;
+
+
+    &::before {
+      transform: skewX(-35deg);
+    }
+
+
+    .dealer-card-link span {
+      transform: none;
+    }
+  }
+
+
+  /* Disable Other Hover Movement */
+
+  .dealer-partner-visual:hover .dealer-monolith-art,
+  .dealer-primary-button:hover,
+  .dealer-primary-button:hover span,
+  .dealer-support-button:hover,
+  .dealer-support-button:active {
+    transform: none;
+  }
+}
+
+
+/* ======================================================
+   END — CTPL DEALER CENTRE STYLES
+====================================================== */

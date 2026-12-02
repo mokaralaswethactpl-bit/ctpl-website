@@ -1,0 +1,2321 @@
+/* ======================================================
+   CTPL USER APPLICATIONS
+
+   Header     : Obsidian Amethyst
+   Showcase   : Premium Smartphone
+   Cards      : Prism Cut Glass
+   Animation  : 3D Flip + Digital Connectivity
+   Theme      : Light Only
+====================================================== */
+
+
+/* ======================================================
+   01. CENTRALIZED THEME VARIABLES
+====================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  color-scheme: light;
+
+  --ua-primary: #7C3AED;
+  --ua-primary-hover: #5B21B6;
+
+  --ua-heading: #28183E;
+  --ua-text: #51465F;
+  --ua-muted: #745998;
+
+  --ua-background: #F8F5FC;
+  --ua-surface: #FFFFFF;
+  --ua-border: #E1D2F5;
+  --ua-hover-border: #B69AF2;
+
+  --ua-gap: 24px;
+  --ua-radius: 16px;
+
+  --ua-prism: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+  --ua-icon-gradient: linear-gradient(
+    145deg,
+    #FFFFFF,
+    #F1E7FF 45%,
+    #E5D5F9
+  );
+
+  --ua-title-gradient: linear-gradient(
+    115deg,
+    #28183E 15%,
+    #7C3AED 65%,
+    #8750CE
+  );
+
+  --ua-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --ua-hover-shadow:
+    0 18px 36px rgba(82, 42, 142, .15);
+
+  --ua-animation-duration: 1000ms;
+
+  --ua-animation-delay: 160ms;
+
+  --ua-easing:
+    cubic-bezier(.2, .75, .2, 1);
+}
+
+
+/* ======================================================
+   02. COMMON PAGE STYLES
+====================================================== */
+
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+.ua-page {
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--ua-background);
+
+  color: var(--ua-heading);
+
+  overflow-x: clip;
+}
+
+.ua-container {
+  width: 90%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+  padding: 0;
+}
+
+.ua-page h1,
+.ua-page h2,
+.ua-page h3,
+.ua-page h4,
+.ua-page p {
+  overflow-wrap: break-word;
+}
+
+.ua-page button {
+  font-family: inherit;
+}
+
+.ua-page a:focus-visible,
+.ua-page button:focus-visible {
+  outline: 2px solid var(--ua-primary-hover);
+  outline-offset: 4px;
+}
+
+
+/* ======================================================
+   03. PAGE HEADER — OBSIDIAN AMETHYST
+
+   Static Header — No Animation
+====================================================== */
+
+.ua-hero {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 370px;
+
+  padding: 50px 0;
+
+  background: linear-gradient(
+    110deg,
+    #322C48 0%,
+    #38264F 50%,
+    #745998 100%
+  );
+
+  color: #FFFFFF;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* STATIC DIAGONAL HEADER PANELS */
+
+  &::before,
+  &::after {
+    content: '';
+
+    position: absolute;
+    z-index: 0;
+
+    top: -50%;
+    right: -18%;
+
+    height: 200%;
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    animation: none !important;
+  }
+
+  &::before {
+    width: 48%;
+
+    background: rgba(28, 24, 41, .30);
+
+    border-left:
+      2px solid rgba(216, 180, 254, .65);
+  }
+
+  &::after {
+    width: calc(48% - 55px);
+
+    border-left:
+      1px solid rgba(216, 180, 254, .40);
+  }
+
+  .ua-container {
+    position: relative;
+    z-index: 2;
+
+    max-width: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ======================================================
+   04. HEADER TYPOGRAPHY
+====================================================== */
+
+.ua-hero-content {
+  max-width: 1100px;
+
+  h1 {
+    margin: 0 0 16px;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(34px, 4.5vw, 56px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+  }
+
+  p {
+    margin: 0 0 25px;
+
+    color: #F0E6FA !important;
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+.ua-hero-label {
+  display: block;
+
+  margin-bottom: 14px;
+
+  color: #DED3EE;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  line-height: 1.6;
+  letter-spacing: 1.7px;
+}
+
+
+/* ======================================================
+   05. BACK TO SERVICES BUTTON
+====================================================== */
+
+.ua-back-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 40px;
+
+  padding: 10px 18px;
+
+  background: rgba(255, 255, 255, .08);
+
+  color: #FFFFFF !important;
+
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 6px;
+
+  backdrop-filter: blur(12px);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  span {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, .20);
+
+    border-color: #D8B4FE;
+  }
+
+  &:focus-visible {
+    outline-color: #FFFFFF;
+  }
+}
+
+
+/* ======================================================
+   06. COMMON SECTION TYPOGRAPHY
+====================================================== */
+
+.ua-eyebrow {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: var(--ua-primary-hover);
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  letter-spacing: 1.8px;
+
+  text-transform: uppercase;
+}
+
+.ua-heading-line {
+  display: block;
+
+  width: 80px;
+  height: 4px;
+
+  margin: 20px 0;
+
+  background: linear-gradient(
+    90deg,
+    #5B21B6,
+    #7C3AED,
+    #C4B5FD
+  );
+
+  border-radius: 5px;
+}
+
+.ua-gradient-text {
+  display: block;
+
+  color: var(--ua-primary);
+
+  @supports (
+    (background-clip: text) or
+    (-webkit-background-clip: text)
+  ) {
+
+    background: var(--ua-title-gradient);
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.ua-section-heading {
+  width: 100%;
+  max-width: 1000px;
+
+  margin: 0 auto 40px;
+
+  text-align: center;
+
+  h2 {
+    margin: 0;
+
+    color: var(--ua-heading);
+
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    letter-spacing: -1px;
+  }
+
+  .ua-heading-line {
+    margin: 18px auto;
+  }
+
+  p {
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    color: var(--ua-text);
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+
+/* ======================================================
+   07. USER APPLICATION INTRODUCTION
+====================================================== */
+
+.ua-intro-section {
+  padding: 75px 0;
+
+  background: #FFFFFF;
+}
+
+.ua-intro-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 60px;
+}
+
+.ua-intro-content {
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+
+    color: var(--ua-heading);
+
+    font-size: clamp(30px, 3.8vw, 48px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    letter-spacing: -1.5px;
+  }
+
+  p {
+    margin: 0 0 18px;
+
+    color: var(--ua-text);
+
+    font-size: 15px;
+    line-height: 1.9;
+  }
+}
+
+
+/* ======================================================
+   08. PRIMARY ACTION BUTTON
+====================================================== */
+
+.ua-primary-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+
+  min-height: 46px;
+
+  margin-top: 10px;
+  padding: 12px 22px;
+
+  background: var(--ua-primary);
+
+  color: #FFFFFF !important;
+
+  border: 1px solid var(--ua-primary);
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  transition:
+    background .3s ease,
+    box-shadow .3s ease;
+
+  span {
+    font-size: 18px;
+  }
+
+  &:hover {
+    background: var(--ua-primary-hover);
+
+    box-shadow:
+      0 8px 20px rgba(124, 58, 237, .20);
+  }
+}
+
+
+/* ======================================================
+   09. PREMIUM APPLICATION SHOWCASE
+====================================================== */
+
+.ua-showcase {
+  min-width: 0;
+}
+
+.ua-intro-visual {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 620px;
+
+  padding: 45px 25px;
+
+  background: radial-gradient(
+    ellipse at center,
+    #E4D3FA 0%,
+    #F0E7FC 45%,
+    #FAF7FF 85%
+  );
+
+  border: 1px solid var(--ua-border);
+  border-radius: 20px;
+
+  box-shadow: var(--ua-shadow);
+}
+
+
+/* ======================================================
+   10. DECORATIVE CONNECTIVITY RINGS
+====================================================== */
+
+.ua-orbit {
+  position: absolute;
+  z-index: -1;
+
+  top: 50%;
+  left: 50%;
+
+  width: 320px;
+  height: 320px;
+
+  border: 1px solid #D8C5F2;
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+}
+
+.ua-orbit-two {
+  width: 420px;
+  height: 420px;
+
+  border-style: dashed;
+
+  opacity: .65;
+}
+
+.ua-orbit-three {
+  width: 520px;
+  height: 520px;
+
+  opacity: .45;
+}
+
+
+/* ======================================================
+   11. FLOATING APPLICATION LABELS
+====================================================== */
+
+.ua-floating-label {
+  position: absolute;
+  z-index: 3;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 12px 15px;
+
+  background: rgba(255, 255, 255, .90);
+
+  color: var(--ua-heading);
+
+  border: 1px solid #FFFFFF;
+  border-radius: 9px;
+
+  box-shadow:
+    0 8px 22px rgba(73, 49, 103, .12);
+
+  backdrop-filter: blur(15px);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  pointer-events: none;
+
+  .material-symbols-outlined {
+    color: var(--ua-primary);
+
+    font-size: 21px;
+  }
+}
+
+.ua-location-label {
+  top: 18%;
+  left: 15px;
+}
+
+.ua-status-label {
+  top: 47%;
+  right: 15px;
+}
+
+.ua-alert-label {
+  bottom: 15%;
+  left: 24px;
+}
+
+
+/* ======================================================
+   12. PREMIUM SMARTPHONE FRAME
+====================================================== */
+
+.ua-phone {
+  position: relative;
+  z-index: 2;
+
+  width: 270px;
+  max-width: 100%;
+
+  padding: 7px;
+
+  background: linear-gradient(
+    145deg,
+    #514363,
+    #28183E 45%,
+    #493663
+  );
+
+  border: 1px solid #A097B4;
+
+  border-radius: 36px;
+
+  box-shadow:
+    0 30px 55px rgba(40, 24, 62, .25),
+    inset 0 1px 1px rgba(255, 255, 255, .35);
+
+  transform-origin: center;
+}
+
+
+/* PHONE SIDE BUTTONS */
+
+.ua-phone-volume,
+.ua-phone-power {
+  position: absolute;
+
+  width: 3px;
+
+  background: #514363;
+
+  border-radius: 2px;
+}
+
+.ua-phone-volume {
+  top: 100px;
+  left: -4px;
+
+  height: 48px;
+}
+
+.ua-phone-power {
+  top: 125px;
+  right: -4px;
+
+  height: 35px;
+}
+
+
+/* PHONE SCREEN */
+
+.ua-phone-screen {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 505px;
+
+  padding: 14px 12px 10px;
+
+  overflow: hidden;
+
+  background: #FFFFFF;
+
+  border-radius: 29px;
+}
+
+.ua-phone-notch {
+  width: 85px;
+  height: 15px;
+
+  margin: 0 auto 20px;
+
+  background: #28183E;
+
+  border-radius: 15px;
+}
+
+
+/* ======================================================
+   13. APPLICATION HEADER
+====================================================== */
+
+.ua-app-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 15px;
+
+  h3 {
+    margin: 4px 0 0;
+
+    color: var(--ua-heading);
+
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.4;
+  }
+}
+
+.ua-app-brand {
+  color: var(--ua-primary);
+
+  font-size: 21px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+.ua-app-avatar {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 37px;
+  height: 37px;
+
+  background: #F0E7FC;
+
+  color: var(--ua-primary);
+
+  border-radius: 50%;
+
+  .material-symbols-outlined {
+    font-size: 22px;
+  }
+}
+
+.ua-app-demo-label {
+  margin-bottom: 14px;
+
+  color: var(--ua-muted);
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 1.1px;
+}
+
+
+/* ======================================================
+   14. INTERACTIVE APPLICATION TABS
+====================================================== */
+
+.ua-app-tabs {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 5px;
+
+  margin-bottom: 15px;
+
+  padding: 4px;
+
+  background: #F3EDF9;
+
+  border-radius: 8px;
+
+  button {
+    min-width: 0;
+
+    min-height: 32px;
+
+    padding: 7px 3px;
+
+    background: transparent;
+
+    color: var(--ua-primary-hover);
+
+    border: none;
+    border-radius: 5px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+      background .25s ease,
+      color .25s ease;
+
+    &:hover {
+      background: #E7D9F7;
+    }
+
+    &.active {
+      background: var(--ua-primary);
+
+      color: #FFFFFF;
+
+      box-shadow:
+        0 3px 8px rgba(124, 58, 237, .18);
+    }
+  }
+}
+
+
+/* ======================================================
+   15. APPLICATION SCREEN CONTENT
+====================================================== */
+
+.ua-app-content {
+  flex: 1;
+
+  min-width: 0;
+  min-height: 260px;
+}
+
+.ua-map-preview {
+  position: relative;
+
+  overflow: hidden;
+
+  background: #E5ECE6;
+
+  border: 1px solid #DDE5DF;
+  border-radius: 11px;
+
+  svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+  }
+}
+
+.ua-map-label {
+  position: absolute;
+
+  top: 8px;
+  left: 8px;
+
+  padding: 6px 8px;
+
+  background: rgba(255, 255, 255, .95);
+
+  color: var(--ua-heading);
+
+  border-radius: 4px;
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+
+/* ======================================================
+   16. SAMPLE VEHICLE INFORMATION
+====================================================== */
+
+.ua-vehicle-information {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 12px;
+  padding: 12px 10px;
+
+  background: #F8F5FC;
+
+  border: 1px solid #EDE3FA;
+  border-radius: 8px;
+
+  h4 {
+    margin: 0 0 4px;
+
+    color: var(--ua-heading);
+
+    font-size: 12px;
+    font-weight: 750;
+  }
+
+  p {
+    margin: 0;
+
+    color: var(--ua-text);
+
+    font-size: 10px;
+    line-height: 1.5;
+  }
+}
+
+.ua-vehicle-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 35px;
+  height: 35px;
+
+  background: #EDE3FA;
+
+  color: var(--ua-primary);
+
+  border-radius: 7px;
+
+  .material-symbols-outlined {
+    font-size: 22px;
+  }
+}
+
+
+/* ======================================================
+   17. SAMPLE DEVICE STATUS SCREEN
+====================================================== */
+
+.ua-status-list,
+.ua-alert-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.ua-status-item,
+.ua-alert-item {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 14px 10px;
+
+  background: #F8F5FC;
+
+  border: 1px solid #EDE3FA;
+  border-radius: 8px;
+
+  > .material-symbols-outlined {
+    flex-shrink: 0;
+
+    color: var(--ua-primary);
+
+    font-size: 22px;
+  }
+
+  small {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--ua-text);
+
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  strong {
+    display: block;
+
+    color: var(--ua-heading);
+
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  p {
+    margin: 5px 0 0;
+
+    color: var(--ua-text);
+
+    font-size: 10px;
+    line-height: 1.6;
+  }
+}
+
+.ua-screen-title {
+  margin-bottom: 4px;
+
+  color: var(--ua-heading);
+
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.ua-no-live-alerts {
+  padding: 12px;
+
+  background: #F0E7FC;
+
+  color: var(--ua-primary-hover);
+
+  border-radius: 6px;
+
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+
+/* ======================================================
+   18. APPLICATION FOOTER
+====================================================== */
+
+.ua-app-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  margin-top: 15px;
+  padding: 12px 0;
+
+  color: var(--ua-muted);
+
+  border-top: 1px solid #EDE3FA;
+
+  font-size: 9px;
+  font-weight: 600;
+
+  .material-symbols-outlined {
+    font-size: 14px;
+  }
+}
+
+.ua-phone-home-indicator {
+  width: 85px;
+  height: 4px;
+
+  margin: 5px auto 0;
+
+  background: #28183E;
+
+  border-radius: 5px;
+}
+
+
+/* ======================================================
+   19. SHOWCASE CAPTION AND MOTION CONTROL
+====================================================== */
+
+.ua-showcase-caption {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 15px;
+
+  p {
+    margin: 0;
+
+    color: var(--ua-text);
+
+    font-size: 11px;
+    line-height: 1.6;
+  }
+}
+
+.ua-motion-button {
+  padding: 8px 12px;
+
+  background: #F0E7FC;
+
+  color: var(--ua-primary-hover);
+
+  border: 1px solid var(--ua-border);
+  border-radius: 6px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  &:hover {
+    background: #E4D3FA;
+  }
+}
+
+
+/* ======================================================
+   20. SMARTPHONE AND CONNECTIVITY ANIMATIONS
+
+   Start when the showcase enters the viewport.
+====================================================== */
+
+.ua-intro-visual.ua-animation-visible {
+
+  .ua-phone {
+    animation:
+      uaPhoneFloat 3s ease-in-out 3;
+  }
+
+  .ua-floating-label {
+    animation:
+      uaLabelFloat 3s ease-in-out 3;
+  }
+
+  .ua-status-label {
+    animation-delay: 250ms;
+  }
+
+  .ua-alert-label {
+    animation-delay: 500ms;
+  }
+
+  .ua-map-route {
+    animation:
+      uaRouteFlow 1.8s linear 5;
+  }
+
+  .ua-map-vehicle {
+    animation:
+      uaVehicleMovement 4.5s ease-in-out 2 forwards;
+  }
+}
+
+
+/* SMARTPHONE FLOATING MOTION */
+
+@keyframes uaPhoneFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+}
+
+
+/* FLOATING TECHNOLOGY LABELS */
+
+@keyframes uaLabelFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+
+}
+
+
+/* MOVING MAP ROUTE */
+
+@keyframes uaRouteFlow {
+
+  to {
+    stroke-dashoffset: -26;
+  }
+
+}
+
+
+/* ILLUSTRATIVE VEHICLE MOVEMENT */
+
+@keyframes uaVehicleMovement {
+
+  0% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(50px, -30px);
+  }
+
+  50% {
+    transform: translate(100px, -60px);
+  }
+
+  75% {
+    transform: translate(150px, -100px);
+  }
+
+  100% {
+    transform: translate(185px, -120px);
+  }
+
+}
+
+
+/* PAUSE ILLUSTRATION MOTION */
+
+.ua-motion-paused,
+.ua-motion-paused * {
+  animation-play-state: paused !important;
+}
+
+
+/* ======================================================
+   21. APPLICATION FEATURES SECTION
+====================================================== */
+
+.ua-features-section {
+  padding: 65px 0 75px;
+
+  background: var(--ua-background);
+}
+
+
+/* THREE CARDS IN FIRST ROW
+   TWO CENTERED CARDS IN SECOND ROW */
+
+.ua-features-grid {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: stretch;
+  justify-content: center;
+
+  gap: var(--ua-gap);
+}
+
+.ua-animation-wrapper {
+  display: flex;
+
+  flex: 0 0 calc(
+    (100% - var(--ua-gap) * 2) / 3
+  );
+
+  min-width: 0;
+
+  opacity: 1;
+
+  backface-visibility: hidden;
+}
+
+
+/* ======================================================
+   22. VIEWPORT-TRIGGERED 3D FLIP
+====================================================== */
+
+.ua-features-grid.ua-animation-visible {
+
+  .ua-animation-wrapper {
+    animation:
+      uaCardFlip
+      var(--ua-animation-duration)
+      var(--ua-easing)
+      backwards;
+
+    animation-delay: calc(
+      var(--card-index, 0) *
+      var(--ua-animation-delay)
+    );
+  }
+}
+
+@keyframes uaCardFlip {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      perspective(1400px)
+      rotateY(-65deg)
+      translateY(25px)
+      scale(.94);
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+
+    transform: none;
+  }
+
+}
+
+
+/* ======================================================
+   23. PRISM CUT GLASS FEATURE CARD
+====================================================== */
+
+.ua-feature-card {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 280px;
+
+  padding: 28px;
+
+  background: var(--ua-prism);
+
+  border: 1px solid var(--ua-border);
+  border-radius: var(--ua-radius);
+
+  box-shadow: var(--ua-shadow);
+
+  transition:
+    transform .4s var(--ua-easing),
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* DIAGONAL GLASS REFLECTION */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -30%;
+    right: -30%;
+
+    width: 65%;
+    height: 170%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56),
+      rgba(182, 149, 237, .25),
+      rgba(255, 255, 255, .63)
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform .6s var(--ua-easing);
+  }
+
+
+  /* GLASS SURFACE HIGHLIGHT */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 1px;
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    border-radius: 15px;
+
+    pointer-events: none;
+  }
+
+
+  /* FEATURE TITLE */
+
+  h3 {
+    margin: 0 0 14px;
+
+    color: var(--ua-heading);
+
+    font-size: 22px;
+    font-weight: 750;
+    line-height: 1.4;
+
+    letter-spacing: -.5px;
+  }
+
+
+  /* FEATURE DESCRIPTION */
+
+  p {
+    display: block;
+
+    max-height: none;
+
+    margin: 0;
+
+    color: var(--ua-text);
+
+    font-size: 14px;
+    line-height: 1.85;
+
+    white-space: normal;
+
+    overflow: visible;
+
+    -webkit-line-clamp: unset;
+line-clamp: unset;
+  }
+
+
+  /* CARD HOVER */
+
+  &:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--ua-hover-border);
+
+    box-shadow: var(--ua-hover-shadow);
+
+    &::before {
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+    }
+
+    .ua-card-icon {
+      transform:
+        translateY(-3px)
+        rotate(-5deg);
+
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
+    }
+
+    .ua-card-number {
+      color: var(--ua-primary);
+    }
+  }
+}
+
+
+/* ======================================================
+   24. FEATURE CARD ICON AND NUMBER
+====================================================== */
+
+.ua-card-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 24px;
+}
+
+.ua-card-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 64px;
+  height: 64px;
+
+  background: var(--ua-icon-gradient);
+
+  color: var(--ua-primary);
+
+  border: 1px solid #FFFFFF;
+  border-radius: 13px;
+
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, .10);
+
+  transition:
+    transform .35s ease,
+    background .35s ease;
+
+  .material-symbols-outlined {
+    font-size: 32px;
+    font-weight: normal;
+
+    line-height: 1;
+  }
+}
+
+.ua-card-number {
+  color: var(--ua-muted);
+
+  font-size: 32px;
+  font-weight: 750;
+
+  letter-spacing: -1px;
+
+  transition:
+    color .3s ease;
+}
+
+
+/* ======================================================
+   25. CONNECTED TECHNOLOGY SECTION
+====================================================== */
+
+.ua-connectivity-section {
+  padding: 65px 0;
+
+  background: #FFFFFF;
+}
+
+.ua-connectivity-panel {
+  position: relative;
+
+  isolation: isolate;
+
+  padding: 50px 35px;
+
+  background: linear-gradient(
+    110deg,
+    #32264A,
+    #38264F,
+    #493663
+  );
+
+  color: #FFFFFF;
+
+  border-radius: 16px;
+}
+
+.ua-connectivity-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: 35px;
+}
+
+
+/* ======================================================
+   26. CONNECTED TECHNOLOGY STAGES
+====================================================== */
+
+.ua-connectivity-stage {
+  position: relative;
+
+  min-width: 0;
+
+  text-align: center;
+
+  h3 {
+    margin: 12px 0 10px;
+
+    color: #FFFFFF;
+
+    font-size: 22px;
+    font-weight: 750;
+    line-height: 1.4;
+  }
+
+  p {
+    max-width: 270px;
+
+    margin: 0 auto;
+
+    color: #E8DEF6;
+
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+
+  /* CONNECTING SIGNAL LINE */
+
+  &:not(:last-child)::after {
+    content: '';
+
+    position: absolute;
+
+    top: 48px;
+
+    left: calc(50% + 58px);
+
+    width: calc(100% - 81px);
+    height: 3px;
+
+    background: linear-gradient(
+      90deg,
+      #745998,
+      #E9D5FF,
+      #745998
+    );
+
+    background-size: 200% 100%;
+
+    border-radius: 5px;
+
+    pointer-events: none;
+  }
+}
+
+.ua-connectivity-icon {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 98px;
+  height: 98px;
+
+  margin: 0 auto 20px;
+
+  background: linear-gradient(
+    145deg,
+    #745998,
+    #493663
+  );
+
+  color: #F0E7FC;
+
+  border: 1px solid #B69AF2;
+  border-radius: 20px;
+
+  box-shadow:
+    0 8px 20px rgba(28, 18, 45, .20);
+
+  .material-symbols-outlined {
+    font-size: 48px;
+  }
+}
+
+.ua-connectivity-number {
+  display: block;
+
+  color: #D8B4FE;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+
+/* ======================================================
+   27. CONNECTIVITY SIGNAL ANIMATION
+====================================================== */
+
+.ua-connectivity-panel.ua-animation-visible {
+
+  .ua-connectivity-stage:not(:last-child)::after {
+    animation:
+      uaConnectivityFlow 1.6s linear 3;
+  }
+}
+
+@keyframes uaConnectivityFlow {
+
+  to {
+    background-position: 200% 0;
+  }
+
+}
+
+
+/* ======================================================
+   28. CUSTOMER ASSISTANCE SECTION
+====================================================== */
+
+.ua-cta-section {
+  padding: 50px 0 70px;
+
+  background: var(--ua-background);
+}
+
+.ua-cta-panel {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 60px 35px;
+
+  background: var(--ua-prism);
+
+  border: 1px solid var(--ua-border);
+  border-radius: 16px;
+
+  box-shadow: var(--ua-shadow);
+
+  text-align: center;
+
+
+  /* LUXURY DIAGONAL GLASS PANEL */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -50%;
+    right: -20%;
+
+    width: 50%;
+    height: 200%;
+
+    background:
+      rgba(255, 255, 255, .25);
+
+    border-left:
+      2px solid rgba(255, 255, 255, .80);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+  }
+
+  h2 {
+    margin: 12px 0 16px;
+
+    color: var(--ua-heading);
+
+    font-size: clamp(28px, 3.8vw, 44px);
+    font-weight: 800;
+    line-height: 1.35;
+
+    letter-spacing: -1px;
+
+    span {
+      display: block;
+
+      color: var(--ua-primary-hover);
+    }
+  }
+
+  .ua-heading-line {
+    margin: 20px auto;
+  }
+
+  p {
+    max-width: 760px;
+
+    margin: 0 auto 28px;
+
+    color: var(--ua-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+
+/* ======================================================
+   29. CUSTOMER ASSISTANCE BUTTONS
+====================================================== */
+
+.ua-cta-actions {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 14px;
+}
+
+.ua-cta-primary,
+.ua-cta-secondary {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  min-height: 46px;
+
+  padding: 12px 22px;
+
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  transition:
+    background .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+
+  span {
+    font-size: 17px;
+  }
+}
+
+.ua-cta-primary {
+  background: var(--ua-primary);
+
+  color: #FFFFFF !important;
+
+  border: 1px solid var(--ua-primary);
+
+  &:hover {
+    background: var(--ua-primary-hover);
+
+    border-color: var(--ua-primary-hover);
+
+    box-shadow:
+      0 8px 20px rgba(124, 58, 237, .20);
+  }
+}
+
+.ua-cta-secondary {
+  background: rgba(255, 255, 255, .65);
+
+  color: var(--ua-primary-hover) !important;
+
+  border: 1px solid #C4B5FD;
+
+  &:hover {
+    background: #FFFFFF;
+
+    border-color: var(--ua-primary);
+  }
+}
+
+
+/* ======================================================
+   30. LARGE TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1200px) {
+
+  .ua-intro-grid {
+    gap: 35px;
+  }
+
+  .ua-intro-visual {
+    min-height: 580px;
+
+    padding: 35px 20px;
+  }
+
+  .ua-floating-label {
+    padding: 10px;
+
+    font-size: 10px;
+  }
+
+  .ua-location-label {
+    left: 8px;
+  }
+
+  .ua-status-label {
+    right: 8px;
+  }
+
+  .ua-alert-label {
+    left: 8px;
+  }
+
+  .ua-feature-card {
+    padding: 24px;
+
+    h3 {
+      font-size: 20px;
+    }
+  }
+
+}
+
+
+/* ======================================================
+   31. TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1024px) {
+
+  :host {
+    --ua-gap: 20px;
+  }
+
+  .ua-hero {
+    min-height: 330px;
+
+    &::before,
+    &::after {
+      right: -30%;
+    }
+  }
+
+  .ua-intro-section,
+  .ua-features-section,
+  .ua-connectivity-section {
+    padding: 50px 0;
+  }
+
+  .ua-floating-label {
+    display: none;
+  }
+
+  .ua-animation-wrapper {
+    flex-basis:
+      calc((100% - var(--ua-gap)) / 2);
+  }
+
+  .ua-connectivity-grid {
+    gap: 25px;
+  }
+
+  .ua-connectivity-stage {
+
+    h3 {
+      font-size: 19px;
+    }
+
+    &:not(:last-child)::after {
+      width: calc(100% - 91px);
+    }
+  }
+
+}
+
+
+/* ======================================================
+   32. MOBILE RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 768px) {
+
+  :host {
+    --ua-gap: 18px;
+
+    --ua-animation-duration: 850ms;
+    --ua-animation-delay: 110ms;
+  }
+
+  .ua-container {
+    width: 92%;
+  }
+
+
+  /* HEADER */
+
+  .ua-hero {
+    min-height: 280px;
+
+    padding: 35px 0;
+
+    &::before,
+    &::after {
+      right: -45%;
+
+      opacity: .55;
+    }
+  }
+
+  .ua-hero-content {
+
+    h1 {
+      font-size: 34px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .ua-hero-label {
+    font-size: 10px;
+  }
+
+
+  /* SECTIONS */
+
+  .ua-intro-section,
+  .ua-features-section,
+  .ua-connectivity-section {
+    padding: 40px 0;
+  }
+
+  .ua-intro-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 30px;
+  }
+
+  .ua-intro-content {
+
+    h2 {
+      font-size: 34px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+  .ua-section-heading {
+    margin-bottom: 28px;
+
+    h2 {
+      font-size: 30px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+
+  /* APPLICATION SHOWCASE */
+
+  .ua-intro-visual {
+    min-height: 580px;
+  }
+
+  .ua-feature-card {
+    min-height: 250px;
+
+    padding: 24px;
+  }
+
+  .ua-card-icon {
+    width: 56px;
+    height: 56px;
+
+    .material-symbols-outlined {
+      font-size: 29px;
+    }
+  }
+
+  .ua-card-number {
+    font-size: 28px;
+  }
+
+
+  /* CONNECTIVITY PANEL */
+
+  .ua-connectivity-panel {
+    padding: 35px 24px;
+  }
+
+  .ua-connectivity-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 48px;
+  }
+
+  .ua-connectivity-stage:not(:last-child)::after {
+    top: auto;
+    bottom: -36px;
+
+    left: calc(50% - 1px);
+
+    width: 2px;
+    height: 24px;
+
+    background: #C4B5FD;
+  }
+
+
+  /* CUSTOMER ASSISTANCE */
+
+  .ua-cta-section {
+    padding: 35px 0 45px;
+  }
+
+  .ua-cta-panel {
+    padding: 40px 24px;
+  }
+
+}
+
+
+/* ======================================================
+   33. SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 480px) {
+
+  .ua-hero-content h1 {
+    font-size: 30px;
+  }
+
+  .ua-intro-content h2 {
+    font-size: 29px;
+  }
+
+  .ua-section-heading h2 {
+    font-size: 26px;
+  }
+
+
+  /* MOBILE PHONE SHOWCASE */
+
+  .ua-intro-visual {
+    min-height: 0;
+
+    padding: 35px 16px;
+
+    border-radius: 16px;
+  }
+
+  .ua-phone {
+    width: 250px;
+
+    border-radius: 32px;
+  }
+
+  .ua-phone-screen {
+    min-height: 480px;
+
+    border-radius: 25px;
+  }
+
+  .ua-orbit-one {
+    width: 230px;
+    height: 230px;
+  }
+
+  .ua-orbit-two {
+    width: 300px;
+    height: 300px;
+  }
+
+  .ua-orbit-three {
+    width: 380px;
+    height: 380px;
+  }
+
+
+  /* SINGLE COLUMN FEATURE CARDS */
+
+  .ua-animation-wrapper {
+    flex-basis: 100%;
+  }
+
+  .ua-feature-card {
+    min-height: 0;
+
+    padding: 24px;
+
+    h3 {
+      font-size: 20px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+
+  /* CONNECTIVITY PANEL */
+
+  .ua-connectivity-icon {
+    width: 80px;
+    height: 80px;
+
+    .material-symbols-outlined {
+      font-size: 38px;
+    }
+  }
+
+
+  /* CUSTOMER ASSISTANCE */
+
+  .ua-cta-panel h2 {
+    font-size: 27px;
+  }
+
+  .ua-cta-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .ua-cta-primary,
+  .ua-cta-secondary {
+    width: 100%;
+  }
+
+  .ua-primary-button {
+    max-width: 100%;
+
+    flex-wrap: wrap;
+  }
+
+}
+
+
+/* ======================================================
+   34. HIGH CONTRAST ACCESSIBILITY
+====================================================== */
+
+@media (forced-colors: active) {
+
+  .ua-gradient-text {
+    background: none;
+
+    color: CanvasText;
+
+    -webkit-text-fill-color: CanvasText;
+  }
+
+  .ua-feature-card,
+  .ua-intro-visual,
+  .ua-connectivity-panel,
+  .ua-cta-panel {
+    border: 1px solid CanvasText;
+  }
+
+  .ua-app-tabs button.active {
+    border: 2px solid ButtonText;
+  }
+
+}
+
+
+/* ======================================================
+   35. REDUCED MOTION ACCESSIBILITY
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :host *,
+  :host *::before,
+  :host *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ua-animation-wrapper {
+    opacity: 1 !important;
+
+    transform: none !important;
+  }
+
+  .ua-feature-card:hover,
+  .ua-feature-card:hover .ua-card-icon {
+    transform: none;
+  }
+
+  .ua-feature-card:hover::before {
+    transform: skewX(-35deg);
+  }
+
+}
+
+
+/* ======================================================
+   END — CTPL USER APPLICATIONS
+====================================================== */

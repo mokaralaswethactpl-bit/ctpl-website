@@ -1,143 +1,600 @@
+/* ======================================================
+   CTPL VLT DATA VALIDITY PAGE
+
+   Header : Titanium Purple
+   Theme  : Light Only
+   Header : Static / No Animation
+====================================================== */
+
 
 /* ==========================================
-   CTPL VLT DATA VALIDITY PAGE
+   01. THEME VARIABLES
 ========================================== */
 
 :host {
   display: block;
+  width: 100%;
+  min-width: 0;
+  color-scheme: light;
+
+  /* Primary Colours */
 
   --vlt-primary: #7C3AED;
-  --vlt-navy: #241438;
-  --vlt-text: #475569;
-  --vlt-background: #F8F5FF;
-  --vlt-card: #ffffff;
+  --vlt-primary-hover: #6D28D9;
+  --vlt-accent-light: #A78BFA;
+
+  /* Text Colours */
+
+  --vlt-navy: #24183F;
+  --vlt-text: #635B70;
+
+  /* Light Surfaces */
+
+  --vlt-background: #FAF8FF;
+  --vlt-card: #FFFFFF;
   --vlt-logo-background: #FAF8FF;
-  --vlt-border: #E7DEF4;
+  --vlt-border: #DFD1F8;
+  --vlt-icon-bg: #F1EAFE;
+
+  /* Titanium Purple Header */
+
+  --vlt-hero-start: #252135;
+  --vlt-hero-middle: #514363;
+  --vlt-hero-end: #A097B4;
+
+  --vlt-hero-text: #FFFFFF;
+  --vlt-hero-muted: #DED3EE;
+
+  /* Common Shadows */
+
+  --vlt-card-shadow:
+    0 12px 30px rgba(62, 30, 113, .075);
+
+  --vlt-card-hover-shadow:
+    0 18px 38px rgba(82, 42, 142, .12);
 }
 
+
 /* ==========================================
-   VLT TOP BANNER
+   02. COMMON PAGE STYLING
 ========================================== */
 
-.vlt-image-hero {
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+
+/* ==========================================
+   03. PAGE HEADER — TITANIUM PURPLE
+========================================== */
+
+:host .vlt-image-hero {
   position: relative;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: block !important;
 
   width: 100%;
-  min-height: 280px;
-  padding: 65px 20px;
+  height: auto !important;
+  min-height: 280px !important;
+
+  margin: 0;
+  padding: 45px 0 !important;
 
   background: linear-gradient(
     110deg,
-    #241438 0%,
-    #4C1D95 55%,
-    #7C3AED 100%
-  );
+    var(--vlt-hero-start) 0%,
+    var(--vlt-hero-middle) 50%,
+    var(--vlt-hero-end) 100%
+  ) !important;
 
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  color: var(--vlt-hero-text);
 
-  text-align: center;
-  overflow: hidden;
+  text-align: left !important;
+
+  animation: none !important;
+  transition: none !important;
+
+  opacity: 1 !important;
+  transform: none !important;
+
+
+  /* Static Brushed Metallic Texture */
+
+  &::before {
+    content: '' !important;
+
+    display: block !important;
+
+    position: absolute;
+
+    inset: 0;
+    z-index: 0;
+
+    background: repeating-linear-gradient(
+      -3deg,
+      rgba(255, 255, 255, .035) 0px,
+      rgba(255, 255, 255, .035) 1px,
+      transparent 1px,
+      transparent 4px
+    ) !important;
+
+    mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Static Diagonal Glass Panel */
+
+  &::after {
+    content: '' !important;
+
+    display: block !important;
+
+    position: absolute;
+
+    top: -45%;
+    right: -15%;
+    bottom: auto;
+    left: auto;
+
+    z-index: 0;
+
+    width: 44%;
+    height: 200%;
+
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .13),
+      rgba(255, 255, 255, .04)
+    ) !important;
+
+    border: none;
+
+    border-left:
+      1px solid rgba(255, 255, 255, .38);
+
+    box-shadow:
+      -10px 0 0 rgba(255, 255, 255, .06);
+
+    transform: skewX(-30deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Header Content Container */
+
+  .vlt-hero-content {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    min-height: 190px;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    text-align: left !important;
+  }
+
+
+  /* Header Label */
+
+  .vlt-hero-eyebrow {
+    display: block;
+
+    margin: 0 0 18px;
+
+    color: var(--vlt-hero-muted) !important;
+
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+
+  /* Main Header Title */
+
+  h1 {
+    position: relative;
+
+    margin: 0 0 24px;
+    padding: 0;
+
+    color: var(--vlt-hero-text) !important;
+
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+
+    letter-spacing: -1.8px;
+
+    text-align: left !important;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Header Description */
+
+  p {
+    max-width: 800px;
+
+    margin: 0 0 20px;
+
+    color: var(--vlt-hero-muted) !important;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Disable Header Animations Only */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
-.vlt-image-hero h1 {
-  position: relative;
-  z-index: 1;
-
-  margin: 0;
-  color: #ffffff !important;
-
-  font-size: clamp(34px, 4.5vw, 62px);
-  font-weight: 800;
-  line-height: 1.2;
-}
 
 /* ==========================================
-   DATA VALIDITY INFORMATION SECTION
+   04. BACK TO HOME — GLASS BUTTON
+========================================== */
+
+:host .vlt-image-hero .vlt-back-home-btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: fit-content;
+  min-height: 42px;
+
+  margin: 0;
+  padding: 10px 20px;
+
+  background:
+    rgba(255, 255, 255, .08) !important;
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid rgba(255, 255, 255, .35);
+
+  border-radius: 7px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+
+
+  /* Back Arrow */
+
+  .vlt-back-arrow {
+    display: inline-block;
+
+    color: #FFFFFF;
+
+    font-size: 18px;
+    line-height: 1;
+
+    transform: none !important;
+    transition: none !important;
+  }
+
+
+  /* Static Hover Effect */
+
+  &:hover {
+    background:
+      rgba(255, 255, 255, .16) !important;
+
+    border-color:
+      rgba(255, 255, 255, .55);
+
+    color: #FFFFFF !important;
+
+    transform: none !important;
+  }
+
+
+  /* Button Active */
+
+  &:active {
+    transform: none !important;
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
+}
+
+
+/* ==========================================
+   05. DATA VALIDITY INFORMATION SECTION
 ========================================== */
 
 .vlt-info-section {
-  padding: 75px 20px 90px;
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 60px 20px 70px;
+
   background: var(--vlt-background);
+
+  color: var(--vlt-navy);
 }
+
+
+/* ==========================================
+   06. MAIN INFORMATION CARD
+========================================== */
 
 .vlt-info-card {
   width: 100%;
   max-width: 1180px;
+  min-width: 0;
 
   margin: 0 auto;
   padding: 45px;
 
   background: var(--vlt-card);
+
   color: var(--vlt-navy);
 
   border: 1px solid var(--vlt-border);
   border-radius: 16px;
 
-  box-shadow: 0 12px 35px rgba(36, 20, 56, 0.06);
+  backdrop-filter:
+    blur(14px) saturate(140%);
+
+  -webkit-backdrop-filter:
+    blur(14px) saturate(140%);
+
+  box-shadow: var(--vlt-card-shadow);
+
+
+  /* Information Heading */
+
+  h2 {
+    margin: 0 0 22px;
+
+    color: var(--vlt-navy);
+
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 800;
+    line-height: 1.25;
+
+    letter-spacing: -1px;
+
+    text-align: center;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Common Text Colours */
+
+  h3,
+  h4,
+  strong {
+    color: var(--vlt-navy);
+  }
+
+  p,
+  li {
+    color: var(--vlt-text);
+  }
+
+
+  /* Information Links */
+
+  a {
+    color: var(--vlt-primary);
+
+    &:hover {
+      color: var(--vlt-primary-hover);
+    }
+  }
 }
 
-.vlt-info-card h2 {
-  margin: 0 0 22px;
 
-  color: var(--vlt-navy);
-  font-size: clamp(28px, 3vw, 42px);
-  font-weight: 800;
-  line-height: 1.25;
-
-  text-align: center;
-}
+/* ==========================================
+   07. DATA VALIDITY DESCRIPTION
+========================================== */
 
 .vlt-description {
   max-width: 980px;
+
   margin: 0 auto 38px;
 
   color: var(--vlt-text);
+
   font-size: 16px;
   line-height: 1.9;
+
   text-align: center;
+
+  overflow-wrap: break-word;
 }
 
+
 /* ==========================================
-   THREE LOGO CARDS
+   08. THREE LOGO CARDS GRID
 ========================================== */
 
 .vlt-logo-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
 
   align-items: stretch;
+
+  width: 100%;
+
   gap: 25px;
 }
 
+
+/* ==========================================
+   09. VLT LOGO CARDS
+========================================== */
+
 .vlt-logo-card {
+  position: relative;
+
   display: flex;
+
   align-items: center;
   justify-content: center;
 
+  width: 100%;
   min-width: 0;
   min-height: 220px;
 
   padding: 25px;
 
   background: var(--vlt-logo-background);
+
+  color: var(--vlt-navy);
+
   border: 1px solid var(--vlt-border);
   border-radius: 14px;
 
-  box-shadow: none;
+  box-shadow:
+    0 6px 18px rgba(62, 30, 113, .04);
 
-  /* No card hover movement */
   transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
+    opacity .6s ease,
+    transform .6s ease,
+    border-color .25s ease,
+    background-color .25s ease,
+    box-shadow .25s ease;
+
+
+  /* Static Hover Effect
+     No additional card movement */
+
+  &:hover {
+    background: #FFFFFF;
+
+    border-color: var(--vlt-accent-light);
+
+    box-shadow: var(--vlt-card-hover-shadow);
+  }
+
+
+  /* Optional Card Text */
+
+  h2,
+  h3,
+  h4,
+  strong {
+    color: var(--vlt-navy);
+  }
+
+  p,
+  li {
+    color: var(--vlt-text);
+  }
+
+  a {
+    color: var(--vlt-primary);
+
+    &:hover {
+      color: var(--vlt-primary-hover);
+    }
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--vlt-primary);
+    outline-offset: 4px;
+  }
 }
 
-/* LOGO IMAGE */
+
+/* ==========================================
+   10. ORIGINAL LOGO IMAGES
+========================================== */
 
 .vlt-logo-card img {
   display: block;
@@ -146,608 +603,595 @@
   max-width: 235px;
   height: 145px;
 
+  margin: 0 auto;
+
   object-fit: contain;
   object-position: center;
 
-  background: transparent;
+  background: transparent !important;
 
   filter: none !important;
   opacity: 1 !important;
+
   mix-blend-mode: normal !important;
+
+  transform: none !important;
+
+  animation: none !important;
+  transition: none !important;
 }
 
+
 /* ==========================================
-   SCROLL REVEAL ANIMATION
+   11. LOGO CARD SCROLL REVEAL ANIMATION
 ========================================== */
 
 .vlt-logo-card.will-reveal {
   opacity: 0;
+
   transform: translateY(22px);
 }
 
+
+/* Visible Logo Card */
+
 .vlt-logo-card.will-reveal.is-visible {
   opacity: 1;
+
   transform: translateY(0);
 }
 
-/* No zoom or movement on hover */
-
-.vlt-logo-card:hover {
-  box-shadow: none;
-}
 
 /* ==========================================
-   SUPPORT SECTION
+   12. VLT TECHNICAL SUPPORT SECTION
 ========================================== */
 
 .vlt-support-section {
   position: relative;
-  isolation: isolate;
 
-  padding: 90px 20px;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+
+  padding: 75px 20px;
 
   background: linear-gradient(
-    115deg,
-    #140B24 0%,
-    #3B2359 65%,
-    #5B21B6 100%
-  );
+    120deg,
+    #241438 0%,
+    #34204F 100%
+  ) !important;
 
-  color: #ffffff;
-  overflow: hidden;
+  color: #FFFFFF;
 }
 
-/* NETWORK BACKGROUND */
+
+/* ==========================================
+   13. NETWORK BACKGROUND GRAPHIC
+========================================== */
 
 .vlt-network-background {
   position: absolute;
+
   inset: 0;
   z-index: 0;
 
   pointer-events: none;
+
   overflow: hidden;
+
+
+  /* Original Network SVG */
+
+  svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: .45;
+  }
 }
 
-.vlt-network-background svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0.7;
-}
 
-/* SUPPORT CONTENT */
+/* ==========================================
+   14. TECHNICAL SUPPORT CONTENT
+========================================== */
 
 .vlt-support-content {
   position: relative;
+
   z-index: 1;
 
+  width: 90%;
+  max-width: 1100px;
+
+  margin: 0 auto;
+
   text-align: center;
+
+
+  /* Support Heading */
+
+  h2 {
+    max-width: 950px;
+
+    margin: 0 auto 24px;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(28px, 3.5vw, 46px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    letter-spacing: -1px;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Support Description */
+
+  p {
+    max-width: 850px;
+
+    margin: 0 auto 32px;
+
+    color: #DED4F0 !important;
+
+    font-size: 16px;
+    line-height: 1.9;
+
+    overflow-wrap: break-word;
+  }
 }
 
-.vlt-support-content h2 {
-  max-width: 950px;
-  margin: 0 auto 24px;
 
-  color: #ffffff !important;
-
-  font-size: clamp(28px, 3.5vw, 46px);
-  font-weight: 800;
-  line-height: 1.3;
-}
-
-.vlt-support-content p {
-  max-width: 850px;
-  margin: 0 auto 32px;
-
-  color: #DED4F0 !important;
-
-  font-size: 16px;
-  line-height: 1.9;
-}
-
-/* GET SUPPORT BUTTON */
+/* ==========================================
+   15. GET SUPPORT BUTTON
+========================================== */
 
 .vlt-support-button {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
+  gap: 12px;
+
   min-height: 49px;
+  max-width: 100%;
+
   padding: 14px 28px;
 
-  background: var(--vlt-primary);
-  color: #ffffff !important;
+  background: linear-gradient(
+    120deg,
+    var(--vlt-primary-hover),
+    var(--vlt-primary)
+  );
 
-  border: none;
+  color: #FFFFFF !important;
+
+  border: 1px solid transparent;
   border-radius: 7px;
 
   font-size: 14px;
   font-weight: 800;
+  line-height: 1.5;
+
+  text-align: center;
   text-decoration: none;
 
-  transition: background-color 0.2s ease;
+  cursor: pointer;
+
+  transition:
+    background-color .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease,
+    transform .2s ease;
+
+
+  /* Button Hover */
+
+  &:hover {
+    background: var(--vlt-primary-hover);
+
+    color: #FFFFFF !important;
+
+    border-color: #C4B5FD;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 8px 20px rgba(124, 58, 237, .25);
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
 }
 
-.vlt-support-button:hover {
-  background: #6D28D9;
-}
-
-.vlt-support-button:focus-visible {
-  outline: 3px solid #C4B5FD;
-  outline-offset: 3px;
-}
 
 /* ==========================================
-   AUTOMATIC DARK MODE
+   16. TABLET HEADER RESPONSIVE
 ========================================== */
 
-@media (prefers-color-scheme: dark) {
+@media (max-width: 1024px) {
 
-  :host {
-    --vlt-navy: #f1f5f9;
-    --vlt-text: #CBBBE5;
-    --vlt-background: #140B24;
-    --vlt-card: #241438;
-    --vlt-logo-background: #1E1035;
-    --vlt-border: #493568;
-  }
+  :host .vlt-image-hero::after {
+    right: -25%;
 
-  .vlt-info-section {
-    background: #140B24;
-  }
-
-  /* REMOVE WHITE INFORMATION BACKGROUND */
-
-  .vlt-info-card {
-    background: #241438 !important;
-    background-image: none !important;
-
-    border-color: #493568;
-    box-shadow: none;
-  }
-
-  .vlt-info-card h2 {
-    color: #f1f5f9 !important;
-  }
-
-  .vlt-description {
-    color: #CBBBE5 !important;
-  }
-
-  /* REMOVE WHITE LOGO CARD BACKGROUNDS */
-
-  .vlt-logo-grid .vlt-logo-card {
-    background: #1E1035 !important;
-    background-image: none !important;
-
-    border-color: #493568 !important;
-    box-shadow: none !important;
-  }
-
-  /* KEEP ORIGINAL LOGO COLOURS */
-
-  .vlt-logo-grid .vlt-logo-card img {
-    background: transparent !important;
-
-    filter: none !important;
-    opacity: 1 !important;
-    mix-blend-mode: normal !important;
-  }
-
-  .vlt-support-section {
-    background: linear-gradient(
-      115deg,
-      #10091E,
-      #26173D 65%,
-      #4C1D95
-    );
-  }
-
-  .vlt-support-content h2 {
-    color: #ffffff !important;
-  }
-
-  .vlt-support-content p {
-    color: #DED4F0 !important;
+    width: 48%;
   }
 }
 
+
 /* ==========================================
-   TABLET
+   17. TABLET RESPONSIVE DESIGN
 ========================================== */
 
 @media (max-width: 900px) {
+
+  /* Information Section */
+
+  .vlt-info-section {
+    padding: 50px 20px 60px;
+  }
+
+
+  /* Main Information Card */
 
   .vlt-info-card {
     padding: 35px;
   }
 
+
+  /* Logo Grid */
+
   .vlt-logo-grid {
     gap: 15px;
   }
 
+
+  /* Logo Cards */
+
   .vlt-logo-card {
     min-height: 195px;
+
     padding: 18px;
   }
+
+
+  /* Original Logo Images */
 
   .vlt-logo-card img {
     height: 120px;
   }
+
+
+  /* Support Section */
+
+  .vlt-support-section {
+    padding: 65px 20px;
+  }
 }
 
+
 /* ==========================================
-   MOBILE
+   18. MOBILE RESPONSIVE DESIGN
 ========================================== */
 
 @media (max-width: 768px) {
 
-  .vlt-image-hero {
-    min-height: 220px;
-    padding: 55px 20px;
+  /* Titanium Purple Header */
+
+  :host .vlt-image-hero {
+    min-height: 240px !important;
+
+    padding: 32px 0 !important;
+
+
+    /* Header Content */
+
+    .vlt-hero-content {
+      min-height: 176px;
+    }
+
+
+    /* Diagonal Glass Panel */
+
+    &::after {
+      right: -35%;
+
+      width: 55%;
+
+      opacity: .65 !important;
+    }
+
+
+    /* Header Label */
+
+    .vlt-hero-eyebrow {
+      margin-bottom: 14px;
+
+      font-size: 11px;
+    }
+
+
+    /* Header Title */
+
+    h1 {
+      margin-bottom: 20px;
+
+      font-size: clamp(30px, 6vw, 42px);
+
+      letter-spacing: -1px;
+    }
+
+
+    /* Header Description */
+
+    p {
+      font-size: 13px;
+      line-height: 1.7;
+    }
   }
 
-  .vlt-info-section {
-    padding: 45px 15px 60px;
+
+  /* Back to Home Button */
+
+  :host .vlt-image-hero .vlt-back-home-btn {
+    min-height: 38px;
+
+    padding: 9px 15px;
+
+    font-size: 12px;
   }
+
+
+  /* Information Section */
+
+  .vlt-info-section {
+    padding: 40px 15px 55px;
+  }
+
+
+  /* Main Information Card */
 
   .vlt-info-card {
     padding: 25px 20px;
+
+    border-radius: 14px;
+
+
+    h2 {
+      font-size: 29px;
+    }
   }
 
-  .vlt-info-card h2 {
-    font-size: 27px;
-  }
+
+  /* Information Description */
 
   .vlt-description {
+    margin-bottom: 28px;
+
     font-size: 14px;
     line-height: 1.8;
   }
 
+
+  /* Single Column Logo Grid */
+
   .vlt-logo-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:
+      minmax(0, 1fr);
+
     gap: 18px;
   }
 
+
+  /* Logo Cards */
+
   .vlt-logo-card {
     min-height: 180px;
+
+    padding: 22px 18px;
   }
+
+
+  /* Original Logo Images */
 
   .vlt-logo-card img {
     max-width: 230px;
+
     height: 120px;
   }
 
+
+  /* Support Section */
+
   .vlt-support-section {
-    padding: 60px 15px;
+    padding: 50px 15px;
   }
 
-  .vlt-support-content p {
-    font-size: 14px;
-    line-height: 1.8;
+
+  /* Support Content */
+
+  .vlt-support-content {
+    width: 100%;
+
+
+    h2 {
+      margin-bottom: 18px;
+
+      font-size: 29px;
+    }
+
+
+    p {
+      margin-bottom: 25px;
+
+      font-size: 14px;
+      line-height: 1.8;
+    }
   }
 }
 
+
 /* ==========================================
-   REDUCED MOTION
+   19. SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 480px) {
+
+  /* Header Title */
+
+  :host .vlt-image-hero h1 {
+    font-size: clamp(28px, 7vw, 34px);
+  }
+
+
+  /* Information Section */
+
+  .vlt-info-section {
+    padding: 30px 12px 45px;
+  }
+
+
+  /* Information Card */
+
+  .vlt-info-card {
+    padding: 22px 16px;
+
+
+    h2 {
+      font-size: 26px;
+    }
+  }
+
+
+  /* Logo Card */
+
+  .vlt-logo-card {
+    min-height: 175px;
+
+    padding: 20px 14px;
+  }
+
+
+  /* Logo Image */
+
+  .vlt-logo-card img {
+    max-width: 200px;
+
+    height: 110px;
+  }
+
+
+  /* Support Button */
+
+  .vlt-support-button {
+    min-height: 44px;
+
+    padding: 12px 22px;
+
+    font-size: 13px;
+  }
+}
+
+
+/* ==========================================
+   20. VERY SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 380px) {
+
+  /* Information Card */
+
+  .vlt-info-card {
+    padding: 18px 14px;
+
+
+    h2 {
+      font-size: 24px;
+    }
+  }
+
+
+  /* Logo Grid */
+
+  .vlt-logo-grid {
+    gap: 14px;
+  }
+
+
+  /* Logo Card */
+
+  .vlt-logo-card {
+    min-height: 165px;
+  }
+
+
+  /* Support Heading */
+
+  .vlt-support-content h2 {
+    font-size: 26px;
+  }
+}
+
+
+/* ==========================================
+   21. REDUCED MOTION ACCESSIBILITY
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .vlt-logo-card,
-  .vlt-support-button {
+  :host * {
+    scroll-behavior: auto;
+  }
+
+
+  /* Disable Logo Reveal Animation */
+
+  .vlt-logo-card.will-reveal,
+  .vlt-logo-card.will-reveal.is-visible {
+    opacity: 1 !important;
+
+    transform: none !important;
+
+    animation: none !important;
     transition: none !important;
   }
 
-  .vlt-logo-card.will-reveal {
-    opacity: 1 !important;
+
+  /* Disable Hover Animations */
+
+  .vlt-logo-card,
+  .vlt-logo-card img,
+  .vlt-support-button,
+  .vlt-back-home-btn,
+  .vlt-back-arrow {
+    animation: none !important;
+
+    transition: none !important;
+  }
+
+
+  .vlt-logo-card:hover,
+  .vlt-logo-card:hover img,
+  .vlt-support-button:hover,
+  .vlt-back-home-btn:hover,
+  .vlt-back-home-btn:active,
+  .vlt-back-home-btn:hover .vlt-back-arrow {
     transform: none !important;
   }
 }
 
 
-/* CTPL premium purple theme — page-specific refinements */
-
-:host { --de-primary:#7C3AED; --sop-blue:#7C3AED; --vlt-primary:#7C3AED; --esim-primary:#7C3AED; --sms-primary:#7C3AED; --rfc-blue:#7C3AED; }
-.de-form-section,.vlt-info-section,.esim-validity-info,.sms-guide-section,.sop-section,.ctpl-rfc-overview,.cc-office-section,.cc-contact-section { background:#FBF9FF; }
-.de-form-card,.vlt-info-card,.sms-guide-card,.sop-documents-panel,.sop-state-panel { border-radius:18px; border-color:#E8DCF9; box-shadow:0 12px 34px rgba(71,27,120,.08); }
-.de-submit,.vlt-support-button,.sms-support-button,.de-contact-button,.ctpl-get-in-touch,.cc-submit { background:#7C3AED; border-color:#7C3AED; }
-.de-submit:hover,.vlt-support-button:hover,.sms-support-button:hover,.de-contact-button:hover,.ctpl-get-in-touch:hover { background:#6827C1; }
-.de-partner-section,.vlt-support-section,.sms-support-section,.ctpl-service-contact { background:linear-gradient(115deg,#31164D,#6932A4 65%,#8544BD); }
-
-
-/* ================================================
-   INTRA LIGHT PALETTE — CTPL page-specific overrides
-   White cards + blue/cyan actions + lavender icons
-   Original structure and images retained.
-=============================================== */
-
-
-.sop-state-panel,.sop-documents-panel,.sms-guide-card,.vlt-info-card,.de-form-card,.vlt-logo-card {background:#FFFFFF;border:1px solid #DCE7F2;color:#0F1830;box-shadow:0 8px 26px rgba(20,65,120,.065);}
-
-.sop-state-panel h2,.sop-state-panel h3,.sop-state-panel h4,.sop-state-panel strong,.sop-documents-panel h2,.sop-documents-panel h3,.sop-documents-panel h4,.sop-documents-panel strong,.sms-guide-card h2,.sms-guide-card h3,.sms-guide-card h4,.sms-guide-card strong,.vlt-info-card h2,.vlt-info-card h3,.vlt-info-card h4,.vlt-info-card strong,.de-form-card h2,.de-form-card h3,.de-form-card h4,.de-form-card strong,.vlt-logo-card h2,.vlt-logo-card h3,.vlt-logo-card h4,.vlt-logo-card strong{color:#0F1830;}
-.sop-state-panel p,.sop-state-panel li,.sop-documents-panel p,.sop-documents-panel li,.sms-guide-card p,.sms-guide-card li,.vlt-info-card p,.vlt-info-card li,.de-form-card p,.de-form-card li,.vlt-logo-card p,.vlt-logo-card li{color:#475569;}
-.sop-state-panel a,.sop-state-panel .card-link,.sop-state-panel .ctpl-service-link,.sop-state-panel .ctpl-investor-link,.sop-documents-panel a,.sop-documents-panel .card-link,.sop-documents-panel .ctpl-service-link,.sop-documents-panel .ctpl-investor-link,.sms-guide-card a,.sms-guide-card .card-link,.sms-guide-card .ctpl-service-link,.sms-guide-card .ctpl-investor-link,.vlt-info-card a,.vlt-info-card .card-link,.vlt-info-card .ctpl-service-link,.vlt-info-card .ctpl-investor-link,.de-form-card a,.de-form-card .card-link,.de-form-card .ctpl-service-link,.de-form-card .ctpl-investor-link,.vlt-logo-card a,.vlt-logo-card .card-link,.vlt-logo-card .ctpl-service-link,.vlt-logo-card .ctpl-investor-link{color:#0877E8;}
-
-.sop-state-panel:hover,.sop-documents-panel:hover,.sms-guide-card:hover,.vlt-info-card:hover,.de-form-card:hover,.vlt-logo-card:hover{background:#F8FBFF;border-color:#A78BFA;box-shadow:0 14px 34px rgba(22,67,135,.11);}
-
-.vlt-image-hero{background:linear-gradient(112deg,#163D70 0%,#2563EB 55%,#7751D9 100%);}
-
-.ctpl-service-contact,.de-partner-section,.vlt-support-section,.sms-support-section{background:linear-gradient(112deg,#132C54,#155E9B 70%,#6547BE);}
-
-.cc-office-section,.sop-section,.sms-guide-section,.vlt-info-section,.esim-validity-info,.de-form-section{background-color:#F8FAFF;}
-
-
-@media(prefers-reduced-motion:reduce){:host *{scroll-behavior:auto;}}
-
-
-/* CTPL WHITE GLASS / PURPLE ICONS • APPROVED DESIGN SYSTEM */
-:host {--dealer-blue:#7C3AED;--dealer-blue-hover:#6D28D9;--de-primary:#7C3AED;--de-primary-hover:#6D28D9;--sop-blue:#7C3AED;--sop-blue-hover:#6D28D9;--esim-primary:#7C3AED;--vlt-primary:#7C3AED;--sms-primary:#7C3AED;--sms-primary-hover:#6D28D9;--rfc-blue:#7C3AED;}
-.de-form-card,
-.sms-guide-card,
-.sop-documents-panel,
-.sop-state-panel,
-.vlt-info-card,
-.vlt-logo-card {
- background:rgba(255,255,255,.94)!important; color:#21183B; border:1px solid #E9E1F7; border-radius:16px; box-shadow:0 12px 30px rgba(62,30,113,.075);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);}
-.de-form-card,
-.sms-guide-card,
-.sop-documents-panel,
-.sop-state-panel,
-.vlt-info-card,
-.vlt-logo-card h2, .de-form-card,
-.sms-guide-card,
-.sop-documents-panel,
-.sop-state-panel,
-.vlt-info-card,
-.vlt-logo-card h3 {color:#24183F;}
-.de-form-card,
-.sms-guide-card,
-.sop-documents-panel,
-.sop-state-panel,
-.vlt-info-card,
-.vlt-logo-card p {color:#5D5872;}
-.vlt-logo-card {transition:transform .25s cubic-bezier(.2,.75,.2,1),box-shadow .25s ease,border-color .25s ease;}
-.vlt-logo-card:hover {transform:translateY(-3px);background:#FFFFFF!important;border-color:#B69AF2;box-shadow:0 18px 38px rgba(82,42,142,.12);}
-@media(prefers-reduced-motion:reduce){.vlt-logo-card:hover{transform:none;}}
-a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
-
-/* Consistent CTPL light surfaces and purple tokens */
-:host {
-  --de-primary: #7C3AED;
-  --dealer-blue: #7C3AED;
-  --esim-primary: #7C3AED;
-  --rfc-blue: #7C3AED;
-  --sms-primary: #7C3AED;
-  --sop-blue: #7C3AED;
-  --vlt-background: #FAF8FF;
-  --vlt-border: #E7DEFA;
-  --vlt-card: #FFFFFF;
-  --vlt-logo-background: #FAF8FF;
-  --vlt-navy: #24183F;
-  --vlt-primary: #7C3AED;
-  --vlt-text: #5D5872;
-}
-
-
 /* ======================================================
-   CTPL VLT DATA VALIDITY — FINAL HEADER DESIGN
+   END — CTPL VLT DATA VALIDITY PAGE
 ====================================================== */
-
-:host .vlt-image-hero {
-  position: relative;
-
-  display: block !important;
-
-  width: 100%;
-  height: auto !important;
-  min-height: 0 !important;
-
-  padding: 40px 0 35px !important;
-
-  box-sizing: border-box;
-
-  background: linear-gradient(
-    90deg,
-    #D164D5 0%,
-    #B74CE0 50%,
-    #A53BE4 100%
-  ) !important;
-
-  color: #FFFFFF;
-  text-align: left !important;
-}
-
-
-/* ==========================================
-   HEADER CONTAINER
-========================================== */
-
-.vlt-image-hero .vlt-hero-content {
-  position: relative;
-
-  width: 90%;
-  max-width: 1440px;
-
-  margin: 0 auto;
-  padding: 0;
-
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
-  z-index: 1;
-}
-
-
-/* HEADER LABEL */
-
-.vlt-hero-eyebrow {
-  display: block;
-
-  margin-bottom: 12px;
-
-  color: #FFFFFF !important;
-
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-
-/* HEADER TITLE */
-
-.vlt-image-hero h1 {
-  margin: 0 0 18px;
-
-  color: #FFFFFF !important;
-
-  font-size: clamp(34px, 4.5vw, 56px);
-  font-weight: 750;
-  line-height: 1.15;
-
-  text-align: left !important;
-}
-
-
-/* HEADER DESCRIPTION */
-
-.vlt-image-hero p {
-  max-width: 800px;
-
-  margin: 0;
-
-  color: #FFFFFF !important;
-
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-
-/* ==========================================
-   TRANSPARENT BACK TO HOME BUTTON
-========================================== */
-
-.vlt-back-home-btn {
-  display: inline-flex;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 10px;
-  width: fit-content;
-
-  margin-top: 24px;
-  padding: 10px 18px;
-
-  background: rgba(255, 255, 255, 0.12) !important;
-  color: #FFFFFF !important;
-
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 6px;
-
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.5;
-
-  text-decoration: none;
-  cursor: pointer;
-
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s ease;
-}
-
-
-/* BUTTON HOVER */
-
-.vlt-back-home-btn:hover {
-  background: rgba(255, 255, 255, 0.22) !important;
-
-  border-color: rgba(255, 255, 255, 0.7);
-
-  color: #FFFFFF !important;
-}
-
-
-/* BACK ARROW */
-
-.vlt-back-arrow {
-  display: inline-block;
-
-  color: #FFFFFF;
-
-  font-size: 20px;
-  line-height: 1;
-
-  transition: transform 0.3s ease;
-}
-
-.vlt-back-home-btn:hover .vlt-back-arrow {
-  transform: translateX(-4px);
-}
-
-
-/* BUTTON ACTIVE */
-
-.vlt-back-home-btn:active {
-  transform: scale(0.97);
-}
-
-
-/* KEYBOARD ACCESSIBILITY */
-
-.vlt-back-home-btn:focus-visible {
-  outline: 2px solid #FFFFFF;
-  outline-offset: 4px;
-}
-
-
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
-
-@media (max-width: 768px) {
-
-  :host .vlt-image-hero {
-    padding: 30px 0 25px !important;
-  }
-
-  .vlt-image-hero h1 {
-    font-size: clamp(28px, 6vw, 36px);
-  }
-
-  .vlt-image-hero p {
-    font-size: 14px;
-  }
-
-  .vlt-back-home-btn {
-    margin-top: 20px;
-    padding: 9px 15px;
-    font-size: 12px;
-  }
-
-}
-
-
-/* ==========================================
-   REDUCED MOTION
-========================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .vlt-back-home-btn,
-  .vlt-back-arrow {
-    transition: none;
-  }
-
-  .vlt-back-home-btn:active,
-  .vlt-back-home-btn:hover .vlt-back-arrow {
-    transform: none;
-  }
-
-}

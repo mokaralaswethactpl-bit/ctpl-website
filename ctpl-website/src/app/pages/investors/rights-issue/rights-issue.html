@@ -1,7 +1,15 @@
+<!-- ======================================================
+     CTPL RIGHTS ISSUE PAGE
 
-<!-- ======================================
-     RIGHTS ISSUE PAGE HEADER
-====================================== -->
+     Heading : Amethyst Gradient Typography
+     Cards   : Prism Cut Glass
+     Mode    : Light Only
+====================================================== -->
+
+
+<!-- ======================================================
+     01. RIGHTS ISSUE PAGE HEADER
+====================================================== -->
 
 <section class="page-hero ctpl-rights-hero">
 
@@ -20,7 +28,9 @@
         class="rights-back-btn"
       >
 
-        <span class="back-arrow">←</span>
+        <span class="back-arrow" aria-hidden="true">
+          ←
+        </span>
 
         Back to Home
 
@@ -33,42 +43,243 @@
 </section>
 
 
-<!-- RIGHTS ISSUE CONTENT -->
+<!-- ======================================================
+     02. RIGHTS ISSUE CONTENT SECTION
+====================================================== -->
 
 <section class="ctpl-ipo-section ctpl-rights-section">
 
-  <!-- DECORATIVE SHAPES -->
-
-  <span class="ipo-shape ipo-diamond-one"></span>
-  <span class="ipo-shape ipo-diamond-two"></span>
-  <span class="ipo-shape ipo-triangle-one"></span>
-  <span class="ipo-shape ipo-triangle-two"></span>
-  <span class="ipo-shape ipo-dot-one"></span>
-  <span class="ipo-shape ipo-dot-two"></span>
-
   <div class="container ipo-content">
 
-    <h2>Rights Issue</h2>
+
+    <!-- ==========================================
+         AMETHYST GRADIENT SECTION HEADING
+    ========================================== -->
+
+    <div class="rights-section-heading">
+
+      <span class="rights-section-label">
+        CTPL / INVESTORS
+      </span>
+
+      <h2>Rights Issue</h2>
+
+      <span
+        class="rights-heading-line"
+        aria-hidden="true"
+      ></span>
+
+    </div>
+
+
+    <!-- ==========================================
+         PRISM CUT GLASS DOCUMENT CARDS
+    ========================================== -->
 
     <div class="ipo-grid">
 
-      @for (item of rightsItems; track item.title) {
+      @for (item of rightsItems; track item.title; let i = $index) {
 
         <article class="ipo-card">
 
-          <h3>{{ item.title }}</h3>
 
-          <p>{{ item.description }}</p>
+          <!-- ======================================
+               DOCUMENT ICON
+          ====================================== -->
 
-          <!-- VIEW PDF BUTTON -->
+          <div class="rights-document-icon" aria-hidden="true">
+
+            @switch (i) {
+
+
+              <!-- DRAFT LETTER OF OFFER -->
+
+              @case (0) {
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+
+                  <path d="M5 2H15L20 7V22H5Z" />
+
+                  <path d="M14 2V8H20" />
+
+                  <path d="M8 12H17" />
+
+                  <path d="M8 16H17" />
+
+                  <path d="M8 19H13" />
+
+                </svg>
+
+              }
+
+
+              <!-- BOARD MEETING OUTCOME -->
+
+              @case (1) {
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+
+                  <rect
+                    x="4"
+                    y="3"
+                    width="16"
+                    height="19"
+                    rx="2"
+                  />
+
+                  <path d="M8 8H16" />
+
+                  <path d="M8 13L10 15L15 10" />
+
+                  <path d="M8 18H16" />
+
+                </svg>
+
+              }
+
+
+              <!-- LETTER OF OFFER -->
+
+              @case (2) {
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+
+                  <rect
+                    x="2"
+                    y="5"
+                    width="20"
+                    height="14"
+                    rx="2"
+                  />
+
+                  <path d="M2 6L12 13L22 6" />
+
+                </svg>
+
+              }
+
+
+              <!-- RE DOCUMENT -->
+
+              @case (3) {
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+
+                  <path d="M3 3V21H21" />
+
+                  <path d="M6 16L12 10L16 13L21 5" />
+
+                  <path d="M15 5H21V11" />
+
+                </svg>
+
+              }
+
+
+              <!-- CAF AND OTHER DOCUMENTS -->
+
+              @default {
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+
+                  <rect
+                    x="4"
+                    y="2"
+                    width="16"
+                    height="20"
+                    rx="2"
+                  />
+
+                  <path d="M8 7H16" />
+
+                  <path d="M8 11H16" />
+
+                  <path d="M8 15H12" />
+
+                  <path d="M8 19H16" />
+
+                </svg>
+
+              }
+
+            }
+
+          </div>
+
+
+          <!-- ======================================
+               DOCUMENT CONTENT
+          ====================================== -->
+
+          <div class="rights-card-content">
+
+            <span class="rights-card-label">
+              RIGHTS ISSUE
+            </span>
+
+            <h3>{{ item.title }}</h3>
+
+            <p>{{ item.description }}</p>
+
+          </div>
+
+
+          <!-- ======================================
+               ORIGINAL PDF DOCUMENT LINK
+          ====================================== -->
 
           <a
             class="ipo-download ipo-download-btn"
             [href]="item.url"
+            [attr.aria-label]="'View ' + item.title + ' (opens in a new tab)'"
             target="_blank"
             rel="noopener noreferrer"
           >
-            VIEW
+
+            <span>VIEW DOCUMENT</span>
+
+            <span
+              class="rights-document-arrow"
+              aria-hidden="true"
+            >
+              ↗
+            </span>
+
           </a>
 
         </article>
@@ -80,3 +291,8 @@
   </div>
 
 </section>
+
+
+<!-- ======================================================
+     END — CTPL RIGHTS ISSUE PAGE
+====================================================== -->

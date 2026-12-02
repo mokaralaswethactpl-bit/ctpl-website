@@ -1,852 +1,1768 @@
+/* ======================================================
+   CTPL INITIAL PUBLIC OFFER PAGE
 
-/* =========================================
-   CTPL IPO PAGE
-========================================= */
-
-.ctpl-ipo-section {
-  position: relative;
-  overflow: hidden;
-  background: #FAF5FF;
-  padding: 65px 0 95px;
-  min-height: 650px;
-}
-
-.ipo-content {
-  position: relative;
-  z-index: 2;
-}
-
-.ipo-content h2 {
-  color: #7C3AED;
-  font-size: clamp(34px, 4.5vw, 58px);
-  font-weight: 750;
-  text-align: center;
-  margin: 0 0 35px;
-  line-height: 1.2;
-}
-
-/* =========================================
-   IPO GRID AND CARDS
-========================================= */
-
-.ipo-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.ipo-card {
-  min-height: 255px;
-  background: #fff;
-  border-radius: 6px;
-  padding: 25px 22px;
-  text-align: center;
-  box-shadow: 0 12px 28px rgba(20, 60, 80, 0.04);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: transform 250ms ease, box-shadow 250ms ease;
-}
-
-.ipo-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(20, 60, 80, 0.1);
-}
-
-.ipo-card h3 {
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: #000;
-  margin: 0 0 12px;
-}
-
-.ipo-card p {
-  color: #111;
-  font-size: 16px;
-  line-height: 1.6;
-  margin: 0 auto 20px;
-  max-width: 260px;
-}
-
-/* =========================================
-   DOWNLOAD BUTTON
-========================================= */
-
-.ipo-download,
-.ipo-download-btn,
-.ipo-card .ipo-download,
-.ipo-card .ipo-download-btn {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  margin-top: auto;
-  min-width: 126px;
-  min-height: 42px;
-  padding: 12px 24px;
-  background: #7C3AED !important;
-  color: #ffffff !important;
-  border: none !important;
-  border-radius: 5px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none !important;
-  cursor: pointer !important;
-  pointer-events: auto !important;
-  opacity: 1 !important;
-  transition: background 0.25s ease;
-  transform: none !important;
-}
-
-.ipo-download:hover,
-.ipo-download-btn:hover,
-.ipo-card .ipo-download:hover,
-.ipo-card .ipo-download-btn:hover {
-  background: #007da8 !important;
-  color: #ffffff !important;
-  transform: none !important;
-}
-
-.ipo-download-btn:active {
-  background: #006c94 !important;
-}
-
-.ipo-download:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.ipo-download-btn:focus-visible {
-  outline: 3px solid #291740;
-  outline-offset: 4px;
-}
-
-/* =========================================
-   IPO CARD FONT STYLE
-========================================= */
-
-.ipo-card h3,
-.ipo-card h4 {
-  font-family: Arial, sans-serif !important;
-  font-size: 17px !important;
-  font-weight: 700 !important;
-  line-height: 1.4 !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-  color: #291740 !important;
-}
-
-.ipo-card p {
-  font-family: Arial, sans-serif !important;
-  font-size: 15px !important;
-  font-weight: 400 !important;
-  line-height: 1.7 !important;
-  color: #536b7d !important;
-}
-
-.ipo-card a,
-.ipo-card button {
-  font-family: Arial, sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
-}
-
-/* =========================================
-   DECORATIVE SHAPES
-========================================= */
-
-.ipo-shape {
-  position: absolute;
-  display: block;
-  pointer-events: none;
-}
-
-.ipo-diamond-one,
-.ipo-diamond-two {
-  width: 32px;
-  height: 32px;
-  background: #C4B5FD;
-  transform: rotate(45deg);
-  box-shadow: 0 0 30px rgba(90, 210, 230, 0.25);
-}
-
-.ipo-diamond-one {
-  top: 40px;
-  left: 5%;
-}
-
-.ipo-diamond-two {
-  top: 65px;
-  right: 7%;
-  width: 40px;
-  height: 40px;
-}
-
-.ipo-triangle-one,
-.ipo-triangle-two {
-  width: 0;
-  height: 0;
-  border-left: 16px solid transparent;
-  border-right: 16px solid transparent;
-  border-top: 30px solid #ffe994;
-}
-
-.ipo-triangle-one {
-  top: 140px;
-  left: 23%;
-}
-
-.ipo-triangle-two {
-  top: 170px;
-  right: 25%;
-}
-
-.ipo-dot-one,
-.ipo-dot-two {
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: #ffb3a7;
-}
-
-.ipo-dot-one {
-  top: 380px;
-  right: 1%;
-}
-
-.ipo-dot-two {
-  bottom: 65px;
-  right: 20%;
-}
-
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
-
-@media (max-width: 1050px) {
-  .ipo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
-  .ctpl-ipo-section {
-    padding: 45px 0 65px;
-  }
-
-  .ipo-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .ipo-card {
-    min-height: 220px;
-  }
-
-  .ipo-content h2 {
-    font-size: 36px;
-  }
-}
-
-/* =========================================
-   IPO FALLING ANIMATION
-========================================= */
-
-.ctpl-ipo-section .ipo-grid .ipo-card.ipo-card-fall {
-  opacity: 1 !important;
-  animation: ipoFallingCards 1.5s ease-out both !important;
-  animation-delay: calc(
-    0.3s + var(--card-index, 0) * 0.3s
-  ) !important;
-  will-change: translate, rotate;
-}
-
-@keyframes ipoFallingCards {
-  0% {
-    translate: 0 -180px;
-    rotate: -6deg;
-  }
-
-  65% {
-    translate: 0 15px;
-    rotate: 3deg;
-  }
-
-  80% {
-    translate: 0 -8px;
-    rotate: -2deg;
-  }
-
-  92% {
-    translate: 0 3px;
-    rotate: 1deg;
-  }
-
-  100% {
-    translate: 0 0;
-    rotate: 0deg;
-  }
-}
-
-/* Heading animation */
-
-.ctpl-ipo-section .ipo-heading-fall {
-  animation: ipoHeadingFalling 0.9s ease-out both;
-}
-
-@keyframes ipoHeadingFalling {
-  from {
-    opacity: 0;
-    transform: translateY(-50px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .ipo-card,
-  .ipo-card:hover {
-    transition: none;
-    transform: none;
-  }
-
-  .ctpl-ipo-section .ipo-card.ipo-card-fall,
-  .ctpl-ipo-section .ipo-heading-fall {
-    animation: none !important;
-    opacity: 1 !important;
-    translate: none !important;
-    rotate: none !important;
-  }
-}
-
-/* ================================================
-   INTRA LIGHT PALETTE — CTPL page-specific overrides
-   White cards + blue/cyan actions + lavender icons
-   Original structure and images retained.
-=============================================== */
+   Page Header    : Obsidian Amethyst
+   Section Title  : Amethyst Gradient Typography
+   Document Cards : Prism Cut Glass
+   Animation      : Sequential 3D Flip
+   Theme          : Light Only
+====================================================== */
 
 
-.ipo-card {background:#FFFFFF;border:1px solid #DCE7F2;color:#0F1830;box-shadow:0 8px 26px rgba(20,65,120,.065);}
+/* ======================================================
+   01. CENTRALIZED THEME VARIABLES
+====================================================== */
 
-.ipo-card h2,.ipo-card h3,.ipo-card h4,.ipo-card strong{color:#0F1830;}
-.ipo-card p,.ipo-card li{color:#475569;}
-.ipo-card a,.ipo-card .card-link,.ipo-card .ctpl-service-link,.ipo-card .ctpl-investor-link{color:#0877E8;}
-
-.ipo-card:hover{background:#F8FBFF;border-color:#A78BFA;box-shadow:0 14px 34px rgba(22,67,135,.11);}
-
-.ctpl-ipo-section{background-color:#F8FAFF;}
-
-
-@media(prefers-reduced-motion:reduce){:host *{scroll-behavior:auto;}}
-
-
-/* CTPL WHITE GLASS / PURPLE ICONS • APPROVED DESIGN SYSTEM */
-:host {--dealer-blue:#7C3AED;--dealer-blue-hover:#6D28D9;--de-primary:#7C3AED;--de-primary-hover:#6D28D9;--sop-blue:#7C3AED;--sop-blue-hover:#6D28D9;--esim-primary:#7C3AED;--vlt-primary:#7C3AED;--sms-primary:#7C3AED;--sms-primary-hover:#6D28D9;--rfc-blue:#7C3AED;}
-.ipo-card {
- background:rgba(255,255,255,.94)!important; color:#21183B; border:1px solid #E9E1F7; border-radius:16px; box-shadow:0 12px 30px rgba(62,30,113,.075);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);}
-.ipo-card h2, .ipo-card h3 {color:#24183F;}
-.ipo-card p {color:#5D5872;}
-.ipo-card {transition:transform .25s cubic-bezier(.2,.75,.2,1),box-shadow .25s ease,border-color .25s ease;}
-.ipo-card:hover {transform:translateY(-3px);background:#FFFFFF!important;border-color:#B69AF2;box-shadow:0 18px 38px rgba(82,42,142,.12);}
-@media(prefers-reduced-motion:reduce){.ipo-card:hover{transform:none;}}
-a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
-
-/* Consistent CTPL light surfaces and purple tokens */
 :host {
-  --de-primary: #7C3AED;
-  --dealer-blue: #7C3AED;
-  --esim-primary: #7C3AED;
-  --rfc-blue: #7C3AED;
-  --sms-primary: #7C3AED;
-  --sop-blue: #7C3AED;
-  --vlt-primary: #7C3AED;
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  color-scheme: light;
+
+  /* Primary Page Colours */
+
+  --ipo-primary: #7C3AED;
+  --ipo-primary-hover: #5B21B6;
+
+  --ipo-heading: #28183E;
+  --ipo-text: #51465F;
+  --ipo-muted: #745998;
+
+  --ipo-background: #F8F5FC;
+  --ipo-surface: #FFFFFF;
+  --ipo-border: #E1D2F5;
+  --ipo-hover-border: #B69AF2;
+
+
+  /* Obsidian Amethyst Header */
+
+  --ipo-hero-dark: #322C48;
+  --ipo-hero-medium: #38264F;
+  --ipo-hero-light: #745998;
+
+  --ipo-hero-text: #FFFFFF;
+  --ipo-hero-muted: #DED3EE;
+
+
+  /* Amethyst Gradient Typography */
+
+  --ipo-title-gradient: linear-gradient(
+    115deg,
+    #28183E 15%,
+    #7C3AED 65%,
+    #9666E3 100%
+  );
+
+
+  /* Prism Cut Glass Gradient */
+
+  --ipo-prism-gradient: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+
+  /* Document Icon Gradient */
+
+  --ipo-icon-gradient: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #F1E7FF 45%,
+    #E5D5F9 100%
+  );
+
+
+  /* Prism Glass Shadows */
+
+  --ipo-card-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --ipo-card-hover-shadow:
+    0 18px 36px rgba(82, 42, 142, .15),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+
+  /* Layout Settings */
+
+  --ipo-card-gap: 22px;
+  --ipo-card-radius: 16px;
+
+
+  /* Animation Settings */
+
+  --ipo-flip-duration: 1000ms;
+  --ipo-flip-delay: 160ms;
+  --ipo-flip-perspective: 1400px;
+
+  --ipo-motion-easing:
+    cubic-bezier(.2, .75, .2, 1);
 }
 
 
-/* ==========================================
-   IPO PAGE HEADER
-========================================== */
+/* ======================================================
+   02. COMMON BOX SIZING
+====================================================== */
 
-.page-hero.ctpl-ipo-hero {
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+
+/* ======================================================
+   03. IPO PAGE HEADER — OBSIDIAN AMETHYST
+
+   Static Header
+   No Animation
+====================================================== */
+
+:host .page-hero.ctpl-ipo-hero {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex !important;
+  align-items: center;
 
   width: 100%;
-  padding: 45px 0;
+
+  height: auto !important;
+  min-height: 280px !important;
+
+  padding: 45px 0 !important;
 
   background: linear-gradient(
     110deg,
-    #D354CE 0%,
-    #B83CDD 55%,
-    #A329EA 100%
+    var(--ipo-hero-dark) 0%,
+    var(--ipo-hero-medium) 50%,
+    var(--ipo-hero-light) 100%
   ) !important;
 
-  color: #ffffff;
+  color: var(--ipo-hero-text);
+
+  text-align: left !important;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* ==========================================
+     STATIC DIAGONAL HEADER PANELS
+  ========================================== */
+
+  &::before,
+  &::after {
+    content: '' !important;
+
+    position: absolute;
+
+    display: block !important;
+
+    z-index: 0;
+
+    top: -50%;
+    right: -18%;
+
+    bottom: auto;
+    left: auto;
+
+    height: 200%;
+
+    border: none;
+    border-radius: 0;
+
+    transform: skewX(-35deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Main Diagonal Panel */
+
+  &::before {
+    width: 48%;
+
+    background:
+      rgba(28, 24, 41, .30) !important;
+
+    border-left:
+      2px solid rgba(216, 180, 254, .65);
+  }
+
+
+  /* Secondary Diagonal Edge */
+
+  &::after {
+    width: calc(48% - 55px);
+
+    background: transparent !important;
+
+    border-left:
+      1px solid rgba(216, 180, 254, .40);
+  }
+
+
+  /* ==========================================
+     HEADER CONTAINER
+  ========================================== */
+
+  .container {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    text-align: left !important;
+  }
+
+
+  /* Header Label */
 
   .eyebrow {
-
     display: block;
 
-    color: #d8b4fe !important;
+    margin: 0 0 14px;
+
+    color: var(--ipo-hero-muted) !important;
 
     font-size: 11px;
     font-weight: 700;
+    line-height: 1.5;
+
     letter-spacing: 1.5px;
 
-    margin-bottom: 12px;
-
+    text-transform: uppercase;
   }
+
+
+  /* Header Title */
 
   h1 {
+    margin: 0 0 22px;
+    padding: 0;
 
-    margin: 0 0 20px;
+    color: #FFFFFF !important;
 
-    font-size: clamp(32px, 4vw, 48px);
+    font-size: clamp(34px, 4.5vw, 56px);
     font-weight: 800;
     line-height: 1.2;
+
     letter-spacing: -1.5px;
 
-    color: #ffffff !important;
-
+    text-align: left !important;
   }
 
+
+  /* Header Actions */
+
   .page-hero-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
     margin: 0;
   }
 
+
+  /* Disable All Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Keep Header Information Visible */
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 
-/* ==========================================
-   BACK TO HOME BUTTON
-========================================== */
+/* ======================================================
+   04. BACK TO HOME BUTTON
+====================================================== */
 
 .ipo-back-btn {
-
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
   gap: 10px;
-  padding: 10px 16px;
 
-  background: rgba(255, 255, 255, 0.08);
+  width: fit-content;
 
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 5px;
+  min-height: 40px;
 
-  color: #ffffff !important;
+  margin: 0;
+
+  padding: 10px 18px;
+
+  background:
+    rgba(255, 255, 255, .08);
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid rgba(255, 255, 255, .45);
+
+  border-radius: 6px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.5;
+
   text-decoration: none;
 
   cursor: pointer;
 
-  transition: all 0.3s ease;
+  animation: none !important;
+  transition: none !important;
+
+
+  /* Back Arrow */
 
   .back-arrow {
+    display: inline-block;
 
-    font-size: 17px;
+    font-size: 18px;
     line-height: 1;
 
-    transition: transform 0.3s ease;
-
+    transform: none !important;
   }
+
+
+  /* Static Hover Effect */
 
   &:hover {
+    background:
+      rgba(255, 255, 255, .20);
 
-    background: #ffffff;
-    border-color: #ffffff;
+    border-color: #D8B4FE;
 
-    color: #7c3aed !important;
+    color: #FFFFFF !important;
 
-    .back-arrow {
-      transform: translateX(-4px);
-    }
-
+    transform: none !important;
   }
+
+
+  /* Keyboard Accessibility */
 
   &:focus-visible {
-
-    outline: 2px solid #ffffff;
+    outline: 2px solid #FFFFFF;
     outline-offset: 4px;
-
   }
-
 }
 
 
-/* ==========================================
-   IPO DOCUMENTS BODY SECTION
-========================================== */
+/* ======================================================
+   05. IPO DOCUMENTS BODY SECTION
+====================================================== */
 
 .ctpl-ipo-section {
+  position: relative;
+
+  isolation: isolate;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+
+  padding: 55px 0 80px;
+
+  background: var(--ipo-background) !important;
+
+  color: var(--ipo-heading);
+
+
+  /* Remove Previous Background Decorations */
+
+  &::before,
+  &::after {
+    content: none !important;
+    display: none !important;
+  }
+
+
+  /* Hide Previous Floating Shapes */
+
+  .ipo-shape {
+    display: none !important;
+  }
+
+
+  /* Main Content Container */
+
+  .ipo-content {
+    position: relative;
+
+    z-index: 1;
+
+    width: 90%;
+    max-width: 1600px;
+    min-width: 0;
+
+    margin: 0 auto;
+
+    padding: 0;
+  }
+}
+
+
+/* ======================================================
+   06. AMETHYST GRADIENT SECTION HEADING
+
+   Left Aligned
+   Static Typography
+====================================================== */
+
+.ipo-section-heading {
+  display: flex;
+
+  flex-direction: column;
+  align-items: flex-start;
 
   width: 100%;
 
-  padding: 50px 0 65px;
+  margin: 0 0 38px;
 
-  background: #f8f5fc !important;
-  background-image: none !important;
-
-  position: relative;
-
-}
-
-
-/* ==========================================
-   REMOVE DECORATIVE BACKGROUND SHAPES
-========================================== */
-
-.ipo-shape {
-  display: none !important;
-}
-
-
-/* ==========================================
-   SECTION HEADING
-========================================== */
-
-.ipo-section-heading {
+  padding: 0;
 
   text-align: left;
 
-  margin-bottom: 30px;
+  opacity: 1;
+
+  transform: none;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* ==========================================
+     INVESTOR RESOURCES LABEL
+  ========================================== */
 
   .ipo-section-label {
-
     display: block;
-
-    color: #7c3aed;
-
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-
-    margin-bottom: 12px;
-
-  }
-
-  h2 {
 
     margin: 0 0 12px;
 
-    font-size: clamp(26px, 3vw, 36px);
+    color: var(--ipo-primary);
+
+    font-size: 11px;
     font-weight: 700;
+    line-height: 1.5;
 
-    color: #28183e !important;
+    letter-spacing: 2.2px;
 
-    span {
-      color: #7c3aed;
-    }
-
+    text-transform: uppercase;
   }
 
-  p {
+
+  /* ==========================================
+     IPO DOCUMENTS GRADIENT TYPOGRAPHY
+  ========================================== */
+
+  h2 {
+    display: inline-block;
+
+    width: fit-content;
+    max-width: 100%;
 
     margin: 0;
 
-    font-size: 14px;
-    line-height: 1.8;
+    padding: 0 4px 0 0;
 
-    color: #635b70;
+    color: var(--ipo-heading);
 
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -2px;
+
+    text-align: left;
+    text-transform: none;
+
+    text-shadow: none;
+
+    opacity: 1 !important;
+
+    transform: none !important;
+
+    animation: none !important;
+    transition: none !important;
+
+
+    &::before,
+    &::after {
+      content: none !important;
+      display: none !important;
+    }
   }
 
+
+  /* Gradient Text Support */
+
+  @supports (
+    (background-clip: text) or
+    (-webkit-background-clip: text)
+  ) {
+
+    h2 {
+      background: var(--ipo-title-gradient);
+
+      background-clip: text;
+      -webkit-background-clip: text;
+
+      color: transparent !important;
+
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+
+  /* ==========================================
+     SIGNATURE GRADIENT UNDERLINE
+  ========================================== */
+
+  .ipo-heading-line {
+    display: block;
+
+    width: 80px;
+    height: 4px;
+
+    margin: 18px 0;
+
+    background: linear-gradient(
+      90deg,
+      #5B21B6,
+      #7C3AED,
+      #C4B5FD
+    );
+
+    border-radius: 5px;
+  }
+
+
+  /* ==========================================
+     ORIGINAL SECTION DESCRIPTION
+  ========================================== */
+
+  p {
+    display: block;
+
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0;
+
+    padding: 0;
+
+    color: var(--ipo-text) !important;
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    text-align: left;
+
+    opacity: 1;
+
+    animation: none !important;
+  }
 }
 
 
-/* ==========================================
-   IPO DOCUMENT CARD GRID
-========================================== */
+/* ======================================================
+   07. IPO DOCUMENT GRID
 
-.ipo-grid {
+   Desktop      : Four Columns
+   Small Desktop: Three Columns
+   Tablet       : Two Columns
+   Mobile       : Single Column
+====================================================== */
 
+.ctpl-ipo-section .ipo-grid {
   display: grid;
 
   grid-template-columns:
     repeat(4, minmax(0, 1fr));
 
-  gap: 18px;
-
   align-items: stretch;
 
+  width: 100%;
+  min-width: 0;
+
+  gap: var(--ipo-card-gap);
+
+  margin: 0;
+
+  padding: 0;
+}
+
+
+/* ======================================================
+   08. 3D FLIP ANIMATION WRAPPER
+
+   Separates entrance motion from hover motion.
+====================================================== */
+
+.ipo-card-animation {
+  position: relative;
+
+  display: flex;
+
+  width: 100%;
+  min-width: 0;
+
+  height: 100%;
+
+  opacity: 1;
+
+  perspective: var(--ipo-flip-perspective);
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  transform-origin: center center;
+
+  will-change: auto;
+}
+
+
+/* ======================================================
+   09. SEQUENTIAL 3D FLIP ANIMATION
+
+   Rotation : -65 Degrees to 0 Degrees
+   Duration : 1000ms
+   Delay    : 160ms Per Card
+   Repeat   : Once
+====================================================== */
+
+
+/* Standard page-load animation */
+
+.ipo-grid:not([ipoFlipReveal]) .ipo-card-animation,
+
+/* Optional viewport-triggered animation */
+
+.ipo-grid.ipo-flip-visible .ipo-card-animation {
+  animation-name: ipoDocumentFlip;
+
+  animation-duration: var(--ipo-flip-duration);
+
+  animation-timing-function: var(--ipo-motion-easing);
+
+  animation-delay: calc(
+    var(--ipo-card-index, 0) * var(--ipo-flip-delay)
+  );
+
+  animation-iteration-count: 1;
+
+  animation-fill-mode: both;
 }
 
 
 /* ==========================================
-   IPO DOCUMENT CARDS
+   3D FLIP KEYFRAMES
 ========================================== */
 
-.ipo-card {
+@keyframes ipoDocumentFlip {
 
-  display: flex;
-  flex-direction: column;
+  0% {
+    opacity: 0;
 
+    transform:
+      perspective(1400px)
+      rotateY(-65deg)
+      translateY(25px)
+      scale(.94);
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+
+    transform: none;
+  }
+}
+
+
+/* ======================================================
+   10. PRISM CUT GLASS DOCUMENT CARDS
+====================================================== */
+
+.ctpl-ipo-section .ipo-card {
   position: relative;
 
-  min-height: 240px;
+  isolation: isolate;
+  overflow: hidden;
 
-  padding: 22px;
+  display: flex;
 
-  background: #ffffff !important;
+  flex-direction: column;
+  align-items: flex-start;
 
-  border: 1px solid #dfd1f8;
-  border-radius: 12px;
+  flex: 1;
 
-  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+
+  height: 100%;
+  min-height: 290px;
+
+  margin: 0;
+
+  padding: 24px;
+
+  background: var(--ipo-prism-gradient);
+
+  color: var(--ipo-heading);
+
+  border: 1px solid var(--ipo-border);
+
+  border-radius: var(--ipo-card-radius);
+
+  box-shadow: var(--ipo-card-shadow);
 
   text-align: left;
 
-  box-shadow:
-    0 5px 18px rgba(76, 29, 149, 0.06);
+  opacity: 1;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 
   transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    transform .4s var(--ipo-motion-easing),
+    border-color .35s ease,
+    box-shadow .35s ease;
 
-  h3 {
 
-    margin: 18px 0 10px;
+  /* ==========================================
+     DIAGONAL PRISM GLASS REFLECTION
+  ========================================== */
 
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.5;
+  &::before {
+    content: '';
 
-    color: #28183e !important;
+    position: absolute;
 
-  }
+    z-index: -1;
 
-  p {
+    top: -30%;
+    right: -30%;
 
-    margin: 0 0 22px;
+    width: 65%;
+    height: 170%;
 
-    font-size: 13px;
-    line-height: 1.7;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56) 0%,
+      rgba(182, 149, 237, .25) 50%,
+      rgba(255, 255, 255, .63) 100%
+    );
 
-    color: #635b70 !important;
-
-  }
-
-  &:hover {
-
-    transform: translateY(-5px);
-
-    border-color: #8b5cf6;
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
 
     box-shadow:
-      0 10px 25px rgba(124, 58, 237, 0.13);
+      -13px 0 0 rgba(255, 255, 255, .25);
 
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform .6s var(--ipo-motion-easing);
   }
 
+
+  /* ==========================================
+     CRYSTAL SURFACE HIGHLIGHT
+  ========================================== */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    z-index: -1;
+
+    inset: 1px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .40) 0%,
+      rgba(255, 255, 255, .10) 40%,
+      transparent 70%
+    );
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    border-radius: 15px;
+
+    pointer-events: none;
+  }
+
+
+  /* ==========================================
+     PRISM GLASS HOVER EFFECT
+  ========================================== */
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--ipo-hover-border);
+
+    box-shadow: var(--ipo-card-hover-shadow);
+
+
+    /* Move Diagonal Glass Reflection */
+
+    &::before {
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+    }
+
+
+    /* Document Icon Highlight */
+
+    .ipo-card-icon {
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
+
+      border-color: #C4B5FD;
+
+      box-shadow:
+        0 8px 18px rgba(124, 58, 237, .15);
+    }
+
+
+    /* Card Number Highlight */
+
+    .ipo-card-number {
+      color: var(--ipo-primary);
+    }
+  }
+
+
+  /* Smooth Card Elevation */
+
+  &:hover {
+    transform: translateY(-5px);
+  }
 }
 
 
-/* ==========================================
-   CARD ICON AND NUMBER
-========================================== */
+/* ======================================================
+   11. DOCUMENT CARD HEADER
+====================================================== */
 
 .ipo-card-top {
+  position: relative;
+
+  z-index: 1;
 
   display: flex;
+
   align-items: center;
   justify-content: space-between;
 
-}
-
-.ipo-card-icon {
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 42px;
-  height: 42px;
-
-  background: #f0e7ff;
-
-  color: #7c3aed;
-
-  border-radius: 10px;
-
-}
-
-.ipo-card-number {
-
-  color: #614780;
-
-  font-size: 24px;
-  font-weight: 700;
-
-}
-
-
-/* ==========================================
-   MATERIAL SYMBOLS ICONS
-========================================== */
-
-.ipo-card .material-symbols-outlined {
-
-  font-family: 'Material Symbols Outlined' !important;
-
-  font-size: 22px;
-  font-weight: normal;
-  font-style: normal;
-
-  line-height: 1;
-
-  letter-spacing: normal;
-  text-transform: none;
-  white-space: nowrap;
-
-  font-feature-settings: 'liga';
-
-}
-
-
-/* ==========================================
-   DOWNLOAD BUTTON
-========================================== */
-
-.ipo-card .ipo-download-btn {
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 8px;
+  gap: 12px;
 
   width: 100%;
+  min-width: 0;
 
-  padding: 11px 16px;
+  margin: 0 0 24px;
+}
 
-  margin-top: auto;
 
-  background: #7c3aed !important;
+/* ======================================================
+   12. PRISM GLASS DOCUMENT ICON
+====================================================== */
 
-  border: 1px solid #7c3aed;
-  border-radius: 6px;
+.ipo-card-icon {
+  display: inline-flex;
 
-  color: #ffffff !important;
+  align-items: center;
+  justify-content: center;
 
-  font-size: 12px;
+  flex-shrink: 0;
+
+  width: 54px;
+  height: 54px;
+
+  margin: 0;
+
+  background: var(--ipo-icon-gradient);
+
+  color: var(--ipo-primary);
+
+  border:
+    1px solid rgba(255, 255, 255, .95);
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, .09),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  transition:
+    background .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* Document SVG Icon */
+
+  svg {
+    display: block;
+
+    width: 28px;
+    height: 28px;
+
+    fill: none;
+
+    stroke: currentColor;
+    stroke-width: 1.6;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+
+/* ======================================================
+   13. DOCUMENT CARD NUMBER
+====================================================== */
+
+.ipo-card-number {
+  display: block;
+
+  flex-shrink: 0;
+
+  margin: 0;
+
+  color: var(--ipo-muted);
+
+  font-size: 30px;
+  font-weight: 750;
+  line-height: 1;
+
+  letter-spacing: -1px;
+
+  font-variant-numeric: tabular-nums;
+
+  transition:
+    color .3s ease;
+}
+
+
+/* ======================================================
+   14. ORIGINAL DOCUMENT INFORMATION
+====================================================== */
+
+.ipo-card-body {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+
+  padding: 0;
+
+  text-align: left;
+
+
+  /* ==========================================
+     DOCUMENT TITLE
+  ========================================== */
+
+  h3 {
+    display: block;
+
+    width: 100%;
+
+    margin: 0 0 13px;
+
+    padding: 0;
+
+    color: var(--ipo-heading) !important;
+
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    letter-spacing: -.25px;
+
+    text-align: left;
+
+    overflow-wrap: break-word;
+
+    opacity: 1;
+  }
+
+
+  /* ==========================================
+     COMPLETE DOCUMENT DESCRIPTION
+  ========================================== */
+
+  p {
+    display: block;
+
+    width: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0 0 26px;
+
+    padding: 0;
+
+    color: var(--ipo-text) !important;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    text-align: left;
+
+    white-space: normal;
+
+    overflow: visible;
+    overflow-wrap: break-word;
+
+    text-overflow: clip;
+
+    -webkit-line-clamp: unset;
+
+    opacity: 1;
+  }
+}
+
+
+/* ======================================================
+   15. DOWNLOAD DOCUMENT BUTTON
+
+   Full Width
+   Royal Violet
+   Original Download Functionality
+====================================================== */
+
+.ctpl-ipo-section .ipo-download.ipo-download-btn {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+
+  min-height: 46px;
+
+  margin: auto 0 0;
+
+  padding: 12px 16px;
+
+  background: var(--ipo-primary) !important;
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid var(--ipo-primary);
+
+  border-radius: 7px;
+
+  box-shadow:
+    0 5px 12px rgba(124, 58, 237, .10);
+
+  font-family: inherit;
+
+  font-size: 13px;
   font-weight: 700;
-  text-decoration: none;
+  line-height: 1.5;
 
-  box-sizing: border-box;
+  text-align: center;
+
+  text-decoration: none;
+  text-transform: none;
 
   cursor: pointer;
 
-  transition: all 0.3s ease;
+  opacity: 1;
 
-  .material-symbols-outlined {
+  transition:
+    background .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
 
-    font-size: 18px;
 
-    color: #ffffff;
+  /* Keep Button Text Visible */
 
+  span {
+    color: #FFFFFF !important;
   }
+
+
+  /* Remove Previous Button Decorations */
+
+  &::before,
+  &::after {
+    content: none !important;
+    display: none !important;
+  }
+
+
+  /* Button Hover Effect */
 
   &:hover {
+    background: var(--ipo-primary-hover) !important;
 
-    background: #5b21b6 !important;
-
-    border-color: #5b21b6;
+    border-color: var(--ipo-primary-hover);
 
     box-shadow:
-      0 5px 15px rgba(124, 58, 237, 0.25);
+      0 8px 18px rgba(91, 33, 182, .18);
 
+
+    .ipo-download-icon {
+      transform: translateY(2px);
+    }
   }
+
+
+  /* Keyboard Accessibility */
 
   &:focus-visible {
+    outline: 2px solid var(--ipo-primary-hover);
 
-    outline: 2px solid #7c3aed;
-    outline-offset: 4px;
-
+    outline-offset: 3px;
   }
-
 }
 
 
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
+/* ======================================================
+   16. DOWNLOAD BUTTON SVG ICON
+====================================================== */
 
-@media (max-width: 992px) {
+.ipo-download-icon {
+  display: block;
 
-  .ipo-grid {
+  flex-shrink: 0;
 
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+  width: 18px;
+  height: 18px;
 
-  }
+  fill: none;
 
+  stroke: #FFFFFF;
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  transition:
+    transform .3s ease;
 }
 
 
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
+/* ======================================================
+   17. LARGE DESKTOP RESPONSIVE DESIGN
+====================================================== */
 
-@media (max-width: 600px) {
+@media (min-width: 1600px) {
 
-  .page-hero.ctpl-ipo-hero {
+  :host {
+    --ipo-card-gap: 26px;
+  }
 
-    padding: 32px 0;
 
-    h1 {
-      font-size: 32px;
+  .ctpl-ipo-section .ipo-card {
+    min-height: 310px;
+
+    padding: 28px;
+  }
+
+
+  .ipo-card-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+
+  .ipo-card-body h3 {
+    font-size: 19px;
+  }
+
+
+  .ipo-card-number {
+    font-size: 32px;
+  }
+}
+
+
+/* ======================================================
+   18. STANDARD DESKTOP RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1280px) {
+
+  :host {
+    --ipo-card-gap: 18px;
+  }
+
+
+  .ctpl-ipo-section .ipo-card {
+    padding: 20px;
+
+    min-height: 285px;
+  }
+
+
+  .ipo-card-top {
+    margin-bottom: 20px;
+  }
+
+
+  .ipo-card-icon {
+    width: 48px;
+    height: 48px;
+
+
+    svg {
+      width: 25px;
+      height: 25px;
+    }
+  }
+
+
+  .ipo-card-body {
+
+    h3 {
+      font-size: 16px;
     }
 
+
+    p {
+      font-size: 13px;
+    }
   }
-
-  .ctpl-ipo-section {
-
-    padding: 30px 0 40px;
-
-  }
-
-  .ipo-grid {
-
-    grid-template-columns: 1fr;
-
-  }
-
-  .ipo-card {
-
-    min-height: 220px;
-
-  }
-
 }
 
 
-/* ==========================================
-   REDUCED MOTION
-========================================== */
+/* ======================================================
+   19. LARGE TABLET RESPONSIVE DESIGN
+
+   Three Column Layout
+====================================================== */
+
+@media (max-width: 1024px) {
+
+  /* Page Header */
+
+  :host .page-hero.ctpl-ipo-hero {
+
+    &::before,
+    &::after {
+      right: -30%;
+    }
+  }
+
+
+  /* Main Section */
+
+  .ctpl-ipo-section {
+    padding: 45px 0 65px;
+  }
+
+
+  /* Section Heading */
+
+  .ipo-section-heading {
+    margin-bottom: 32px;
+
+
+    h2 {
+      font-size: 46px;
+    }
+  }
+
+
+  /* Three Column Document Grid */
+
+  .ctpl-ipo-section .ipo-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+
+  /* Document Cards */
+
+  .ctpl-ipo-section .ipo-card {
+    min-height: 280px;
+
+    padding: 22px;
+  }
+}
+
+
+/* ======================================================
+   20. TABLET RESPONSIVE DESIGN
+
+   Two Column Layout
+====================================================== */
+
+@media (max-width: 768px) {
+
+  :host {
+    --ipo-card-gap: 18px;
+
+    --ipo-flip-duration: 850ms;
+    --ipo-flip-delay: 110ms;
+  }
+
+
+  /* ==========================================
+     PAGE HEADER
+  ========================================== */
+
+  :host .page-hero.ctpl-ipo-hero {
+    min-height: 240px !important;
+
+    padding: 32px 0 !important;
+
+
+    &::before,
+    &::after {
+      right: -45%;
+
+      opacity: .55 !important;
+    }
+
+
+    h1 {
+      font-size: 36px;
+
+      letter-spacing: -1px;
+    }
+
+
+    .eyebrow {
+      font-size: 10px;
+    }
+  }
+
+
+  /* Back Button */
+
+  .ipo-back-btn {
+    min-height: 38px;
+
+    padding: 9px 15px;
+  }
+
+
+  /* ==========================================
+     IPO CONTENT SECTION
+  ========================================== */
+
+  .ctpl-ipo-section {
+    padding: 35px 0 50px;
+
+
+    .ipo-content {
+      width: 92%;
+    }
+  }
+
+
+  /* Amethyst Section Heading */
+
+  .ipo-section-heading {
+    margin-bottom: 28px;
+
+
+    h2 {
+      font-size: 40px;
+
+      letter-spacing: -1.5px;
+    }
+
+
+    .ipo-section-label {
+      font-size: 10px;
+
+      letter-spacing: 1.8px;
+    }
+
+
+    .ipo-heading-line {
+      width: 65px;
+      height: 3px;
+
+      margin: 15px 0;
+    }
+
+
+    p {
+      font-size: 13px;
+
+      line-height: 1.8;
+    }
+  }
+
+
+  /* ==========================================
+     TWO COLUMN DOCUMENT GRID
+  ========================================== */
+
+  .ctpl-ipo-section .ipo-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+
+  /* Prism Document Cards */
+
+  .ctpl-ipo-section .ipo-card {
+    min-height: 265px;
+
+    padding: 20px;
+
+    border-radius: 14px;
+  }
+
+
+  /* Document Card Header */
+
+  .ipo-card-top {
+    margin-bottom: 18px;
+  }
+
+
+  /* Document Icon */
+
+  .ipo-card-icon {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 10px;
+
+
+    svg {
+      width: 25px;
+      height: 25px;
+    }
+  }
+
+
+  /* Card Number */
+
+  .ipo-card-number {
+    font-size: 27px;
+  }
+
+
+  /* Document Information */
+
+  .ipo-card-body {
+
+    h3 {
+      font-size: 16px;
+    }
+
+
+    p {
+      margin-bottom: 22px;
+
+      font-size: 13px;
+    }
+  }
+
+
+  /* Download Button */
+
+  .ctpl-ipo-section .ipo-download.ipo-download-btn {
+    min-height: 42px;
+
+    padding: 10px 13px;
+
+    font-size: 12px;
+  }
+}
+
+
+/* ======================================================
+   21. MOBILE RESPONSIVE DESIGN
+
+   Single Column Layout
+====================================================== */
+
+@media (max-width: 480px) {
+
+  :host {
+    --ipo-card-gap: 16px;
+
+    --ipo-flip-duration: 750ms;
+    --ipo-flip-delay: 80ms;
+  }
+
+
+  /* Main Page Header */
+
+  :host .page-hero.ctpl-ipo-hero h1 {
+    font-size: clamp(28px, 7vw, 34px);
+  }
+
+
+  /* Section Heading */
+
+  .ipo-section-heading {
+
+    h2 {
+      font-size: clamp(30px, 8vw, 38px);
+
+      letter-spacing: -1px;
+    }
+  }
+
+
+  /* Single Column Document Grid */
+
+  .ctpl-ipo-section .ipo-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+
+  /* Prism Document Cards */
+
+  .ctpl-ipo-section .ipo-card {
+    min-height: 255px;
+
+    padding: 24px;
+  }
+
+
+  /* Document Icon */
+
+  .ipo-card-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+
+  /* Document Information */
+
+  .ipo-card-body h3 {
+    font-size: 18px;
+  }
+
+
+  /* Card Number */
+
+  .ipo-card-number {
+    font-size: 28px;
+  }
+}
+
+
+/* ======================================================
+   22. EXTRA SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 360px) {
+
+  .ctpl-ipo-section .ipo-card {
+    padding: 20px;
+
+    min-height: 245px;
+  }
+
+
+  .ipo-section-heading h2 {
+    font-size: 30px;
+  }
+
+
+  .ipo-card-body h3 {
+    font-size: 16px;
+  }
+}
+
+
+/* ======================================================
+   23. KEYBOARD ACCESSIBILITY
+
+   Do not keep focused content hidden during
+   a delayed entrance animation.
+====================================================== */
+
+.ipo-card-animation:focus-within {
+  animation: none !important;
+
+  opacity: 1 !important;
+
+  transform: none !important;
+}
+
+
+/* ======================================================
+   24. HIGH CONTRAST ACCESSIBILITY
+====================================================== */
+
+@media (forced-colors: active) {
+
+  .ipo-section-heading h2 {
+    background: none;
+
+    color: CanvasText !important;
+
+    -webkit-text-fill-color: CanvasText;
+  }
+
+
+  .ctpl-ipo-section .ipo-card {
+    border: 1px solid CanvasText;
+  }
+
+
+  .ctpl-ipo-section .ipo-download.ipo-download-btn {
+    border: 1px solid ButtonText;
+  }
+}
+
+
+/* ======================================================
+   25. REDUCED MOTION ACCESSIBILITY
+====================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .ipo-card,
-  .ipo-heading-fall,
-  .ipo-card-fall,
-  .ipo-download-btn,
-  .ipo-back-btn {
-
-    animation: none !important;
-    transition: none !important;
-
-    opacity: 1 !important;
-    transform: none !important;
-
+  :host * {
+    scroll-behavior: auto;
   }
 
+
+  /* Disable 3D Flip Animation */
+
+  .ipo-card-animation {
+    animation: none !important;
+
+    opacity: 1 !important;
+
+    transform: none !important;
+  }
+
+
+  /* Disable Hover Animations */
+
+  .ctpl-ipo-section .ipo-card,
+  .ctpl-ipo-section .ipo-card::before,
+  .ctpl-ipo-section .ipo-card::after,
+  .ipo-card-icon,
+  .ipo-card-number,
+  .ipo-download-icon,
+  .ctpl-ipo-section .ipo-download.ipo-download-btn {
+    animation: none !important;
+
+    transition: none !important;
+  }
+
+
+  /* Static Card Position */
+
+  .ctpl-ipo-section .ipo-card:hover,
+  .ctpl-ipo-section .ipo-card:focus-within {
+    transform: none;
+
+
+    &::before {
+      transform: skewX(-35deg);
+    }
+  }
+
+
+  /* Static Download Icon */
+
+  .ctpl-ipo-section .ipo-download.ipo-download-btn:hover {
+
+    .ipo-download-icon {
+      transform: none;
+    }
+  }
 }
+
+
+/* ======================================================
+   END — CTPL IPO PAGE STYLES
+
+   Prism Cut Glass + Sequential 3D Flip
+====================================================== */

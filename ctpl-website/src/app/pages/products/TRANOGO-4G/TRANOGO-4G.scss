@@ -1,25 +1,43 @@
-
-/* ==========================================
+/* ======================================================
    CTPL TRANOGO-4G PRODUCT PAGE
-========================================== */
+   Header: Titanium Purple
+   Mode: Light Only
+   Header Animation: None
+====================================================== */
+
+/* 01. THEME VARIABLES */
 
 :host {
   display: block;
   width: 100%;
   min-width: 0;
+  color-scheme: light;
 
-  --trfid-background: #140B24;
-  --trfid-section-bg: #1E1035;
-  --trfid-surface: #241438;
-  --trfid-image-bg: #241438;
-  --trfid-border: #493568;
-  --trfid-heading: #f1f5f9;
-  --trfid-text: #CBBBE5;
+  --trfid-background: #FAF8FF;
+  --trfid-section-bg: #F8F5FC;
+  --trfid-surface: #FFFFFF;
+  --trfid-image-bg: #FAF8FF;
+  --trfid-border: #DFD1F8;
+  --trfid-heading: #24183F;
+  --trfid-text: #635B70;
   --trfid-accent: #7C3AED;
-  --trfid-accent-light: #C4B5FD;
-  --trfid-icon-bg: #3B2359;
+  --trfid-accent-hover: #6D28D9;
+  --trfid-accent-light: #A78BFA;
+  --trfid-icon-bg: #F1EAFE;
+
+  /* Titanium Purple Header */
+
+  --trfid-hero-start: #252135;
+  --trfid-hero-middle: #514363;
+  --trfid-hero-end: #A097B4;
+  --trfid-hero-text: #FFFFFF;
+  --trfid-hero-muted: #DED3EE;
 }
 
+
+/* ======================================================
+   02. COMMON PAGE STYLING
+====================================================== */
 
 .trfid-page,
 .trfid-page * {
@@ -29,185 +47,298 @@
 .trfid-page {
   width: 100%;
   min-width: 0;
-
   overflow: hidden;
-
   background: var(--trfid-background);
   color: var(--trfid-heading);
 }
 
-
-/* ==========================================
-   COMMON CONTAINER
-========================================== */
-
 .trfid-container {
   width: 90%;
   max-width: 1440px;
-
   margin: 0 auto;
   padding: 0;
+  box-sizing: border-box;
 }
 
 
-/* ==========================================
-   PRODUCT HERO HEADER
-========================================== */
+/* ======================================================
+   03. PRODUCT HEADER — TITANIUM PURPLE
+====================================================== */
 
 .trfid-hero {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex !important;
+  align-items: center;
 
   width: 100%;
-  min-height: 0;
+  height: auto !important;
+  min-height: 280px !important;
+  padding: 45px 0 !important;
 
-  padding: 48px 0;
+  box-sizing: border-box;
 
   background:  linear-gradient(
     110deg,
+<<<<<<< HEAD
     #8953D7 0%,
     #7960DC 30%,
     #667FEA 65%,
     #43B5F5 100%
+=======
+    var(--trfid-hero-start) 0%,
+    var(--trfid-hero-middle) 50%,
+    var(--trfid-hero-end) 100%
+>>>>>>> 6b8c4de8 (website updated)
   ) !important;
-  color: #ffffff;
+
+  color: var(--trfid-hero-text);
+  text-align: left !important;
+
+  animation: none !important;
+  transition: none !important;
+
+  /* Static Brushed Metallic Texture */
+
+  &::before {
+    content: '' !important;
+    display: block !important;
+
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background: repeating-linear-gradient(
+      -3deg,
+      rgba(255, 255, 255, .035) 0px,
+      rgba(255, 255, 255, .035) 1px,
+      transparent 1px,
+      transparent 4px
+    ) !important;
+
+    mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    opacity: 1 !important;
+    pointer-events: none;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Static Diagonal Glass Panel */
+
+  &::after {
+    content: '' !important;
+    display: block !important;
+
+    position: absolute;
+    z-index: 0;
+
+    top: -45%;
+    right: -15%;
+    bottom: auto;
+    left: auto;
+
+    width: 44%;
+    height: 200%;
+
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .13),
+      rgba(255, 255, 255, .04)
+    ) !important;
+
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, .38);
+
+    box-shadow: -10px 0 0 rgba(255, 255, 255, .06);
+
+    transform: skewX(-30deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Header Container */
+
+  .trfid-container {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    box-sizing: border-box;
+    text-align: left !important;
+  }
+
+  /* Header Label */
+
+  .trfid-eyebrow {
+    display: block;
+    margin: 0 0 18px;
+
+    color: var(--trfid-hero-muted) !important;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  /* Header Title */
+
+  h1 {
+    margin: 0 0 24px;
+    padding: 0;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+
+    text-align: left;
+  }
+
+  /* Header Description */
+
+  p {
+    max-width: 800px;
+    margin: 0 0 20px;
+
+    color: var(--trfid-hero-muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* Disable Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
-.trfid-hero .trfid-container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
 
-
-/* HERO EYEBROW */
-
-.trfid-eyebrow {
-  display: block;
-
-  color: #C4B5FD;
-
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  line-height: 1.5;
-}
-
-
-/* HERO TITLE */
-
-.trfid-hero h1 {
-  margin: 12px 0;
-
-  color: #ffffff;
-
-  font-size: clamp(34px, 4.5vw, 60px);
-  font-weight: 750;
-  line-height: 1.15;
-
-  letter-spacing: -1.5px;
-}
-
-
-/* HERO DESCRIPTION */
-
-.trfid-hero p {
-  max-width: 800px;
-
-  margin: 0;
-
-  color: #EDE5F8;
-
-  font-size: 16px;
-  line-height: 1.7;
-}
-
-
-/* ==========================================
-   BACK TO HOME BUTTON
-========================================== */
+/* ======================================================
+   04. BACK TO HOME — GLASS BUTTON
+====================================================== */
 
 .trfid-hero-actions {
   display: flex;
   align-items: center;
-
-  margin-top: 22px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
 }
 
 .trfid-back-link {
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
 
-  gap: 10px;
-
+  gap: 12px;
   width: fit-content;
+  min-height: 42px;
+  padding: 10px 20px;
 
-  padding: 10px 18px;
+  box-sizing: border-box;
 
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, .08);
+  color: #FFFFFF !important;
 
-  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 7px;
 
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 6px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.5;
 
   text-decoration: none;
   cursor: pointer;
 
-  transition: all 0.3s ease;
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+
+  .back-arrow {
+    display: inline-block;
+    font-size: 18px;
+    line-height: 1;
+
+    transform: none !important;
+    transition: none !important;
+  }
 
   &:hover {
-    background: rgba(255, 255, 255, 0.18);
-
-    border-color: #C4B5FD;
-    color: #ffffff;
-
-    .back-arrow {
-      transform: translateX(-4px);
-    }
+    background: rgba(255, 255, 255, .16);
+    border-color: rgba(255, 255, 255, .55);
+    color: #FFFFFF !important;
+    transform: none !important;
   }
 
   &:active {
-    transform: scale(0.97);
+    transform: none !important;
   }
 
   &:focus-visible {
-    outline: 2px solid #C4B5FD;
+    outline: 2px solid #FFFFFF;
     outline-offset: 4px;
   }
 }
 
-.trfid-back-link .back-arrow {
-  display: inline-block;
 
-  font-size: 20px;
-  line-height: 1;
-
-  transition: transform 0.3s ease;
-}
-
-
-/* ==========================================
-   COMMON SECTION STYLING
-========================================== */
+/* ======================================================
+   05. COMMON SECTION STYLING
+====================================================== */
 
 .trfid-section {
   width: 100%;
-
   padding: 60px 0;
-
   background: var(--trfid-background);
 }
 
-
-/* COMMON SECTION LABEL */
-
-.trfid-label {
+.trfid-label,
+.trfid-section-label {
   display: inline-block;
 
   color: var(--trfid-accent);
@@ -219,77 +350,67 @@
 }
 
 
-/* ==========================================
-   PRODUCT OVERVIEW
-========================================== */
+/* ======================================================
+   06. PRODUCT OVERVIEW
+====================================================== */
 
 .trfid-overview {
-  background: var(--trfid-background);
+  background: #FFFFFF;
+  padding: 50px 0 60px;
 }
 
 .trfid-overview-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   align-items: center;
-
   gap: 40px;
 }
 
 .trfid-content {
   min-width: 0;
+
+  h2 {
+    margin: 15px 0 22px;
+
+    color: var(--trfid-heading);
+
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -1px;
+
+    span {
+      color: var(--trfid-accent);
+    }
+  }
+
+  p {
+    margin: 0 0 16px;
+
+    color: var(--trfid-text);
+
+    font-size: 15px;
+    line-height: 1.85;
+
+    overflow-wrap: break-word;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .trfid-lead {
+    color: var(--trfid-text);
+    font-size: 16px;
+    line-height: 1.85;
+  }
 }
 
 
-/* OVERVIEW HEADING */
-
-.trfid-content h2 {
-  margin: 15px 0 22px;
-
-  color: var(--trfid-heading);
-
-  font-size: clamp(28px, 3.5vw, 42px);
-  font-weight: 750;
-  line-height: 1.3;
-
-  letter-spacing: -1px;
-}
-
-.trfid-content h2 span {
-  color: var(--trfid-accent);
-}
-
-
-/* OVERVIEW DESCRIPTION */
-
-.trfid-content p {
-  margin: 0 0 16px;
-
-  color: var(--trfid-text);
-
-  font-size: 15px;
-  line-height: 1.85;
-
-  overflow-wrap: break-word;
-}
-
-.trfid-content .trfid-lead {
-  color: var(--trfid-text);
-
-  font-size: 16px;
-  line-height: 1.85;
-}
-
-.trfid-content p:last-child {
-  margin-bottom: 0;
-}
-
-
-/* ==========================================
-   PRODUCT IMAGE PANEL
-========================================== */
+/* ======================================================
+   07. PRODUCT IMAGE PANEL
+====================================================== */
 
 .trfid-image-panel {
   position: relative;
@@ -303,65 +424,54 @@
   min-height: 330px;
 
   padding: 22px;
-
   overflow: hidden;
 
-  background: linear-gradient(
-    145deg,
-    #2C1945,
-    #241438
-  );
+  background: #FFFFFF !important;
+  background-image: none !important;
 
   border: 1px solid var(--trfid-border);
-  border-radius: 18px;
+  border-radius: 12px;
 
-  box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 25px rgba(124, 58, 237, .08);
 
   transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
+    border-color .3s ease,
+    box-shadow .3s ease;
 
-.trfid-image-panel:hover {
-  border-color: var(--trfid-accent);
+  img {
+    position: relative;
+    display: block;
 
-  box-shadow:
-    0 15px 35px rgba(124, 58, 237, 0.08);
-}
+    width: auto;
+    height: auto;
 
+    max-width: 100%;
+    max-height: 300px;
 
-/* PRODUCT IMAGE */
+    object-fit: contain;
+    object-position: center;
 
-.trfid-image-panel img {
-  position: relative;
+    border-radius: 5px;
+    color: var(--trfid-text);
 
-  display: block;
+    transition: transform .6s ease;
+  }
 
-  width: auto;
-  height: auto;
+  &:hover {
+    border-color: var(--trfid-accent-light);
 
-  max-width: 100%;
-  max-height: 300px;
+    box-shadow: 0 15px 35px rgba(124, 58, 237, .08);
 
-  object-fit: contain;
-  object-position: center;
-
-  color: var(--trfid-text);
-
-  border-radius: 5px;
-
-  transition: transform 0.6s ease;
-}
-
-.trfid-image-panel:hover img {
-  transform: scale(1.05);
+    img {
+      transform: scale(1.05);
+    }
+  }
 }
 
 
-/* ==========================================
-   KEY APPLICATION AREAS
-========================================== */
+/* ======================================================
+   08. KEY APPLICATION AREAS
+====================================================== */
 
 .trfid-applications {
   padding: 60px 0;
@@ -372,62 +482,58 @@
   border-bottom: 1px solid var(--trfid-border);
 }
 
-
-/* SECTION HEADING */
-
 .trfid-section-heading {
   max-width: 850px;
-
   margin-bottom: 30px;
+
+  h2 {
+    margin: 14px 0;
+
+    color: var(--trfid-heading);
+
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -1px;
+
+    span {
+      color: var(--trfid-accent);
+    }
+  }
+
+  p {
+    margin: 0;
+
+    color: var(--trfid-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  p + p {
+    margin-top: 12px;
+  }
 }
 
-.trfid-section-heading h2 {
-  margin: 14px 0;
 
-  color: var(--trfid-heading);
-
-  font-size: clamp(28px, 3.5vw, 42px);
-  font-weight: 750;
-  line-height: 1.25;
-
-  letter-spacing: -1px;
-}
-
-.trfid-section-heading h2 span {
-  color: var(--trfid-accent);
-}
-
-.trfid-section-heading p {
-  margin: 0;
-
-  color: var(--trfid-text);
-
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-
-/* ==========================================
-   APPLICATION CARD GRID
-========================================== */
+/* ======================================================
+   09. APPLICATION CARD GRID
+====================================================== */
 
 .trfid-card-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
 
-  gap: 20px;
-
   width: 100%;
+  gap: 18px;
 }
 
 
-/* ==========================================
-   APPLICATION CARDS
-========================================== */
+/* ======================================================
+   10. APPLICATION CARDS — WHITE GLASS
+====================================================== */
 
 .trfid-card {
   position: relative;
@@ -436,39 +542,115 @@
   flex-direction: column;
 
   width: 100%;
+  height: 100%;
+
   min-width: 0;
   min-height: 0;
 
   padding: 24px;
-
   overflow: hidden;
 
   background: var(--trfid-surface);
+  color: var(--trfid-heading);
 
   border: 1px solid var(--trfid-border);
-  border-radius: 14px;
+  border-radius: 16px;
 
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+
+  box-shadow: 0 12px 30px rgba(62, 30, 113, .075);
 
   transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    transform .25s cubic-bezier(.2, .75, .2, 1),
+    border-color .25s ease,
+    box-shadow .25s ease;
+
+  /* Card Heading */
+
+  h3 {
+    margin: 0 0 12px;
+
+    color: var(--trfid-heading);
+
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  /* Card Description */
+
+  p {
+    flex: 1;
+    margin: 0;
+
+    color: var(--trfid-text);
+
+    font-size: 14px;
+    line-height: 1.75;
+
+    overflow-wrap: break-word;
+  }
+
+  h2,
+  h4,
+  strong {
+    color: var(--trfid-heading);
+  }
+
+  li {
+    color: var(--trfid-text);
+  }
+
+  a {
+    color: var(--trfid-accent);
+
+    &:hover {
+      color: var(--trfid-accent-hover);
+    }
+  }
+
+  /* Decorative Card Line */
+
+  &::after {
+    content: '';
+    display: block;
+
+    width: 40px;
+    height: 3px;
+
+    margin-top: 20px;
+
+    background: var(--trfid-accent);
+    border-radius: 10px;
+
+    transition: width .3s ease;
+  }
+
+  /* Card Hover Effect */
 
   &:hover {
     transform: translateY(-5px);
 
-    border-color: var(--trfid-accent);
+    border-color: #8B5CF6;
 
-    box-shadow:
-      0 15px 35px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 25px rgba(124, 58, 237, .13);
+
+    .trfid-card-icon {
+      background: var(--trfid-accent);
+      color: #FFFFFF;
+    }
+
+    &::after {
+      width: 65px;
+    }
   }
-
 }
 
 
-/* APPLICATION CARD NUMBER */
+/* ======================================================
+   11. APPLICATION CARD NUMBER
+====================================================== */
 
 .trfid-card-number {
   position: absolute;
@@ -484,171 +666,144 @@
 }
 
 
-/* APPLICATION CARD ICON */
+/* ======================================================
+   12. APPLICATION CARD ICONS
+====================================================== */
 
 .trfid-card-icon {
   display: flex;
-
   align-items: center;
   justify-content: center;
 
-  width: 50px;
-  height: 50px;
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
 
   margin-bottom: 20px;
 
   background: var(--trfid-icon-bg);
   color: var(--trfid-accent);
 
-  border-radius: 12px;
-
-  font-size: 25px;
-
-  transition:
-    background 0.3s ease,
-    color 0.3s ease;
-}
-
-.trfid-card:hover .trfid-card-icon {
-  background: var(--trfid-accent);
-  color: #140B24;
-}
-
-
-/* APPLICATION CARD TITLE */
-
-.trfid-card h3 {
-  margin: 0 0 12px;
-
-  color: var(--trfid-heading);
-
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-
-/* APPLICATION CARD DESCRIPTION */
-
-.trfid-card p {
-  flex: 1;
-
-  margin: 0;
-
-  color: var(--trfid-text);
-
-  font-size: 14px;
-  line-height: 1.75;
-
-  overflow-wrap: break-word;
-}
-
-
-/* DECORATIVE CARD LINE */
-
-.trfid-card::after {
-  content: '';
-
-  display: block;
-
-  width: 40px;
-  height: 3px;
-
-  margin-top: 20px;
-
-  background: var(--trfid-accent);
-
   border-radius: 10px;
 
-  transition: width 0.3s ease;
+  font-size: 22px;
+
+  transition:
+    background .3s ease,
+    color .3s ease;
+
+  /* Material Symbols Icon Fix */
+
+  .material-symbols-outlined {
+    display: inline-block;
+
+    font-family: 'Material Symbols Outlined' !important;
+    font-weight: normal !important;
+    font-style: normal;
+    font-size: 22px;
+
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+
+    font-feature-settings: 'liga';
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+
+    font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24;
+
+    color: inherit;
+  }
 }
 
-.trfid-card:hover::after {
-  width: 65px;
-}
 
-
-/* ==========================================
-   TECHNOLOGY HIGHLIGHT
-========================================== */
+/* ======================================================
+   13. TECHNOLOGY HIGHLIGHT SECTION
+====================================================== */
 
 .trfid-highlight {
   padding: 50px 0;
-
   background: var(--trfid-background);
+
+  h2 {
+    margin: 14px 0;
+
+    color: #FFFFFF;
+
+    font-size: clamp(26px, 3.5vw, 38px);
+    font-weight: 750;
+    line-height: 1.3;
+  }
+
+  p {
+    max-width: 650px;
+    margin: 0;
+
+    color: #F0E6FA;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    overflow-wrap: break-word;
+  }
 }
 
 .trfid-highlight-inner {
   position: relative;
 
   display: grid;
-
-  grid-template-columns:
-    minmax(0, 1fr) 220px;
+  grid-template-columns: minmax(0, 1fr) 220px;
 
   align-items: center;
 
   gap: 35px;
-
   padding: 35px 40px;
 
   overflow: hidden;
 
-  background: #556bec;
+  background: linear-gradient(
+    120deg,
+    #38264F 0%,
+    #514363 55%,
+    #745998 100%
+  );
 
-  border: 1px solid var(--trfid-border);
+  border: 1px solid #A097B4;
   border-radius: 16px;
+
+  box-shadow: 0 12px 30px rgba(62, 30, 113, .10);
+
+  > div:first-child {
+    min-width: 0;
+  }
 }
 
-.trfid-highlight-inner > div:first-child {
-  min-width: 0;
-}
-
-
-/* HIGHLIGHT LABEL */
+/* Technology Highlight Label */
 
 .trfid-light-label {
-  color: #C4B5FD;
+  color: #DED3EE;
 }
 
 
-/* HIGHLIGHT TITLE */
-
-.trfid-highlight h2 {
-  margin: 14px 0;
-
-  color: #ffffff;
-
-  font-size: clamp(26px, 3.5vw, 38px);
-  font-weight: 750;
-  line-height: 1.3;
-}
-
-
-/* HIGHLIGHT DESCRIPTION */
-
-.trfid-highlight p {
-  max-width: 650px;
-
-  margin: 0;
-
-  color: var(--trfid-text);
-
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-
-/* ==========================================
-   RFID TECHNOLOGY SYMBOL
-========================================== */
+/* ======================================================
+   14. TECHNOLOGY HIGHLIGHT SYMBOL
+====================================================== */
 
 .trfid-highlight-symbol {
   position: relative;
 
   display: flex;
-
   flex-direction: column;
+
   align-items: center;
   justify-content: center;
 
@@ -657,76 +812,99 @@
 
   margin: 12px auto;
 
-  background: rgba(124, 58, 237, 0.08);
+  background: rgba(255, 255, 255, .08);
+  color: #FFFFFF;
 
-  color: #ffffff;
-
-  border: 1px solid rgba(96, 216, 240, 0.4);
+  border: 1px solid rgba(216, 180, 254, .55);
   border-radius: 50%;
 
-  font-size: 36px;
+  font-size: 22px;
   font-weight: 800;
-
   letter-spacing: 2px;
 
-  box-shadow:
-    0 0 35px rgba(124, 58, 237, 0.1);
+  white-space: nowrap;
+
+  box-shadow: 0 0 35px rgba(216, 180, 254, .12);
+
+  /* Outer Circular Ring */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    inset: -12px;
+
+    border: 1px dashed rgba(216, 180, 254, .45);
+    border-radius: 50%;
+
+    pointer-events: none;
+  }
+
+  /* Existing Signal Symbol */
+
+  span {
+    display: block;
+    margin-top: 5px;
+
+    color: #D8B4FE;
+
+    font-size: 32px;
+    line-height: 1;
+
+    animation: trfidSignal 2.5s ease-in-out infinite;
+  }
 }
 
-.trfid-highlight-symbol::before {
-  content: '';
 
-  position: absolute;
-
-  inset: -12px;
-
-  border: 1px dashed rgba(96, 216, 240, 0.3);
-  border-radius: 50%;
-
-  pointer-events: none;
-}
-
-.trfid-highlight-symbol span {
-  display: block;
-
-  margin-top: 5px;
-
-  color: var(--trfid-accent-light);
-
-  font-size: 32px;
-  line-height: 1;
-
-  animation: trfidSignal 2.5s ease-in-out infinite;
-}
-
-
-/* RFID SIGNAL ANIMATION */
+/* ======================================================
+   15. EXISTING SIGNAL ANIMATION
+====================================================== */
 
 @keyframes trfidSignal {
-
-  0%, 100% {
-    opacity: 0.5;
-    transform: scale(0.9);
+  0%,
+  100% {
+    opacity: .5;
+    transform: scale(.9);
   }
 
   50% {
     opacity: 1;
     transform: scale(1.15);
   }
-
 }
 
 
-/* ==========================================
-   CONTACT SECTION
-========================================== */
+/* ======================================================
+   16. CONTACT SECTION
+====================================================== */
 
 .trfid-contact {
   padding: 45px 0;
 
-  background: #ffffff;
+  background: #FFFFFF;
 
   border-top: 1px solid var(--trfid-border);
+
+  h2 {
+    max-width: 800px;
+    margin: 12px 0;
+
+    color: var(--trfid-heading);
+
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 750;
+    line-height: 1.3;
+  }
+
+  p {
+    max-width: 700px;
+    margin: 0;
+
+    color: var(--trfid-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
 }
 
 .trfid-contact-inner {
@@ -736,47 +914,17 @@
   justify-content: space-between;
 
   gap: 35px;
-}
 
-.trfid-contact-inner > div {
-  flex: 1;
-
-  min-width: 0;
-}
-
-
-/* CONTACT TITLE */
-
-.trfid-contact h2 {
-  max-width: 800px;
-
-  margin: 12px 0;
-
-  color: var(--trfid-heading);
-
-  font-size: clamp(26px, 3vw, 38px);
-  font-weight: 750;
-  line-height: 1.3;
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
 }
 
 
-/* CONTACT DESCRIPTION */
-
-.trfid-contact p {
-  max-width: 700px;
-
-  margin: 0;
-
-  color: var(--trfid-text);
-
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-
-/* ==========================================
-   CONTACT BUTTON
-========================================== */
+/* ======================================================
+   17. CONTACT BUTTON
+====================================================== */
 
 .trfid-contact-btn {
   display: inline-flex;
@@ -787,7 +935,6 @@
   justify-content: center;
 
   gap: 12px;
-
   padding: 13px 22px;
 
   background: linear-gradient(
@@ -796,48 +943,50 @@
     #7C3AED
   );
 
-  color: #ffffff;
+  color: #FFFFFF;
 
   border: 0;
   border-radius: 7px;
 
   font-size: 14px;
   font-weight: 700;
-
   line-height: 1.5;
 
   text-decoration: none;
   cursor: pointer;
 
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    transform .3s ease,
+    box-shadow .3s ease;
 
   &:hover {
-    color: #ffffff;
+    color: #FFFFFF;
 
     transform: translateY(-3px);
 
-    box-shadow:
-      0 8px 20px rgba(124, 58, 237, 0.25);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, .25);
   }
 
   &:active {
-    transform: scale(0.97);
+    transform: scale(.97);
   }
 
   &:focus-visible {
-    outline: 2px solid #C4B5FD;
+    outline: 2px solid var(--trfid-accent);
     outline-offset: 4px;
   }
 }
 
 
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
+/* ======================================================
+   18. TABLET RESPONSIVE DESIGN
+====================================================== */
 
 @media (max-width: 1024px) {
+  .trfid-hero::after {
+    right: -25%;
+    width: 48%;
+  }
 
   .trfid-overview-grid {
     gap: 30px;
@@ -853,81 +1002,91 @@
 
   .trfid-image-panel {
     min-height: 300px;
-  }
 
-  .trfid-image-panel img {
-    max-height: 270px;
+    img {
+      max-height: 270px;
+    }
   }
 
   .trfid-highlight-inner {
     padding: 30px;
   }
-
 }
 
-
-/* ==========================================
-   SMALL TABLET RESPONSIVE
-========================================== */
+@media (max-width: 992px) {
+  .trfid-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 900px) {
-
   .trfid-overview-grid {
-    grid-template-columns:
-      minmax(0, 1fr);
-
+    grid-template-columns: minmax(0, 1fr);
     gap: 30px;
-  }
-
-  .trfid-card-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
   }
 
   .trfid-contact-inner {
     flex-direction: column;
-
     align-items: flex-start;
-
     gap: 25px;
   }
-
 }
 
 
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
+/* ======================================================
+   19. MOBILE RESPONSIVE DESIGN
+====================================================== */
 
 @media (max-width: 768px) {
+
+  /* Titanium Purple Header */
+
+  .trfid-hero {
+    min-height: 240px !important;
+    padding: 32px 0 !important;
+
+    &::after {
+      right: -35%;
+      width: 55%;
+      opacity: .65 !important;
+    }
+
+    .trfid-eyebrow {
+      font-size: 11px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+
+      font-size: clamp(30px, 6vw, 42px);
+      letter-spacing: -1px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  /* Back to Home */
+
+  .trfid-back-link {
+    min-height: 38px;
+    padding: 9px 15px;
+    font-size: 12px;
+  }
+
+  /* Common Container */
 
   .trfid-container {
     width: 90%;
   }
 
-  .trfid-hero {
-    padding: 40px 0;
-  }
+  /* Body Sections */
 
-  .trfid-hero h1 {
-    font-size: 36px;
-  }
-
-  .trfid-hero p {
-    font-size: 14px;
-  }
-
-  .trfid-hero-actions {
-    margin-top: 18px;
-  }
-
-  .trfid-back-link {
-    padding: 9px 15px;
-
-    font-size: 12px;
-  }
-
-  .trfid-section {
+  .trfid-section,
+  .trfid-overview,
+  .trfid-applications {
     padding: 40px 0;
   }
 
@@ -940,19 +1099,21 @@
   .trfid-content .trfid-lead,
   .trfid-section-heading p {
     font-size: 14px;
-
     line-height: 1.8;
   }
 
+  /* Product Image */
+
   .trfid-image-panel {
     min-height: 260px;
-
     padding: 15px;
+
+    img {
+      max-height: 230px;
+    }
   }
 
-  .trfid-image-panel img {
-    max-height: 230px;
-  }
+  /* Application Cards */
 
   .trfid-section-heading {
     margin-bottom: 24px;
@@ -962,43 +1123,39 @@
     padding: 20px;
   }
 
+  /* Technology Highlight */
+
   .trfid-highlight {
     padding: 35px 0;
   }
 
   .trfid-highlight-inner {
+    grid-template-columns: minmax(0, 1fr) 160px;
     padding: 24px;
-
-    grid-template-columns:
-      minmax(0, 1fr) 160px;
-
     gap: 20px;
   }
 
   .trfid-highlight-symbol {
     width: 120px;
     height: 120px;
-
-    font-size: 28px;
+    font-size: 20px;
   }
+
+  /* Contact */
 
   .trfid-contact {
     padding: 35px 0;
   }
-
 }
 
 
-/* ==========================================
-   SMALL MOBILE RESPONSIVE
-========================================== */
+/* ======================================================
+   20. SMALL MOBILE SCREENS
+====================================================== */
 
 @media (max-width: 600px) {
-
   .trfid-card-grid {
-    grid-template-columns:
-      minmax(0, 1fr);
-
+    grid-template-columns: minmax(0, 1fr);
     gap: 15px;
   }
 
@@ -1010,46 +1167,48 @@
     margin-bottom: 16px;
   }
 
-  .trfid-card h3 {
-    font-size: 18px;
-  }
+  .trfid-card {
+    h3 {
+      font-size: 18px;
+    }
 
-  .trfid-card p {
-    font-size: 13px;
+    p {
+      font-size: 13px;
+    }
   }
 
   .trfid-highlight-inner {
-    grid-template-columns:
-      minmax(0, 1fr);
-
+    grid-template-columns: minmax(0, 1fr);
     gap: 25px;
   }
 
-  .trfid-highlight h2 {
-    font-size: 26px;
-  }
+  .trfid-highlight {
+    h2 {
+      font-size: 26px;
+    }
 
-  .trfid-highlight p {
-    font-size: 14px;
+    p {
+      font-size: 14px;
+    }
   }
 
   .trfid-highlight-symbol {
     margin: 12px auto;
   }
+}
 
+@media (max-width: 480px) {
+  .trfid-hero h1 {
+    font-size: clamp(28px, 7vw, 34px);
+  }
 }
 
 
-/* ==========================================
-   VERY SMALL MOBILE
-========================================== */
+/* ======================================================
+   21. VERY SMALL MOBILE SCREENS
+====================================================== */
 
 @media (max-width: 380px) {
-
-  .trfid-hero h1 {
-    font-size: 32px;
-  }
-
   .trfid-content h2,
   .trfid-section-heading h2 {
     font-size: 26px;
@@ -1057,26 +1216,27 @@
 
   .trfid-image-panel {
     min-height: 220px;
-
     padding: 12px;
-  }
 
-  .trfid-image-panel img {
-    max-height: 190px;
+    img {
+      max-height: 190px;
+    }
   }
 
   .trfid-card {
     padding: 18px;
   }
-
 }
 
 
-/* ==========================================
-   REDUCED MOTION ACCESSIBILITY
-========================================== */
+/* ======================================================
+   22. REDUCED MOTION ACCESSIBILITY
+====================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  :host * {
+    scroll-behavior: auto;
+  }
 
   .trfid-back-link,
   .trfid-back-link .back-arrow,
@@ -1086,16 +1246,20 @@
   .trfid-card-icon,
   .trfid-card::after,
   .trfid-contact-btn {
-    transition: none;
+    transition: none !important;
+    animation: none !important;
   }
 
   .trfid-highlight-symbol span {
-    animation: none;
+    animation: none !important;
+    opacity: 1;
+    transform: none;
   }
 
   .trfid-card:hover,
   .trfid-image-panel:hover img,
   .trfid-contact-btn:hover,
+<<<<<<< HEAD
   .trfid-contact-btn:active,
   .trfid-back-link:active,
   .trfid-back-link:hover .back-arrow {
@@ -1197,125 +1361,11 @@ a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
     font-size: 22px;
     line-height: 1;
     font-weight: 400;
+=======
+  .trfid-contact-btn:active {
+    transform: none !important;
+>>>>>>> 6b8c4de8 (website updated)
   }
 }
 
-
-/* =========================================
-   CARD GRID
-   ========================================= */
-
-.trfid-card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  align-items: stretch;
-}
-
-
-/* =========================================
-   CARD DESIGN
-   ========================================= */
-
-.trfid-card {
-  display: flex;
-  flex-direction: column;
-
-  position: relative;
-
-  height: 100%;
-  background: #ffffff;
-
-  border: 1px solid #dfd1f8;
-
-  transition: all 0.3s ease;
-
-  &:hover {
-    transform: translateY(-5px);
-    border-color: #8b5cf6;
-
-    box-shadow:
-      0 10px 25px rgba(124, 58, 237, 0.13);
-  }
-}
-
-
-/* =========================================
-   TECHNOLOGY HIGHLIGHT SYMBOL
-   ========================================= */
-
-.trfid-highlight-symbol {
-  font-size: 22px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-
-/* =========================================
-   TABLET RESPONSIVE
-   ========================================= */
-
-@media (max-width: 992px) {
-
-  .trfid-card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-}
-
-
-/* =========================================
-   MOBILE RESPONSIVE
-   ========================================= */
-
-@media (max-width: 600px) {
-
-  .trfid-card-grid {
-    grid-template-columns: 1fr;
-  }
-
-}
-/* =========================================
-   FIX MATERIAL SYMBOLS ICONS
-   ========================================= */
-
-.trfid-card-icon {
-  width: 38px;
-  height: 38px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: #f0e7ff;
-  color: #7c3aed;
-
-  border-radius: 10px;
-  flex-shrink: 0;
-
-  .material-symbols-outlined {
-    font-family: 'Material Symbols Outlined' !important;
-    font-weight: normal !important;
-    font-style: normal;
-    font-size: 22px;
-    line-height: 1;
-    letter-spacing: normal;
-    text-transform: none;
-    display: inline-block;
-    white-space: nowrap;
-    word-wrap: normal;
-    direction: ltr;
-
-    font-feature-settings: 'liga';
-    -webkit-font-feature-settings: 'liga';
-    -webkit-font-smoothing: antialiased;
-
-    font-variation-settings:
-      'FILL' 0,
-      'wght' 400,
-      'GRAD' 0,
-      'opsz' 24;
-
-    color: #7c3aed;
-  }
-}
+/* END — CTPL TRANOGO-4G PRODUCT PAGE */

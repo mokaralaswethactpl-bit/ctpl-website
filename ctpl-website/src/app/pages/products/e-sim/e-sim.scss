@@ -1,24 +1,44 @@
-
-/* ==========================================
+/* ======================================================
    CTPL EMBEDDED e-SIM PRODUCT PAGE
-========================================== */
+   Header: Titanium Purple
+   Mode: Light Only
+   Header Animation: None
+====================================================== */
+
+/* 01. THEME VARIABLES */
 
 :host {
   display: block;
   width: 100%;
   min-width: 0;
+  color-scheme: light;
 
-  --esim-background: #140B24;
-  --esim-section-bg: #1E1035;
-  --esim-surface: #241438;
-  --esim-image-bg: #241438;
-  --esim-border: #493568;
-  --esim-heading: #f1f5f9;
-  --esim-text: #CBBBE5;
+  --esim-background: #FAF8FF;
+  --esim-section-bg: #F8F5FC;
+  --esim-surface: #FFFFFF;
+  --esim-image-bg: #FAF8FF;
+  --esim-border: #DFD1F8;
+  --esim-heading: #24183F;
+  --esim-text: #635B70;
   --esim-accent: #7C3AED;
-  --esim-accent-light: #C4B5FD;
-  --esim-icon-bg: #3B2359;
+  --esim-accent-hover: #6D28D9;
+  --esim-accent-light: #A78BFA;
+  --esim-icon-bg: #F1EAFE;
+  --esim-primary: #7C3AED;
+
+  /* Titanium Purple Header */
+
+  --esim-hero-start: #252135;
+  --esim-hero-middle: #514363;
+  --esim-hero-end: #A097B4;
+  --esim-hero-text: #FFFFFF;
+  --esim-hero-muted: #DED3EE;
 }
+
+
+/* ======================================================
+   02. COMMON PAGE STYLING
+====================================================== */
 
 .esim-page,
 .esim-page * {
@@ -28,163 +48,346 @@
 .esim-page {
   width: 100%;
   min-width: 0;
-
   overflow: hidden;
-
   background: var(--esim-background);
   color: var(--esim-heading);
 }
 
-
-/* ==========================================
-   COMMON CONTAINER
-========================================== */
-
 .esim-container {
   width: 90%;
   max-width: 1440px;
-
   margin: 0 auto;
   padding: 0;
+  box-sizing: border-box;
 }
 
 
-/* ==========================================
-   PAGE HEADER
-========================================== */
+/* ======================================================
+   03. PRODUCT PAGE HEADER — TITANIUM PURPLE
+====================================================== */
 
 .esim-page-header {
-  width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 
-  padding: 48px 0;
+  display: flex !important;
+  align-items: center;
+
+  width: 100%;
+  height: auto !important;
+  min-height: 280px !important;
+  padding: 45px 0 !important;
+
+  box-sizing: border-box;
 
   background:  linear-gradient(
     110deg,
+<<<<<<< HEAD
     #8953D7 0%,
     #7960DC 30%,
     #667FEA 65%,
     #43B5F5 100%
+=======
+    var(--esim-hero-start) 0%,
+    var(--esim-hero-middle) 50%,
+    var(--esim-hero-end) 100%
+>>>>>>> 6b8c4de8 (website updated)
   ) !important;
+
+  color: var(--esim-hero-text);
+  text-align: left !important;
+
+  animation: none !important;
+  transition: none !important;
+
+  /* Static Brushed Metallic Texture */
+
+  &::before {
+    content: '' !important;
+    display: block !important;
+
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background: repeating-linear-gradient(
+      -3deg,
+      rgba(255, 255, 255, .035) 0px,
+      rgba(255, 255, 255, .035) 1px,
+      transparent 1px,
+      transparent 4px
+    ) !important;
+
+    mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    opacity: 1 !important;
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Static Diagonal Glass Panel */
+
+  &::after {
+    content: '' !important;
+    display: block !important;
+
+    position: absolute;
+    z-index: 0;
+
+    top: -45%;
+    right: -15%;
+    bottom: auto;
+    left: auto;
+
+    width: 44%;
+    height: 200%;
+
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .13),
+      rgba(255, 255, 255, .04)
+    ) !important;
+
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, .38);
+
+    box-shadow: -10px 0 0 rgba(255, 255, 255, .06);
+
+    transform: skewX(-30deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Header Container — Consistent Alignment */
+
+  .esim-container {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    box-sizing: border-box;
+    text-align: left !important;
+  }
+
+  /* Header Label */
+
+  .esim-page-header-label {
+    display: block;
+    margin: 0 0 18px;
+
+    color: var(--esim-hero-muted) !important;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* Header Title */
+
+  h1 {
+    margin: 0 0 24px;
+    padding: 0;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+
+    text-align: left;
+  }
+
+  /* Optional Header Description */
+
+  p {
+    max-width: 800px;
+    margin: 0 0 20px;
+
+    color: var(--esim-hero-muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* Disable Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
-.esim-page-header .esim-container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
 
-.esim-page-header-label {
-  display: block;
-
-  color: #C4B5FD;
-
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.esim-page-header h1 {
-  margin: 12px 0;
-
-  color: #ffffff;
-
-  font-size: clamp(34px, 4.5vw, 60px);
-  font-weight: 750;
-  line-height: 1.15;
-}
-
-
-/* ==========================================
-   BACK TO HOME BUTTON
-========================================== */
+/* ======================================================
+   04. BACK TO HOME — GLASS BUTTON
+====================================================== */
 
 .esim-page-header .back-home-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  gap: 10px;
+  gap: 12px;
 
   width: fit-content;
+  min-height: 42px;
 
-  margin-top: 12px;
-  padding: 10px 18px;
+  margin: 0;
+  padding: 10px 20px;
 
-  background: rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
 
-  color: #ffffff;
+  background: rgba(255, 255, 255, .08);
+  color: #FFFFFF !important;
 
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 7px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.5;
 
   text-decoration: none;
   cursor: pointer;
 
-  transition: all 0.3s ease;
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+
+  .back-arrow {
+    display: inline-block;
+
+    font-size: 18px;
+    line-height: 1;
+
+    transform: none !important;
+    transition: none !important;
+  }
 
   &:hover {
-    background: rgba(255, 255, 255, 0.18);
-    border-color: #C4B5FD;
-    color: #ffffff;
+    background: rgba(255, 255, 255, .16);
+    border-color: rgba(255, 255, 255, .55);
 
-    .back-arrow {
-      transform: translateX(-4px);
-    }
+    color: #FFFFFF !important;
+    transform: none !important;
   }
 
   &:active {
-    transform: scale(0.97);
+    transform: none !important;
   }
 
   &:focus-visible {
-    outline: 2px solid #C4B5FD;
+    outline: 2px solid #FFFFFF;
     outline-offset: 4px;
   }
 }
 
-.esim-page-header .back-arrow {
-  display: inline-block;
 
-  font-size: 20px;
-  line-height: 1;
-
-  transition: transform 0.3s ease;
-}
-
-
-/* ==========================================
-   HERO SECTION
-========================================== */
+/* ======================================================
+   05. PRODUCT HERO SECTION
+====================================================== */
 
 .esim-hero {
   position: relative;
 
   padding: 50px 0 60px;
 
-  background: var(--esim-background);
+  background: #FFFFFF;
 }
 
 .esim-hero-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
 
   gap: 40px;
 }
 
+
+/* ======================================================
+   06. PRODUCT CONTENT
+====================================================== */
+
 .esim-content {
   min-width: 0;
+
+  h2 {
+    max-width: 650px;
+    margin: 15px 0 20px;
+
+    color: var(--esim-heading);
+
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 750;
+    line-height: 1.3;
+
+    span {
+      color: var(--esim-accent);
+    }
+  }
+
+  p {
+    max-width: 100%;
+    margin: 0;
+
+    color: var(--esim-text);
+
+    font-size: 15px;
+    line-height: 1.85;
+
+    overflow-wrap: break-word;
+  }
+
+  p + p {
+    margin-top: 14px;
+  }
 }
 
 
-/* SECTION LABELS */
+/* Common Section Labels */
 
 .esim-eyebrow,
 .esim-section-label {
@@ -199,42 +402,7 @@
 }
 
 
-/* PRODUCT HEADING */
-
-.esim-content h2 {
-  max-width: 650px;
-
-  margin: 15px 0 20px;
-
-  color: var(--esim-heading);
-
-  font-size: clamp(28px, 3.5vw, 42px);
-  font-weight: 750;
-  line-height: 1.3;
-}
-
-.esim-content h2 span {
-  color: var(--esim-accent);
-}
-
-
-/* PRODUCT DESCRIPTION */
-
-.esim-content p {
-  max-width: 100%;
-
-  margin: 0;
-
-  color: var(--esim-text);
-
-  font-size: 15px;
-  line-height: 1.85;
-
-  overflow-wrap: break-word;
-}
-
-
-/* DECORATIVE LINE */
+/* Decorative Line */
 
 .esim-line {
   width: 65px;
@@ -243,15 +411,14 @@
   margin: 25px 0 15px;
 
   background: var(--esim-accent);
-
   border-radius: 10px;
 }
 
 
-/* COMPANY LABEL */
+/* Company Label */
 
 .esim-company {
-  color: #A899BD;
+  color: var(--esim-accent);
 
   font-size: 11px;
   font-weight: 700;
@@ -260,9 +427,9 @@
 }
 
 
-/* ==========================================
-   PRODUCT IMAGE
-========================================== */
+/* ======================================================
+   07. PRODUCT IMAGE SECTION
+====================================================== */
 
 .esim-visual {
   position: relative;
@@ -271,22 +438,15 @@
   min-width: 0;
 }
 
+
+/* Remove Old Image Glow */
+
 .esim-glow {
-  position: absolute;
-
-  inset: 10%;
-
-  background:  #ffffff;
-
-  border-radius: 50%;
-
-  filter: blur(65px);
-
-  pointer-events: none;
+  display: none;
 }
 
 
-/* IMAGE FRAME */
+/* Product Image Frame */
 
 .esim-image-frame {
   position: relative;
@@ -299,41 +459,39 @@
   min-height: 330px;
 
   padding: 22px;
-
   overflow: hidden;
 
-  background:  #ffffff;
+  background: #FFFFFF;
 
   border: 1px solid var(--esim-border);
-  border-radius: 18px;
+  border-radius: 12px;
 
-  box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 25px rgba(124, 58, 237, .08);
+
+  img {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 300px;
+
+    object-fit: contain;
+    object-position: center;
+
+    color: var(--esim-text);
+
+    transition: transform .6s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
 }
 
-.esim-image-frame img {
-  display: block;
 
-  width: auto;
-  height: auto;
-
-  max-width: 100%;
-  max-height: 300px;
-
-  object-fit: contain;
-  object-position: center;
-
-  color: var(--esim-text);
-
-  transition: transform 0.6s ease;
-}
-
-.esim-image-frame:hover img {
-  transform: scale(1.05);
-}
-
-
-/* PRODUCT IMAGE LABEL */
+/* Product Image Label */
 
 .esim-image-label {
   position: relative;
@@ -342,7 +500,6 @@
   align-items: center;
 
   gap: 10px;
-
   margin-top: 15px;
 
   color: var(--esim-text);
@@ -352,24 +509,25 @@
   letter-spacing: 1.5px;
 }
 
+
+/* Status Dot */
+
 .esim-dot {
   flex-shrink: 0;
 
   width: 9px;
   height: 9px;
 
-  background: #00b78a;
-
+  background: #00B78A;
   border-radius: 50%;
 
-  box-shadow:
-    0 0 12px rgba(0, 183, 138, 0.5);
+  box-shadow: 0 0 12px rgba(0, 183, 138, .5);
 }
 
 
-/* ==========================================
-   PRODUCT OVERVIEW
-========================================== */
+/* ======================================================
+   08. PRODUCT OVERVIEW SECTION
+====================================================== */
 
 .esim-overview {
   padding: 60px 0;
@@ -377,113 +535,130 @@
   background: var(--esim-background);
 }
 
+
+/* Common Section Heading */
+
 .esim-heading {
   max-width: 850px;
-
   margin-bottom: 30px;
+
+  h2 {
+    margin: 14px 0;
+
+    color: var(--esim-heading);
+
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -1px;
+
+    span {
+      color: var(--esim-accent);
+    }
+  }
+
+  p {
+    margin: 0;
+
+    color: var(--esim-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  p + p {
+    margin-top: 12px;
+  }
 }
 
-.esim-heading h2 {
-  margin: 14px 0;
 
+/* ======================================================
+   09. COMMON WHITE GLASS CARD STYLING
+====================================================== */
+
+.esim-overview-card,
+.esim-card {
+  background: var(--esim-surface);
   color: var(--esim-heading);
 
-  font-size: clamp(28px, 3.5vw, 42px);
-  font-weight: 750;
-  line-height: 1.25;
-  letter-spacing: -1px;
+  border: 1px solid var(--esim-border);
+  border-radius: 16px;
+
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+
+  box-shadow: 0 12px 30px rgba(62, 30, 113, .075);
+
+  transition:
+    transform .25s cubic-bezier(.2, .75, .2, 1),
+    box-shadow .25s ease,
+    border-color .25s ease;
+
+  h2,
+  h3,
+  h4,
+  strong {
+    color: var(--esim-heading);
+  }
+
+  p,
+  li {
+    color: var(--esim-text);
+  }
+
+  a {
+    color: var(--esim-accent);
+  }
+
+  &:hover {
+    border-color: #B69AF2;
+
+    box-shadow: 0 18px 38px rgba(82, 42, 142, .12);
+  }
 }
 
-.esim-heading h2 span {
-  color: var(--esim-accent);
-}
 
-.esim-heading p {
-  margin: 0;
-
-  color: var(--esim-text);
-
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-
-/* ==========================================
-   OVERVIEW CARD
-========================================== */
+/* ======================================================
+   10. PRODUCT OVERVIEW CARD
+====================================================== */
 
 .esim-overview-card {
   display: grid;
 
-  grid-template-columns:
-    55px minmax(0, 1fr);
-
+  grid-template-columns: 55px minmax(0, 1fr);
   align-items: start;
 
   gap: 20px;
 
   width: 100%;
-
   padding: 24px;
 
-  background: var(--esim-surface);
+  h3 {
+    margin: 0 0 10px;
 
-  border: 1px solid var(--esim-border);
-  border-radius: 14px;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
 
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
+  p {
+    margin: 0;
 
-.esim-overview-card:hover {
-  border-color: var(--esim-accent);
+    font-size: 14px;
+    line-height: 1.85;
 
-  box-shadow:
-    0 10px 25px rgba(0, 0, 0, 0.12);
-}
+    overflow-wrap: break-word;
+  }
 
-.esim-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 55px;
-  height: 55px;
-
-  background: var(--esim-icon-bg);
-  color: var(--esim-accent);
-
-  border-radius: 12px;
-
-  font-size: 29px;
-}
-
-.esim-overview-card h3 {
-  margin: 0 0 10px;
-
-  color: var(--esim-heading);
-
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.esim-overview-card p {
-  margin: 0;
-
-  color: var(--esim-text);
-
-  font-size: 14px;
-  line-height: 1.85;
-
-  overflow-wrap: break-word;
+  &:hover {
+    transform: translateY(-3px);
+  }
 }
 
 
-/* ==========================================
-   KEY APPLICATION AREAS
-========================================== */
+/* ======================================================
+   11. KEY APPLICATION AREAS
+====================================================== */
 
 .esim-applications {
   padding: 60px 0;
@@ -495,23 +670,22 @@
 }
 
 
-/* APPLICATION CARD GRID */
+/* Application Cards Grid */
 
 .esim-card-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
 
-  gap: 20px;
-
   width: 100%;
+  gap: 18px;
 }
 
 
-/* APPLICATION CARD */
+/* ======================================================
+   12. APPLICATION CARDS
+====================================================== */
 
 .esim-card {
   position: relative;
@@ -520,38 +694,42 @@
   flex-direction: column;
 
   width: 100%;
+  height: 100%;
+
   min-width: 0;
   min-height: 0;
 
   padding: 24px;
-
   overflow: hidden;
 
-  background: var(--esim-surface);
+  h3 {
+    margin: 0 0 12px;
 
-  border: 1px solid var(--esim-border);
-  border-radius: 14px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
 
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.08);
+  p {
+    flex: 1;
+    margin: 0;
 
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    font-size: 14px;
+    line-height: 1.75;
+
+    overflow-wrap: break-word;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: #8B5CF6;
+
+    box-shadow: 0 10px 25px rgba(124, 58, 237, .13);
+  }
 }
 
-.esim-card:hover {
-  transform: translateY(-5px);
 
-  border-color: var(--esim-accent);
-
-  box-shadow:
-    0 15px 35px rgba(0, 0, 0, 0.2);
-}
-
-
-/* APPLICATION CARD NUMBER */
+/* Application Number */
 
 .esim-card-number {
   position: absolute;
@@ -567,57 +745,7 @@
 }
 
 
-/* APPLICATION CARD ICON */
-
-.esim-card-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 50px;
-  height: 50px;
-
-  margin-bottom: 20px;
-
-  background: var(--esim-icon-bg);
-  color: var(--esim-accent);
-
-  border-radius: 12px;
-
-  font-size: 25px;
-}
-
-
-/* APPLICATION TITLE */
-
-.esim-card h3 {
-  margin: 0 0 12px;
-
-  color: var(--esim-heading);
-
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-
-/* APPLICATION DESCRIPTION */
-
-.esim-card p {
-  flex: 1;
-
-  margin: 0;
-
-  color: var(--esim-text);
-
-  font-size: 14px;
-  line-height: 1.75;
-
-  overflow-wrap: break-word;
-}
-
-
-/* APPLICATION DECORATIVE LINE */
+/* Decorative Card Line */
 
 .esim-card-line {
   width: 40px;
@@ -626,14 +754,70 @@
   margin-top: 20px;
 
   background: var(--esim-accent);
-
   border-radius: 10px;
+
+  transition: width .3s ease;
+}
+
+.esim-card:hover .esim-card-line {
+  width: 48px;
 }
 
 
-/* ==========================================
-   CONNECTED DEVICE TECHNOLOGY
-========================================== */
+/* ======================================================
+   13. OVERVIEW & APPLICATION ICONS
+====================================================== */
+
+.esim-icon,
+.esim-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--esim-icon-bg);
+  color: var(--esim-accent);
+
+  border-radius: 12px;
+
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important;
+
+    font-size: 22px;
+    font-weight: normal !important;
+    font-style: normal;
+
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+
+    color: var(--esim-accent);
+  }
+}
+
+.esim-icon {
+  width: 55px;
+  height: 55px;
+
+  font-size: 29px;
+}
+
+.esim-card-icon {
+  width: 50px;
+  height: 50px;
+
+  margin-bottom: 20px;
+
+  font-size: 25px;
+}
+
+
+/* ======================================================
+   14. CONNECTED DEVICE TECHNOLOGY
+====================================================== */
 
 .esim-connectivity {
   padding: 60px 0;
@@ -644,9 +828,7 @@
 .esim-connectivity-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
 
   gap: 40px;
@@ -654,40 +836,42 @@
 
 .esim-connectivity-content {
   min-width: 0;
+
+  h2 {
+    margin: 16px 0 20px;
+
+    color: var(--esim-heading);
+
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -1px;
+
+    span {
+      color: var(--esim-accent);
+    }
+  }
+
+  p {
+    margin: 0 0 16px;
+
+    color: var(--esim-text);
+
+    font-size: 15px;
+    line-height: 1.85;
+
+    overflow-wrap: break-word;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
 }
 
-.esim-connectivity-content h2 {
-  margin: 16px 0 20px;
 
-  color: var(--esim-heading);
-
-  font-size: clamp(28px, 3.5vw, 42px);
-  font-weight: 750;
-  line-height: 1.3;
-  letter-spacing: -1px;
-}
-
-.esim-connectivity-content h2 span {
-  color: var(--esim-accent);
-}
-
-.esim-connectivity-content p {
-  margin: 0 0 16px;
-
-  color: var(--esim-text);
-
-  font-size: 15px;
-  line-height: 1.85;
-}
-
-.esim-connectivity-content p:last-child {
-  margin-bottom: 0;
-}
-
-
-/* ==========================================
-   CONNECTIVITY DIAGRAM
-========================================== */
+/* ======================================================
+   15. CONNECTIVITY DIAGRAM
+====================================================== */
 
 .esim-diagram {
   position: relative;
@@ -704,26 +888,18 @@
 
   overflow: hidden;
 
-  background:
-    linear-gradient(
-      rgba(0, 155, 190, 0.07) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(0, 155, 190, 0.07) 1px,
-      transparent 1px
-    ),
-    var(--esim-image-bg);
-
-  background-size: 28px 28px;
+  background: var(--esim-image-bg);
 
   border: 1px solid var(--esim-border);
   border-radius: 18px;
+
+  box-shadow: 0 8px 25px rgba(124, 58, 237, .06);
 }
 
 
-/* CONNECTED DEVICE AND PLATFORM */
+/* ======================================================
+   16. CONNECTED DEVICE & PLATFORM NODES
+====================================================== */
 
 .esim-device-node,
 .esim-platform-node {
@@ -731,7 +907,6 @@
 
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
 
@@ -745,59 +920,57 @@
 
   background: var(--esim-surface);
 
-  border: 1px solid #584672;
+  border: 1px solid var(--esim-border);
   border-radius: 12px;
 
   text-align: center;
 
+  box-shadow: 0 5px 15px rgba(124, 58, 237, .08);
+
   transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s ease;
+    border-color .3s ease,
+    box-shadow .3s ease,
+    transform .3s ease;
+
+  > span {
+    color: var(--esim-accent);
+
+    font-size: 32px;
+    line-height: 1;
+  }
+
+  small {
+    margin-top: 10px;
+
+    color: var(--esim-text);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+  }
 
   &:hover {
     border-color: var(--esim-accent);
 
     transform: translateY(-4px);
 
-    box-shadow:
-      0 0 20px rgba(124, 58, 237, 0.15);
+    box-shadow: 0 0 20px rgba(124, 58, 237, .15);
   }
 }
 
-.esim-device-node > span,
-.esim-platform-node > span {
-  color: var(--esim-accent);
 
-  font-size: 32px;
-  line-height: 1;
-}
-
-.esim-device-node small,
-.esim-platform-node small {
-  margin-top: 10px;
-
-  color: var(--esim-text);
-
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  line-height: 1.5;
-
-  overflow-wrap: break-word;
-}
-
-
-/* ==========================================
-   CENTRAL e-SIM NODE
-========================================== */
+/* ======================================================
+   17. CENTRAL e-SIM NODE
+====================================================== */
 
 .esim-sim-node {
   position: relative;
 
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
 
@@ -809,40 +982,42 @@
   background: linear-gradient(
     145deg,
     #6D28D9,
-    #6D28D9
+    #7C3AED
   );
+
+  color: #FFFFFF;
 
   border: 1px solid #A78BFA;
   border-radius: 14px 14px 24px 14px;
 
-  color: #ffffff;
+  box-shadow: 0 0 25px rgba(124, 58, 237, .25);
 
-  box-shadow:
-    0 0 25px rgba(124, 58, 237, 0.25);
+  strong {
+    color: #FFFFFF;
+
+    font-size: 45px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  > span {
+    margin-top: 5px;
+
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+  }
 }
 
-.esim-sim-node strong {
-  font-size: 45px;
-  font-weight: 800;
-  line-height: 1;
-}
 
-.esim-sim-node > span {
-  margin-top: 5px;
-
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 3px;
-}
-
-
-/* ==========================================
-   CONNECTION ANIMATION
-========================================== */
+/* ======================================================
+   18. EXISTING CONNECTION ANIMATION
+====================================================== */
 
 .esim-connection {
   display: flex;
-
   align-items: center;
   justify-content: center;
 
@@ -852,52 +1027,48 @@
   max-width: 55px;
 
   gap: 5px;
-
   padding: 0 5px;
-}
 
-.esim-connection span {
-  display: block;
+  span {
+    display: block;
 
-  flex-shrink: 0;
+    flex-shrink: 0;
 
-  width: 5px;
-  height: 5px;
+    width: 5px;
+    height: 5px;
 
-  background: var(--esim-accent);
+    background: var(--esim-accent);
+    border-radius: 50%;
 
-  border-radius: 50%;
+    animation: esimPulse 1.6s ease-in-out infinite;
 
-  animation: esimPulse 1.6s ease-in-out infinite;
-}
+    &:nth-child(2) {
+      animation-delay: .2s;
+    }
 
-.esim-connection span:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.esim-connection span:nth-child(3) {
-  animation-delay: 0.4s;
+    &:nth-child(3) {
+      animation-delay: .4s;
+    }
+  }
 }
 
 @keyframes esimPulse {
-
-  0%, 100% {
-    opacity: 0.35;
-    transform: scale(0.8);
+  0%,
+  100% {
+    opacity: .35;
+    transform: scale(.8);
   }
 
   50% {
     opacity: 1;
     transform: scale(1.2);
 
-    box-shadow:
-      0 0 10px rgba(124, 58, 237, 0.6);
+    box-shadow: 0 0 10px rgba(124, 58, 237, .6);
   }
-
 }
 
 
-/* DIAGRAM CAPTION */
+/* Diagram Caption */
 
 .esim-diagram-caption {
   position: absolute;
@@ -906,7 +1077,7 @@
   bottom: 25px;
   left: 15px;
 
-  color: var(--esim-accent-light);
+  color: var(--esim-accent-hover);
 
   font-size: 11px;
   font-weight: 700;
@@ -917,16 +1088,37 @@
 }
 
 
-/* ==========================================
-   CONTACT SECTION
-========================================== */
+/* ======================================================
+   19. CONTACT SECTION
+====================================================== */
 
 .esim-contact {
   padding: 45px 0;
 
-  background:  #ffffff;
+  background: #FFFFFF;
 
   border-top: 1px solid var(--esim-border);
+
+  h2 {
+    max-width: 800px;
+    margin: 12px 0;
+
+    color: var(--esim-heading);
+
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 750;
+    line-height: 1.3;
+  }
+
+  p {
+    max-width: 700px;
+    margin: 0;
+
+    color: var(--esim-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
 }
 
 .esim-contact-inner {
@@ -936,38 +1128,15 @@
   justify-content: space-between;
 
   gap: 35px;
-}
 
-.esim-contact-inner > div {
-  flex: 1;
-  min-width: 0;
-}
-
-.esim-contact h2 {
-  max-width: 800px;
-
-  margin: 12px 0;
-
-  color: var(--esim-heading);
-
-  font-size: clamp(26px, 3vw, 38px);
-  font-weight: 750;
-  line-height: 1.3;
-}
-
-.esim-contact p {
-  max-width: 700px;
-
-  margin: 0;
-
-  color: var(--esim-text);
-
-  font-size: 15px;
-  line-height: 1.8;
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
 }
 
 
-/* CONTACT BUTTON */
+/* Contact Button */
 
 .esim-contact a {
   display: inline-flex;
@@ -978,7 +1147,6 @@
   justify-content: center;
 
   gap: 12px;
-
   padding: 13px 22px;
 
   background: linear-gradient(
@@ -987,7 +1155,7 @@
     #7C3AED
   );
 
-  color: #ffffff;
+  color: #FFFFFF;
 
   border-radius: 7px;
 
@@ -997,33 +1165,40 @@
   text-decoration: none;
 
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    transform .3s ease,
+    box-shadow .3s ease;
+
+  span {
+    display: inline-block;
+    transition: transform .3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(124, 58, 237, .25);
+
+    span {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--esim-accent);
+    outline-offset: 4px;
+  }
 }
 
-.esim-contact a:hover {
-  transform: translateY(-3px);
 
-  box-shadow:
-    0 8px 20px rgba(124, 58, 237, 0.25);
-}
-
-.esim-contact a span {
-  display: inline-block;
-
-  transition: transform 0.3s ease;
-}
-
-.esim-contact a:hover span {
-  transform: translate(3px, -3px);
-}
-
-
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
+/* ======================================================
+   20. TABLET RESPONSIVE DESIGN
+====================================================== */
 
 @media (max-width: 1024px) {
+  .esim-page-header::after {
+    right: -25%;
+    width: 48%;
+  }
 
   .esim-hero-grid,
   .esim-connectivity-grid {
@@ -1040,36 +1215,30 @@
 
   .esim-image-frame {
     min-height: 300px;
-  }
 
-  .esim-image-frame img {
-    max-height: 270px;
+    img {
+      max-height: 270px;
+    }
   }
 
   .esim-diagram {
     padding-left: 12px;
     padding-right: 12px;
   }
-
 }
 
-
-/* ==========================================
-   SMALL TABLET RESPONSIVE
-========================================== */
+@media (max-width: 992px) {
+  .esim-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 900px) {
-
   .esim-hero-grid,
   .esim-connectivity-grid {
     grid-template-columns: minmax(0, 1fr);
 
     gap: 30px;
-  }
-
-  .esim-card-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
   }
 
   .esim-contact-inner {
@@ -1078,56 +1247,87 @@
 
     gap: 25px;
   }
-
 }
 
 
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
+/* ======================================================
+   21. MOBILE RESPONSIVE DESIGN
+====================================================== */
 
 @media (max-width: 768px) {
+
+  /* Titanium Purple Header */
+
+  .esim-page-header {
+    min-height: 240px !important;
+    padding: 32px 0 !important;
+
+    &::after {
+      right: -35%;
+      width: 55%;
+
+      opacity: .65 !important;
+    }
+
+    .esim-page-header-label {
+      font-size: 11px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+
+      font-size: clamp(30px, 6vw, 42px);
+      letter-spacing: -1px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+
+    .back-home-btn {
+      min-height: 38px;
+      padding: 9px 15px;
+
+      font-size: 12px;
+    }
+  }
+
+  /* Common Container */
 
   .esim-container {
     width: 90%;
   }
 
-  .esim-page-header {
-    padding: 40px 0;
-  }
-
-  .esim-page-header h1 {
-    font-size: 36px;
-  }
-
-  .esim-page-header .back-home-btn {
-    padding: 9px 15px;
-
-    font-size: 12px;
-  }
+  /* Product Hero */
 
   .esim-hero {
     padding: 35px 0 40px;
   }
 
-  .esim-content h2 {
-    font-size: 28px;
+  .esim-content {
+    h2 {
+      font-size: 28px;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.8;
+    }
   }
 
-  .esim-content p {
-    font-size: 14px;
-    line-height: 1.8;
-  }
+  /* Product Image */
 
   .esim-image-frame {
     min-height: 260px;
-
     padding: 15px;
+
+    img {
+      max-height: 230px;
+    }
   }
 
-  .esim-image-frame img {
-    max-height: 230px;
-  }
+  /* Body Sections */
 
   .esim-overview,
   .esim-applications,
@@ -1149,9 +1349,10 @@
     font-size: 14px;
   }
 
+  /* Cards */
+
   .esim-overview-card {
     padding: 20px;
-
     gap: 15px;
   }
 
@@ -1159,19 +1360,19 @@
     padding: 20px;
   }
 
+  /* Contact */
+
   .esim-contact {
     padding: 35px 0;
   }
-
 }
 
 
-/* ==========================================
-   SMALL MOBILE RESPONSIVE
-========================================== */
+/* ======================================================
+   22. SMALL MOBILE SCREENS
+====================================================== */
 
 @media (max-width: 600px) {
-
   .esim-card-grid {
     grid-template-columns: minmax(0, 1fr);
 
@@ -1198,6 +1399,8 @@
     font-size: 13px;
   }
 
+  /* Connectivity Diagram */
+
   .esim-diagram {
     min-height: 280px;
 
@@ -1212,61 +1415,61 @@
     min-height: 85px;
 
     padding: 8px 5px;
-  }
 
-  .esim-device-node > span,
-  .esim-platform-node > span {
-    font-size: 27px;
-  }
+    > span {
+      font-size: 27px;
+    }
 
-  .esim-device-node small,
-  .esim-platform-node small {
-    font-size: 8px;
+    small {
+      font-size: 8px;
+    }
   }
 
   .esim-sim-node {
     width: 65px;
     height: 90px;
-  }
 
-  .esim-sim-node strong {
-    font-size: 35px;
-  }
+    strong {
+      font-size: 35px;
+    }
 
-  .esim-sim-node > span {
-    font-size: 11px;
+    > span {
+      font-size: 11px;
+    }
   }
 
   .esim-connection {
     gap: 3px;
-
     padding: 0 3px;
-  }
 
-  .esim-connection span {
-    width: 4px;
-    height: 4px;
+    span {
+      width: 4px;
+      height: 4px;
+    }
   }
 
   .esim-diagram-caption {
     font-size: 10px;
     letter-spacing: 1px;
   }
+}
 
+@media (max-width: 480px) {
+  .esim-page-header h1 {
+    font-size: clamp(28px, 7vw, 34px);
+  }
 }
 
 
-/* ==========================================
-   VERY SMALL MOBILE
-========================================== */
+/* ======================================================
+   23. VERY SMALL MOBILE SCREENS
+====================================================== */
 
 @media (max-width: 380px) {
-
   .esim-diagram {
     flex-direction: column;
 
     gap: 8px;
-
     padding: 25px 15px 65px;
   }
 
@@ -1283,177 +1486,48 @@
 
     min-height: 30px;
   }
-
 }
 
 
-/* ==========================================
-   REDUCED MOTION ACCESSIBILITY
-========================================== */
+/* ======================================================
+   24. REDUCED MOTION ACCESSIBILITY
+====================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  :host * {
+    scroll-behavior: auto;
+  }
 
   .esim-page-header .back-home-btn,
   .esim-page-header .back-arrow,
   .esim-image-frame img,
   .esim-overview-card,
   .esim-card,
+  .esim-card-line,
   .esim-device-node,
   .esim-platform-node,
   .esim-contact a,
   .esim-contact a span {
-    transition: none;
+    transition: none !important;
+    animation: none !important;
   }
 
   .esim-connection span {
-    animation: none;
+    animation: none !important;
+
+    opacity: 1;
+    transform: none;
   }
 
   .esim-image-frame:hover img,
+  .esim-overview-card:hover,
   .esim-card:hover,
   .esim-device-node:hover,
   .esim-platform-node:hover,
   .esim-contact a:hover,
   .esim-contact a:hover span {
-    transform: none;
-  }
-
-}
-
-
-/* CTPL premium purple theme — page-specific refinements */
-
-.esim-page { background:#FBF9FF; color:#281742; }
-.esim-page-header { background:linear-gradient(115deg,#391955,#7134A9 70%,#9C6ADA); }
-.esim-hero { background:linear-gradient(130deg,#FCFAFF,#F1E6FD); }
-.esim-eyebrow, .esim-section-label { color:#7C3AED; }
-
-
-/* ================================================
-   INTRA LIGHT PALETTE — CTPL page-specific overrides
-   White cards + blue/cyan actions + lavender icons
-   Original structure and images retained.
-=============================================== */
-
-
-.esim-card,.esim-overview-card {background:#FFFFFF;border:1px solid #DCE7F2;color:#0F1830;box-shadow:0 8px 26px rgba(20,65,120,.065);}
-
-.esim-card h2,.esim-card h3,.esim-card h4,.esim-card strong,.esim-overview-card h2,.esim-overview-card h3,.esim-overview-card h4,.esim-overview-card strong{color:#0F1830;}
-.esim-card p,.esim-card li,.esim-overview-card p,.esim-overview-card li{color:#475569;}
-.esim-card a,.esim-card .card-link,.esim-card .ctpl-service-link,.esim-card .ctpl-investor-link,.esim-overview-card a,.esim-overview-card .card-link,.esim-overview-card .ctpl-service-link,.esim-overview-card .ctpl-investor-link{color:#0877E8;}
-
-.esim-card:hover,.esim-overview-card:hover{background:#F8FBFF;border-color:#A78BFA;box-shadow:0 14px 34px rgba(22,67,135,.11);}
-
-.esim-card-icon,.esim-icon{color:#885CF6;background:#EDE9FE;border-color:#DDD6FE;}
-
-.esim-hero{background:linear-gradient(112deg,#163D70 0%,#2563EB 55%,#7751D9 100%);}
-
-
-@media(prefers-reduced-motion:reduce){:host *{scroll-behavior:auto;}}
-
-
-/* CTPL WHITE GLASS / PURPLE ICONS • APPROVED DESIGN SYSTEM */
-:host {--dealer-blue:#7C3AED;--dealer-blue-hover:#6D28D9;--de-primary:#7C3AED;--de-primary-hover:#6D28D9;--sop-blue:#7C3AED;--sop-blue-hover:#6D28D9;--esim-primary:#7C3AED;--vlt-primary:#7C3AED;--sms-primary:#7C3AED;--sms-primary-hover:#6D28D9;--rfc-blue:#7C3AED;}
-.esim-card,
-.esim-overview-card {
- background:rgba(255,255,255,.94)!important; color:#21183B; border:1px solid #E9E1F7; border-radius:16px; box-shadow:0 12px 30px rgba(62,30,113,.075);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);}
-.esim-card,
-.esim-overview-card h2, .esim-card,
-.esim-overview-card h3 {color:#24183F;}
-.esim-card,
-.esim-overview-card p {color:#5D5872;}
-.esim-card, .esim-overview-card {transition:transform .25s cubic-bezier(.2,.75,.2,1),box-shadow .25s ease,border-color .25s ease;}
-.esim-card, .esim-overview-card:hover {transform:translateY(-3px);background:#FFFFFF!important;border-color:#B69AF2;box-shadow:0 18px 38px rgba(82,42,142,.12);}
-@media(prefers-reduced-motion:reduce){.esim-card, .esim-overview-card:hover{transform:none;}}
-.esim-card-icon,
-.esim-icon {color:#7C3AED!important;}
-.esim-card-icon, .esim-icon {background-color:#F1EAFE!important;}
-a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
-
-/* Consistent CTPL light surfaces and purple tokens */
-:host {
-  --de-primary: #7C3AED;
-  --dealer-blue: #7C3AED;
-  --esim-accent: #7C3AED;
-  --esim-accent-light: #A78BFA;
-  --esim-background: #FAF8FF;
-  --esim-border: #E7DEFA;
-  --esim-heading: #24183F;
-  --esim-icon-bg: #FAF8FF;
-  --esim-image-bg: #FAF8FF;
-  --esim-primary: #7C3AED;
-  --esim-section-bg: #FAF8FF;
-  --esim-surface: #FFFFFF;
-  --esim-text: #5D5872;
-  --rfc-blue: #7C3AED;
-  --sms-primary: #7C3AED;
-  --sop-blue: #7C3AED;
-  --vlt-primary: #7C3AED;
-}
-
-/* ==========================================
-   E-SIM HERO WHITE BACKGROUND
-========================================== */
-
-.esim-hero {
-
-  background: #ffffff !important;
-
-  .esim-content {
-
-    h2 {
-      color: #28183e !important;
-
-      span {
-        color: #7c3aed !important;
-      }
-    }
-
-    p {
-      color: #635b70 !important;
-    }
-  }
-
-  .esim-eyebrow {
-    color: #7c3aed !important;
-  }
-
-  .esim-company {
-    color: #7c3aed !important;
-  }
-
-  .esim-line {
-    background: #7c3aed;
+    transform: none !important;
   }
 }
 
-
-/* ==========================================
-   PRODUCT IMAGE FRAME
-========================================== */
-
-.esim-image-frame {
-
-  background: #ffffff !important;
-
-  border: 1px solid #dfd1f8;
-  border-radius: 12px;
-
-  box-shadow: 0 8px 25px
-    rgba(124, 58, 237, 0.08) !important;
-
-}
-
-
-/* REMOVE IMAGE GLOW */
-
-.esim-glow {
-  display: none;
-}
-
-
-/* PRODUCT IMAGE LABEL */
-
-.esim-image-label {
-  color: #635b70 !important;
-}
+/* END — CTPL EMBEDDED e-SIM PRODUCT PAGE */

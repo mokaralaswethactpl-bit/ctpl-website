@@ -1,0 +1,866 @@
+<!-- ======================================================
+     CTPL USER APPLICATIONS
+
+     01. Page Header
+     02. Application Introduction
+     03. Interactive Smartphone Showcase
+     04. Potential Application Features
+     05. Connected Technology
+     06. Customer Assistance
+====================================================== -->
+
+<div class="ua-page">
+
+
+  <!-- ==================================================
+       01. OBSIDIAN AMETHYST PAGE HEADER
+  ================================================== -->
+
+  <section class="ua-hero">
+
+    <div class="container ua-container">
+
+      <div class="ua-hero-content">
+
+        <span class="ua-hero-label">
+          CTPL / SERVICES / USER APPLICATIONS
+        </span>
+
+        <h1>User Applications</h1>
+
+        <p>
+          Simplifying Connected Vehicle Technology.
+        </p>
+
+        <a
+          routerLink="/services"
+          class="ua-back-button"
+        >
+
+          <span aria-hidden="true">←</span>
+
+          Back to Services
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================
+       02. USER APPLICATION INTRODUCTION
+  ================================================== -->
+
+  <section class="ua-intro-section">
+
+    <div class="container ua-container ua-intro-grid">
+
+
+      <!-- INTRODUCTION CONTENT -->
+
+      <div class="ua-intro-content">
+
+        <span class="ua-eyebrow">
+          DIGITAL MOBILITY SOLUTIONS
+        </span>
+
+        <h2>
+
+          Connected Devices.
+
+          <span class="ua-gradient-text">
+            Accessible Information.
+          </span>
+
+        </h2>
+
+        <span
+          class="ua-heading-line"
+          aria-hidden="true"
+        ></span>
+
+        @for (
+          paragraph of introduction;
+          track paragraph
+        ) {
+
+          <p>{{ paragraph }}</p>
+
+        }
+
+        <a
+          routerLink="/services/manufacturing-esim"
+          class="ua-primary-button"
+        >
+
+          Explore Connected Technology
+
+          <span aria-hidden="true">↗</span>
+
+        </a>
+
+      </div>
+
+
+      <!-- ==========================================
+           03. INTERACTIVE SMARTPHONE SHOWCASE
+      ========================================== -->
+
+      <div class="ua-showcase">
+
+        <div
+          class="ua-intro-visual"
+          #applicationVisual
+          [class.ua-motion-paused]="motionPaused"
+        >
+
+
+          <!-- DECORATIVE CONNECTIVITY RINGS -->
+
+          <div
+            class="ua-orbit ua-orbit-one"
+            aria-hidden="true"
+          ></div>
+
+          <div
+            class="ua-orbit ua-orbit-two"
+            aria-hidden="true"
+          ></div>
+
+          <div
+            class="ua-orbit ua-orbit-three"
+            aria-hidden="true"
+          ></div>
+
+
+          <!-- FLOATING TECHNOLOGY LABELS -->
+
+          <div
+            class="ua-floating-label ua-location-label"
+            aria-hidden="true"
+          >
+
+            <span class="material-symbols-outlined">
+              location_on
+            </span>
+
+            Location
+
+          </div>
+
+          <div
+            class="ua-floating-label ua-status-label"
+            aria-hidden="true"
+          >
+
+            <span class="material-symbols-outlined">
+              sensors
+            </span>
+
+            Device Status
+
+          </div>
+
+          <div
+            class="ua-floating-label ua-alert-label"
+            aria-hidden="true"
+          >
+
+            <span class="material-symbols-outlined">
+              notifications
+            </span>
+
+            Alerts
+
+          </div>
+
+
+          <!-- ======================================
+               PREMIUM SMARTPHONE FRAME
+          ====================================== -->
+
+          <div class="ua-phone">
+
+
+            <!-- SIDE BUTTONS -->
+
+            <span
+              class="ua-phone-volume"
+              aria-hidden="true"
+            ></span>
+
+            <span
+              class="ua-phone-power"
+              aria-hidden="true"
+            ></span>
+
+
+            <!-- PHONE SCREEN -->
+
+            <div class="ua-phone-screen">
+
+              <div
+                class="ua-phone-notch"
+                aria-hidden="true"
+              ></div>
+
+
+              <!-- APPLICATION HEADER -->
+
+              <div class="ua-app-header">
+
+                <div>
+
+                  <span class="ua-app-brand">
+                    CTPL
+                  </span>
+
+                  <h3>Mobility Concept</h3>
+
+                </div>
+
+                <div
+                  class="ua-app-avatar"
+                  aria-hidden="true"
+                >
+
+                  <span class="material-symbols-outlined">
+                    person
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <div class="ua-app-demo-label">
+
+                ILLUSTRATIVE APPLICATION
+
+              </div>
+
+
+              <!-- INTERACTIVE APPLICATION TABS -->
+
+              <div
+                class="ua-app-tabs"
+                aria-label="Application demonstration views"
+              >
+
+                @for (
+                  tab of applicationTabs;
+                  track tab.id
+                ) {
+
+                  <button
+                    type="button"
+                    [class.active]="activeView === tab.id"
+                    [attr.aria-pressed]="activeView === tab.id"
+                    (click)="selectView(tab.id)"
+                  >
+
+                    {{ tab.label }}
+
+                  </button>
+
+                }
+
+              </div>
+
+
+              <!-- ==================================
+                   APPLICATION SCREEN CONTENT
+              ================================== -->
+
+              <div class="ua-app-content">
+
+                @switch (activeView) {
+
+
+                  <!-- LOCATION SCREEN -->
+
+                  @case ('location') {
+
+                    <div class="ua-map-preview">
+
+                      <svg
+                        viewBox="0 0 260 220"
+                        role="img"
+                        aria-label="Illustrative vehicle location map"
+                      >
+
+                        <!-- MAP BACKGROUND -->
+
+                        <rect
+                          width="260"
+                          height="220"
+                          fill="#E5ECE6"
+                        />
+
+
+                        <!-- LAND AREAS -->
+
+                        <g fill="#D5E4D7">
+
+                          <rect
+                            x="10"
+                            y="12"
+                            width="70"
+                            height="42"
+                            rx="5"
+                          />
+
+                          <rect
+                            x="160"
+                            y="130"
+                            width="90"
+                            height="70"
+                            rx="6"
+                          />
+
+                          <rect
+                            x="12"
+                            y="170"
+                            width="58"
+                            height="40"
+                            rx="5"
+                          />
+
+                        </g>
+
+
+                        <!-- MAP ROADS -->
+
+                        <g
+                          stroke="#FFFFFF"
+                          stroke-width="13"
+                          fill="none"
+                        >
+
+                          <path d="M0 40L260 155" />
+
+                          <path d="M60 0L110 220" />
+
+                          <path d="M220 0L170 220" />
+
+                          <path d="M0 190L260 55" />
+
+                        </g>
+
+
+                        <!-- SMALL MAP ROADS -->
+
+                        <g
+                          stroke="#F8FAF8"
+                          stroke-width="6"
+                          fill="none"
+                        >
+
+                          <path d="M0 110L260 210" />
+
+                          <path d="M130 0L145 220" />
+
+                          <path d="M0 70L260 15" />
+
+                        </g>
+
+
+                        <!-- ILLUSTRATIVE VEHICLE ROUTE -->
+
+                        <path
+                          d="M35 185L85 155L135 125L185 85L220 65"
+                          fill="none"
+                          stroke="#C4B5FD"
+                          stroke-width="8"
+                          stroke-linecap="round"
+                        />
+
+                        <path
+                          class="ua-map-route"
+                          d="M35 185L85 155L135 125L185 85L220 65"
+                          fill="none"
+                          stroke="#7C3AED"
+                          stroke-width="3"
+                          stroke-dasharray="7 6"
+                          stroke-linecap="round"
+                        />
+
+
+                        <!-- ANIMATED VEHICLE MARKER -->
+
+                        <g class="ua-map-vehicle">
+
+                          <circle
+                            cx="35"
+                            cy="185"
+                            r="16"
+                            fill="#7C3AED"
+                            opacity=".18"
+                          />
+
+                          <circle
+                            cx="35"
+                            cy="185"
+                            r="10"
+                            fill="#7C3AED"
+                            stroke="#FFFFFF"
+                            stroke-width="3"
+                          />
+
+                          <path
+                            d="M30 189L35 178L40 189L35 186Z"
+                            fill="#FFFFFF"
+                          />
+
+                        </g>
+
+
+                        <!-- DESTINATION MARKER -->
+
+                        <circle
+                          cx="220"
+                          cy="65"
+                          r="7"
+                          fill="#FFFFFF"
+                          stroke="#5B21B6"
+                          stroke-width="3"
+                        />
+
+                      </svg>
+
+                      <span class="ua-map-label">
+                        Sample location
+                      </span>
+
+                    </div>
+
+
+                    <!-- SAMPLE VEHICLE INFORMATION -->
+
+                    <div class="ua-vehicle-information">
+
+                      <div class="ua-vehicle-icon">
+
+                        <span class="material-symbols-outlined">
+                          directions_car
+                        </span>
+
+                      </div>
+
+                      <div>
+
+                        <h4>Sample Vehicle</h4>
+
+                        <p>Location demonstration</p>
+
+                      </div>
+
+                    </div>
+
+                  }
+
+
+                  <!-- DEVICE STATUS SCREEN -->
+
+                  @case ('status') {
+
+                    <div class="ua-status-list">
+
+                      @for (
+                        status of sampleDeviceStatus;
+                        track status.label
+                      ) {
+
+                        <div class="ua-status-item">
+
+                          <span
+                            class="material-symbols-outlined"
+                            aria-hidden="true"
+                          >
+
+                            {{ status.icon }}
+
+                          </span>
+
+                          <div>
+
+                            <small>{{ status.label }}</small>
+
+                            <strong>
+                              {{ status.value }}
+                            </strong>
+
+                          </div>
+
+                        </div>
+
+                      }
+
+                    </div>
+
+                  }
+
+
+                  <!-- SAMPLE ALERTS SCREEN -->
+
+                  @case ('alerts') {
+
+                    <div class="ua-alert-list">
+
+                      <span class="ua-screen-title">
+                        Example Notifications
+                      </span>
+
+                      @for (
+                        alert of sampleAlerts;
+                        track alert.title
+                      ) {
+
+                        <div class="ua-alert-item">
+
+                          <span
+                            class="material-symbols-outlined"
+                            aria-hidden="true"
+                          >
+
+                            {{ alert.icon }}
+
+                          </span>
+
+                          <div>
+
+                            <strong>{{ alert.title }}</strong>
+
+                            <p>{{ alert.description }}</p>
+
+                          </div>
+
+                        </div>
+
+                      }
+
+                      <div class="ua-no-live-alerts">
+
+                        No live alerts — demonstration only.
+
+                      </div>
+
+                    </div>
+
+                  }
+
+                }
+
+              </div>
+
+
+              <!-- APPLICATION FOOTER -->
+
+              <div class="ua-app-footer">
+
+                <span class="material-symbols-outlined">
+                  smartphone
+                </span>
+
+                Concept Application
+
+              </div>
+
+              <div
+                class="ua-phone-home-indicator"
+                aria-hidden="true"
+              ></div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- DEMONSTRATION INFORMATION -->
+
+        <div class="ua-showcase-caption">
+
+          <p>
+            Illustrative interface. Sample information only.
+          </p>
+
+          <button
+            type="button"
+            class="ua-motion-button"
+            (click)="toggleMotion()"
+          >
+
+            {{ motionPaused ? 'Resume motion' : 'Pause motion' }}
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================
+       04. POTENTIAL APPLICATION FEATURES
+  ================================================== -->
+
+  <section class="ua-features-section">
+
+    <div class="container ua-container">
+
+
+      <!-- SECTION HEADING -->
+
+      <div class="ua-section-heading">
+
+        <span class="ua-eyebrow">
+          CONNECTED VEHICLE TECHNOLOGY
+        </span>
+
+        <h2>Potential Application Features</h2>
+
+        <span
+          class="ua-heading-line"
+          aria-hidden="true"
+        ></span>
+
+        <p>
+          Available functions may vary depending on the
+          application and compatible connected hardware.
+        </p>
+
+      </div>
+
+
+      <!-- PRISM CUT GLASS APPLICATION CARDS -->
+
+      <div
+        class="ua-features-grid"
+        #featuresGrid
+      >
+
+        @for (
+          feature of applicationFeatures;
+          track feature.id;
+          let i = $index
+        ) {
+
+          <div
+            class="ua-animation-wrapper"
+            [style.--card-index]="i"
+          >
+
+            <article class="ua-feature-card">
+
+
+              <!-- CARD ICON AND NUMBER -->
+
+              <div class="ua-card-top">
+
+                <div class="ua-card-icon">
+
+                  <span
+                    class="material-symbols-outlined"
+                    aria-hidden="true"
+                  >
+
+                    {{ feature.icon }}
+
+                  </span>
+
+                </div>
+
+                <span class="ua-card-number">
+
+                  {{ feature.number }}
+
+                </span>
+
+              </div>
+
+
+              <!-- FEATURE INFORMATION -->
+
+              <h3>{{ feature.title }}</h3>
+
+              <p>{{ feature.description }}</p>
+
+            </article>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================
+       05. CONNECTED TECHNOLOGY ECOSYSTEM
+  ================================================== -->
+
+  <section class="ua-connectivity-section">
+
+    <div class="container ua-container">
+
+      <div class="ua-section-heading">
+
+        <span class="ua-eyebrow">
+          CONNECTED ECOSYSTEM
+        </span>
+
+        <h2>From Device to User</h2>
+
+        <span
+          class="ua-heading-line"
+          aria-hidden="true"
+        ></span>
+
+        <p>
+          A conceptual overview of how compatible connected
+          devices can make information accessible through
+          user applications.
+        </p>
+
+      </div>
+
+
+      <!-- CONNECTED TECHNOLOGY NETWORK -->
+
+      <div
+        class="ua-connectivity-panel"
+        #connectivityVisual
+      >
+
+        <div class="ua-connectivity-grid">
+
+          @for (
+            stage of connectivityStages;
+            track stage.number
+          ) {
+
+            <article class="ua-connectivity-stage">
+
+              <div class="ua-connectivity-icon">
+
+                <span
+                  class="material-symbols-outlined"
+                  aria-hidden="true"
+                >
+
+                  {{ stage.icon }}
+
+                </span>
+
+              </div>
+
+              <span class="ua-connectivity-number">
+
+                {{ stage.number }}
+
+              </span>
+
+              <h3>{{ stage.title }}</h3>
+
+              <p>{{ stage.description }}</p>
+
+            </article>
+
+          }
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================
+       06. CUSTOMER ASSISTANCE
+  ================================================== -->
+
+  <section class="ua-cta-section">
+
+    <div class="container ua-container">
+
+      <div class="ua-cta-panel">
+
+        <span class="ua-eyebrow">
+          CTPL DIGITAL MOBILITY
+        </span>
+
+        <h2>
+
+          Connected Devices.
+
+          <span>
+            Accessible Information.
+          </span>
+
+          <span>
+            Smarter Operations.
+          </span>
+
+        </h2>
+
+        <span
+          class="ua-heading-line"
+          aria-hidden="true"
+        ></span>
+
+        <p>
+          Explore our automotive connectivity solutions
+          and customer assistance services.
+        </p>
+
+        <div class="ua-cta-actions">
+
+          <a
+            routerLink="/services/manufacturing-esim"
+            class="ua-cta-primary"
+          >
+
+            Manufacturing &amp; eSIM Solutions
+
+            <span aria-hidden="true">↗</span>
+
+          </a>
+
+          <a
+            routerLink="/services/technical-support"
+            class="ua-cta-secondary"
+          >
+
+            Technical Support
+
+            <span aria-hidden="true">↗</span>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+<!-- ======================================================
+     END — CTPL USER APPLICATIONS
+====================================================== -->

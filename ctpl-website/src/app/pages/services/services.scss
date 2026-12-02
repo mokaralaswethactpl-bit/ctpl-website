@@ -1,106 +1,437 @@
-
-/* ==========================================
+/* ======================================================
    CTPL SERVICES PAGE
-========================================== */
+
+   Header    : Obsidian Amethyst
+   Cards     : Prism Cut Glass
+   Animation : Sequential 3D Flip
+   Theme     : Light Only
+====================================================== */
+
+
+/* ======================================================
+   01. CENTRALIZED THEME VARIABLES
+====================================================== */
 
 :host {
   display: block;
   width: 100%;
   min-width: 0;
 
-  --service-background: #ffffff;
-  --service-surface: #F8F5FF;
-  --service-visual-bg: #F3E8FF;
-  --service-border: #E7DEF4;
-  --service-title: #241438;
-  --service-text: #475569;
-  --service-accent: #7C3AED;
+  color-scheme: light;
+
+  --service-primary: #7C3AED;
+  --service-primary-hover: #5B21B6;
+
+  --service-heading: #28183E;
+  --service-text: #51465F;
+  --service-muted: #745998;
+
+  --service-background: #F8F5FC;
+  --service-border: #E1D2F5;
+  --service-hover-border: #B69AF2;
+
+  --service-prism-gradient: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+  --service-icon-gradient: linear-gradient(
+    145deg,
+    #FFFFFF,
+    #F1E7FF 45%,
+    #E5D5F9
+  );
+
+  --service-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --service-hover-shadow:
+    0 18px 36px rgba(82, 42, 142, .15),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --service-gap: 24px;
+
+  --service-animation-duration: 1000ms;
+  --service-animation-delay: 160ms;
+
+  --service-easing:
+    cubic-bezier(.2, .75, .2, 1);
 }
 
 
-/* ==========================================
-   COMMON PAGE STYLING
-========================================== */
+/* ======================================================
+   02. COMMON BOX SIZING
+====================================================== */
+
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
 
 .ctpl-services-page {
   width: 100%;
+  min-width: 0;
   min-height: 100vh;
 
-  background: var(--service-background);
-  color: var(--service-title);
-}
-
-.ctpl-services-section {
-  width: 100%;
-
-  padding: 70px 0 90px;
-
-  box-sizing: border-box;
-}
-
-
-/* ==========================================
-   PAGE CONTAINER
-========================================== */
-
-.ctpl-services-section .container {
-  width: 90%;
-  max-width: 1440px;
-
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
 
-  box-sizing: border-box;
+  background: var(--service-background);
 }
 
 
-/* ==========================================
-   PAGE HEADING
-========================================== */
+/* ======================================================
+   03. OBSIDIAN AMETHYST PAGE HEADER
+
+   Static Header — No Animation
+====================================================== */
+
+.ctpl-services-page-header {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 370px;
+
+  padding: 45px 0;
+
+  background: linear-gradient(
+    110deg,
+    #322C48 0%,
+    #38264F 50%,
+    #745998 100%
+  ) !important;
+
+  color: #FFFFFF;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* Static Diagonal Panels */
+
+  &::before,
+  &::after {
+    content: '';
+
+    position: absolute;
+    z-index: 0;
+
+    top: -50%;
+    right: -18%;
+
+    height: 200%;
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+  &::before {
+    width: 48%;
+
+    background: rgba(28, 24, 41, .30);
+
+    border-left:
+      2px solid rgba(216, 180, 254, .65);
+  }
+
+  &::after {
+    width: calc(48% - 55px);
+
+    border-left:
+      1px solid rgba(216, 180, 254, .40);
+  }
+
+
+  /* Header Container */
+
+  .container {
+    position: relative;
+    z-index: 2;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    margin: 0 auto;
+    padding: 0;
+  }
+
+
+  /* Disable Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ======================================================
+   04. HEADER TYPOGRAPHY
+====================================================== */
 
 .ctpl-services-heading {
-  margin-bottom: 48px;
+  display: flex;
+
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: 100%;
+
+  opacity: 1 !important;
+  transform: none !important;
+
+
+  h1 {
+    margin: 0 0 15px;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(34px, 4.5vw, 52px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+  }
+
+  p {
+    max-width: 760px;
+
+    margin: 0 0 22px;
+
+    color: #F0E6FA !important;
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
 }
+
 
 .ctpl-services-label {
   display: block;
 
-  margin-bottom: 14px;
+  margin: 0 0 12px;
 
-  color: var(--service-accent);
+  color: #DED3EE !important;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+}
+
+
+/* ======================================================
+   05. BACK TO HOME BUTTON
+====================================================== */
+
+.ctpl-services-back-btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: fit-content;
+  min-height: 40px;
+
+  padding: 10px 18px;
+
+  background: rgba(255, 255, 255, .08);
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid rgba(255, 255, 255, .45);
+
+  border-radius: 6px;
+
+  backdrop-filter: blur(12px);
 
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  animation: none !important;
+  transition: none !important;
+
+  .back-arrow {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, .20);
+
+    border-color: #D8B4FE;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
+}
+
+
+/* ======================================================
+   06. SERVICES MAIN SECTION
+====================================================== */
+
+.ctpl-services-section {
+  width: 100%;
+
+  padding: 55px 0 75px;
+
+  background: var(--service-background);
+
+
+  > .container {
+    width: 90%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0;
+  }
+}
+
+
+/* ======================================================
+   07. SERVICES INTRODUCTION
+====================================================== */
+
+.ctpl-services-intro {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 1000px;
+
+  margin: 0 auto 45px;
+
+  text-align: center;
+
+  animation: none !important;
+
+
+  h2 {
+    margin: 0;
+
+    color: var(--service-heading);
+
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    letter-spacing: -1.5px;
+
+
+    span {
+      display: block;
+
+      color: var(--service-primary);
+
+      background: linear-gradient(
+        115deg,
+        #5B21B6,
+        #7C3AED,
+        #9666E3
+      );
+
+      @supports (background-clip: text) {
+        background-clip: text;
+
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      @supports not (background-clip: text) {
+        background: none;
+      }
+    }
+  }
+
+
+  p {
+    width: 100%;
+    max-width: 920px;
+
+    margin: 0 0 14px;
+
+    color: var(--service-text);
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+
+.ctpl-services-intro-label {
+  margin-bottom: 14px;
+
+  color: var(--service-primary);
+
+  font-size: 11px;
+  font-weight: 700;
+
   letter-spacing: 2px;
 
   text-transform: uppercase;
 }
 
-.ctpl-services-heading h1 {
-  margin: 0 0 18px;
 
-  color: var(--service-title);
+.ctpl-services-heading-line {
+  display: block;
 
-  font-size: clamp(36px, 4vw, 56px);
-  font-weight: 800;
-  line-height: 1.15;
+  width: 80px;
+  height: 4px;
 
-  letter-spacing: -1.8px;
+  margin: 20px auto 24px;
+
+  background: linear-gradient(
+    90deg,
+    #5B21B6,
+    #7C3AED,
+    #C4B5FD
+  );
+
+  border-radius: 5px;
 }
 
-.ctpl-services-heading p {
-  margin: 0;
 
-  color: var(--service-text);
+/* ======================================================
+   08. SERVICES GRID
 
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-
-/* ==========================================
-   SERVICE CARD GRID
-========================================== */
+   Desktop : Two Columns
+   Mobile  : Single Column
+====================================================== */
 
 .ctpl-services-grid {
   display: grid;
@@ -110,289 +441,509 @@
 
   align-items: stretch;
 
-  gap: 24px;
-
   width: 100%;
+
+  gap: var(--service-gap);
 }
 
 
-/* ==========================================
-   SERVICE CARD
-========================================== */
+/* ======================================================
+   09. SEQUENTIAL 3D FLIP ANIMATION
+====================================================== */
+
+.ctpl-service-animation {
+  display: flex;
+
+  width: 100%;
+  min-width: 0;
+
+  backface-visibility: hidden;
+
+  animation:
+    serviceCardFlip
+    var(--service-animation-duration)
+    var(--service-easing)
+    both;
+
+  animation-delay: calc(
+    var(--service-index, 0) *
+    var(--service-animation-delay)
+  );
+
+
+  &:focus-within {
+    animation: none !important;
+
+    opacity: 1 !important;
+
+    transform: none !important;
+  }
+}
+
+
+@keyframes serviceCardFlip {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      perspective(1400px)
+      rotateY(-65deg)
+      translateY(25px)
+      scale(.94);
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+
+    transform: none;
+  }
+}
+
+
+/* ======================================================
+   10. PRISM CUT GLASS SERVICE CARD
+====================================================== */
 
 .ctpl-service-card {
   position: relative;
 
-  display: flex;
-  flex-direction: column;
-
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-
-  background: var(--service-surface);
-
-  border: 1px solid var(--service-border);
-  border-radius: 14px;
-
+  isolation: isolate;
   overflow: hidden;
 
-  color: inherit;
-  text-decoration: none;
-
-  cursor: pointer;
-
-  box-sizing: border-box;
-
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.ctpl-service-card:hover {
-  border-color: #A78BFA;
-
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.15);
-}
-
-.ctpl-service-card:focus-visible {
-  outline: 2px solid var(--service-accent);
-  outline-offset: 4px;
-}
-
-
-/* ==========================================
-   SERVICE IMAGE SECTION
-========================================== */
-
-.ctpl-service-visual {
-  position: relative;
-
   display: flex;
-  align-items: center;
-  justify-content: center;
 
-  width: 100%;
-  height: 165px;
-
-  padding: 15px;
-
-  box-sizing: border-box;
-
-  overflow: hidden;
-
-  background: var(--service-visual-bg);
-}
-
-.ctpl-service-visual img {
-  display: block;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
-  object-position: center;
-
-  transition: transform 0.4s ease;
-}
-
-.ctpl-service-card:hover
-.ctpl-service-visual img {
-  transform: scale(1.05);
-}
-
-
-/* ==========================================
-   SERVICE ICON
-========================================== */
-
-.ctpl-service-symbol {
-  display: grid;
-  place-items: center;
-
-  width: 85px;
-  height: 85px;
-
-  background: rgba(124, 58, 237, 0.1);
-
-  color: var(--service-accent);
-
-  border: 1px solid rgba(124, 58, 237, 0.2);
-  border-radius: 20px;
-
-  font-size: 45px;
-
-  transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    transform 0.3s ease;
-}
-
-.ctpl-service-card:hover
-.ctpl-service-symbol {
-  background: #7C3AED;
-  color: #ffffff;
-
-  transform: translateY(-4px);
-}
-
-
-/* ==========================================
-   SERVICE CARD CONTENT
-========================================== */
-
-.ctpl-service-content {
-  display: flex;
   flex-direction: column;
 
   flex: 1;
 
+  width: 100%;
   min-width: 0;
+  min-height: 300px;
 
-  padding: 20px 24px;
+  padding: 28px;
+
+  background: var(--service-prism-gradient);
+
+  color: var(--service-heading);
+
+  border: 1px solid var(--service-border);
+
+  border-radius: 16px;
+
+  box-shadow: var(--service-shadow);
+
+  text-decoration: none;
+
+  transition:
+    transform .4s var(--service-easing),
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* Diagonal Prism Reflection */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -30%;
+    right: -30%;
+
+    width: 65%;
+    height: 170%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56),
+      rgba(182, 149, 237, .25),
+      rgba(255, 255, 255, .63)
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform .6s var(--service-easing);
+  }
+
+
+  /* Crystal Surface Highlight */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 1px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .40),
+      rgba(255, 255, 255, .10) 40%,
+      transparent 70%
+    );
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    border-radius: 15px;
+
+    pointer-events: none;
+  }
+
+
+  /* Card Hover */
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--service-hover-border);
+
+    box-shadow: var(--service-hover-shadow);
+
+    &::before {
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+    }
+
+    .ctpl-service-icon {
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
+
+      border-color: #C4B5FD;
+    }
+
+    .ctpl-service-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .ctpl-service-number {
+      color: var(--service-primary);
+    }
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--service-primary);
+    outline-offset: 4px;
+  }
 }
 
 
-/* SERVICE CATEGORY */
+/* ======================================================
+   11. SERVICE CARD HEADER
+====================================================== */
+
+.ctpl-service-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  width: 100%;
+
+  margin: 0 0 24px;
+}
+
+
+/* ======================================================
+   12. GLASS SERVICE ICON
+====================================================== */
+
+.ctpl-service-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 64px;
+  height: 64px;
+
+  background: var(--service-icon-gradient);
+
+  color: var(--service-primary);
+
+  border:
+    1px solid rgba(255, 255, 255, .95);
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, .09),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  transition:
+    background .35s ease,
+    border-color .35s ease;
+
+
+  svg {
+    display: block;
+
+    width: 32px;
+    height: 32px;
+
+    fill: none;
+
+    stroke: currentColor;
+    stroke-width: 1.6;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+
+/* ======================================================
+   13. SERVICE NUMBER
+====================================================== */
+
+.ctpl-service-number {
+  color: var(--service-muted);
+
+  font-size: 32px;
+  font-weight: 750;
+  line-height: 1;
+
+  letter-spacing: -1px;
+
+  font-variant-numeric: tabular-nums;
+
+  transition: color .3s ease;
+}
+
+
+/* ======================================================
+   14. OPTIONAL SERVICE IMAGE
+====================================================== */
+
+.ctpl-service-visual {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 220px;
+
+  margin-bottom: 24px;
+
+  padding: 15px;
+
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, .65);
+
+  border:
+    1px solid rgba(255, 255, 255, .95);
+
+  border-radius: 12px;
+
+
+  img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    transition: transform .4s ease;
+  }
+}
+
+
+.ctpl-service-card:hover {
+
+  .ctpl-service-visual img {
+    transform: scale(1.04);
+  }
+}
+
+
+/* ======================================================
+   15. SERVICE INFORMATION
+====================================================== */
+
+.ctpl-service-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+
+  h2 {
+    margin: 0 0 12px;
+
+    color: var(--service-heading) !important;
+
+    font-size: 23px;
+    font-weight: 750;
+    line-height: 1.4;
+
+    letter-spacing: -.5px;
+
+    overflow-wrap: break-word;
+
+    opacity: 1;
+  }
+
+
+  p {
+    display: block;
+
+    width: 100%;
+    max-height: none;
+
+    margin: 0 0 24px;
+
+    color: var(--service-text) !important;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    white-space: normal;
+
+    overflow: visible;
+    overflow-wrap: break-word;
+
+    -webkit-line-clamp: unset;
+
+    opacity: 1;
+  }
+}
+
+
+/* Service Category */
 
 .ctpl-service-category {
   display: block;
 
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 
-  color: var(--service-accent);
+  color: var(--service-primary);
 
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
+
   letter-spacing: 1.3px;
 
-  line-height: 1.5;
+  text-transform: uppercase;
 }
 
 
-/* SERVICE TITLE */
-
-.ctpl-service-content h2 {
-  margin: 0 0 12px;
-
-  color: var(--service-title);
-
-  font-size: 22px;
-  font-weight: 750;
-  line-height: 1.35;
-
-  overflow-wrap: break-word;
-}
-
-
-/* ==========================================
-   COMPACT SERVICE DESCRIPTION
-========================================== */
-
-.ctpl-service-content p {
-  margin: 0 0 18px;
-
-  min-height: 0;
-
-  color: var(--service-text);
-
-  font-size: 14px;
-  line-height: 1.7;
-
-  display: -webkit-box;
-
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-
-  line-clamp: 4;
-
-  overflow: hidden;
-  overflow-wrap: break-word;
-}
-
-
-/* ==========================================
-   READ MORE LINK
-========================================== */
+/* ======================================================
+   16. EXPLORE SERVICE LINK
+====================================================== */
 
 .ctpl-service-link {
-  display: inline-flex;
+  display: flex;
+
   align-items: center;
+  justify-content: space-between;
 
-  gap: 8px;
+  gap: 12px;
 
-  width: fit-content;
+  width: 100%;
 
   margin-top: auto;
+  padding-top: 16px;
 
-  color: var(--service-accent);
+  color: var(--service-primary-hover);
 
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.5;
+  border-top:
+    1px solid rgba(255, 255, 255, .80);
 
-  transition: color 0.25s ease;
+  font-size: 14px;
+  font-weight: 700;
 }
+
 
 .ctpl-service-arrow {
   display: inline-block;
 
-  font-size: 17px;
+  font-size: 20px;
 
-  transition: transform 0.3s ease;
-}
-
-.ctpl-service-card:hover
-.ctpl-service-arrow {
-  transform: translate(3px, -3px);
+  transition: transform .3s ease;
 }
 
 
-/* ==========================================
-   DARK MODE
-========================================== */
+/* ======================================================
+   17. ITMS COMING SOON LABEL
+====================================================== */
 
-@media (prefers-color-scheme: dark) {
+.ctpl-service-coming-soon {
+  display: inline-flex;
 
-  :host {
+  align-items: center;
 
-    --service-background: #140B24;
+  align-self: flex-start;
 
-    --service-surface: #241438;
+  margin-top: auto;
 
-    --service-visual-bg: #241438;
+  padding: 9px 14px;
 
-    --service-border: #493568;
+  background: #E8DDF9;
 
-    --service-title: #f1f5f9;
+  color: #5B21B6;
 
-    --service-text: #CBBBE5;
+  border: 1px solid #D8C5F3;
 
-    --service-accent: #A78BFA;
+  border-radius: 6px;
 
-  }
+  font-size: 11px;
+  font-weight: 750;
 
-  .ctpl-service-card:hover {
-    border-color: #A78BFA;
-
-    box-shadow:
-      0 12px 30px rgba(0, 0, 0, 0.25);
-  }
-
+  letter-spacing: .8px;
 }
 
 
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
+/* ======================================================
+   18. TABLET RESPONSIVE DESIGN
+====================================================== */
 
 @media (max-width: 1024px) {
 
-  .ctpl-services-section {
-    padding: 55px 0 70px;
+  :host {
+    --service-gap: 20px;
   }
 
+<<<<<<< HEAD
   .ctpl-services-grid {
     gap: 20px;
   }
@@ -812,9 +1363,61 @@ a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
 
 @media (max-width: 768px) {
 
+=======
+>>>>>>> 6b8c4de8 (website updated)
   .ctpl-services-page-header {
 
+    &::before,
+    &::after {
+      right: -30%;
+    }
+  }
+
+  .ctpl-services-section {
+    padding: 45px 0 60px;
+  }
+
+  .ctpl-service-card {
+    padding: 24px;
+  }
+
+  .ctpl-service-content h2 {
+    font-size: 21px;
+  }
+
+  .ctpl-service-visual {
+    height: 190px;
+  }
+}
+
+
+/* ======================================================
+   19. MOBILE RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 768px) {
+
+  :host {
+    --service-gap: 18px;
+
+    --service-animation-duration: 850ms;
+    --service-animation-delay: 110ms;
+  }
+
+  .ctpl-services-page-header {
+    min-height: 300px;
+
     padding: 32px 0;
+
+    &::before,
+    &::after {
+      right: -45%;
+
+      opacity: .55;
+    }
+  }
+
+  .ctpl-services-heading {
 
     h1 {
       font-size: 34px;
@@ -823,13 +1426,149 @@ a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
     p {
       font-size: 13px;
     }
-
   }
 
   .ctpl-services-section {
+    padding: 35px 0 50px;
+  }
 
-    padding: 30px 0;
+  .ctpl-services-intro {
+    margin-bottom: 32px;
 
+    h2 {
+      font-size: 30px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .ctpl-services-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ctpl-service-card {
+    min-height: 270px;
+
+    padding: 24px;
+
+    border-radius: 14px;
+  }
+
+  .ctpl-service-icon {
+    width: 56px;
+    height: 56px;
+
+    svg {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  .ctpl-service-number {
+    font-size: 28px;
+  }
+
+  .ctpl-service-content h2 {
+    font-size: 21px;
+  }
+}
+
+
+/* ======================================================
+   20. SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 480px) {
+
+  .ctpl-services-intro h2 {
+    font-size: 26px;
+  }
+
+  .ctpl-service-card {
+    padding: 20px;
+  }
+
+  .ctpl-service-content {
+
+    h2 {
+      font-size: 19px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .ctpl-service-visual {
+    height: 160px;
+  }
+}
+
+
+/* ======================================================
+   21. ACCESSIBILITY — HIGH CONTRAST
+====================================================== */
+
+@media (forced-colors: active) {
+
+  .ctpl-services-intro h2 span {
+    background: none;
+
+    color: CanvasText;
+
+    -webkit-text-fill-color: CanvasText;
+  }
+
+  .ctpl-service-card {
+    border: 1px solid CanvasText;
+  }
+}
+
+
+/* ======================================================
+   22. ACCESSIBILITY — REDUCED MOTION
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ctpl-service-animation {
+    animation: none !important;
+
+    opacity: 1 !important;
+
+    transform: none !important;
+  }
+
+  .ctpl-service-card,
+  .ctpl-service-card::before,
+  .ctpl-service-card::after,
+  .ctpl-service-icon,
+  .ctpl-service-arrow,
+  .ctpl-service-number,
+  .ctpl-service-visual img {
+    animation: none !important;
+
+    transition: none !important;
+  }
+
+  .ctpl-service-card:hover {
+    transform: none;
+
+    &::before {
+      transform: skewX(-35deg);
+    }
+
+    .ctpl-service-arrow,
+    .ctpl-service-visual img {
+      transform: none;
+    }
   }
 
 }
+
+
+/* ======================================================
+   END — CTPL SERVICES PAGE
+====================================================== */

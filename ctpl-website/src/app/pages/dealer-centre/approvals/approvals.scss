@@ -1,126 +1,452 @@
+/* ======================================================
+   CTPL APPROVALS & SOP PAGE
+
+   Header : Titanium Purple
+   Theme  : Light Only
+   Header : Static / No Animation
+====================================================== */
+
 
 /* ==========================================
-   CTPL APPROVALS & SOP PAGE
+   01. THEME VARIABLES
 ========================================== */
 
 :host {
   display: block;
+  width: 100%;
+  min-width: 0;
+
+  color-scheme: light;
+
+  /* Primary Colours */
 
   --sop-blue: #7C3AED;
   --sop-blue-hover: #6D28D9;
+  --sop-accent-light: #A78BFA;
 
-  --sop-heading: #241438;
-  --sop-text: #475569;
+  /* Text Colours */
 
-  --sop-bg: #F8F5FF;
-  --sop-card: #ffffff;
-  --sop-border: #E7DEF4;
+  --sop-heading: #24183F;
+  --sop-text: #635B70;
+
+  /* Light Surfaces */
+
+  --sop-bg: #FAF8FF;
+  --sop-card: #FFFFFF;
+  --sop-border: #DFD1F8;
+  --sop-icon-bg: #F1EAFE;
+
+  /* Titanium Purple Header */
+
+  --sop-hero-start: #252135;
+  --sop-hero-middle: #514363;
+  --sop-hero-end: #A097B4;
+
+  --sop-hero-text: #FFFFFF;
+  --sop-hero-muted: #DED3EE;
+
+  /* Common Card Shadows */
+
+  --sop-card-shadow:
+    0 12px 30px rgba(62, 30, 113, .075);
+
+  --sop-card-hover-shadow:
+    0 18px 38px rgba(82, 42, 142, .12);
 }
 
+
 /* ==========================================
-   PAGE HEADER
+   02. COMMON PAGE STYLING
 ========================================== */
 
-.ctpl-sop-image-hero {
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+
+/* ==========================================
+   03. PAGE HEADER — TITANIUM PURPLE
+========================================== */
+
+:host .ctpl-sop-image-hero,
+:host .page-hero.ctpl-sop-image-hero {
   position: relative;
 
-  padding: 65px 0;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: block !important;
+
+  width: 100%;
+  height: auto !important;
+  min-height: 280px !important;
+
+  margin: 0;
+  padding: 45px 0 !important;
 
   background: linear-gradient(
     110deg,
-    #D354CE 0%,
-    #B83CDD 55%,
-    #A329EA 100%
+    var(--sop-hero-start) 0%,
+    var(--sop-hero-middle) 50%,
+    var(--sop-hero-end) 100%
   ) !important;
 
-  color: #ffffff;
+  color: var(--sop-hero-text);
+
+  text-align: left !important;
+
+  animation: none !important;
+  transition: none !important;
+
+  opacity: 1 !important;
+  transform: none !important;
+
+
+  /* Static Brushed Metallic Texture */
+
+  &::before {
+    content: '' !important;
+
+    display: block !important;
+
+    position: absolute;
+
+    inset: 0;
+    z-index: 0;
+
+    background: repeating-linear-gradient(
+      -3deg,
+      rgba(255, 255, 255, .035) 0px,
+      rgba(255, 255, 255, .035) 1px,
+      transparent 1px,
+      transparent 4px
+    ) !important;
+
+    mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Static Diagonal Glass Panel */
+
+  &::after {
+    content: '' !important;
+
+    display: block !important;
+
+    position: absolute;
+
+    top: -45%;
+    right: -15%;
+    bottom: auto;
+    left: auto;
+
+    z-index: 0;
+
+    width: 44%;
+    height: 200%;
+
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .13),
+      rgba(255, 255, 255, .04)
+    ) !important;
+
+    border: none;
+
+    border-left:
+      1px solid rgba(255, 255, 255, .38);
+
+    box-shadow:
+      -10px 0 0 rgba(255, 255, 255, .06);
+
+    transform: skewX(-30deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Header Content Container */
+
+  .container {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    min-height: 190px;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    text-align: left !important;
+  }
+
+
+  /* Header Label */
+
+  .eyebrow {
+    display: block;
+
+    margin: 0 0 18px;
+
+    color: var(--sop-hero-muted) !important;
+
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+
+  /* Main Header Title */
+
+  h1 {
+    margin: 0 0 24px;
+    padding: 0;
+
+    color: var(--sop-hero-text) !important;
+
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+
+    letter-spacing: -1.8px;
+
+    text-align: left;
+    overflow-wrap: break-word;
+  }
+
+
+  /* Optional Header Description */
+
+  p {
+    max-width: 800px;
+
+    margin: 0 0 20px;
+
+    color: var(--sop-hero-muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+
+  /* Header Button Alignment */
+
+  .page-hero-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 0;
+    padding: 0;
+  }
+
+
+  /* Disable Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
-.ctpl-sop-image-hero .container {
-  position: relative;
-  z-index: 1;
-}
 
-.ctpl-sop-image-hero .eyebrow {
-  color: #C4B5FD;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
+/* ==========================================
+   04. BACK TO HOME — GLASS BUTTON
+========================================== */
 
-.ctpl-sop-image-hero h1 {
-  margin: 15px 0 25px;
-
-  color: #ffffff !important;
-
-  font-size: clamp(36px, 4.5vw, 64px);
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.ctpl-sop-image-hero .page-hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.ctpl-sop-image-hero .btn-outline-light {
+:host .ctpl-sop-image-hero .btn-outline-light {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
-  min-height: 46px;
-  padding: 12px 20px;
+  gap: 12px;
 
-  background: transparent;
-  color: #ffffff;
+  width: fit-content;
+  min-height: 42px !important;
 
-  border: 1px solid rgba(255,255,255,0.4);
+  margin: 0;
+  padding: 10px 20px;
+
+  background:
+    rgba(255, 255, 255, .08) !important;
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid rgba(255, 255, 255, .35) !important;
+
   border-radius: 7px;
 
-  font-size: 14px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  font-size: 13px;
   font-weight: 700;
+  line-height: 1.5;
+
   text-decoration: none;
 
-  transition: background-color 0.2s ease;
+  cursor: pointer;
+
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+
+
+  /* Back Arrow */
+
+  .back-arrow {
+    display: inline-block;
+
+    font-size: 18px;
+    line-height: 1;
+
+    transform: none !important;
+  }
+
+
+  /* Static Hover Effect */
+
+  &:hover {
+    background:
+      rgba(255, 255, 255, .16) !important;
+
+    border-color:
+      rgba(255, 255, 255, .55) !important;
+
+    color: #FFFFFF !important;
+
+    transform: none !important;
+  }
+
+  &:active {
+    transform: none !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
 }
 
-.ctpl-sop-image-hero .btn-outline-light:hover {
-  background: rgba(255,255,255,0.12);
-}
 
 /* ==========================================
-   MAIN SECTION
+   05. MAIN SOP SECTION
 ========================================== */
 
 .sop-section {
-  padding: 70px 20px 90px;
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 60px 20px 70px;
 
   background: var(--sop-bg);
+  color: var(--sop-heading);
 }
+
+
+/* Main Content Container */
 
 .sop-container {
   width: 100%;
   max-width: 1240px;
 
   margin: 0 auto;
+  padding: 0;
 }
+
+
+/* ==========================================
+   06. SECTION HEADING
+========================================== */
 
 .sop-heading {
   margin-bottom: 32px;
+
+  h2 {
+    margin: 0;
+
+    color: var(--sop-heading);
+
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 800;
+    line-height: 1.25;
+
+    letter-spacing: -1px;
+
+    overflow-wrap: break-word;
+  }
+
+  p {
+    margin: 12px 0 0;
+
+    color: var(--sop-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
 }
 
-.sop-heading h2 {
-  margin: 0;
-
-  color: var(--sop-heading);
-
-  font-size: clamp(28px, 3vw, 42px);
-  font-weight: 800;
-}
 
 /* ==========================================
-   STATE BUTTONS GRID
+   07. STATE BUTTONS GRID
 ========================================== */
 
 .sop-states-grid {
@@ -129,18 +455,28 @@
   grid-template-columns:
     repeat(5, minmax(0, 1fr));
 
+  align-items: stretch;
+
+  width: 100%;
+
   gap: 14px;
+
   margin-bottom: 40px;
 }
 
-/* DEFAULT STATE BUTTON */
+
+/* ==========================================
+   08. DEFAULT STATE BUTTON
+========================================== */
 
 .sop-state-button {
   display: flex;
+
   align-items: center;
   justify-content: center;
 
   width: 100%;
+  min-width: 0;
   min-height: 56px;
 
   padding: 12px 15px;
@@ -151,178 +487,343 @@
   border: 1px solid var(--sop-border);
   border-radius: 9px;
 
+  box-shadow:
+    0 4px 12px rgba(62, 30, 113, .04);
+
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
+
   text-align: center;
+  overflow-wrap: anywhere;
 
   cursor: pointer;
 
   transform: none !important;
+
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+    background-color .2s ease,
+    border-color .2s ease,
+    color .2s ease,
+    box-shadow .2s ease;
+
+
+  /* Default State Hover */
+
+  &:hover {
+    background: var(--sop-icon-bg);
+
+    color: var(--sop-blue-hover);
+
+    border-color: var(--sop-accent-light);
+
+    box-shadow:
+      0 6px 16px rgba(124, 58, 237, .08);
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 3px solid #C4B5FD;
+    outline-offset: 3px;
+  }
+
+
+  /* Disabled State */
+
+  &:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+
+    box-shadow: none;
+  }
 }
 
-.sop-state-button:hover {
-  background: rgba(124, 58, 237,0.08);
-  border-color: var(--sop-blue);
-}
 
-/* SELECTED STATE */
+/* ==========================================
+   09. SELECTED STATE BUTTON
+========================================== */
 
-.sop-state-button.selected {
+.sop-state-button.selected,
+.sop-state-button[aria-pressed="true"] {
   background: var(--sop-blue);
-  color: #ffffff;
+  color: #FFFFFF;
 
   border-color: var(--sop-blue);
 
   font-weight: 700;
+
+  box-shadow:
+    0 6px 18px rgba(124, 58, 237, .18);
+
+  &:hover {
+    background: var(--sop-blue-hover);
+    color: #FFFFFF;
+
+    border-color: var(--sop-blue-hover);
+  }
 }
 
-.sop-state-button.selected:hover {
-  background: var(--sop-blue-hover);
-}
-
-.sop-state-button:focus-visible {
-  outline: 3px solid #C4B5FD;
-  outline-offset: 3px;
-}
 
 /* ==========================================
-   STATE AND DOCUMENT PANELS
+   10. STATE & DOCUMENT PANELS GRID
 ========================================== */
 
 .sop-detail-grid {
   display: grid;
 
   grid-template-columns:
-    minmax(0, 0.85fr)
+    minmax(0, .85fr)
     minmax(0, 1.5fr);
 
-  gap: 25px;
   align-items: stretch;
+
+  width: 100%;
+
+  gap: 25px;
 }
 
+
 /* ==========================================
-   LEFT STATE PANEL
+   11. COMMON WHITE GLASS PANELS
 ========================================== */
 
-.sop-state-panel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
+.sop-state-panel,
+.sop-documents-panel {
+  min-width: 0;
   min-height: 285px;
-  padding: 35px 25px;
 
   background: var(--sop-card);
   color: var(--sop-heading);
 
   border: 1px solid var(--sop-border);
-  border-radius: 14px;
+  border-radius: 16px;
+
+  backdrop-filter:
+    blur(14px) saturate(140%);
+
+  -webkit-backdrop-filter:
+    blur(14px) saturate(140%);
+
+  box-shadow: var(--sop-card-shadow);
+
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease;
+
+
+  /* Panel Text Colours */
+
+  h2,
+  h3,
+  h4,
+  strong {
+    color: var(--sop-heading);
+  }
+
+  p,
+  li {
+    color: var(--sop-text);
+  }
+
+
+  /* Panel Links */
+
+  a {
+    color: var(--sop-blue);
+
+    &:hover {
+      color: var(--sop-blue-hover);
+    }
+  }
+
+
+  /* Panel Hover Effect */
+
+  &:hover {
+    border-color: #B69AF2;
+
+    box-shadow: var(--sop-card-hover-shadow);
+  }
+}
+
+
+/* ==========================================
+   12. LEFT STATE PANEL
+========================================== */
+
+.sop-state-panel {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 35px 25px;
 
   text-align: center;
 
-  box-shadow: 0 8px 25px rgba(36, 20, 56,0.04);
+
+  /* State Name */
+
+  h3 {
+    margin: 0 0 12px;
+
+    color: var(--sop-heading);
+
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+  }
+
+
+  /* State Description */
+
+  p {
+    max-width: 280px;
+
+    margin: 0;
+
+    color: var(--sop-text);
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    overflow-wrap: break-word;
+  }
 }
+
+
+/* ==========================================
+   13. STATE MAP ICON
+========================================== */
 
 .sop-map-icon {
   display: grid;
   place-items: center;
+
+  flex-shrink: 0;
 
   width: 78px;
   height: 78px;
 
   margin-bottom: 22px;
 
-  background: rgba(124, 58, 237,0.09);
+  background: var(--sop-icon-bg);
+  color: var(--sop-blue);
+
+  border: 1px solid rgba(124, 58, 237, .10);
   border-radius: 50%;
+
+  transition:
+    background-color .25s ease,
+    border-color .25s ease;
+
+  svg {
+    display: block;
+
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+  }
 }
 
-.sop-map-icon svg {
-  display: block;
+
+/* Map Icon Hover */
+
+.sop-state-panel:hover .sop-map-icon {
+  background: #E9DFFE;
+  border-color: #C4B5FD;
 }
 
-.sop-state-panel h3 {
-  margin: 0 0 12px;
-
-  color: var(--sop-heading);
-
-  font-size: 23px;
-  font-weight: 800;
-}
-
-.sop-state-panel p {
-  max-width: 280px;
-
-  margin: 0;
-
-  color: var(--sop-text);
-
-  font-size: 15px;
-  line-height: 1.7;
-}
 
 /* ==========================================
-   RIGHT DOCUMENTS PANEL
+   14. RIGHT DOCUMENTS PANEL
 ========================================== */
 
 .sop-documents-panel {
-  min-height: 285px;
   padding: 30px;
 
-  background: var(--sop-card);
+  h3 {
+    margin: 0 0 22px;
 
-  border: 1px solid var(--sop-border);
-  border-radius: 14px;
+    color: var(--sop-heading);
 
-  box-shadow: 0 8px 25px rgba(36, 20, 56,0.04);
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    overflow-wrap: break-word;
+  }
 }
 
-.sop-documents-panel h3 {
-  margin: 0 0 22px;
 
-  color: var(--sop-heading);
-
-  font-size: 23px;
-  font-weight: 800;
-}
-
-/* EMPTY STATE */
+/* Documents Content */
 
 .sop-documents-content {
   width: 100%;
+  min-width: 0;
 }
 
+
+/* ==========================================
+   15. EMPTY DOCUMENTS STATE
+========================================== */
+
 .sop-empty-message {
+  width: 100%;
+
   padding: 20px 0;
 
   color: var(--sop-text);
 
   font-size: 15px;
   line-height: 1.8;
+
+  overflow-wrap: break-word;
 }
 
+
 /* ==========================================
-   DOCUMENT LINKS
+   16. DOCUMENTS LIST
 ========================================== */
 
 .sop-documents-list {
   display: flex;
+
   flex-direction: column;
+
+  width: 100%;
+
   gap: 13px;
 }
 
+
+/* ==========================================
+   17. DOCUMENT LINK
+========================================== */
+
 .sop-document-link {
   display: flex;
+
   align-items: center;
+
   gap: 15px;
 
   width: 100%;
+  min-width: 0;
   min-height: 65px;
 
   padding: 15px 18px;
@@ -334,20 +835,74 @@
 
   text-decoration: none;
 
+  cursor: pointer;
+
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+    background-color .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+
+
+  /* Document Link Hover */
+
+  &:hover {
+    background: var(--sop-icon-bg);
+
+    border-color: var(--sop-accent-light);
+
+    box-shadow:
+      0 6px 16px rgba(124, 58, 237, .06);
+
+    .sop-view-label {
+      color: var(--sop-blue-hover);
+    }
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid var(--sop-blue);
+    outline-offset: 3px;
+  }
 }
 
-.sop-document-link:hover {
-  background: rgba(124, 58, 237,0.08);
-  border-color: var(--sop-blue);
-}
+
+/* ==========================================
+   18. DOCUMENT ICON
+========================================== */
 
 .sop-document-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
   flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  background: var(--sop-icon-bg);
+  color: var(--sop-blue);
+
+  border-radius: 9px;
+
   font-size: 24px;
+  line-height: 1;
+
+  svg {
+    display: block;
+
+    max-width: 24px;
+    max-height: 24px;
+  }
 }
+
+
+/* ==========================================
+   19. DOCUMENT TITLE
+========================================== */
 
 .sop-document-title {
   flex: 1;
@@ -358,8 +913,15 @@
 
   font-size: 15px;
   font-weight: 600;
+  line-height: 1.5;
+
   overflow-wrap: anywhere;
 }
+
+
+/* ==========================================
+   20. DOCUMENT VIEW LABEL
+========================================== */
 
 .sop-view-label {
   flex-shrink: 0;
@@ -368,113 +930,16 @@
 
   font-size: 12px;
   font-weight: 800;
+  line-height: 1.5;
+
   white-space: nowrap;
+
+  transition: color .2s ease;
 }
 
-/* ==========================================
-   AUTOMATIC DARK MODE
-========================================== */
-
-@media (prefers-color-scheme: dark) {
-
-  :host {
-    --sop-heading: #f1f5f9;
-    --sop-text: #CBBBE5;
-
-    --sop-bg: #140B24;
-    --sop-card: #241438;
-    --sop-border: #493568;
-  }
-
-  .sop-section {
-    background: #140B24;
-  }
-
-  .sop-heading h2 {
-    color: #f1f5f9;
-  }
-
-  .sop-state-button {
-    background: #241438;
-    color: #f1f5f9;
-
-    border-color: #493568;
-  }
-
-  .sop-state-button:hover {
-    background: #33204B;
-    border-color: #7C3AED;
-  }
-
-  .sop-state-button.selected,
-  .sop-state-button.selected:hover {
-    background: #7C3AED;
-
-    color: #ffffff;
-    border-color: #7C3AED;
-  }
-
-  /* LEFT PANEL - NO WHITE BACKGROUND */
-
-  .sop-state-panel {
-    background: #241438 !important;
-    background-image: none !important;
-
-    color: #f1f5f9;
-
-    border-color: #493568;
-    box-shadow: none;
-  }
-
-  .sop-state-panel h3 {
-    color: #f1f5f9;
-  }
-
-  .sop-state-panel p {
-    color: #CBBBE5;
-  }
-
-  .sop-map-icon {
-    background: #3B2857;
-  }
-
-  /* DOCUMENTS PANEL */
-
-  .sop-documents-panel {
-    background: #241438;
-    border-color: #493568;
-    box-shadow: none;
-  }
-
-  .sop-documents-panel h3 {
-    color: #f1f5f9;
-  }
-
-  .sop-empty-message {
-    color: #CBBBE5;
-  }
-
-  .sop-document-link {
-    background: #1E1035;
-    border-color: #493568;
-  }
-
-  .sop-document-link:hover {
-    background: #33204B;
-  }
-
-  .sop-document-title {
-    color: #f1f5f9;
-  }
-
-  .sop-view-label {
-    color: #C4B5FD;
-  }
-
-}
 
 /* ==========================================
-   TABLET
+   21. LARGE TABLET RESPONSIVE
 ========================================== */
 
 @media (max-width: 1100px) {
@@ -483,8 +948,26 @@
     grid-template-columns:
       repeat(4, minmax(0, 1fr));
   }
-
 }
+
+
+/* ==========================================
+   22. TABLET HEADER RESPONSIVE
+========================================== */
+
+@media (max-width: 1024px) {
+
+  :host .ctpl-sop-image-hero::after,
+  :host .page-hero.ctpl-sop-image-hero::after {
+    right: -25%;
+    width: 48%;
+  }
+}
+
+
+/* ==========================================
+   23. SMALL TABLET RESPONSIVE
+========================================== */
 
 @media (max-width: 900px) {
 
@@ -494,373 +977,316 @@
   }
 
   .sop-detail-grid {
-    grid-template-columns: 1fr 1.4fr;
-  }
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1.4fr);
 
+    gap: 20px;
+  }
 }
 
+
 /* ==========================================
-   MOBILE
+   24. MOBILE RESPONSIVE DESIGN
 ========================================== */
 
 @media (max-width: 768px) {
 
-  .ctpl-sop-image-hero {
-    padding: 45px 0;
+  /* Titanium Purple Header */
+
+  :host .ctpl-sop-image-hero,
+  :host .page-hero.ctpl-sop-image-hero {
+    min-height: 240px !important;
+
+    padding: 32px 0 !important;
+
+    .container {
+      min-height: 176px;
+    }
+
+    &::after {
+      right: -35%;
+      width: 55%;
+
+      opacity: .65 !important;
+    }
+
+    .eyebrow {
+      margin-bottom: 14px;
+
+      font-size: 11px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+
+      font-size: clamp(30px, 6vw, 42px);
+
+      letter-spacing: -1px;
+    }
+
+    p {
+      font-size: 13px;
+    }
   }
 
-  .sop-section {
-    padding: 45px 15px 65px;
+
+  /* Back to Home Button */
+
+  :host .ctpl-sop-image-hero .btn-outline-light {
+    min-height: 38px !important;
+
+    padding: 9px 15px;
+
+    font-size: 12px;
   }
+
+
+  /* Main SOP Section */
+
+  .sop-section {
+    padding: 40px 15px 55px;
+  }
+
+
+  /* Section Heading */
+
+  .sop-heading {
+    margin-bottom: 24px;
+
+    h2 {
+      font-size: 29px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+
+  /* State Buttons Grid */
 
   .sop-states-grid {
     grid-template-columns:
       repeat(2, minmax(0, 1fr));
 
     gap: 10px;
+
     margin-bottom: 30px;
   }
 
+
+  /* State Buttons */
+
   .sop-state-button {
     min-height: 50px;
+
     font-size: 13px;
   }
 
+
+  /* State & Documents Panels */
+
   .sop-detail-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:
+      minmax(0, 1fr);
+
     gap: 20px;
   }
 
+
+  /* State Panel */
+
   .sop-state-panel {
     min-height: 220px;
+
+    padding: 25px 20px;
+
+    h3 {
+      font-size: 21px;
+    }
+
+    p {
+      font-size: 14px;
+    }
   }
+
+
+  /* State Map Icon */
+
+  .sop-map-icon {
+    width: 68px;
+    height: 68px;
+
+    margin-bottom: 18px;
+  }
+
+
+  /* Documents Panel */
 
   .sop-documents-panel {
     min-height: 220px;
+
     padding: 25px 20px;
+
+    h3 {
+      font-size: 21px;
+    }
   }
 
+
+  /* Empty Documents Message */
+
+  .sop-empty-message {
+    font-size: 14px;
+  }
+
+
+  /* Document Links */
+
+  .sop-document-link {
+    min-height: 60px;
+
+    padding: 12px 14px;
+  }
+
+  .sop-document-title {
+    font-size: 14px;
+  }
 }
+
+
+/* ==========================================
+   25. SMALL MOBILE SCREENS
+========================================== */
 
 @media (max-width: 480px) {
 
-  .sop-states-grid {
-    grid-template-columns: 1fr 1fr;
+  :host .ctpl-sop-image-hero h1,
+  :host .page-hero.ctpl-sop-image-hero h1 {
+    font-size: clamp(28px, 7vw, 34px);
   }
+
+
+  /* State Grid */
+
+  .sop-states-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+
+  /* State Buttons */
 
   .sop-state-button {
     padding: 10px 8px;
+
     font-size: 12px;
   }
 
-  .sop-document-link {
-    flex-wrap: wrap;
+
+  /* Documents Panel */
+
+  .sop-documents-panel {
+    padding: 20px 15px;
   }
+
+
+  /* Document Links */
+
+  .sop-document-link {
+    display: grid;
+
+    grid-template-columns:
+      36px minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 8px 12px;
+
+    padding: 12px;
+  }
+
+
+  /* Document Icon */
+
+  .sop-document-icon {
+    width: 36px;
+    height: 36px;
+
+    font-size: 20px;
+  }
+
+
+  /* Document Title */
+
+  .sop-document-title {
+    font-size: 13px;
+  }
+
+
+  /* View Document Label */
 
   .sop-view-label {
-    margin-left: 39px;
-  }
+    grid-column: 2;
 
+    margin: 0;
+
+    font-size: 11px;
+  }
 }
 
+
 /* ==========================================
-   REDUCED MOTION
+   26. VERY SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 380px) {
+
+  .sop-heading h2 {
+    font-size: 26px;
+  }
+
+  .sop-state-panel,
+  .sop-documents-panel {
+    padding: 18px 14px;
+  }
+
+  .sop-state-button {
+    min-height: 48px;
+  }
+}
+
+
+/* ==========================================
+   27. REDUCED MOTION ACCESSIBILITY
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .sop-state-button,
-  .sop-document-link {
-    transition: none;
+  :host * {
+    scroll-behavior: auto;
   }
 
-}
+  .sop-state-button,
+  .sop-state-panel,
+  .sop-documents-panel,
+  .sop-map-icon,
+  .sop-document-link,
+  .sop-view-label {
+    animation: none !important;
+    transition: none !important;
+  }
 
-
-/* CTPL premium purple theme — page-specific refinements */
-
-.sop-state-button { background:#562677; border-color:#704490; border-radius:16px; box-shadow:0 12px 30px rgba(68,27,104,.12); color:#FFF; transition:background-color .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease; }
-.sop-state-button:hover { background:#632C89; border-color:#B58BE8; transform:translateY(-3px); box-shadow:0 18px 38px rgba(68,27,104,.19); }
-.sop-state-button h2, .sop-state-button h3, .sop-state-button h4, .sop-state-button strong { color:#FFF; }
-.sop-state-button p, .sop-state-button li { color:#F0E6FA; }
-.sop-state-button a, .sop-state-button .card-link, .sop-state-button .ctpl-service-link, .sop-state-button .ctpl-investor-link { color:#FFF; }
-.sop-map-icon { color:#7C3AED; background:#F2E8FF; }
-.sop-heading { color:#7C3AED; }
-.sop-view-label { color:#7C3AED; }
-@media (prefers-reduced-motion: reduce) { .sop-state-button, .sop-state-button:hover { transform:none; transition:none; } }
-
-
-
-/* CTPL premium purple theme — page-specific refinements */
-
-:host { --de-primary:#7C3AED; --sop-blue:#7C3AED; --vlt-primary:#7C3AED; --esim-primary:#7C3AED; --sms-primary:#7C3AED; --rfc-blue:#7C3AED; }
-.de-form-section,.vlt-info-section,.esim-validity-info,.sms-guide-section,.sop-section,.ctpl-rfc-overview,.cc-office-section,.cc-contact-section { background:#FBF9FF; }
-.de-form-card,.vlt-info-card,.sms-guide-card,.sop-documents-panel,.sop-state-panel { border-radius:18px; border-color:#E8DCF9; box-shadow:0 12px 34px rgba(71,27,120,.08); }
-.de-submit,.vlt-support-button,.sms-support-button,.de-contact-button,.ctpl-get-in-touch,.cc-submit { background:#7C3AED; border-color:#7C3AED; }
-.de-submit:hover,.vlt-support-button:hover,.sms-support-button:hover,.de-contact-button:hover,.ctpl-get-in-touch:hover { background:#6827C1; }
-.de-partner-section,.vlt-support-section,.sms-support-section,.ctpl-service-contact { background:linear-gradient(115deg,#31164D,#6932A4 65%,#8544BD); }
-
-
-/* ================================================
-   INTRA LIGHT PALETTE — CTPL page-specific overrides
-   White cards + blue/cyan actions + lavender icons
-   Original structure and images retained.
-=============================================== */
-
-
-.sop-state-panel,.sop-documents-panel,.sms-guide-card,.vlt-info-card,.de-form-card {background:#FFFFFF;border:1px solid #DCE7F2;color:#0F1830;box-shadow:0 8px 26px rgba(20,65,120,.065);}
-
-.sop-state-panel h2,.sop-state-panel h3,.sop-state-panel h4,.sop-state-panel strong,.sop-documents-panel h2,.sop-documents-panel h3,.sop-documents-panel h4,.sop-documents-panel strong,.sms-guide-card h2,.sms-guide-card h3,.sms-guide-card h4,.sms-guide-card strong,.vlt-info-card h2,.vlt-info-card h3,.vlt-info-card h4,.vlt-info-card strong,.de-form-card h2,.de-form-card h3,.de-form-card h4,.de-form-card strong{color:#0F1830;}
-.sop-state-panel p,.sop-state-panel li,.sop-documents-panel p,.sop-documents-panel li,.sms-guide-card p,.sms-guide-card li,.vlt-info-card p,.vlt-info-card li,.de-form-card p,.de-form-card li{color:#475569;}
-.sop-state-panel a,.sop-state-panel .card-link,.sop-state-panel .ctpl-service-link,.sop-state-panel .ctpl-investor-link,.sop-documents-panel a,.sop-documents-panel .card-link,.sop-documents-panel .ctpl-service-link,.sop-documents-panel .ctpl-investor-link,.sms-guide-card a,.sms-guide-card .card-link,.sms-guide-card .ctpl-service-link,.sms-guide-card .ctpl-investor-link,.vlt-info-card a,.vlt-info-card .card-link,.vlt-info-card .ctpl-service-link,.vlt-info-card .ctpl-investor-link,.de-form-card a,.de-form-card .card-link,.de-form-card .ctpl-service-link,.de-form-card .ctpl-investor-link{color:#0877E8;}
-
-.sop-state-panel:hover,.sop-documents-panel:hover,.sms-guide-card:hover,.vlt-info-card:hover,.de-form-card:hover{background:#F8FBFF;border-color:#A78BFA;box-shadow:0 14px 34px rgba(22,67,135,.11);}
-
-.sop-map-icon{color:#885CF6;background:#EDE9FE;border-color:#DDD6FE;}
-
-.ctpl-sop-image-hero{background:linear-gradient(112deg,#163D70 0%,#2563EB 55%,#7751D9 100%);}
-
-.ctpl-service-contact,.de-partner-section,.vlt-support-section,.sms-support-section{background:linear-gradient(112deg,#132C54,#155E9B 70%,#6547BE);}
-
-.cc-office-section,.sop-section,.sms-guide-section,.vlt-info-section,.esim-validity-info,.de-form-section{background-color:#F8FAFF;}
-
-.sop-state-button {background:#FFFFFF;color:#0F1830;border-color:#DCE7F2;}.sop-state-button.selected,.sop-state-button[aria-pressed="true"]{background:#885CF6;color:#FFFFFF;border-color:#885CF6;}.sop-state-button:hover:not(.selected){background:#EDE9FE;border-color:#A78BFA;}
-
-
-@media(prefers-reduced-motion:reduce){:host *{scroll-behavior:auto;}}
-
-
-/* CTPL WHITE GLASS / PURPLE ICONS • APPROVED DESIGN SYSTEM */
-:host {--dealer-blue:#7C3AED;--dealer-blue-hover:#6D28D9;--de-primary:#7C3AED;--de-primary-hover:#6D28D9;--sop-blue:#7C3AED;--sop-blue-hover:#6D28D9;--esim-primary:#7C3AED;--vlt-primary:#7C3AED;--sms-primary:#7C3AED;--sms-primary-hover:#6D28D9;--rfc-blue:#7C3AED;}
-.de-form-card,
-.sms-guide-card,
-.sop-documents-panel,
-.sop-state-panel,
-.vlt-info-card {
- background:rgba(255,255,255,.94)!important; color:#21183B; border:1px solid #E9E1F7; border-radius:16px; box-shadow:0 12px 30px rgba(62,30,113,.075);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);}
-.de-form-card,
-.sms-guide-card,
-.sop-documents-panel,
-.sop-state-panel,
-.vlt-info-card h2, .de-form-card,
-.sms-guide-card,
-.sop-documents-panel,
-.sop-state-panel,
-.vlt-info-card h3 {color:#24183F;}
-.de-form-card,
-.sms-guide-card,
-.sop-documents-panel,
-.sop-state-panel,
-.vlt-info-card p {color:#5D5872;}
-.sop-document-icon,
-.sop-map-icon {color:#7C3AED!important;}
-.sop-document-icon, .sop-map-icon {background-color:#F1EAFE!important;}
-a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
-
-/* Consistent CTPL light surfaces and purple tokens */
-:host {
-  --de-primary: #7C3AED;
-  --dealer-blue: #7C3AED;
-  --esim-primary: #7C3AED;
-  --rfc-blue: #7C3AED;
-  --sms-primary: #7C3AED;
-  --sop-bg: #FAF8FF;
-  --sop-blue: #7C3AED;
-  --sop-border: #E7DEFA;
-  --sop-card: #FFFFFF;
-  --sop-heading: #24183F;
-  --sop-text: #5D5872;
-  --vlt-primary: #7C3AED;
+  .sop-state-button:hover,
+  .sop-state-panel:hover,
+  .sop-documents-panel:hover,
+  .sop-document-link:hover {
+    transform: none !important;
+  }
 }
 
 
 /* ======================================================
-   CTPL APPROVALS & SOP — FINAL HEADER DESIGN
+   END — CTPL APPROVALS & SOP PAGE
 ====================================================== */
-
-:host .page-hero.ctpl-sop-image-hero {
-  position: relative;
-
-  display: block !important;
-
-  width: 100%;
-  height: auto !important;
-  min-height: 0 !important;
-
-  padding: 40px 0 35px !important;
-
-  box-sizing: border-box;
-
-  background: linear-gradient(
-    90deg,
-    #D164D5 0%,
-    #B74CE0 50%,
-    #A53BE4 100%
-  ) !important;
-
-  color: #FFFFFF;
-  text-align: left !important;
-}
-
-
-/* ==========================================
-   HEADER CONTAINER
-========================================== */
-
-.ctpl-sop-image-hero .container {
-  position: relative;
-
-  width: 90%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0;
-
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
-  z-index: 1;
-}
-
-
-/* HEADER LABEL */
-
-.ctpl-sop-image-hero .eyebrow {
-  color: #FFFFFF !important;
-
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-
-/* HEADER TITLE */
-
-.ctpl-sop-image-hero h1 {
-  margin: 12px 0;
-
-  color: #FFFFFF !important;
-
-  font-size: clamp(34px, 4.5vw, 56px);
-  font-weight: 750;
-  line-height: 1.15;
-}
-
-
-/* BUTTON CONTAINER */
-
-.ctpl-sop-image-hero .page-hero-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-
-  margin-top: 12px;
-}
-
-
-/* ==========================================
-   TRANSPARENT BACK TO HOME BUTTON
-========================================== */
-
-.ctpl-sop-image-hero .btn-outline-light {
-  display: inline-flex;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 10px;
-  width: fit-content;
-
-  min-height: 0 !important;
-
-  padding: 10px 18px;
-
-  background: rgba(255, 255, 255, 0.12) !important;
-  color: #FFFFFF !important;
-
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
-  border-radius: 6px;
-
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.5;
-
-  text-decoration: none;
-  cursor: pointer;
-
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s ease;
-}
-
-
-/* BUTTON HOVER */
-
-.ctpl-sop-image-hero .btn-outline-light:hover {
-  background: rgba(255, 255, 255, 0.22) !important;
-
-  border-color: rgba(255, 255, 255, 0.7) !important;
-
-  color: #FFFFFF !important;
-
-  transform: translateX(-3px);
-}
-
-
-/* BUTTON ACTIVE */
-
-.ctpl-sop-image-hero .btn-outline-light:active {
-  transform: scale(0.97);
-}
-
-
-/* KEYBOARD ACCESSIBILITY */
-
-.ctpl-sop-image-hero .btn-outline-light:focus-visible {
-  outline: 2px solid #FFFFFF;
-  outline-offset: 4px;
-}
-
-
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
-
-@media (max-width: 768px) {
-
-  :host .page-hero.ctpl-sop-image-hero {
-    padding: 30px 0 25px !important;
-  }
-
-  .ctpl-sop-image-hero h1 {
-    font-size: clamp(28px, 6vw, 36px);
-  }
-
-  .ctpl-sop-image-hero .btn-outline-light {
-    padding: 9px 15px;
-    font-size: 12px;
-  }
-
-}
-
-
-/* ==========================================
-   REDUCED MOTION
-========================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .ctpl-sop-image-hero .btn-outline-light {
-    transition: none;
-  }
-
-  .ctpl-sop-image-hero .btn-outline-light:hover,
-  .ctpl-sop-image-hero .btn-outline-light:active {
-    transform: none;
-  }
-
-}

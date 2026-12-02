@@ -1,105 +1,456 @@
-
-/* ==========================================
+/* ======================================================
    CTPL PRODUCTS PAGE
-========================================== */
+
+   Theme       : Quartz & Muted Violet
+   Header      : Obsidian Amethyst
+   Cards       : Prism Cut Glass
+   Images      : Original Product Images
+   Mode        : Light Only
+====================================================== */
+
+
+/* ======================================================
+   01. HOST & CENTRALIZED THEME VARIABLES
+====================================================== */
 
 :host {
   display: block;
+
   width: 100%;
   min-width: 0;
 
-  --product-background: #ffffff;
-  --product-surface: #F8F5FF;
-  --product-image-bg: #F8F4FF;
-  --product-border: #E7DEF4;
-  --product-title: #241438;
-  --product-text: #475569;
+  color-scheme: light;
+
+
+  /* Primary Colours */
+
+  --product-background: #F8F5FC;
+  --product-surface: #FFFFFF;
+  --product-border: #E9E1F7;
+
+  --product-title: #28183E;
+  --product-text: #635B70;
+
   --product-accent: #7C3AED;
+  --product-accent-hover: #5B21B6;
+
+
+  /* Obsidian Amethyst Header */
+
+  --obsidian-dark: #322C48;
+  --obsidian-medium: #38264F;
+  --obsidian-light: #745998;
+
+  --obsidian-text: #F0E6FA;
+  --obsidian-accent: #D8B4FE;
+
+  --product-header-gradient: linear-gradient(
+    110deg,
+    var(--obsidian-dark) 0%,
+    var(--obsidian-medium) 50%,
+    var(--obsidian-light) 100%
+  );
+
+
+  /* Prism Cut Glass Colours */
+
+  --product-prism-border: #E1D2F5;
+  --product-prism-hover-border: #B69AF2;
+
+  --product-prism-gradient: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+
+  /* Glass Card Shadows */
+
+  --product-prism-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --product-prism-hover-shadow:
+    0 18px 36px rgba(82, 42, 142, .15),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+
+  /* Product Image Surface */
+
+  --product-image-background:
+    rgba(255, 255, 255, .75);
+
+  --product-image-border:
+    rgba(255, 255, 255, .95);
+
+
+  /* Product Placeholder */
+
+  --product-placeholder-gradient: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #F1E7FF 45%,
+    #E5D5F9 100%
+  );
 }
 
 
-/* ==========================================
-   COMMON PAGE STYLING
-========================================== */
+/* ======================================================
+   02. COMMON BOX SIZING
+====================================================== */
+
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+
+/* ======================================================
+   03. PRODUCTS PAGE MAIN WRAPPER
+====================================================== */
 
 .ctpl-products-page {
   width: 100%;
+  min-width: 0;
   min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
 
   background: var(--product-background);
   color: var(--product-title);
 }
 
-.ctpl-products-section {
+
+/* ======================================================
+   04. PRODUCTS HEADER — OBSIDIAN AMETHYST
+====================================================== */
+
+.ctpl-products-page-header {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex !important;
+
+  align-items: center;
+  justify-content: flex-start;
+
   width: 100%;
+  min-height: 370px !important;
+  height: auto;
 
-  padding: 70px 0 90px;
+  padding: 45px 0 !important;
 
-  box-sizing: border-box;
+  background: var(--product-header-gradient) !important;
+
+  color: #FFFFFF;
+
+  text-align: left !important;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* ==========================================
+     COMMON DIAGONAL PANEL PROPERTIES
+  ========================================== */
+
+  &::before,
+  &::after {
+    content: '' !important;
+
+    display: block !important;
+
+    position: absolute;
+
+    z-index: 0;
+
+    top: -50%;
+    right: -18%;
+
+    bottom: auto;
+    left: auto;
+
+    height: 200%;
+
+    border: none;
+    border-radius: 0;
+
+    transform: skewX(-35deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Main Static Diagonal Panel */
+
+  &::before {
+    width: 48%;
+
+    background:
+      rgba(28, 24, 41, .30) !important;
+
+    border-left:
+      2px solid rgba(216, 180, 254, .65);
+  }
+
+
+  /* Secondary Diagonal Edge */
+
+  &::after {
+    width: calc(48% - 55px);
+
+    background: transparent !important;
+
+    border-left:
+      1px solid rgba(216, 180, 254, .40);
+  }
+
+
+  /* ==========================================
+     HEADER CONTAINER
+  ========================================== */
+
+  .container {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    text-align: left !important;
+  }
+
+
+  /* Header Content */
+
+  .ctpl-products-heading {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    text-align: left !important;
+
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+
+  /* Header Label */
+
+  .ctpl-products-label {
+    display: block;
+
+    margin: 0 0 12px;
+
+    color: #DED3EE !important;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+  }
+
+
+  /* Header Title */
+
+  h1 {
+    margin: 0 0 12px;
+    padding: 0;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+
+    text-align: left !important;
+  }
+
+
+  /* Header Description */
+
+  p {
+    max-width: 730px;
+
+    margin: 0 0 20px;
+    padding: 0;
+
+    color: var(--obsidian-text) !important;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    text-align: left !important;
+  }
+
+
+  /* Disable Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Keep All Header Information Visible */
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 
-/* ==========================================
-   PAGE CONTAINER
-========================================== */
+/* ======================================================
+   05. BACK TO HOME — OBSIDIAN GLASS BUTTON
+====================================================== */
 
-.ctpl-products-section .container {
-  width: 90%;
-  max-width: 1440px;
+.ctpl-products-back-btn {
+  display: inline-flex;
 
-  margin: 0 auto;
-  padding: 0;
+  align-items: center;
+  justify-content: center;
 
-  box-sizing: border-box;
-}
+  gap: 10px;
 
+  width: fit-content;
+  min-height: 38px;
 
-/* ==========================================
-   PAGE HEADING
-========================================== */
+  padding: 10px 16px;
 
-.ctpl-products-heading {
-  margin-bottom: 48px;
-}
+  background:
+    rgba(255, 255, 255, .08);
 
-.ctpl-products-label {
-  display: block;
+  color: #FFFFFF !important;
 
-  margin-bottom: 14px;
+  border:
+    1px solid rgba(255, 255, 255, .45);
 
-  color: var(--product-accent);
+  border-radius: 6px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 
   font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
+  font-weight: 600;
+  line-height: 1.5;
 
-  text-transform: uppercase;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* Back Arrow */
+
+  .back-arrow {
+    display: inline-block;
+
+    font-size: 17px;
+    line-height: 1;
+
+    transform: none !important;
+    transition: none !important;
+  }
+
+
+  /* Static Hover Effect */
+
+  &:hover {
+    background:
+      rgba(255, 255, 255, .20);
+
+    border-color: var(--obsidian-accent);
+
+    color: #FFFFFF !important;
+
+    transform: none !important;
+  }
+
+
+  &:active {
+    transform: none !important;
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
 }
 
-.ctpl-products-heading h1 {
-  margin: 0 0 18px;
 
-  color: var(--product-title);
+/* ======================================================
+   06. PRODUCTS PAGE BODY
+====================================================== */
 
-  font-size: clamp(36px, 4vw, 56px);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -1.8px;
+.ctpl-products-section {
+  width: 100%;
+  min-width: 0;
+
+  padding: 45px 0 60px;
+
+  background: var(--product-background);
+
+
+  /* Products Container */
+
+  .container {
+    width: 90%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0;
+  }
 }
 
-.ctpl-products-heading p {
-  margin: 0;
 
-  color: var(--product-text);
+/* ======================================================
+   07. PRODUCTS GRID
 
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-
-/* ==========================================
-   PRODUCT GRID
-========================================== */
+   Desktop : Two Columns
+   Mobile  : Single Column
+====================================================== */
 
 .ctpl-products-grid {
   display: grid;
@@ -109,153 +460,446 @@
 
   align-items: stretch;
 
-  gap: 26px;
-
   width: 100%;
+
+  gap: 24px;
 }
 
 
-/* ==========================================
-   PRODUCT CARD
-========================================== */
+/* ======================================================
+   08. PRODUCT CARDS — PRISM CUT GLASS
+====================================================== */
 
 .ctpl-product-card {
   position: relative;
 
+  isolation: isolate;
+  overflow: hidden;
+
   display: flex;
+
   flex-direction: column;
 
   width: 100%;
   min-width: 0;
 
-  background: var(--product-surface);
+  padding: 24px;
 
-  border: 1px solid var(--product-border);
-  border-radius: 15px;
+  background: var(--product-prism-gradient);
 
-  box-sizing: border-box;
+  color: var(--product-title);
 
-  overflow: hidden;
+  border: 1px solid var(--product-prism-border);
+  border-radius: 16px;
 
-  color: inherit;
+  backdrop-filter:
+    blur(20px) saturate(150%);
+
+  -webkit-backdrop-filter:
+    blur(20px) saturate(150%);
+
+  box-shadow: var(--product-prism-shadow);
+
   text-decoration: none;
 
   cursor: pointer;
 
   transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s ease;
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* ==========================================
+     DIAGONAL PRISM GLASS PANEL
+  ========================================== */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: -30%;
+    right: -30%;
+
+    width: 65%;
+    height: 170%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56) 0%,
+      rgba(182, 149, 237, .25) 50%,
+      rgba(255, 255, 255, .63) 100%
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform .6s cubic-bezier(.2, .75, .2, 1);
+  }
+
+
+  /* ==========================================
+     CRYSTAL SURFACE REFLECTION
+  ========================================== */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    z-index: -1;
+
+    inset: 1px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .40) 0%,
+      rgba(255, 255, 255, .10) 40%,
+      transparent 70%
+    );
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    pointer-events: none;
+  }
+
+
+  /* Product Headings */
+
+  h2,
+  h3,
+  h4,
+  strong {
+    color: var(--product-title);
+  }
+
+
+  /* Product Description */
+
+  p,
+  li {
+    color: var(--product-text);
+  }
+
+
+  /* ==========================================
+     PREMIUM HOVER EFFECT
+  ========================================== */
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--product-prism-hover-border);
+
+    box-shadow: var(--product-prism-hover-shadow);
+
+
+    /* Diagonal Glass Movement */
+
+    &::before {
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+    }
+
+
+    /* Smooth Product Image Zoom */
+
+    .ctpl-product-image img {
+      transform: scale(1.05);
+    }
+
+
+    /* Product Image Frame Highlight */
+
+    .ctpl-product-image {
+      border-color: #C4B5FD;
+
+      box-shadow:
+        0 8px 22px rgba(124, 58, 237, .10),
+        inset 0 1px 2px #FFFFFF;
+    }
+
+
+    /* Placeholder Highlight */
+
+    .ctpl-product-placeholder {
+      transform: translateY(-3px);
+    }
+
+
+    /* Explore Product Link */
+
+    .ctpl-product-link {
+      color: var(--product-accent-hover);
+    }
+
+
+    /* Explore Arrow Animation */
+
+    .ctpl-product-arrow {
+      transform: translate(3px, -3px);
+    }
+  }
+
+
+  /* Card Elevation */
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid var(--product-accent);
+    outline-offset: 4px;
+  }
 }
 
-.ctpl-product-card:hover {
 
-  border-color: #A78BFA;
+/* ======================================================
+   09. PRODUCT IMAGE — CRYSTAL DISPLAY FRAME
 
-  box-shadow:
-    0 15px 35px rgba(0, 0, 0, 0.15);
-
-}
-
-.ctpl-product-card:focus-visible {
-
-  outline: 2px solid var(--product-accent);
-  outline-offset: 4px;
-
-}
-
-
-/* ==========================================
-   PRODUCT IMAGE
-========================================== */
+   Original product images are retained.
+   No image cropping or stretching.
+====================================================== */
 
 .ctpl-product-image {
   position: relative;
 
+  z-index: 1;
+
   display: flex;
+
   align-items: center;
   justify-content: center;
 
   width: 100%;
-  height: 230px;
+  min-width: 0;
 
-  padding: 18px;
+  height: 280px;
 
-  box-sizing: border-box;
+  margin: 0 0 24px;
+  padding: 22px;
 
   overflow: hidden;
 
-  background: var(--product-image-bg);
+  background: var(--product-image-background);
+
+  border: 1px solid var(--product-image-border);
+  border-radius: 12px;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, .95),
+    0 5px 15px rgba(73, 49, 103, .05);
+
+  transition:
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* ==========================================
+     ORIGINAL PRODUCT IMAGE
+  ========================================== */
+
+  img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    transition:
+      transform .6s cubic-bezier(.2, .75, .2, 1);
+  }
 }
 
-.ctpl-product-image img {
-  display: block;
 
-  width: 100%;
-  height: 100%;
+/* ======================================================
+   10. PRODUCT PLACEHOLDER — CRYSTAL GLASS
 
-  max-width: 100%;
-  max-height: 100%;
-
-  object-fit: contain;
-  object-position: center;
-
-  transition: transform 0.45s ease;
-}
-
-.ctpl-product-card:hover
-.ctpl-product-image img {
-
-  transform: scale(1.05);
-
-}
-
-
-/* ==========================================
-   PRODUCT IMAGE PLACEHOLDER
-========================================== */
+   Displayed only when a product has no image.
+====================================================== */
 
 .ctpl-product-placeholder {
-  display: flex;
-  flex-direction: column;
+  position: relative;
 
+  display: flex;
+
+  flex-direction: column;
   align-items: center;
   justify-content: center;
 
-  color: #91b4c5;
+  gap: 8px;
+
+  width: 150px;
+  max-width: 100%;
+
+  min-height: 110px;
+
+  padding: 20px;
+
+  background: var(--product-placeholder-gradient);
+
+  color: var(--product-accent);
+
+  border:
+    1px solid rgba(255, 255, 255, .95);
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 6px 18px rgba(124, 58, 237, .10),
+    inset 0 1px 2px #FFFFFF;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+
+
+  /* Crystal Highlight */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    top: 1px;
+    left: 15px;
+    right: 15px;
+
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #FFFFFF,
+      transparent
+    );
+
+    pointer-events: none;
+  }
+
+
+  /* CTPL Text */
 
   strong {
-    font-size: 36px;
+    color: var(--product-accent);
+
+    font-size: 32px;
     font-weight: 800;
+    line-height: 1.2;
+
     letter-spacing: 2px;
   }
 
-  small {
-    margin-top: 5px;
 
-    font-size: 10px;
-    letter-spacing: 3px;
+  /* Technology Label */
+
+  small {
+    color: var(--product-text);
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
   }
 }
 
 
-/* ==========================================
-   PRODUCT CONTENT
-========================================== */
+/* ======================================================
+   11. PRODUCT CARD CONTENT
+====================================================== */
 
 .ctpl-product-content {
+  position: relative;
+
+  z-index: 1;
+
   display: flex;
+
   flex-direction: column;
 
   flex: 1;
 
+  width: 100%;
   min-width: 0;
 
-  padding: 24px 27px;
+  padding: 0;
+
+
+  /* Product Title */
+
+  h2 {
+    margin: 0 0 12px;
+
+    color: var(--product-title);
+
+    font-size: 23px;
+    font-weight: 750;
+    line-height: 1.35;
+
+    letter-spacing: -.5px;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Complete Product Description */
+
+  p {
+    margin: 0 0 22px;
+
+    color: var(--product-text);
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    overflow-wrap: break-word;
+
+
+    /* Keep All Product Information Visible */
+
+    display: block;
+
+    max-height: none;
+
+    overflow: visible;
+
+    -webkit-line-clamp: unset;
+  }
 }
 
 
-/* PRODUCT CATEGORY */
+/* ======================================================
+   12. PRODUCT CATEGORY
+====================================================== */
 
 .ctpl-product-category {
   display: block;
@@ -264,48 +908,25 @@
 
   color: var(--product-accent);
 
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 1.1px;
   line-height: 1.5;
-}
 
+  letter-spacing: 1.3px;
 
-/* PRODUCT TITLE */
-
-.ctpl-product-content h2 {
-  margin: 0 0 12px;
-
-  color: var(--product-title);
-
-  font-size: 24px;
-  font-weight: 750;
-  line-height: 1.35;
+  text-transform: uppercase;
 
   overflow-wrap: break-word;
 }
 
 
-/* PRODUCT DESCRIPTION */
-
-.ctpl-product-content p {
-  margin: 0 0 20px;
-
-  color: var(--product-text);
-
-  font-size: 14px;
-  line-height: 1.75;
-
-  overflow-wrap: break-word;
-}
-
-
-/* ==========================================
-   EXPLORE PRODUCT LINK
-========================================== */
+/* ======================================================
+   13. EXPLORE PRODUCT LINK
+====================================================== */
 
 .ctpl-product-link {
   display: inline-flex;
+
   align-items: center;
 
   gap: 10px;
@@ -316,72 +937,37 @@
 
   color: var(--product-accent);
 
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
+  line-height: 1.5;
 
-  cursor: pointer;
-
-  transition: color 0.3s ease;
+  transition: color .25s ease;
 }
+
+
+/* ======================================================
+   14. EXPLORE PRODUCT ARROW
+====================================================== */
 
 .ctpl-product-arrow {
   display: inline-block;
 
+  color: inherit;
+
   font-size: 17px;
+  line-height: 1;
 
-  transition: transform 0.3s ease;
-}
-
-.ctpl-product-card:hover
-.ctpl-product-arrow {
-
-  transform: translate(4px, -4px);
-
+  transition: transform .3s ease;
 }
 
 
-/* ==========================================
-   DARK MODE
-========================================== */
-
-@media (prefers-color-scheme: dark) {
-
-  :host {
-
-    --product-background: #140B24;
-
-    --product-surface: #241438;
-
-    --product-image-bg: #241438;
-
-    --product-border: #493568;
-
-    --product-title: #f1f5f9;
-
-    --product-text: #CBBBE5;
-
-    --product-accent: #7C3AED;
-
-  }
-
-  .ctpl-product-card:hover {
-
-    border-color: #A78BFA;
-
-    box-shadow:
-      0 15px 35px rgba(0, 0, 0, 0.25);
-
-  }
-
-}
-
-
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
+/* ======================================================
+   15. LARGE TABLET RESPONSIVE DESIGN
+====================================================== */
 
 @media (max-width: 1024px) {
 
+<<<<<<< HEAD
   .ctpl-products-section {
 
     padding: 55px 0 70px;
@@ -852,25 +1438,369 @@ a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
 ========================================== */
 
 @media (max-width: 768px) {
+=======
+  /* Obsidian Header */
+>>>>>>> 6b8c4de8 (website updated)
 
   .ctpl-products-page-header {
 
-    padding: 32px 0;
+    &::before,
+    &::after {
+      right: -30%;
+    }
+  }
+
+
+  /* Products Grid */
+
+  .ctpl-products-grid {
+    gap: 20px;
+  }
+
+
+  /* Prism Glass Cards */
+
+  .ctpl-product-card {
+    padding: 22px;
+  }
+
+
+  /* Product Image Display */
+
+  .ctpl-product-image {
+    height: 250px;
+
+    margin-bottom: 22px;
+    padding: 20px;
+  }
+
+
+  /* Product Information */
+
+  .ctpl-product-content {
+
+    h2 {
+      font-size: 21px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+}
+
+
+/* ======================================================
+   16. MOBILE RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 768px) {
+
+  /* ==========================================
+     OBSIDIAN AMETHYST HEADER
+  ========================================== */
+
+  .ctpl-products-page-header {
+    min-height: 320px !important;
+
+    padding: 32px 0 !important;
+
+
+    &::before,
+    &::after {
+      right: -45%;
+
+      opacity: .55 !important;
+    }
+
 
     h1 {
       font-size: 34px;
+
+      letter-spacing: -1px;
     }
+
 
     p {
       font-size: 13px;
     }
-
   }
+
+
+  /* Back to Home Button */
+
+  .ctpl-products-back-btn {
+    padding: 9px 15px;
+
+    font-size: 12px;
+  }
+
+
+  /* ==========================================
+     PRODUCTS PAGE BODY
+  ========================================== */
 
   .ctpl-products-section {
-
-    padding: 30px 0;
-
+    padding: 30px 0 40px;
   }
 
+
+  /* Single Column Layout */
+
+  .ctpl-products-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 18px;
+  }
+
+
+  /* ==========================================
+     PRISM CUT GLASS CARDS
+  ========================================== */
+
+  .ctpl-product-card {
+    padding: 20px;
+
+    border-radius: 14px;
+
+
+    &::after {
+      border-radius: 13px;
+    }
+  }
+
+
+  /* Product Image Display */
+
+  .ctpl-product-image {
+    height: 240px;
+
+    margin-bottom: 20px;
+    padding: 18px;
+
+    border-radius: 10px;
+  }
+
+
+  /* Product Placeholder */
+
+  .ctpl-product-placeholder {
+    width: 130px;
+    min-height: 100px;
+
+    border-radius: 14px;
+
+
+    strong {
+      font-size: 28px;
+    }
+
+
+    small {
+      font-size: 8px;
+    }
+  }
+
+
+  /* Product Information */
+
+  .ctpl-product-content {
+
+    h2 {
+      margin-bottom: 10px;
+
+      font-size: 20px;
+    }
+
+
+    p {
+      margin-bottom: 18px;
+
+      font-size: 13px;
+      line-height: 1.8;
+    }
+  }
+
+
+  /* Product Category */
+
+  .ctpl-product-category {
+    margin-bottom: 8px;
+
+    font-size: 10px;
+
+    letter-spacing: 1.1px;
+  }
+
+
+  /* Explore Product Link */
+
+  .ctpl-product-link {
+    font-size: 13px;
+  }
 }
+
+
+/* ======================================================
+   17. SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 550px) {
+
+  /* Header Title */
+
+  .ctpl-products-page-header h1 {
+    font-size: clamp(28px, 7vw, 34px);
+  }
+
+
+  /* Product Grid */
+
+  .ctpl-products-grid {
+    gap: 16px;
+  }
+
+
+  /* Product Cards */
+
+  .ctpl-product-card {
+    padding: 18px;
+  }
+
+
+  /* Product Image */
+
+  .ctpl-product-image {
+    height: 220px;
+
+    margin-bottom: 18px;
+    padding: 15px;
+  }
+
+
+  /* Product Heading */
+
+  .ctpl-product-content h2 {
+    font-size: 19px;
+  }
+}
+
+
+/* ======================================================
+   18. EXTRA SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 380px) {
+
+  /* Product Cards */
+
+  .ctpl-product-card {
+    padding: 16px;
+  }
+
+
+  /* Product Image */
+
+  .ctpl-product-image {
+    height: 190px;
+
+    padding: 12px;
+  }
+
+
+  /* Product Placeholder */
+
+  .ctpl-product-placeholder {
+    width: 115px;
+
+    min-height: 90px;
+
+
+    strong {
+      font-size: 24px;
+    }
+  }
+
+
+  /* Product Information */
+
+  .ctpl-product-content {
+
+    h2 {
+      font-size: 18px;
+    }
+
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+
+  /* Product Category */
+
+  .ctpl-product-category {
+    letter-spacing: .8px;
+  }
+}
+
+
+/* ======================================================
+   19. REDUCED MOTION ACCESSIBILITY
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :host * {
+    scroll-behavior: auto;
+  }
+
+
+  /* Disable Card and Product Animations */
+
+  .ctpl-product-card,
+  .ctpl-product-card::before,
+  .ctpl-product-card::after,
+  .ctpl-product-image,
+  .ctpl-product-image img,
+  .ctpl-product-placeholder,
+  .ctpl-product-link,
+  .ctpl-product-arrow {
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Keep All Cards Visible */
+
+  .ctpl-product-card.will-reveal,
+  .ctpl-product-card.will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+
+  /* Disable Hover Movement */
+
+  .ctpl-product-card:hover,
+  .ctpl-product-card:focus-visible {
+    transform: none;
+
+
+    &::before {
+      transform: skewX(-35deg);
+    }
+
+
+    .ctpl-product-image img,
+    .ctpl-product-placeholder,
+    .ctpl-product-arrow {
+      transform: none;
+    }
+  }
+}
+
+
+/* ======================================================
+   END — CTPL PRODUCTS PAGE STYLES
+====================================================== */

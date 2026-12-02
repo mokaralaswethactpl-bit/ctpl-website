@@ -1,125 +1,183 @@
-
-/* =========================================
-   CTPL BLOGS & PAGE
-========================================= */
-
-.ctpl-insights-section {
-  background: #F8F5FF;
-  padding: 100px 20px;
-}
-
-.ctpl-insights-content {
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.ctpl-insights-icon {
-  width: 85px;
-  height: 85px;
-  margin: 0 auto 28px;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  border-radius: 50%;
-  background: #e1f3fa;
-  color: #7C3AED;
-  font-size: 39px;
-}
-
-.ctpl-insights-content h2 {
-  color: #291740;
-  font-size: clamp(30px, 4vw, 42px);
-  margin-bottom: 20px;
-}
-
-.ctpl-insights-content p {
-  color: #5c7182;
-  font-size: 16px;
-  line-height: 1.85;
-  margin-bottom: 25px;
-}
-
-.ctpl-insights-status {
-  display: inline-block;
-  padding: 11px 25px;
-  border-radius: 30px;
-  background: #7C3AED;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
-
-@media (max-width: 768px) {
-  .ctpl-insights-section {
-    padding: 65px 18px;
-  }
-}
-
-/* ================================================
-   INTRA LIGHT PALETTE — CTPL page-specific overrides
-   White cards + blue/cyan actions + lavender icons
-   Original structure and images retained.
-=============================================== */
-
-.ctpl-insights-icon{color:#885CF6;background:#EDE9FE;border-color:#DDD6FE;}
+/* ======================================================
+   CTPL BLOGS PAGE
+   Theme: Obsidian Amethyst
+   Mode: Light Only
+   Header Animation: None
+====================================================== */
 
 
-@media(prefers-reduced-motion:reduce){:host *{scroll-behavior:auto;}}
+/* ======================================================
+   01. THEME VARIABLES
+====================================================== */
 
-
-/* CTPL WHITE GLASS / PURPLE ICONS • APPROVED DESIGN SYSTEM */
-:host {--dealer-blue:#7C3AED;--dealer-blue-hover:#6D28D9;--de-primary:#7C3AED;--de-primary-hover:#6D28D9;--sop-blue:#7C3AED;--sop-blue-hover:#6D28D9;--esim-primary:#7C3AED;--vlt-primary:#7C3AED;--sms-primary:#7C3AED;--sms-primary-hover:#6D28D9;--rfc-blue:#7C3AED;}
-.ctpl-insights-icon {color:#7C3AED!important;}
-.ctpl-insights-icon {background-color:#F1EAFE!important;}
-a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
-
-/* Consistent CTPL light surfaces and purple tokens */
 :host {
-  --de-primary: #7C3AED;
-  --dealer-blue: #7C3AED;
-  --esim-primary: #7C3AED;
-  --rfc-blue: #7C3AED;
-  --sms-primary: #7C3AED;
-  --sop-blue: #7C3AED;
-  --vlt-primary: #7C3AED;
+  display: block;
+  color-scheme: light;
+
+  --blogs-primary: #7C3AED;
+  --blogs-heading: #28183E;
+  --blogs-text: #635B70;
+  --blogs-background: #F8F5FC;
+  --blogs-icon-bg: #F0E7FF;
+
+  /* Same Colours as Careers Header */
+
+  --obsidian-dark: #322c48;
+  --obsidian-medium: #38264F;
+  --obsidian-light: #745998;
+  --obsidian-text: #F0E6FA;
+  --obsidian-accent: #D8B4FE;
+
+  --blogs-header-gradient: linear-gradient(
+    110deg,
+    var(--obsidian-dark) 0%,
+    var(--obsidian-medium) 50%,
+    var(--obsidian-light) 100%
+  );
 }
 
 
-/* ==========================================
-   BLOGS PAGE HEADER
-========================================== */
+/* ======================================================
+   02. BLOGS HEADER — OBSIDIAN AMETHYST
+====================================================== */
 
-.ctpl-blogs-page-header {
+.ctpl-blogs-page-header,
+.page-hero.ctpl-blogs-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
 
   width: 100%;
-  padding: 45px 0;
+  min-height: 370px !important;
+  height: auto;
 
-  background: linear-gradient(
-    110deg,
-    #D354CE 0%,
-    #B83CDD 55%,
-    #A329EA 100%
-  ) !important;
+  padding: 45px 0 !important;
+  box-sizing: border-box;
 
-  color: #ffffff;
+  background: var(--blogs-header-gradient) !important;
+
+  color: #FFFFFF;
+  text-align: left !important;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* Static Diagonal Background Panel */
+
+  &::before {
+    content: '' !important;
+    display: block !important;
+
+    position: absolute;
+    z-index: 0;
+
+    top: -50%;
+    right: -18%;
+    bottom: auto;
+    left: auto;
+
+    width: 48%;
+    height: 200%;
+
+    background: rgba(28, 24, 41, .30) !important;
+
+    border: none;
+    border-left: 2px solid rgba(216, 180, 254, .65);
+    border-radius: 0;
+
+    transform: skewX(-35deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Static Illuminated Diagonal Edge */
+
+  &::after {
+    content: '' !important;
+    display: block !important;
+
+    position: absolute;
+    z-index: 0;
+
+    top: -50%;
+    right: -18%;
+    bottom: auto;
+    left: auto;
+
+    width: calc(48% - 55px);
+    height: 200%;
+
+    background: transparent !important;
+
+    border: none;
+    border-left: 1px solid rgba(216, 180, 254, .40);
+    border-radius: 0;
+
+    box-shadow: none;
+
+    transform: skewX(-35deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* ==========================================
+     HEADER CONTAINER — SAME ALIGNMENT AS CAREERS
+  ========================================== */
+
+  .container {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    text-align: left !important;
+    box-sizing: border-box;
+  }
+
+
+  /* Header Content */
 
   .ctpl-blogs-heading {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: none;
 
     margin: 0;
     padding: 0;
-    text-align: left;
 
+    text-align: left !important;
   }
 
-  .ctpl-blogs-label {
 
+<<<<<<< HEAD
     display: block;
 
     color: #d8b4fe !important;
@@ -264,213 +322,315 @@ a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
 
 
   /* HEADER LABEL */
+=======
+  /* Header Label */
+>>>>>>> 6b8c4de8 (website updated)
 
+  .ctpl-blogs-label,
   .eyebrow {
-
     display: block;
 
-    color: #d8b4fe !important;
+    margin: 0 0 12px;
+
+    color: #DED3EE !important;
 
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.5px;
 
-    margin-bottom: 12px;
-
+    text-transform: uppercase;
+    text-align: left;
   }
 
 
-  /* PAGE TITLE */
+  /* Header Title */
 
   h1 {
-
     margin: 0 0 12px;
+    padding: 0;
+
+    color: #FFFFFF !important;
 
     font-size: clamp(34px, 4vw, 48px);
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -1.5px;
 
-    color: #ffffff !important;
-
+    text-align: left !important;
   }
 
 
-  /* PAGE DESCRIPTION */
+  /* Header Description */
 
   p {
+    max-width: 730px;
 
     margin: 0 0 20px;
+    padding: 0;
+
+    color: var(--obsidian-text) !important;
 
     font-size: 14px;
     line-height: 1.7;
 
-    color: #e5dcfa !important;
-
+    text-align: left !important;
   }
 
+
+  /* Disable Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 
-/* ==========================================
-   BACK TO HOME BUTTON
-========================================== */
+/* ======================================================
+   03. BACK TO HOME — SAME AS CAREERS
+====================================================== */
 
 .ctpl-blogs-back-btn {
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
   gap: 10px;
+
+  width: fit-content;
+  min-height: 38px;
+
   padding: 10px 16px;
+  box-sizing: border-box;
 
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, .08);
+  color: #FFFFFF !important;
 
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 6px;
 
-  color: #ffffff !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 
   font-size: 12px;
   font-weight: 600;
-  text-decoration: none;
+  line-height: 1.5;
 
+  text-decoration: none;
   cursor: pointer;
 
-  transition: all 0.3s ease;
-
-
-  /* BACK ARROW */
+  animation: none !important;
+  transition: none !important;
 
   .back-arrow {
+    display: inline-block;
 
     font-size: 17px;
     line-height: 1;
 
-    transition: transform 0.3s ease;
-
+    transform: none !important;
+    transition: none !important;
   }
 
-
-  /* BUTTON HOVER */
-
   &:hover {
+    background: rgba(255, 255, 255, .20);
+    border-color: var(--obsidian-accent);
 
-    background: #ffffff;
-    border-color: #ffffff;
+    color: #FFFFFF !important;
+    transform: none !important;
+  }
 
-    color: #7c3aed !important;
-
-    box-shadow:
-      0 5px 20px rgba(255, 255, 255, 0.15);
-
-    .back-arrow {
-
-      transform: translateX(-4px);
-
-    }
-
+  &:active {
+    transform: none !important;
   }
 
   &:focus-visible {
-
-    outline: 2px solid #ffffff;
+    outline: 2px solid #FFFFFF;
     outline-offset: 4px;
-
   }
-
 }
 
 
-/* ==========================================
-   BLOGS BODY SECTION
-========================================== */
+/* ======================================================
+   04. BLOGS & INSIGHTS SECTION
+====================================================== */
 
 .ctpl-insights-section {
-
   width: 100%;
+  padding: 80px 20px;
 
-  padding: 80px 0;
-
-  background: #f8f5fc !important;
-  background-image: none !important;
-
+  background: var(--blogs-background);
+  box-sizing: border-box;
 }
 
+
+/* ======================================================
+   05. INSIGHTS CONTENT
+====================================================== */
+
 .ctpl-insights-content {
+  max-width: 800px;
+
+  margin: 0 auto;
 
   text-align: center;
 
   h2 {
+    margin-bottom: 20px;
 
-    color: #28183e !important;
+    color: var(--blogs-heading);
 
+    font-size: clamp(30px, 4vw, 42px);
   }
 
   p {
+    margin-bottom: 25px;
 
-    color: #635b70 !important;
+    color: var(--blogs-text);
 
+    font-size: 16px;
+    line-height: 1.85;
+  }
+}
+
+
+/* ======================================================
+   06. BLOGS ICON
+====================================================== */
+
+.ctpl-insights-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 85px;
+  height: 85px;
+
+  margin: 0 auto 28px;
+
+  background: var(--blogs-icon-bg);
+  color: var(--blogs-primary);
+
+  border-radius: 50%;
+
+  font-size: 39px;
+}
+
+
+/* ======================================================
+   07. STAY TUNED LABEL
+====================================================== */
+
+.ctpl-insights-status {
+  display: inline-block;
+
+  padding: 11px 25px;
+
+  background: var(--blogs-primary);
+  color: #FFFFFF;
+
+  border-radius: 30px;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+/* ======================================================
+   08. TABLET RESPONSIVE
+====================================================== */
+
+@media (max-width: 1024px) {
+
+  .ctpl-blogs-page-header,
+  .page-hero.ctpl-blogs-hero {
+
+    &::before,
+    &::after {
+      right: -30%;
+    }
   }
 
 }
 
 
-/* ==========================================
-   BLOGS ICON
-========================================== */
-
-.ctpl-insights-icon {
-
-  background: #f0e7ff !important;
-
-  color: #7c3aed !important;
-
-}
-
-
-/* ==========================================
-   STAY TUNED LABEL
-========================================== */
-
-.ctpl-insights-status {
-
-  background: #7c3aed !important;
-
-  color: #ffffff !important;
-
-}
-
-
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
+/* ======================================================
+   09. MOBILE RESPONSIVE
+====================================================== */
 
 @media (max-width: 768px) {
 
+  .ctpl-blogs-page-header,
   .page-hero.ctpl-blogs-hero {
+    min-height: 320px !important;
+    padding: 32px 0 !important;
 
-    padding: 32px 0;
+    &::before,
+    &::after {
+      right: -45%;
+      opacity: .55 !important;
+    }
 
     h1 {
-
       font-size: 34px;
-
+      letter-spacing: -1px;
     }
 
     p {
-
       font-size: 13px;
-
     }
+  }
 
+  .ctpl-blogs-back-btn {
+    padding: 9px 15px;
+    font-size: 12px;
   }
 
   .ctpl-insights-section {
-
-    padding: 50px 0;
-
+    padding: 50px 18px;
   }
 
 }
+
+
+/* ======================================================
+   10. SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 550px) {
+
+  .ctpl-blogs-page-header,
+  .page-hero.ctpl-blogs-hero {
+
+    h1 {
+      font-size: clamp(28px, 7vw, 34px);
+    }
+  }
+
+}
+
+
+/* ======================================================
+   11. REDUCED MOTION ACCESSIBILITY
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :host * {
+    scroll-behavior: auto;
+  }
+
+}
+
+
+/* ======================================================
+   END — CTPL BLOGS PAGE STYLES
+====================================================== */

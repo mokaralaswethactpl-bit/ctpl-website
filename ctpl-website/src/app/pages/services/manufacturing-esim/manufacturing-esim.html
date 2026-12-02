@@ -1,0 +1,1108 @@
+<!-- ======================================================
+     CTPL MANUFACTURING & ESIM SOLUTIONS
+
+     01. Page Header
+     02. Manufacturing Introduction
+     03. Automotive Manufacturing Solutions
+     04. In-house SMT Manufacturing
+     05. International Product Portfolio
+     06. International Markets
+     07. Call To Action
+====================================================== -->
+
+<div class="mfg-page">
+
+
+  <!-- ==================================================
+       01. PAGE HEADER
+  ================================================== -->
+
+  <section class="mfg-hero">
+
+    <div class="container mfg-container">
+
+      <div class="mfg-hero-content">
+
+        <span class="mfg-hero-label">
+          CTPL / SERVICES / MANUFACTURING
+        </span>
+
+        <h1>
+          Manufacturing &amp; eSIM Solutions
+        </h1>
+
+        <p>
+          Precision Manufacturing.
+          Reliable Connectivity.
+          Global Reach.
+        </p>
+
+        <a
+          routerLink="/services"
+          class="mfg-back-button"
+        >
+
+          <span aria-hidden="true">←</span>
+
+          Back to Services
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================
+       02. MANUFACTURING INTRODUCTION
+  ================================================== -->
+
+  <section class="mfg-intro-section">
+
+    <div class="container mfg-container mfg-intro-grid">
+
+
+      <!-- INTRODUCTION CONTENT -->
+
+      <div class="mfg-intro-content">
+
+        <span class="mfg-eyebrow">
+          ENGINEERING EXCELLENCE
+        </span>
+
+        <h2>
+
+          Manufacturing Technology.
+
+          <span class="mfg-gradient-text">
+            Enabling Connectivity.
+          </span>
+
+        </h2>
+
+        <span class="mfg-heading-line"></span>
+
+        @for (paragraph of introduction; track paragraph) {
+
+          <p>{{ paragraph }}</p>
+
+        }
+
+        <a
+          routerLink="/products"
+          class="mfg-primary-button"
+        >
+
+          Explore Our Products
+
+          <span aria-hidden="true">↗</span>
+
+        </a>
+
+      </div>
+
+
+      <!-- ==========================================
+           AUTOMOTIVE ELECTRONICS ILLUSTRATION
+      ========================================== -->
+
+      <div class="mfg-intro-visual">
+
+        <svg
+          viewBox="0 0 420 340"
+          class="mfg-electronics-art"
+          aria-hidden="true"
+        >
+
+          <defs>
+
+            <linearGradient
+              id="mfg-board-top"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stop-color="#8B71AD" />
+              <stop offset="100%" stop-color="#493663" />
+            </linearGradient>
+
+            <linearGradient
+              id="mfg-chip-top"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stop-color="#514363" />
+              <stop offset="100%" stop-color="#28183E" />
+            </linearGradient>
+
+          </defs>
+
+
+          <!-- PCB SHADOW -->
+
+          <ellipse
+            cx="210"
+            cy="287"
+            rx="165"
+            ry="32"
+            fill="#7C3AED"
+            opacity=".12"
+          />
+
+
+          <!-- ELECTRONIC PCB BASE -->
+
+          <g class="mfg-board">
+
+            <path
+              d="M35 165L205 75L380 165L210 257Z"
+              fill="url(#mfg-board-top)"
+              stroke="#A88DCB"
+              stroke-width="2"
+            />
+
+            <path
+              d="M35 165V185L210 277V257Z"
+              fill="#59436F"
+            />
+
+            <path
+              d="M210 257L380 165V185L210 277Z"
+              fill="#38264F"
+            />
+
+
+            <!-- CIRCUIT CONNECTIONS -->
+
+            <g
+              class="mfg-circuit-lines"
+              fill="none"
+              stroke="#D8B4FE"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            >
+
+              <path
+                d="M65 165L125 198L172 173L220 198L312 149"
+              />
+
+              <path
+                d="M110 125L162 151L205 127L263 158"
+              />
+
+              <path
+                d="M105 185L174 222L240 187"
+              />
+
+              <path
+                d="M192 96L240 121L275 103"
+              />
+
+            </g>
+
+
+            <!-- CENTRAL MICROPROCESSOR -->
+
+            <path
+              d="M135 148L205 110L280 148L210 188Z"
+              fill="url(#mfg-chip-top)"
+              stroke="#A097B4"
+            />
+
+            <path
+              d="M135 148V167L210 208V188Z"
+              fill="#20152E"
+            />
+
+            <path
+              d="M210 188L280 148V167L210 208Z"
+              fill="#38264F"
+            />
+
+            <text
+              x="208"
+              y="154"
+              text-anchor="middle"
+              font-size="19"
+              font-weight="800"
+              fill="#FFFFFF"
+            >
+              CTPL
+            </text>
+
+            <text
+              x="208"
+              y="168"
+              text-anchor="middle"
+              font-size="7"
+              letter-spacing="2"
+              fill="#DED3EE"
+            >
+              ELECTRONICS
+            </text>
+
+
+            <!-- ELECTRONIC COMPONENTS -->
+
+            <g fill="#D9C5F2" stroke="#745998">
+
+              <path
+                d="M75 159L93 149L110 158L92 169Z"
+              />
+
+              <path
+                d="M287 176L308 165L329 176L308 187Z"
+              />
+
+              <path
+                d="M179 234L198 224L218 234L198 245Z"
+              />
+
+              <path
+                d="M242 113L261 103L278 113L260 123Z"
+              />
+
+            </g>
+
+          </g>
+
+
+          <!-- EMBEDDED SIM MODULE -->
+
+          <g class="mfg-sim-module">
+
+            <rect
+              x="290"
+              y="20"
+              width="90"
+              height="70"
+              rx="12"
+              fill="#FFFFFF"
+              stroke="#B69AF2"
+              stroke-width="2"
+            />
+
+            <rect
+              x="305"
+              y="33"
+              width="60"
+              height="43"
+              rx="5"
+              fill="#C8B0E9"
+            />
+
+            <g stroke="#FFFFFF" stroke-width="2">
+
+              <path d="M325 33V76" />
+
+              <path d="M345 33V76" />
+
+              <path d="M305 54H365" />
+
+            </g>
+
+            <text
+              x="335"
+              y="110"
+              text-anchor="middle"
+              font-size="13"
+              font-weight="700"
+              fill="#5B21B6"
+            >
+              eSIM
+            </text>
+
+          </g>
+
+
+          <!-- CONNECTIVITY LINE -->
+
+          <path
+            class="mfg-connectivity-line"
+            d="M290 65L240 105"
+            fill="none"
+            stroke="#7C3AED"
+            stroke-width="2"
+            stroke-dasharray="6 5"
+          />
+
+        </svg>
+
+        <span class="mfg-visual-label">
+          AUTOMOTIVE ELECTRONICS &amp; CONNECTIVITY
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================
+       03. AUTOMOTIVE MANUFACTURING SOLUTIONS
+  ================================================== -->
+
+  <section class="mfg-solutions-section">
+
+    <div class="container mfg-container">
+
+
+      <!-- SECTION HEADING -->
+
+      <div class="mfg-section-heading">
+
+        <span class="mfg-eyebrow">
+          OUR TECHNOLOGY PORTFOLIO
+        </span>
+
+        <h2>
+          Automotive Manufacturing Solutions
+        </h2>
+
+        <span class="mfg-heading-line"></span>
+
+        <p>
+          Engineered for safer and more connected mobility.
+        </p>
+
+      </div>
+
+
+      <!-- PRISM CUT GLASS CARDS -->
+
+      <div class="mfg-solutions-grid">
+
+        @for (
+          solution of manufacturingSolutions;
+          track solution.id;
+          let i = $index
+        ) {
+
+          <div
+            class="mfg-animation-wrapper"
+            [style.--card-index]="i"
+          >
+
+            <article class="mfg-glass-card">
+
+
+              <!-- CARD HEADER -->
+
+              <div class="mfg-card-top">
+
+                <div
+                  class="mfg-card-icon"
+                  aria-hidden="true"
+                >
+
+                  @switch (solution.id) {
+
+
+                    <!-- VLTD ICON -->
+
+                    @case ('vltd') {
+
+                      <svg viewBox="0 0 24 24">
+
+                        <path
+                          d="M12 22S4 14 4 9A8 8 0 0 1 20 9C20 14 12 22 12 22Z"
+                        />
+
+                        <circle cx="12" cy="9" r="3" />
+
+                      </svg>
+
+                    }
+
+
+                    <!-- SLD ICON -->
+
+                    @case ('sld') {
+
+                      <svg viewBox="0 0 24 24">
+
+                        <path
+                          d="M3 19A10 10 0 1 1 21 19Z"
+                        />
+
+                        <path d="M12 15L17 8" />
+
+                        <circle
+                          cx="12"
+                          cy="15"
+                          r="1.5"
+                        />
+
+                      </svg>
+
+                    }
+
+
+                    <!-- OBD ICON -->
+
+                    @case ('obd') {
+
+                      <svg viewBox="0 0 24 24">
+
+                        <path d="M3 6H21L18 19H6Z" />
+
+                        <path
+                          d="M7 10H17M8 14H16M9 10V14M12 10V14M15 10V14"
+                        />
+
+                      </svg>
+
+                    }
+
+
+                    <!-- ESIM ICON -->
+
+                    @default {
+
+                      <svg viewBox="0 0 24 24">
+
+                        <rect
+                          x="4"
+                          y="2"
+                          width="16"
+                          height="20"
+                          rx="3"
+                        />
+
+                        <rect
+                          x="7"
+                          y="7"
+                          width="10"
+                          height="10"
+                          rx="1"
+                        />
+
+                        <path
+                          d="M10 7V17M14 7V17M7 12H17"
+                        />
+
+                      </svg>
+
+                    }
+
+                  }
+
+                </div>
+
+                <span class="mfg-card-number">
+
+                  {{ solution.number }}
+
+                </span>
+
+              </div>
+
+
+              <!-- CARD INFORMATION -->
+
+              <h3>{{ solution.title }}</h3>
+
+              <p>{{ solution.description }}</p>
+
+
+              <!-- PRODUCT FEATURES -->
+
+              <ul class="mfg-feature-list">
+
+                @for (
+                  feature of solution.features;
+                  track feature
+                ) {
+
+                  <li>
+
+                    <span
+                      class="mfg-feature-check"
+                      aria-hidden="true"
+                    >
+                      ✓
+                    </span>
+
+                    <span>{{ feature }}</span>
+
+                  </li>
+
+                }
+
+              </ul>
+
+            </article>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================
+       04. IN-HOUSE SMT MANUFACTURING
+  ================================================== -->
+
+  <section class="mfg-smt-section">
+
+    <div class="container mfg-container">
+
+      <div class="mfg-smt-panel">
+
+
+        <!-- SMT INFORMATION -->
+
+        <div class="mfg-smt-content">
+
+          <span class="mfg-eyebrow">
+            IN-HOUSE INFRASTRUCTURE
+          </span>
+
+          <h2>
+            In-house SMT Manufacturing
+          </h2>
+
+          <span class="mfg-heading-line"></span>
+
+          <p>{{ smtDescription }}</p>
+
+          <h3>
+            From PCB Assembly to Finished Automotive
+            Electronics.
+          </h3>
+
+          <p class="mfg-smt-signature">
+            Manufacturing Under One Roof.
+          </p>
+
+        </div>
+
+
+        <!-- SMT INDUSTRIAL ILLUSTRATION -->
+
+        <div class="mfg-smt-visual">
+
+          <svg
+            viewBox="0 0 440 300"
+            aria-hidden="true"
+          >
+
+            <!-- MACHINE BODY -->
+
+            <rect
+              x="25"
+              y="35"
+              width="390"
+              height="220"
+              rx="12"
+              fill="#76648E"
+              stroke="#CBB8E9"
+              stroke-width="2"
+            />
+
+            <!-- MACHINE WINDOW -->
+
+            <rect
+              x="45"
+              y="55"
+              width="350"
+              height="145"
+              rx="8"
+              fill="#241A38"
+              stroke="#AD96CC"
+              stroke-width="2"
+            />
+
+            <!-- HORIZONTAL RAIL -->
+
+            <rect
+              x="65"
+              y="75"
+              width="310"
+              height="20"
+              rx="4"
+              fill="#BFAAD9"
+            />
+
+
+            <!-- ANIMATED SMT PLACEMENT HEAD -->
+
+            <g class="mfg-smt-head">
+
+              <rect
+                x="195"
+                y="72"
+                width="48"
+                height="63"
+                rx="5"
+                fill="#E6DBF4"
+              />
+
+              <rect
+                x="205"
+                y="85"
+                width="28"
+                height="30"
+                rx="4"
+                fill="#745998"
+              />
+
+              <path
+                d="M219 135V163"
+                stroke="#E6DBF4"
+                stroke-width="7"
+                stroke-linecap="round"
+              />
+
+            </g>
+
+
+            <!-- PCB CONVEYOR -->
+
+            <rect
+              x="72"
+              y="169"
+              width="297"
+              height="19"
+              rx="4"
+              fill="#493663"
+            />
+
+            <!-- PCB -->
+
+            <rect
+              x="116"
+              y="155"
+              width="205"
+              height="22"
+              rx="4"
+              fill="#8A6BB5"
+            />
+
+            <g fill="#DAC6F7">
+
+              <rect
+                x="130"
+                y="159"
+                width="25"
+                height="13"
+                rx="2"
+              />
+
+              <rect
+                x="170"
+                y="159"
+                width="35"
+                height="13"
+                rx="2"
+              />
+
+              <rect
+                x="223"
+                y="159"
+                width="20"
+                height="13"
+                rx="2"
+              />
+
+              <rect
+                x="268"
+                y="159"
+                width="35"
+                height="13"
+                rx="2"
+              />
+
+            </g>
+
+
+            <!-- CONTROL PANEL -->
+
+            <rect
+              x="45"
+              y="215"
+              width="180"
+              height="27"
+              rx="5"
+              fill="#46335F"
+            />
+
+            <text
+              x="135"
+              y="232"
+              text-anchor="middle"
+              fill="#E6DBF4"
+              font-size="11"
+              letter-spacing="1"
+            >
+              SMT PRODUCTION
+            </text>
+
+
+            <!-- STATUS INDICATORS -->
+
+            <circle
+              cx="345"
+              cy="228"
+              r="6"
+              fill="#A7F3D0"
+            />
+
+            <circle
+              cx="365"
+              cy="228"
+              r="6"
+              fill="#D8B4FE"
+            />
+
+            <circle
+              cx="385"
+              cy="228"
+              r="6"
+              fill="#E6DBF4"
+            />
+
+
+            <!-- SUPPORT LEGS -->
+
+            <path
+              d="M48 255V280H83V255M355 255V280H390V255"
+              fill="#8D76AC"
+            />
+
+          </svg>
+
+          <span>
+            Surface Mount Technology
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- MANUFACTURING CAPABILITIES -->
+
+      <div class="mfg-capabilities-grid">
+
+        @for (
+          capability of manufacturingCapabilities;
+          track capability.number
+        ) {
+
+          <article class="mfg-capability-card">
+
+            <span class="mfg-capability-number">
+
+              {{ capability.number }}
+
+            </span>
+
+            <h3>{{ capability.title }}</h3>
+
+            <p>{{ capability.description }}</p>
+
+          </article>
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================
+       05. INTERNATIONAL PRODUCT PORTFOLIO
+  ================================================== -->
+
+  <section class="mfg-international-section">
+
+    <div class="container mfg-container">
+
+
+      <div class="mfg-section-heading">
+
+        <span class="mfg-eyebrow">
+          GLOBAL AUTOMOTIVE TECHNOLOGY
+        </span>
+
+        <h2>International Product Portfolio</h2>
+
+        <span class="mfg-heading-line"></span>
+
+        <p>
+          CTPL serves overseas customers through its
+          international speed management product portfolio,
+          including SLD and throttle control devices.
+        </p>
+
+      </div>
+
+
+      <!-- INTERNATIONAL PRODUCT CARDS -->
+
+      <div class="mfg-international-grid">
+
+        @for (
+          product of internationalProducts;
+          track product.model
+        ) {
+
+          <article class="mfg-international-card">
+
+
+            <!-- PRODUCT IMAGE -->
+
+            @if (product.image) {
+
+              <div class="mfg-product-image">
+
+                <img
+                  [src]="product.image"
+                  [alt]="product.model"
+                  loading="lazy"
+                />
+
+              </div>
+
+            } @else {
+
+              <!-- GENERIC TECHNOLOGY ICON -->
+
+              <div class="mfg-product-placeholder">
+
+                <svg
+                  viewBox="0 0 100 100"
+                  aria-hidden="true"
+                >
+
+                  <rect
+                    x="22"
+                    y="22"
+                    width="56"
+                    height="56"
+                    rx="9"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                  />
+
+                  <rect
+                    x="35"
+                    y="35"
+                    width="30"
+                    height="30"
+                    rx="4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+
+                  <g
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  >
+
+                    <path d="M35 12V22M50 12V22M65 12V22" />
+
+                    <path d="M35 78V88M50 78V88M65 78V88" />
+
+                    <path d="M12 35H22M12 50H22M12 65H22" />
+
+                    <path d="M78 35H88M78 50H88M78 65H88" />
+
+                  </g>
+
+                </svg>
+
+                <span>CTPL TECHNOLOGY</span>
+
+              </div>
+
+            }
+
+
+            <!-- PRODUCT INFORMATION -->
+
+            <div class="mfg-international-content">
+
+              <span class="mfg-eyebrow">
+                INTERNATIONAL PRODUCT
+              </span>
+
+              <h3>{{ product.model }}</h3>
+
+              <h4>{{ product.title }}</h4>
+
+              <p>{{ product.description }}</p>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================
+       06. INTERNATIONAL MARKETS
+  ================================================== -->
+
+  <section class="mfg-markets-section">
+
+    <div class="container mfg-container">
+
+
+      <div class="mfg-section-heading">
+
+        <span class="mfg-eyebrow">
+          OUR GLOBAL REACH
+        </span>
+
+        <h2>Automotive Technology Across Global Markets</h2>
+
+        <span class="mfg-heading-line"></span>
+
+        <p>
+          CTPL supplies and dispatches automotive electronic
+          products to international customers. Our international
+          operations focus on products suited to varying vehicle
+          platforms and customer requirements.
+        </p>
+
+      </div>
+
+
+      <!-- INTERNATIONAL MARKETS GRID -->
+
+      <div class="mfg-markets-grid">
+
+        @for (
+          market of internationalMarkets;
+          track market.name
+        ) {
+
+          <article class="mfg-market-card">
+
+            <div
+              class="mfg-market-icon"
+              aria-hidden="true"
+            >
+
+              <svg viewBox="0 0 24 24">
+
+                <circle cx="12" cy="12" r="10" />
+
+                <ellipse
+                  cx="12"
+                  cy="12"
+                  rx="4"
+                  ry="10"
+                />
+
+                <path d="M2 12H22M4 7H20M4 17H20" />
+
+              </svg>
+
+            </div>
+
+            <div class="mfg-market-info">
+
+              <h3>{{ market.name }}</h3>
+
+              <span>{{ market.region }}</span>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================
+       07. MANUFACTURING CALL TO ACTION
+  ================================================== -->
+
+  <section class="mfg-cta-section">
+
+    <div class="container mfg-container">
+
+      <div class="mfg-cta-panel">
+
+        <span class="mfg-cta-label">
+          CTPL MANUFACTURING
+        </span>
+
+        <h2>
+          Manufacturing Under One Roof.
+        </h2>
+
+        <p>
+          From PCB Assembly to Finished Automotive
+          Electronics — Engineering Intelligent Mobility
+          and Connecting the Future.
+        </p>
+
+        <div class="mfg-cta-actions">
+
+          <a
+            routerLink="/products"
+            class="mfg-cta-primary"
+          >
+
+            Explore Our Products
+
+            <span aria-hidden="true">↗</span>
+
+          </a>
+
+          <a
+            routerLink="/services/technical-support"
+            class="mfg-cta-secondary"
+          >
+
+            Technical Support
+
+            <span aria-hidden="true">↗</span>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+<!-- ======================================================
+     END — MANUFACTURING & ESIM SOLUTIONS
+====================================================== -->

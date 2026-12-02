@@ -1,9 +1,12 @@
 /* ==========================================
-   HOST & THEME VARIABLES
+   01. HOST & THEME VARIABLES
 ========================================== */
 
 :host {
   display: block;
+  color-scheme: light;
+
+  /* Brand Colours */
 
   --primary-color: #7C3AED;
   --heading-color: #241438;
@@ -11,6 +14,7 @@
   --page-background: #FAF8FF;
   --border-color: #E4D7F4;
 
+<<<<<<< HEAD
   --header-gradient:  linear-gradient(
     110deg,
     #8953D7 0%,
@@ -18,11 +22,25 @@
     #667FEA 65%,
     #43B5F5 100%
   ) !important;
+=======
+  /* Titanium Purple Header */
+
+  --titanium-dark: #252135;
+  --titanium-medium: #514363;
+  --titanium-light: #A097B4;
+
+  --header-gradient: linear-gradient(
+    110deg,
+    var(--titanium-dark) 0%,
+    var(--titanium-medium) 50%,
+    var(--titanium-light) 100%
+  );
+>>>>>>> 6b8c4de8 (website updated)
 }
 
 
 /* ==========================================
-   ABOUT DETAIL PAGE
+   02. ABOUT DETAIL PAGE
 ========================================== */
 
 .ctpl-about-detail-page {
@@ -33,80 +51,207 @@
 
 
 /* ==========================================
-   HERO HEADER
+   03. TITANIUM PURPLE HERO HEADER
 ========================================== */
 
 .page-header,
 .ctpl-about-detail-hero,
+.ctpl-about-hero,
 .page-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
 
-  background: var(--header-gradient) !important;
+  display: flex;
+  align-items: center;
 
-  color: #FFFFFF;
-  padding: 55px 0;
+  width: 100%;
   min-height: 280px;
 
+  padding: 45px 0;
 
-  /* Static decorative circular texture */
+  background: var(--header-gradient) !important;
+  color: #FFFFFF;
+
+  animation: none !important;
+
+
+  /* Brushed Metallic Texture */
 
   &::before {
     content: '';
 
     position: absolute;
-    z-index: -1;
+    inset: 0;
+    z-index: -2;
 
-    width: 750px;
-    height: 750px;
+    width: 100%;
+    height: 100%;
 
-    top: -260px;
-    right: -160px;
+    background:
+      linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255, 255, 255, .03) 45%,
+        rgba(255, 255, 255, .08) 70%,
+        rgba(255, 255, 255, .02) 100%
+      ),
+      repeating-linear-gradient(
+        -3deg,
+        rgba(255, 255, 255, .035) 0px,
+        rgba(255, 255, 255, .035) 1px,
+        transparent 1px,
+        transparent 4px
+      );
 
-    border-radius: 50%;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 20%,
+      #000000 75%
+    );
 
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 20%,
+      #000000 75%
+    );
 
-    box-shadow:
-      0 0 0 30px rgba(255, 255, 255, 0.035),
-      0 0 0 60px rgba(255, 255, 255, 0.025);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
 
     pointer-events: none;
+    animation: none !important;
+  }
+
+
+  /* Diagonal Titanium Glass Panel */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -45%;
+    right: -15%;
+    bottom: auto;
+    left: auto;
+
+    width: 44%;
+    height: 200%;
+
+    transform: skewX(-30deg);
+
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .22) 0%,
+      rgba(255, 255, 255, .04) 45%,
+      rgba(255, 255, 255, .12) 100%
+    );
+
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 0;
+
+    box-shadow:
+      -10px 0 0 rgba(255, 255, 255, .025),
+      -12px 0 0 rgba(255, 255, 255, .10),
+      -25px 0 55px rgba(28, 20, 44, .10),
+      inset 1px 0 0 rgba(255, 255, 255, .15);
+
+    pointer-events: none;
+    animation: none !important;
+  }
+
+
+  /* Header Content Alignment */
+
+  .container {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    width: min(90%, 1440px);
+    margin-inline: auto;
+  }
+
+
+  /* Header Label */
+
+  .eyebrow,
+  .ctpl-about-detail-hero-label {
+    display: block;
+
+    margin: 0 0 16px;
+
+    color: #DED3EE !important;
+
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+  }
+
+
+  /* Header Heading */
+
+  h1 {
+    margin: 0 0 16px;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(38px, 4vw, 60px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+
+    text-shadow: 0 3px 12px rgba(20, 15, 35, .10);
+  }
+
+
+  /* Header Description */
+
+  p {
+    max-width: 800px;
+
+    margin: 0 0 20px;
+
+    color: #E9E3F0 !important;
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+  }
+
+
+  /* Disable Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
 
 /* ==========================================
-   HERO TEXT
-========================================== */
-
-.ctpl-about-detail-hero h1,
-.page-header h1,
-.page-hero h1 {
-  color: #FFFFFF;
-}
-
-.ctpl-about-detail-hero-label {
-  color: #FFFFFF;
-}
-
-
-/* ==========================================
-   HEADER ALIGNMENT
-========================================== */
-
-.ctpl-about-detail-hero .container,
-.page-header .container,
-.page-hero .container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-
-/* ==========================================
-   BACK TO HOME BUTTON
+   04. BACK TO HOME — TITANIUM GLASS BUTTON
 ========================================== */
 
 .back-home-btn {
@@ -114,74 +259,90 @@
   align-items: center;
   justify-content: center;
 
-  gap: 10px;
+  gap: 12px;
 
   width: fit-content;
+  min-height: 42px;
 
-  margin-top: 10px;
-  padding: 10px 18px;
+  margin-top: 8px;
+  padding: 10px 20px;
 
-  background: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, .12),
+    rgba(255, 255, 255, .04)
+  );
 
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 6px;
+  color: #FFFFFF !important;
+
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 7px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 4px 15px rgba(20, 15, 35, .08),
+    inset 0 1px 0 rgba(255, 255, 255, .12);
 
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.5;
 
   text-decoration: none;
+  white-space: nowrap;
+
   cursor: pointer;
 
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s ease;
+  animation: none !important;
+  transition: none !important;
 
 
-  /* Hover state */
+  /* Static Hover Effect */
 
   &:hover {
-    background: rgba(255, 255, 255, 0.18);
-    border-color: #C4B5FD;
+    background: rgba(255, 255, 255, .20);
+    border-color: rgba(255, 255, 255, .70);
 
-    .back-arrow {
-      transform: translateX(-4px);
-    }
+    transform: none;
   }
 
 
-  /* Active state */
+  /* Active State */
 
   &:active {
-    transform: scale(0.97);
+    transform: none;
   }
 
 
-  /* Keyboard accessibility */
+  /* Keyboard Accessibility */
 
   &:focus-visible {
-    outline: 2px solid #C4B5FD;
+    outline: 2px solid #FFFFFF;
     outline-offset: 4px;
   }
 }
 
 
-/* Back arrow */
+/* Back Arrow */
 
 .back-arrow {
   display: inline-block;
 
-  font-size: 20px;
+  color: #FFFFFF;
+
+  font-size: 18px;
   line-height: 1;
 
-  transition: transform 0.3s ease;
+  transform: none;
+
+  animation: none !important;
+  transition: none !important;
 }
 
 
 /* ==========================================
-   DETAIL CONTENT SECTION
+   05. DETAIL CONTENT SECTION
 ========================================== */
 
 .ctpl-about-detail-section {
@@ -193,7 +354,7 @@
 
 
 /* ==========================================
-   DETAIL CONTENT GRID
+   06. DETAIL CONTENT GRID
 ========================================== */
 
 .ctpl-about-detail-grid {
@@ -210,17 +371,39 @@
 
 
 /* ==========================================
-   DETAIL TEXT
+   07. DETAIL TEXT
 ========================================== */
 
 .ctpl-about-detail-text {
   min-width: 0;
   min-height: 0;
   height: auto;
+
+
+  /* Main Heading */
+
+  h2 {
+    margin: 0 0 22px;
+
+    color: var(--primary-color);
+
+    font-size: clamp(28px, 3vw, 42px);
+  }
+
+
+  /* Features Heading */
+
+  h3 {
+    margin: 25px 0 16px;
+
+    color: var(--primary-color);
+
+    font-size: 19px;
+  }
 }
 
 
-/* Section label */
+/* Section Label */
 
 .ctpl-about-detail-label {
   display: block;
@@ -237,17 +420,6 @@
 }
 
 
-/* Main heading */
-
-.ctpl-about-detail-text h2 {
-  margin: 0 0 22px;
-
-  color: var(--primary-color);
-
-  font-size: clamp(28px, 3vw, 42px);
-}
-
-
 /* Summary */
 
 .ctpl-about-detail-summary {
@@ -260,19 +432,8 @@
 }
 
 
-/* Features heading */
-
-.ctpl-about-detail-text h3 {
-  margin: 25px 0 16px;
-
-  color: var(--primary-color);
-
-  font-size: 19px;
-}
-
-
 /* ==========================================
-   FIRST FEATURE BULLET POINTS
+   08. FIRST FEATURE BULLET POINTS
 ========================================== */
 
 .ctpl-about-first-point {
@@ -280,25 +441,25 @@
   padding-left: 22px;
 
   list-style: disc;
-}
 
-.ctpl-about-first-point li {
-  margin-bottom: 14px;
-  padding-left: 5px;
+  li {
+    margin-bottom: 14px;
+    padding-left: 5px;
 
-  color: var(--text-color);
+    color: var(--text-color);
 
-  font-size: 14px;
-  line-height: 1.75;
-}
+    font-size: 14px;
+    line-height: 1.75;
 
-.ctpl-about-first-point li::marker {
-  color: var(--primary-color);
+    &::marker {
+      color: var(--primary-color);
+    }
+  }
 }
 
 
 /* ==========================================
-   DETAIL IMAGE
+   09. DETAIL IMAGE
 ========================================== */
 
 .ctpl-about-detail-image {
@@ -309,26 +470,26 @@
   overflow: hidden;
   border-radius: 18px;
 
-  box-shadow: 0 18px 40px rgba(60, 25, 95, 0.12);
-}
+  box-shadow: 0 18px 40px rgba(60, 25, 95, .12);
 
-.ctpl-about-detail-image img {
-  display: block;
+  img {
+    display: block;
 
-  width: 100%;
-  height: auto;
-  max-height: 420px;
+    width: 100%;
+    height: auto;
+    max-height: 420px;
 
-  object-fit: cover;
-  box-sizing: border-box;
+    object-fit: cover;
+    box-sizing: border-box;
 
-  border: 1px solid #E5D7F6;
-  border-radius: 18px;
+    border: 1px solid #E5D7F6;
+    border-radius: 18px;
+  }
 }
 
 
 /* ==========================================
-   FULL WIDTH ADDITIONAL CONTENT
+   10. FULL WIDTH ADDITIONAL CONTENT
 ========================================== */
 
 .ctpl-about-detail-more {
@@ -341,75 +502,125 @@
   padding: 0;
 
   border-top: 1px solid var(--border-color);
-}
 
 
-/* Additional bullet list */
+  /* Additional Bullet List */
 
-.ctpl-about-detail-more ul {
-  width: 100%;
+  ul {
+    width: 100%;
 
-  margin: 0;
-  padding-left: 22px;
+    margin: 0;
+    padding-left: 22px;
 
-  box-sizing: border-box;
-}
+    box-sizing: border-box;
+  }
 
 
-/* Additional bullet points */
+  /* Additional Bullet Points */
 
-.ctpl-about-detail-more li {
-  margin-bottom: 16px;
-  padding-left: 5px;
+  li {
+    margin-bottom: 16px;
+    padding-left: 5px;
 
-  color: var(--text-color);
+    color: var(--text-color);
 
-  font-size: 16px;
-  line-height: 1.8;
-}
+    font-size: 16px;
+    line-height: 1.8;
 
-.ctpl-about-detail-more li:last-child {
-  margin-bottom: 0;
-}
+    &:last-child {
+      margin-bottom: 0;
+    }
 
-.ctpl-about-detail-more li::marker {
-  color: var(--primary-color);
+    &::marker {
+      color: var(--primary-color);
+    }
+  }
 }
 
 
 /* ==========================================
-   MOBILE RESPONSIVE DESIGN
+   11. TABLET RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1024px) {
+
+  .page-header,
+  .ctpl-about-detail-hero,
+  .ctpl-about-hero,
+  .page-hero {
+    min-height: 260px;
+    padding: 40px 0;
+
+    &::after {
+      width: 48%;
+      right: -25%;
+    }
+  }
+
+}
+
+
+/* ==========================================
+   12. MOBILE RESPONSIVE DESIGN
 ========================================== */
 
 @media (max-width: 768px) {
 
-  /* Hero header */
+  /* Header */
 
   .page-header,
   .ctpl-about-detail-hero,
+  .ctpl-about-hero,
   .page-hero {
-    padding: 40px 0;
+    min-height: 240px;
+    padding: 35px 0;
+
+    &::before {
+      opacity: .45;
+    }
+
+    &::after {
+      width: 55%;
+      right: -40%;
+      opacity: .65;
+    }
+
+    h1 {
+      margin-bottom: 12px;
+
+      font-size: 38px;
+      letter-spacing: -1px;
+    }
+
+    p {
+      margin-bottom: 16px;
+
+      font-size: 14px;
+      line-height: 1.7;
+    }
   }
 
 
-  /* Back to Home button */
+  /* Back to Home Button */
 
   .back-home-btn {
+    min-height: 40px;
+
     margin-top: 8px;
-    padding: 9px 15px;
+    padding: 9px 16px;
 
     font-size: 12px;
   }
 
 
-  /* Main content */
+  /* Main Content */
 
   .ctpl-about-detail-section {
     padding: 45px 0 60px;
   }
 
 
-  /* Single column layout */
+  /* Single Column Layout */
 
   .ctpl-about-detail-grid {
     grid-template-columns: 1fr;
@@ -424,7 +635,7 @@
   }
 
 
-  /* Additional content */
+  /* Additional Content */
 
   .ctpl-about-detail-more {
     margin-top: 20px;
@@ -434,7 +645,28 @@
 
 
 /* ==========================================
-   REDUCED MOTION ACCESSIBILITY
+   13. SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 480px) {
+
+  .page-header,
+  .ctpl-about-detail-hero,
+  .ctpl-about-hero,
+  .page-hero {
+    min-height: 220px;
+    padding: 30px 0;
+
+    h1 {
+      font-size: 34px;
+    }
+  }
+
+}
+
+
+/* ==========================================
+   14. REDUCED MOTION ACCESSIBILITY
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -443,9 +675,9 @@
     scroll-behavior: auto;
   }
 
-  .back-home-btn,
-  .back-arrow {
-    transition: none;
-  }
-
 }
+
+
+/* ==========================================
+   END OF ABOUT PAGE STYLES
+========================================== */

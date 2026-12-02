@@ -1,0 +1,1348 @@
+/* ======================================================
+   CTPL ITMS — COMING SOON
+
+   Header    : Obsidian Amethyst
+   Showcase  : Futuristic Smart City
+   Animation : Vehicles + Signals + Connectivity
+   Theme     : Light Only
+====================================================== */
+
+
+/* ======================================================
+   01. CENTRALIZED THEME VARIABLES
+====================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  color-scheme: light;
+
+  --itms-primary: #7C3AED;
+  --itms-primary-hover: #5B21B6;
+
+  --itms-heading: #28183E;
+  --itms-text: #51465F;
+  --itms-muted: #745998;
+
+  --itms-background: #F8F5FC;
+  --itms-surface: #FFFFFF;
+  --itms-border: #E1D2F5;
+
+  --itms-radius: 18px;
+
+  --itms-prism: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+  --itms-title-gradient: linear-gradient(
+    115deg,
+    #28183E 10%,
+    #5B21B6 55%,
+    #7C3AED 100%
+  );
+
+  --itms-shadow:
+    0 10px 30px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --itms-easing:
+    cubic-bezier(.2, .75, .2, 1);
+}
+
+
+/* ======================================================
+   02. COMMON PAGE STYLES
+====================================================== */
+
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+.itms-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--itms-background);
+
+  color: var(--itms-heading);
+
+  overflow-x: clip;
+}
+
+.itms-container {
+  width: 90%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+  padding: 0;
+}
+
+.itms-page h1,
+.itms-page h2,
+.itms-page h3,
+.itms-page p {
+  overflow-wrap: break-word;
+}
+
+.itms-page button {
+  font-family: inherit;
+}
+
+.itms-page a:focus-visible,
+.itms-page button:focus-visible {
+  outline: 2px solid var(--itms-primary-hover);
+
+  outline-offset: 4px;
+}
+
+
+/* ======================================================
+   03. OBSIDIAN AMETHYST HEADER
+
+   Static Header — No Animation
+====================================================== */
+
+.itms-hero {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 370px;
+
+  padding: 50px 0;
+
+  background: linear-gradient(
+    110deg,
+    #322C48 0%,
+    #38264F 50%,
+    #745998 100%
+  );
+
+  color: #FFFFFF;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* STATIC DIAGONAL PANELS */
+
+  &::before,
+  &::after {
+    content: '';
+
+    position: absolute;
+    z-index: 0;
+
+    top: -50%;
+    right: -18%;
+
+    height: 200%;
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+  &::before {
+    width: 48%;
+
+    background: rgba(28, 24, 41, .30);
+
+    border-left:
+      2px solid rgba(216, 180, 254, .65);
+  }
+
+  &::after {
+    width: calc(48% - 55px);
+
+    border-left:
+      1px solid rgba(216, 180, 254, .40);
+  }
+
+  .itms-container {
+    position: relative;
+    z-index: 2;
+
+    max-width: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ======================================================
+   04. HEADER TYPOGRAPHY
+====================================================== */
+
+.itms-hero-content {
+  max-width: 1100px;
+
+  h1 {
+    margin: 0 0 16px;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(34px, 4.5vw, 56px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+  }
+
+  p {
+    margin: 0 0 25px;
+
+    color: #F0E6FA !important;
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+.itms-hero-label {
+  display: block;
+
+  margin-bottom: 14px;
+
+  color: #DED3EE;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  line-height: 1.6;
+  letter-spacing: 1.7px;
+}
+
+
+/* ======================================================
+   05. BACK TO SERVICES BUTTON
+====================================================== */
+
+.itms-back-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 40px;
+
+  padding: 10px 18px;
+
+  background: rgba(255, 255, 255, .08);
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid rgba(255, 255, 255, .45);
+
+  border-radius: 6px;
+
+  backdrop-filter: blur(12px);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  span {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, .20);
+
+    border-color: #D8B4FE;
+  }
+
+  &:focus-visible {
+    outline-color: #FFFFFF;
+  }
+}
+
+
+/* ======================================================
+   06. COMMON SECTION TYPOGRAPHY
+====================================================== */
+
+.itms-eyebrow {
+  display: block;
+
+  color: var(--itms-primary-hover);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  line-height: 1.6;
+  letter-spacing: 1.8px;
+
+  text-transform: uppercase;
+}
+
+.itms-heading-line {
+  display: block;
+
+  width: 80px;
+  height: 4px;
+
+  margin: 22px auto;
+
+  background: linear-gradient(
+    90deg,
+    #5B21B6,
+    #7C3AED,
+    #C4B5FD
+  );
+
+  border-radius: 5px;
+}
+
+
+/* ======================================================
+   07. ITMS SHOWCASE SECTION
+====================================================== */
+
+.itms-showcase-section {
+  padding: 65px 0 40px;
+
+  background: var(--itms-background);
+}
+
+.itms-showcase {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+
+  background: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #FAF7FF 30%,
+    #F0E7FC 65%,
+    #E5D5F9 100%
+  );
+
+  border: 1px solid var(--itms-border);
+  border-radius: 22px;
+
+  box-shadow: var(--itms-shadow);
+}
+
+
+/* ======================================================
+   08. STATIC DECORATIVE BACKGROUND
+====================================================== */
+
+.itms-background-orb {
+  position: absolute;
+  z-index: -1;
+
+  width: 450px;
+  height: 450px;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.itms-orb-one {
+  top: -170px;
+  right: -100px;
+
+  background: radial-gradient(
+    circle,
+    rgba(196, 181, 253, .40),
+    transparent 70%
+  );
+}
+
+.itms-orb-two {
+  top: 150px;
+  left: -200px;
+
+  width: 550px;
+  height: 550px;
+
+  background: radial-gradient(
+    circle,
+    rgba(216, 180, 254, .25),
+    transparent 70%
+  );
+}
+
+
+/* ======================================================
+   09. COMING SOON CONTENT
+====================================================== */
+
+.itms-showcase-content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+
+  max-width: 1000px;
+
+  margin: 0 auto;
+
+  padding: 70px 35px 0;
+
+  text-align: center;
+
+  .itms-eyebrow {
+    margin-top: 24px;
+  }
+}
+
+
+/* ======================================================
+   10. COMING SOON STATUS INDICATOR
+====================================================== */
+
+.itms-status {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 10px 20px;
+
+  background: #EDE3FA;
+
+  color: var(--itms-primary-hover);
+
+  border: 1px solid #D8C5F2;
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 1.7px;
+
+  text-transform: uppercase;
+}
+
+.itms-status-dot {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 8px;
+  height: 8px;
+
+  background: var(--itms-primary);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 4px rgba(124, 58, 237, .10);
+}
+
+
+/* ======================================================
+   11. LARGE ITMS GRADIENT TITLE
+====================================================== */
+
+.itms-display-title {
+  margin: 12px 0 5px;
+
+  color: var(--itms-primary-hover);
+
+  font-size: clamp(80px, 11vw, 150px);
+  font-weight: 900;
+
+  line-height: 1.1;
+  letter-spacing: -6px;
+
+  @supports (
+    (background-clip: text) or
+    (-webkit-background-clip: text)
+  ) {
+
+    background: var(--itms-title-gradient);
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+
+/* ======================================================
+   12. SHOWCASE HEADING AND DESCRIPTION
+====================================================== */
+
+.itms-showcase-title {
+  margin: 12px 0 0;
+
+  color: var(--itms-heading);
+
+  font-size: clamp(30px, 4vw, 50px);
+  font-weight: 800;
+
+  line-height: 1.3;
+  letter-spacing: -1.5px;
+
+  span {
+    display: block;
+
+    color: var(--itms-primary-hover);
+  }
+}
+
+.itms-description {
+  width: 100%;
+  max-width: 750px;
+
+  margin: 0 auto;
+
+  color: var(--itms-text);
+
+  font-size: 16px;
+  font-weight: 400;
+
+  line-height: 1.9;
+}
+
+
+/* ======================================================
+   13. SMART CITY VISUAL
+====================================================== */
+
+.itms-city-visual {
+  position: relative;
+
+  width: 100%;
+
+  margin-top: 30px;
+
+  overflow: hidden;
+}
+
+.itms-city-art {
+  display: block;
+
+  width: 100%;
+  height: auto;
+}
+
+.itms-city-caption {
+  padding: 15px 20px;
+
+  background: #F8F5FC;
+
+  color: var(--itms-muted);
+
+  border-top: 1px solid var(--itms-border);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  line-height: 1.6;
+  letter-spacing: 1.4px;
+
+  text-align: center;
+}
+
+
+/* ======================================================
+   14. DEFAULT VEHICLE POSITIONS
+
+   Vehicles remain visible without animations.
+====================================================== */
+
+.itms-vehicle-one {
+  transform: translateX(160px);
+}
+
+.itms-vehicle-two {
+  transform: translateX(720px);
+}
+
+.itms-vehicle-three {
+  transform: translateX(850px);
+}
+
+.itms-vehicle-four {
+  transform: translateX(280px);
+}
+
+
+/* ======================================================
+   15. VEHICLE MOVEMENT ANIMATIONS
+
+   Motion is active only when the city is visible.
+====================================================== */
+
+.itms-city-visual.itms-animation-visible {
+
+  .itms-vehicle-one {
+    animation:
+      itmsDriveRight 13s linear infinite;
+  }
+
+  .itms-vehicle-two {
+    animation:
+      itmsDriveRight 13s linear infinite;
+
+    animation-delay: -6.5s;
+  }
+
+  .itms-vehicle-three {
+    animation:
+      itmsDriveLeft 16s linear infinite;
+  }
+
+  .itms-vehicle-four {
+    animation:
+      itmsDriveLeft 16s linear infinite;
+
+    animation-delay: -8s;
+  }
+}
+
+
+/* VEHICLES MOVING LEFT TO RIGHT */
+
+@keyframes itmsDriveRight {
+
+  from {
+    transform: translateX(-300px);
+  }
+
+  to {
+    transform: translateX(1250px);
+  }
+
+}
+
+
+/* VEHICLES MOVING RIGHT TO LEFT */
+
+@keyframes itmsDriveLeft {
+
+  from {
+    transform: translateX(1250px);
+  }
+
+  to {
+    transform: translateX(-300px);
+  }
+
+}
+
+
+/* ======================================================
+   16. DEFAULT TRAFFIC SIGNAL STATE
+====================================================== */
+
+.itms-light-red {
+  opacity: 1;
+}
+
+.itms-light-amber,
+.itms-light-green {
+  opacity: .18;
+}
+
+
+/* ======================================================
+   17. TRAFFIC SIGNAL ANIMATIONS
+====================================================== */
+
+.itms-city-visual.itms-animation-visible {
+
+  .itms-light-red {
+    animation:
+      itmsRedSignal 9s step-end infinite;
+  }
+
+  .itms-light-amber {
+    animation:
+      itmsAmberSignal 9s step-end infinite;
+  }
+
+  .itms-light-green {
+    animation:
+      itmsGreenSignal 9s step-end infinite;
+  }
+}
+
+
+/* RED SIGNAL */
+
+@keyframes itmsRedSignal {
+
+  0% {
+    opacity: 1;
+  }
+
+  45%,
+  100% {
+    opacity: .18;
+  }
+
+}
+
+
+/* GREEN SIGNAL */
+
+@keyframes itmsGreenSignal {
+
+  0% {
+    opacity: .18;
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  85%,
+  100% {
+    opacity: .18;
+  }
+
+}
+
+
+/* AMBER SIGNAL */
+
+@keyframes itmsAmberSignal {
+
+  0% {
+    opacity: .18;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: .18;
+  }
+
+}
+
+
+/* ======================================================
+   18. CONNECTED CITY SIGNAL ANIMATION
+====================================================== */
+
+.itms-city-visual.itms-animation-visible {
+
+  .itms-network-signal {
+    animation:
+      itmsNetworkFlow 2s linear infinite;
+  }
+
+  .itms-network-nodes {
+    animation:
+      itmsNetworkPulse 2.5s ease-in-out infinite;
+  }
+}
+
+
+/* DIGITAL SIGNAL FLOW */
+
+@keyframes itmsNetworkFlow {
+
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -34;
+  }
+
+}
+
+
+/* CONNECTIVITY POINT PULSE */
+
+@keyframes itmsNetworkPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .45;
+  }
+
+}
+
+
+/* ======================================================
+   19. PAUSE / RESUME ALL CITY ANIMATIONS
+====================================================== */
+
+.itms-city-visual.itms-motion-paused,
+.itms-city-visual.itms-motion-paused * {
+  animation-play-state: paused !important;
+}
+
+
+/* ======================================================
+   20. ANIMATION CONTROL
+====================================================== */
+
+.itms-motion-control {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+
+  margin-top: 18px;
+
+  p {
+    margin: 0;
+
+    color: var(--itms-text);
+
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
+.itms-motion-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 38px;
+
+  padding: 9px 15px;
+
+  background: #FFFFFF;
+
+  color: var(--itms-primary-hover);
+
+  border: 1px solid #D8C5F2;
+  border-radius: 7px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background .25s ease,
+    border-color .25s ease;
+
+  .material-symbols-outlined {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  &:hover {
+    background: #EDE3FA;
+
+    border-color: #B69AF2;
+  }
+}
+
+
+/* ======================================================
+   21. FUTURE TECHNOLOGY ANNOUNCEMENT SECTION
+====================================================== */
+
+.itms-announcement-section {
+  padding: 20px 0 75px;
+
+  background: var(--itms-background);
+}
+
+.itms-announcement-panel {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+
+  padding: 55px 35px;
+
+  background: var(--itms-prism);
+
+  border: 1px solid var(--itms-border);
+  border-radius: var(--itms-radius);
+
+  box-shadow: var(--itms-shadow);
+
+  text-align: center;
+
+
+  /* STATIC GLASS REFLECTION */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -50%;
+    right: -20%;
+
+    width: 50%;
+    height: 200%;
+
+    background: rgba(255, 255, 255, .25);
+
+    border-left:
+      2px solid rgba(255, 255, 255, .80);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+  }
+
+  h2 {
+    margin: 14px 0 0;
+
+    color: var(--itms-heading);
+
+    font-size: clamp(28px, 3.8vw, 44px);
+    font-weight: 800;
+
+    line-height: 1.35;
+    letter-spacing: -1px;
+  }
+
+  p {
+    max-width: 750px;
+
+    margin: 0 auto 28px;
+
+    color: var(--itms-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+
+/* ======================================================
+   22. ANNOUNCEMENT GLASS ICON
+====================================================== */
+
+.itms-announcement-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 75px;
+  height: 75px;
+
+  margin-bottom: 24px;
+
+  background: linear-gradient(
+    145deg,
+    #FFFFFF,
+    #F1E7FF 45%,
+    #E5D5F9
+  );
+
+  color: var(--itms-primary);
+
+  border: 1px solid #FFFFFF;
+  border-radius: 16px;
+
+  box-shadow:
+    0 5px 18px rgba(124, 58, 237, .12);
+
+  svg {
+    width: 36px;
+    height: 36px;
+
+    fill: none;
+
+    stroke: currentColor;
+    stroke-width: 1.6;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+
+/* ======================================================
+   23. ANNOUNCEMENT BUTTONS
+====================================================== */
+
+.itms-announcement-actions {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 14px;
+}
+
+.itms-primary-button,
+.itms-secondary-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  min-height: 46px;
+
+  padding: 12px 22px;
+
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  transition:
+    background .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+
+  span {
+    font-size: 17px;
+  }
+}
+
+
+/* PRIMARY BUTTON */
+
+.itms-primary-button {
+  background: var(--itms-primary);
+
+  color: #FFFFFF !important;
+
+  border: 1px solid var(--itms-primary);
+
+  &:hover {
+    background: var(--itms-primary-hover);
+
+    border-color: var(--itms-primary-hover);
+
+    box-shadow:
+      0 8px 20px rgba(124, 58, 237, .20);
+  }
+}
+
+
+/* SECONDARY BUTTON */
+
+.itms-secondary-button {
+  background: rgba(255, 255, 255, .75);
+
+  color: var(--itms-primary-hover) !important;
+
+  border: 1px solid #C4B5FD;
+
+  &:hover {
+    background: #FFFFFF;
+
+    border-color: var(--itms-primary);
+  }
+}
+
+
+/* ======================================================
+   24. TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1024px) {
+
+  .itms-hero {
+    min-height: 330px;
+
+    &::before,
+    &::after {
+      right: -30%;
+    }
+  }
+
+  .itms-showcase-section {
+    padding: 50px 0 30px;
+  }
+
+  .itms-showcase-content {
+    padding: 55px 25px 0;
+  }
+
+  .itms-description {
+    font-size: 15px;
+  }
+
+  .itms-announcement-section {
+    padding-bottom: 55px;
+  }
+
+}
+
+
+/* ======================================================
+   25. MOBILE RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 768px) {
+
+  .itms-container {
+    width: 92%;
+  }
+
+  .itms-hero {
+    min-height: 280px;
+
+    padding: 35px 0;
+
+    &::before,
+    &::after {
+      right: -45%;
+
+      opacity: .55;
+    }
+  }
+
+  .itms-hero-content {
+
+    h1 {
+      font-size: 34px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .itms-hero-label {
+    font-size: 10px;
+  }
+
+  .itms-showcase-section {
+    padding: 35px 0 25px;
+  }
+
+  .itms-showcase {
+    border-radius: 16px;
+  }
+
+  .itms-showcase-content {
+    padding: 40px 22px 0;
+  }
+
+  .itms-display-title {
+    font-size: 90px;
+
+    letter-spacing: -4px;
+  }
+
+  .itms-showcase-title {
+    font-size: 32px;
+  }
+
+  .itms-description {
+    font-size: 14px;
+  }
+
+  .itms-city-visual {
+    margin-top: 24px;
+  }
+
+  .itms-city-caption {
+    font-size: 9px;
+  }
+
+  .itms-announcement-section {
+    padding: 15px 0 45px;
+  }
+
+  .itms-announcement-panel {
+    padding: 40px 24px;
+  }
+
+}
+
+
+/* ======================================================
+   26. SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 480px) {
+
+  .itms-hero-content h1 {
+    font-size: 30px;
+  }
+
+  .itms-showcase-content {
+    padding: 32px 18px 0;
+  }
+
+  .itms-status {
+    padding: 9px 15px;
+
+    font-size: 10px;
+  }
+
+  .itms-display-title {
+    font-size: 68px;
+
+    letter-spacing: -3px;
+  }
+
+  .itms-showcase-title {
+    font-size: 26px;
+  }
+
+  .itms-description {
+    font-size: 13px;
+  }
+
+  .itms-eyebrow {
+    font-size: 10px;
+
+    letter-spacing: 1.3px;
+  }
+
+  .itms-city-caption {
+    padding: 12px 15px;
+
+    letter-spacing: .8px;
+  }
+
+  .itms-motion-control {
+    justify-content: center;
+
+    text-align: center;
+
+    p {
+      font-size: 11px;
+    }
+  }
+
+  .itms-announcement-panel {
+    padding: 32px 20px;
+
+    h2 {
+      font-size: 26px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .itms-announcement-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+
+    width: 100%;
+  }
+
+  .itms-primary-button,
+  .itms-secondary-button {
+    width: 100%;
+  }
+
+}
+
+
+/* ======================================================
+   27. HIGH CONTRAST ACCESSIBILITY
+====================================================== */
+
+@media (forced-colors: active) {
+
+  .itms-display-title {
+    background: none;
+
+    color: CanvasText;
+
+    -webkit-text-fill-color: CanvasText;
+  }
+
+  .itms-showcase,
+  .itms-announcement-panel,
+  .itms-status {
+    border: 1px solid CanvasText;
+  }
+
+}
+
+
+/* ======================================================
+   28. REDUCED MOTION ACCESSIBILITY
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :host *,
+  :host *::before,
+  :host *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .itms-motion-button {
+    display: none;
+  }
+
+}
+
+
+/* ======================================================
+   END — CTPL ITMS PAGE
+====================================================== */

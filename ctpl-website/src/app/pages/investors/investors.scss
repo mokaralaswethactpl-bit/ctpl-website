@@ -1,106 +1,448 @@
-
-/* ==========================================
+/* ======================================================
    CTPL INVESTORS PAGE
-========================================== */
+
+   Theme        : Quartz & Muted Violet
+   Header       : Obsidian Amethyst
+   Card Design  : Prism Cut Glass
+   Icon Design  : Crystal Glass
+   Mode         : Light Only
+====================================================== */
+
+
+/* ======================================================
+   01. HOST & CENTRALIZED THEME VARIABLES
+====================================================== */
 
 :host {
   display: block;
+
   width: 100%;
   min-width: 0;
 
-  --investor-background: #ffffff;
-  --investor-surface: #F8F5FF;
-  --investor-visual-bg: #F3E8FF;
-  --investor-border: #E7DEF4;
-  --investor-title: #241438;
-  --investor-text: #475569;
+  color-scheme: light;
+
+
+  /* Primary Page Colours */
+
+  --investor-background: #F8F5FC;
+  --investor-surface: #FFFFFF;
+  --investor-border: #E9E1F7;
+
+  --investor-title: #28183E;
+  --investor-text: #635B70;
+
   --investor-accent: #7C3AED;
+  --investor-accent-hover: #5B21B6;
+
+
+  /* Obsidian Amethyst Header */
+
+  --obsidian-dark: #322C48;
+  --obsidian-medium: #38264F;
+  --obsidian-light: #745998;
+
+  --obsidian-text: #F0E6FA;
+  --obsidian-accent: #D8B4FE;
+
+  --investor-header-gradient: linear-gradient(
+    110deg,
+    var(--obsidian-dark) 0%,
+    var(--obsidian-medium) 50%,
+    var(--obsidian-light) 100%
+  );
+
+
+  /* Prism Cut Glass Cards */
+
+  --investor-prism-border: #E1D2F5;
+  --investor-prism-hover-border: #B69AF2;
+
+  --investor-prism-gradient: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+  --investor-prism-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --investor-prism-hover-shadow:
+    0 18px 36px rgba(82, 42, 142, .15),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+
+  /* Crystal Glass Icons */
+
+  --investor-icon-gradient: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #F1E7FF 45%,
+    #E5D5F9 100%
+  );
+
+  --investor-icon-shadow:
+    0 4px 12px rgba(124, 58, 237, .10),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
 }
 
 
-/* ==========================================
-   COMMON PAGE STYLING
-========================================== */
+/* ======================================================
+   02. COMMON BOX SIZING
+====================================================== */
+
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+
+/* ======================================================
+   03. INVESTORS PAGE MAIN WRAPPER
+====================================================== */
 
 .ctpl-investors-page {
   width: 100%;
+  min-width: 0;
   min-height: 100vh;
 
+  margin: 0;
+  padding: 0;
+
   background: var(--investor-background);
+
   color: var(--investor-title);
 }
+
+
+/* ======================================================
+   04. INVESTORS HEADER — OBSIDIAN AMETHYST
+
+   Original header design retained.
+====================================================== */
+
+.ctpl-investors-page-header {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex !important;
+
+  align-items: center;
+  justify-content: flex-start;
+
+  width: 100%;
+
+  min-height: 370px !important;
+  height: auto;
+
+  padding: 45px 0 !important;
+
+  background: var(--investor-header-gradient) !important;
+
+  color: #FFFFFF;
+
+  text-align: left !important;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* ==========================================
+     COMMON DIAGONAL PANEL PROPERTIES
+  ========================================== */
+
+  &::before,
+  &::after {
+    content: '' !important;
+
+    display: block !important;
+
+    position: absolute;
+
+    z-index: 0;
+
+    top: -50%;
+    right: -18%;
+
+    bottom: auto;
+    left: auto;
+
+    height: 200%;
+
+    border: none;
+    border-radius: 0;
+
+    transform: skewX(-35deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Static Main Diagonal Panel */
+
+  &::before {
+    width: 48%;
+
+    background: rgba(28, 24, 41, .30) !important;
+
+    border-left:
+      2px solid rgba(216, 180, 254, .65);
+  }
+
+
+  /* Static Secondary Diagonal Edge */
+
+  &::after {
+    width: calc(48% - 55px);
+
+    background: transparent !important;
+
+    border-left:
+      1px solid rgba(216, 180, 254, .40);
+  }
+
+
+  /* ==========================================
+     HEADER CONTAINER
+  ========================================== */
+
+  .container {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    text-align: left !important;
+  }
+
+
+  /* Header Content */
+
+  .ctpl-investors-heading {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    text-align: left !important;
+
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+
+  /* Header Label */
+
+  .ctpl-investors-label {
+    display: block;
+
+    margin: 0 0 12px;
+
+    color: #DED3EE !important;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+
+  /* Header Title */
+
+  h1 {
+    margin: 0 0 12px;
+    padding: 0;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+
+    text-align: left !important;
+  }
+
+
+  /* Header Description */
+
+  p {
+    max-width: 730px;
+
+    margin: 0 0 20px;
+    padding: 0;
+
+    color: var(--obsidian-text) !important;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    text-align: left !important;
+  }
+
+
+  /* Disable All Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Keep Header Content Visible */
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+/* ======================================================
+   05. BACK TO HOME — OBSIDIAN GLASS BUTTON
+====================================================== */
+
+.ctpl-investors-back-btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: fit-content;
+  min-height: 38px;
+
+  padding: 10px 16px;
+
+  background: rgba(255, 255, 255, .08);
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid rgba(255, 255, 255, .45);
+
+  border-radius: 6px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* Back Arrow */
+
+  .back-arrow {
+    display: inline-block;
+
+    font-size: 17px;
+    line-height: 1;
+
+    transform: none !important;
+    transition: none !important;
+  }
+
+
+  /* Static Hover Effect */
+
+  &:hover {
+    background: rgba(255, 255, 255, .20);
+
+    border-color: var(--obsidian-accent);
+
+    color: #FFFFFF !important;
+
+    transform: none !important;
+  }
+
+
+  &:active {
+    transform: none !important;
+  }
+
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
+}
+
+
+/* ======================================================
+   06. INVESTORS PAGE BODY
+====================================================== */
 
 .ctpl-investors-section {
   width: 100%;
+  min-width: 0;
 
-  padding: 70px 0 90px;
+  padding: 45px 0 60px;
 
-  box-sizing: border-box;
+  background: var(--investor-background);
+
+
+  /* Page Container */
+
+  .container {
+    width: 90%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0;
+  }
 }
 
 
-/* ==========================================
-   PAGE CONTAINER
-========================================== */
+/* ======================================================
+   07. INVESTOR CARDS GRID
 
-.ctpl-investors-section .container {
-  width: 90%;
-  max-width: 1440px;
-
-  margin: 0 auto;
-  padding: 0;
-
-  box-sizing: border-box;
-}
-
-
-/* ==========================================
-   PAGE HEADING
-========================================== */
-
-.ctpl-investors-heading {
-  margin-bottom: 48px;
-}
-
-.ctpl-investors-label {
-  display: block;
-
-  margin-bottom: 14px;
-
-  color: var(--investor-accent);
-
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-
-  text-transform: uppercase;
-}
-
-.ctpl-investors-heading h1 {
-  margin: 0 0 18px;
-
-  color: var(--investor-title);
-
-  font-size: clamp(36px, 4vw, 56px);
-  font-weight: 800;
-
-  line-height: 1.15;
-  letter-spacing: -1.8px;
-}
-
-.ctpl-investors-heading p {
-  margin: 0;
-
-  color: var(--investor-text);
-
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-
-/* ==========================================
-   INVESTOR CARD GRID
-========================================== */
+   Desktop : Two Columns
+   Mobile  : Single Column
+====================================================== */
 
 .ctpl-investors-grid {
   display: grid;
@@ -110,188 +452,441 @@
 
   align-items: stretch;
 
+  width: 100%;
+
   gap: 24px;
 
-  width: 100%;
+  margin-top: 0;
 }
 
 
-/* ==========================================
-   INVESTOR CARD
-========================================== */
+/* ======================================================
+   08. INVESTOR CARDS — PRISM CUT GLASS
+====================================================== */
 
 .ctpl-investor-card {
   position: relative;
 
+  isolation: isolate;
+  overflow: hidden;
+
   display: flex;
+
   flex-direction: column;
 
   width: 100%;
   min-width: 0;
 
-  background: var(--investor-surface);
+  min-height: 250px;
 
-  border: 1px solid var(--investor-border);
-  border-radius: 14px;
+  padding: 28px;
 
-  overflow: hidden;
 
-  color: inherit;
+  /* Premium Prism Glass Background */
+
+  background: var(--investor-prism-gradient);
+
+  color: var(--investor-title);
+
+  border: 1px solid var(--investor-prism-border);
+  border-radius: 16px;
+
+  backdrop-filter:
+    blur(20px) saturate(150%);
+
+  -webkit-backdrop-filter:
+    blur(20px) saturate(150%);
+
+  box-shadow: var(--investor-prism-shadow);
+
   text-decoration: none;
 
   cursor: pointer;
 
-  box-sizing: border-box;
-
   transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+
+
+  /* ==========================================
+     DIAGONAL PRISM GLASS PANEL
+  ========================================== */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: -30%;
+    right: -30%;
+
+    width: 65%;
+    height: 170%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56) 0%,
+      rgba(182, 149, 237, .25) 50%,
+      rgba(255, 255, 255, .63) 100%
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform .6s cubic-bezier(.2, .75, .2, 1);
+  }
+
+
+  /* ==========================================
+     CRYSTAL SURFACE REFLECTION
+  ========================================== */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    z-index: -1;
+
+    inset: 1px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .40) 0%,
+      rgba(255, 255, 255, .10) 40%,
+      transparent 70%
+    );
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    pointer-events: none;
+  }
+
+
+  /* Card Headings */
+
+  h2,
+  h3,
+  h4,
+  strong {
+    color: var(--investor-title);
+  }
+
+
+  /* Card Description */
+
+  p,
+  li {
+    color: var(--investor-text);
+  }
+
+
+  /* Card Links */
+
+  a,
+  .card-link,
+  .ctpl-investor-link {
+    color: var(--investor-accent);
+  }
+
+
+  /* ==========================================
+     PREMIUM PRISM HOVER EFFECT
+  ========================================== */
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--investor-prism-hover-border);
+
+    box-shadow: var(--investor-prism-hover-shadow);
+
+
+    /* Diagonal Prism Movement */
+
+    &::before {
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+    }
+
+
+    /* Crystal Icon Highlight */
+
+    .ctpl-investor-icon {
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
+
+      border-color: #C4B5FD;
+
+      box-shadow:
+        0 6px 18px rgba(124, 58, 237, .18),
+        inset 0 1px 2px #FFFFFF;
+
+      transform: translateY(-3px);
+    }
+
+
+    /* Explore Section Link */
+
+    .ctpl-investor-link {
+      color: var(--investor-accent-hover);
+    }
+
+
+    /* Explore Arrow Movement */
+
+    .ctpl-investor-arrow {
+      transform: translate(3px, -3px);
+    }
+  }
+
+
+  /* Card Elevation */
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid var(--investor-accent);
+    outline-offset: 4px;
+  }
 }
 
-.ctpl-investor-card:hover {
-  border-color: #A78BFA;
 
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.15);
-}
+/* ======================================================
+   09. INVESTOR VISUAL SECTION
 
-.ctpl-investor-card:focus-visible {
-  outline: 2px solid var(--investor-accent);
-  outline-offset: 4px;
-}
-
-
-/* ==========================================
-   INVESTOR VISUAL SECTION
-========================================== */
+   Removes the previous large empty icon area.
+====================================================== */
 
 .ctpl-investor-visual {
   position: relative;
 
+  z-index: 1;
+
   display: flex;
+
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 
   width: 100%;
-  height: 150px;
 
-  padding: 15px;
+  height: auto;
+  min-height: 0;
 
-  box-sizing: border-box;
+  margin: 0 0 22px;
+  padding: 0;
 
-  overflow: hidden;
+  background: transparent;
 
-  background: var(--investor-visual-bg);
+  overflow: visible;
 }
 
 
-/* ==========================================
-   INVESTOR ICON
-========================================== */
+/* ======================================================
+   10. INVESTOR ICON — CRYSTAL GLASS
+====================================================== */
 
 .ctpl-investor-icon {
+  position: relative;
+
   display: grid;
+
   place-items: center;
 
-  width: 75px;
-  height: 75px;
+  flex-shrink: 0;
 
-  background: rgba(124, 58, 237, 0.1);
+  width: 60px;
+  height: 60px;
+
+
+  /* Crystal Glass Surface */
+
+  background: var(--investor-icon-gradient);
 
   color: var(--investor-accent);
 
-  border: 1px solid rgba(124, 58, 237, 0.2);
-  border-radius: 18px;
+  border:
+    1px solid rgba(255, 255, 255, .95);
 
-  font-size: 40px;
+  border-radius: 14px;
+
+  font-size: 31px;
   font-weight: 600;
+  line-height: 1;
+
+  box-shadow: var(--investor-icon-shadow);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 
   transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    transform 0.3s ease;
+    background .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease,
+    transform .35s ease;
+
+
+  /* Surface Highlight */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    top: 1px;
+    left: 9px;
+    right: 9px;
+
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #FFFFFF,
+      transparent
+    );
+
+    pointer-events: none;
+  }
+
+
+  /* SVG Icon Compatibility */
+
+  svg {
+    display: block;
+
+    width: 29px;
+    height: 29px;
+
+    color: var(--investor-accent);
+  }
+
+
+  /* Image Icon Compatibility */
+
+  img {
+    display: block;
+
+    width: 29px;
+    height: 29px;
+
+    object-fit: contain;
+  }
 }
 
-.ctpl-investor-card:hover
-.ctpl-investor-icon {
-  background: #7C3AED;
-  color: #ffffff;
 
-  transform: translateY(-4px);
-}
-
-
-/* ==========================================
-   INVESTOR CARD CONTENT
-========================================== */
+/* ======================================================
+   11. INVESTOR CARD CONTENT
+====================================================== */
 
 .ctpl-investor-content {
+  position: relative;
+
+  z-index: 1;
+
   display: flex;
+
   flex-direction: column;
 
   flex: 1;
 
+  width: 100%;
   min-width: 0;
 
-  padding: 20px 24px;
+  padding: 0;
+
+
+  /* Investor Card Title */
+
+  h2 {
+    margin: 0 0 12px;
+
+    color: var(--investor-title);
+
+    font-size: 23px;
+    font-weight: 750;
+    line-height: 1.35;
+
+    letter-spacing: -.5px;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Investor Card Description */
+
+  p {
+    margin: 0 0 22px;
+
+    color: var(--investor-text);
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    overflow-wrap: break-word;
+  }
 }
 
 
-/* INVESTOR CATEGORY */
+/* ======================================================
+   12. INVESTOR CATEGORY
+====================================================== */
 
 .ctpl-investor-category {
   display: block;
 
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 
   color: var(--investor-accent);
 
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
+  line-height: 1.5;
+
   letter-spacing: 1.3px;
 
-  line-height: 1.5;
-}
-
-
-/* INVESTOR TITLE */
-
-.ctpl-investor-content h2 {
-  margin: 0 0 12px;
-
-  color: var(--investor-title);
-
-  font-size: 22px;
-  font-weight: 750;
-  line-height: 1.35;
+  text-transform: uppercase;
 
   overflow-wrap: break-word;
 }
 
 
-/* INVESTOR DESCRIPTION */
-
-.ctpl-investor-content p {
-  margin: 0 0 18px;
-
-  color: var(--investor-text);
-
-  font-size: 14px;
-  line-height: 1.7;
-
-  overflow-wrap: break-word;
-}
-
-
-/* ==========================================
-   EXPLORE SECTION LINK
-========================================== */
+/* ======================================================
+   13. EXPLORE SECTION LINK
+====================================================== */
 
 .ctpl-investor-link {
   display: inline-flex;
+
+  flex-direction: row;
   align-items: center;
 
-  gap: 8px;
+  gap: 10px;
 
   width: fit-content;
 
@@ -299,148 +894,307 @@
 
   color: var(--investor-accent);
 
-  font-size: 13px;
-  font-weight: 800;
-
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1.5;
 
-  transition: color 0.25s ease;
+  transition: color .25s ease;
 }
+
+
+/* ======================================================
+   14. EXPLORE SECTION ARROW
+====================================================== */
 
 .ctpl-investor-arrow {
   display: inline-block;
 
+  color: inherit;
+
   font-size: 17px;
+  line-height: 1;
 
-  transition: transform 0.3s ease;
-}
-
-.ctpl-investor-card:hover
-.ctpl-investor-arrow {
-  transform: translate(3px, -3px);
+  transition: transform .3s ease;
 }
 
 
-/* ==========================================
-   DARK MODE
-========================================== */
-
-@media (prefers-color-scheme: dark) {
-
-  :host {
-
-    --investor-background: #140B24;
-
-    --investor-surface: #241438;
-
-    --investor-visual-bg: #241438;
-
-    --investor-border: #493568;
-
-    --investor-title: #f1f5f9;
-
-    --investor-text: #CBBBE5;
-
-    --investor-accent: #A78BFA;
-
-  }
-
-  .ctpl-investor-card:hover {
-
-    border-color: #A78BFA;
-
-    box-shadow:
-      0 12px 30px rgba(0, 0, 0, 0.25);
-
-  }
-
-}
-
-
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
+/* ======================================================
+   15. LARGE TABLET RESPONSIVE DESIGN
+====================================================== */
 
 @media (max-width: 1024px) {
 
-  .ctpl-investors-section {
-    padding: 55px 0 70px;
+  /* Obsidian Header */
+
+  .ctpl-investors-page-header {
+
+    &::before,
+    &::after {
+      right: -30%;
+    }
   }
+
+
+  /* Investor Cards Grid */
 
   .ctpl-investors-grid {
     gap: 20px;
   }
 
-  .ctpl-investor-visual {
-    height: 140px;
+
+  /* Prism Cut Glass Cards */
+
+  .ctpl-investor-card {
+    min-height: 240px;
+
+    padding: 25px;
   }
+
+
+  /* Compact Visual Area */
+
+  .ctpl-investor-visual {
+    margin-bottom: 20px;
+  }
+
+
+  /* Crystal Glass Icon */
+
+  .ctpl-investor-icon {
+    width: 56px;
+    height: 56px;
+
+    font-size: 29px;
+
+    border-radius: 13px;
+  }
+
+
+  /* Investor Content */
 
   .ctpl-investor-content {
-    padding: 18px 20px;
-  }
 
-  .ctpl-investor-content h2 {
-    font-size: 20px;
-  }
+    h2 {
+      font-size: 21px;
+    }
 
+    p {
+      font-size: 14px;
+    }
+  }
 }
 
 
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
+/* ======================================================
+   16. MOBILE RESPONSIVE DESIGN
+====================================================== */
 
 @media (max-width: 768px) {
 
+  /* ==========================================
+     ORIGINAL OBSIDIAN HEADER
+  ========================================== */
+
+  .ctpl-investors-page-header {
+    min-height: 320px !important;
+
+    padding: 32px 0 !important;
+
+
+    &::before,
+    &::after {
+      right: -45%;
+
+      opacity: .55 !important;
+    }
+
+
+    h1 {
+      font-size: 34px;
+
+      letter-spacing: -1px;
+    }
+
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+
+  /* Back to Home Button */
+
+  .ctpl-investors-back-btn {
+    padding: 9px 15px;
+
+    font-size: 12px;
+  }
+
+
+  /* ==========================================
+     INVESTORS PAGE BODY
+  ========================================== */
+
   .ctpl-investors-section {
-    padding: 40px 0 55px;
+    padding: 30px 0 40px;
   }
 
-  .ctpl-investors-heading {
-    margin-bottom: 30px;
-  }
 
-  .ctpl-investors-heading h1 {
-    font-size: 38px;
-  }
-
-  .ctpl-investors-heading p {
-    font-size: 14px;
-  }
+  /* Single Column Cards */
 
   .ctpl-investors-grid {
-
-    grid-template-columns:
-      minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
 
     gap: 18px;
   }
 
-  .ctpl-investor-visual {
-    height: 130px;
+
+  /* ==========================================
+     PRISM CUT GLASS CARDS
+  ========================================== */
+
+  .ctpl-investor-card {
+    min-height: 225px;
+
+    padding: 24px 22px;
+
+    border-radius: 14px;
+
+
+    &::after {
+      border-radius: 13px;
+    }
   }
 
-  .ctpl-investor-content {
-    padding: 18px;
+
+  /* Compact Icon Section */
+
+  .ctpl-investor-visual {
+    margin-bottom: 18px;
   }
+
+
+  /* Crystal Glass Icon */
+
+  .ctpl-investor-icon {
+    width: 52px;
+    height: 52px;
+
+    border-radius: 12px;
+
+    font-size: 27px;
+
+
+    svg,
+    img {
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+
+  /* Investor Card Content */
+
+  .ctpl-investor-content {
+
+    h2 {
+      margin-bottom: 10px;
+
+      font-size: 20px;
+    }
+
+
+    p {
+      margin-bottom: 18px;
+
+      font-size: 13px;
+      line-height: 1.8;
+    }
+  }
+
+
+  /* Investor Category */
+
+  .ctpl-investor-category {
+    margin-bottom: 8px;
+
+    font-size: 10px;
+
+    letter-spacing: 1.1px;
+  }
+
+
+  /* Explore Section Link */
+
+  .ctpl-investor-link {
+    font-size: 13px;
+  }
+}
+
+
+/* ======================================================
+   17. SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 550px) {
+
+  /* Header Title */
+
+  .ctpl-investors-page-header h1 {
+    font-size: clamp(28px, 7vw, 34px);
+  }
+
+
+  /* Card Grid */
+
+  .ctpl-investors-grid {
+    gap: 16px;
+  }
+
+
+  /* Prism Glass Cards */
+
+  .ctpl-investor-card {
+    min-height: 215px;
+
+    padding: 22px 20px;
+  }
+
+
+  /* Investor Icon */
+
+  .ctpl-investor-icon {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 11px;
+
+    font-size: 25px;
+  }
+
+
+  /* Investor Visual */
+
+  .ctpl-investor-visual {
+    margin-bottom: 16px;
+  }
+
+
+  /* Investor Heading */
 
   .ctpl-investor-content h2 {
     font-size: 19px;
   }
-
-  .ctpl-investor-content p {
-    font-size: 13px;
-  }
-
 }
 
 
-/* ==========================================
-   REDUCED MOTION
-========================================== */
+/* ======================================================
+   18. EXTRA SMALL MOBILE SCREENS
+====================================================== */
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 380px) {
 
+<<<<<<< HEAD
   .ctpl-investor-card,
   .ctpl-investor-icon,
   .ctpl-investor-link,
@@ -580,264 +1334,107 @@ a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
     padding: 0;
 
     text-align: left;
+=======
+  .ctpl-investor-card {
+    min-height: auto;
+>>>>>>> 6b8c4de8 (website updated)
 
+    padding: 20px 18px;
   }
 
 
-  /* HEADER LABEL */
+  .ctpl-investor-icon {
+    width: 46px;
+    height: 46px;
 
-  .ctpl-investors-label {
-
-    display: block;
-
-    color: #d8b4fe !important;
-
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-
-    margin-bottom: 12px;
-
+    font-size: 24px;
   }
 
 
-  /* PAGE TITLE */
+  .ctpl-investor-content {
 
-  h1 {
-
-    margin: 0 0 12px;
-
-    font-size: clamp(34px, 4vw, 48px);
-    font-weight: 800;
-    line-height: 1.2;
-
-    letter-spacing: -1.5px;
-
-    color: #ffffff !important;
-
-  }
-
-
-  /* PAGE DESCRIPTION */
-
-  p {
-
-    margin: 0 0 20px;
-
-    font-size: 14px;
-    line-height: 1.7;
-
-    color: #e5dcfa !important;
-
-  }
-
-}
-
-
-/* ==========================================
-   BACK TO HOME BUTTON
-========================================== */
-
-.ctpl-investors-back-btn {
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 10px;
-  padding: 10px 16px;
-
-  background: rgba(255, 255, 255, 0.08);
-
-  border: 1px solid rgba(255, 255, 255, 0.45);
-
-  border-radius: 5px;
-
-  color: #ffffff !important;
-
-  font-size: 12px;
-  font-weight: 600;
-
-  text-decoration: none;
-  cursor: pointer;
-
-  transition: all 0.3s ease;
-
-
-  /* BACK ARROW */
-
-  .back-arrow {
-
-    font-size: 17px;
-    line-height: 1;
-
-    transition: transform 0.3s ease;
-
-  }
-
-
-  /* BUTTON HOVER */
-
-  &:hover {
-
-    background: #ffffff;
-
-    border-color: #ffffff;
-
-    color: #7c3aed !important;
-
-    box-shadow:
-      0 5px 20px rgba(255, 255, 255, 0.15);
-
-    .back-arrow {
-
-      transform: translateX(-4px);
-
-    }
-
-  }
-
-
-  /* KEYBOARD ACCESSIBILITY */
-
-  &:focus-visible {
-
-    outline: 2px solid #ffffff;
-    outline-offset: 4px;
-
-  }
-
-}
-
-
-/* ==========================================
-   INVESTORS PAGE BODY
-========================================== */
-
-.ctpl-investors-section {
-
-  width: 100%;
-
-  padding: 45px 0 60px;
-
-  background: #f8f5fc;
-
-  .ctpl-investors-grid {
-
-    margin-top: 0;
-
-  }
-
-}
-
-
-/* ==========================================
-   INVESTOR CARD TEXT COLOURS
-========================================== */
-
-.ctpl-investor-content {
-
-  .ctpl-investor-category {
-
-    color: #7c3aed !important;
-
-    font-weight: 600;
-
-  }
-
-  h2 {
-
-    color: #28183e;
-
-  }
-
-  p {
-
-    color: #70677d;
-
-  }
-
-  .ctpl-investor-link {
-
-    color: #7c3aed !important;
-
-    font-weight: 600;
-
-  }
-
-  .ctpl-investor-arrow {
-
-    color: #7c3aed !important;
-
-    transition: transform 0.3s ease;
-
-  }
-
-}
-
-
-/* ==========================================
-   INVESTOR CARD HOVER
-========================================== */
-
-.ctpl-investor-card:hover {
-
-  .ctpl-investor-link {
-
-    color: #5b21b6 !important;
-
-  }
-
-  .ctpl-investor-arrow {
-
-    display: inline-block;
-
-    transform: translate(3px, -3px);
-
-  }
-
-}
-
-
-/* ==========================================
-   INVESTOR ICON COLOUR
-========================================== */
-
-.ctpl-investor-icon {
-
-  color: #7c3aed;
-
-}
-
-
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
-
-@media (max-width: 768px) {
-
-  .ctpl-investors-page-header {
-
-    padding: 32px 0;
-
-    h1 {
-
-      font-size: 34px;
-
+    h2 {
+      font-size: 18px;
     }
 
     p {
-
       font-size: 13px;
+    }
+  }
 
+
+  .ctpl-investor-category {
+    font-size: 10px;
+
+    letter-spacing: .8px;
+  }
+}
+
+
+/* ======================================================
+   19. REDUCED MOTION ACCESSIBILITY
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :host * {
+    scroll-behavior: auto;
+  }
+
+
+  /* Disable Card and Icon Animations */
+
+  .ctpl-investor-card,
+  .ctpl-investor-card::before,
+  .ctpl-investor-card::after,
+  .ctpl-investor-icon,
+  .ctpl-investor-link,
+  .ctpl-investor-arrow {
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Keep All Cards Visible */
+
+  .ctpl-investor-card.will-reveal,
+  .ctpl-investor-card.will-reveal.is-visible {
+    opacity: 1 !important;
+
+    transform: none !important;
+  }
+
+
+  /* Disable Card Hover Movement */
+
+  .ctpl-investor-card:hover,
+  .ctpl-investor-card:focus-visible {
+    transform: none;
+
+
+    /* Keep Prism Reflection Static */
+
+    &::before {
+      transform: skewX(-35deg);
     }
 
+
+    /* Disable Icon Movement */
+
+    .ctpl-investor-icon {
+      transform: none;
+    }
+
+
+    /* Disable Arrow Movement */
+
+    .ctpl-investor-arrow {
+      transform: none;
+    }
   }
-
-  .ctpl-investors-section {
-
-    padding: 30px 0;
-
-  }
-
 }
+
+
+/* ======================================================
+   END — CTPL INVESTORS PAGE STYLES
+====================================================== */

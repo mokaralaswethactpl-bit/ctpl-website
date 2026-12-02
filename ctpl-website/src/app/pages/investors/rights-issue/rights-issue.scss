@@ -1,436 +1,1465 @@
-
-/* =========================================
+/* ======================================================
    CTPL RIGHTS ISSUE PAGE
-========================================= */
 
-.ctpl-ipo-section {
-  position: relative;
-  overflow: hidden;
-  background: #FAF5FF;
-  padding: 65px 0 95px;
-  min-height: 650px;
-}
-
-.ipo-content {
-  position: relative;
-  z-index: 2;
-}
-
-.ipo-content h2 {
-  color: #7C3AED;
-  font-size: clamp(34px, 4.5vw, 58px);
-  font-weight: 750;
-  text-align: center;
-  margin: 0 0 35px;
-  line-height: 1.2;
-}
-
-/* CARDS GRID */
-
-.ipo-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.ipo-card {
-  min-height: 255px;
-  background: #fff;
-  border-radius: 6px;
-  padding: 25px 22px;
-  text-align: center;
-  box-shadow: 0 12px 28px rgba(20, 60, 80, 0.04);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: transform 250ms ease,
-              box-shadow 250ms ease;
-}
-
-.ipo-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(20, 60, 80, 0.1);
-}
-
-.ipo-card h3 {
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: #000;
-  margin: 0 0 12px;
-}
-
-.ipo-card p {
-  color: #111;
-  font-size: 16px;
-  line-height: 1.6;
-  margin: 0 auto 20px;
-  max-width: 260px;
-}
-
-/* VIEW BUTTON */
-
-.ipo-download {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: auto;
-  background: #000;
-  color: #fff;
-  border: 0;
-  border-radius: 5px;
-  padding: 12px 30px;
-  min-width: 125px;
-  font-family: inherit;
-  font-size: 15px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 250ms ease,
-              color 250ms ease;
-}
-
-.ipo-download:hover {
-  background: #7C3AED;
-  color: #fff;
-}
-
-/* DECORATIVE SHAPES */
-
-.ipo-shape {
-  position: absolute;
-  display: block;
-  pointer-events: none;
-}
-
-.ipo-diamond-one,
-.ipo-diamond-two {
-  width: 32px;
-  height: 32px;
-  background: #C4B5FD;
-  transform: rotate(45deg);
-  box-shadow: 0 0 30px rgba(90, 210, 230, 0.25);
-}
-
-.ipo-diamond-one {
-  top: 40px;
-  left: 5%;
-}
-
-.ipo-diamond-two {
-  top: 65px;
-  right: 7%;
-  width: 40px;
-  height: 40px;
-}
-
-.ipo-triangle-one,
-.ipo-triangle-two {
-  width: 0;
-  height: 0;
-  border-left: 16px solid transparent;
-  border-right: 16px solid transparent;
-  border-top: 30px solid #ffe994;
-}
-
-.ipo-triangle-one {
-  top: 140px;
-  left: 23%;
-}
-
-.ipo-triangle-two {
-  top: 170px;
-  right: 25%;
-}
-
-.ipo-dot-one,
-.ipo-dot-two {
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: #ffb3a7;
-}
-
-.ipo-dot-one {
-  top: 380px;
-  right: 1%;
-}
-
-.ipo-dot-two {
-  bottom: 65px;
-  right: 20%;
-}
-
-/* =========================================
-   RIGHTS ISSUE SPECIFIC STYLING
-========================================= */
-
-.ctpl-rights-section {
-  background: #FAF5FF;
-  min-height: 650px;
-  padding-top: 65px;
-  padding-bottom: 95px;
-}
-
-.ctpl-rights-section .ipo-content h2 {
-  color: #7C3AED;
-  text-align: center;
-  font-size: clamp(36px, 4.5vw, 58px);
-  font-weight: 750;
-  margin-bottom: 35px;
-}
-
-.ctpl-rights-section .ipo-card {
-  min-height: 205px;
-  padding: 25px 20px;
-}
-
-.ctpl-rights-section .ipo-card h3 {
-  color: #000;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.4;
-  margin-bottom: 12px;
-}
-
-.ctpl-rights-section .ipo-card p {
-  font-size: 16px;
-  line-height: 1.6;
-  color: #111;
-  margin-bottom: 20px;
-}
-
-.ctpl-rights-section .ipo-download {
-  min-width: 100px;
-  padding: 12px 22px;
-  margin-top: auto;
-  background: #000;
-  color: #fff;
-}
-
-.ctpl-rights-section .ipo-download:hover {
-  background: #7C3AED;
-  color: #fff;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 1050px) {
-  .ipo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 768px) {
-  .ctpl-rights-section {
-    padding-top: 45px;
-    padding-bottom: 65px;
-  }
-
-  .ctpl-rights-section .ipo-card {
-    min-height: 205px;
-  }
-}
-
-@media (max-width: 600px) {
-  .ctpl-ipo-section {
-    padding: 45px 0 65px;
-  }
-
-  .ipo-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .ipo-card {
-    min-height: 220px;
-  }
-
-  .ipo-content h2 {
-    font-size: 36px;
-  }
-}
-
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-  .ipo-card {
-    transition: none;
-  }
-
-  .ipo-card:hover {
-    transform: none;
-  }
-}
-
-/* ================================================
-   INTRA LIGHT PALETTE — CTPL page-specific overrides
-   White cards + blue/cyan actions + lavender icons
-   Original structure and images retained.
-=============================================== */
+   Page Header    : Obsidian Amethyst
+   Section Title  : Amethyst Gradient Typography
+   Document Cards : Prism Cut Glass
+   Primary Colour : Royal Violet
+   Mode           : Light Only
+====================================================== */
 
 
-.ipo-card {background:#FFFFFF;border:1px solid #DCE7F2;color:#0F1830;box-shadow:0 8px 26px rgba(20,65,120,.065);}
+/* ======================================================
+   01. CENTRALIZED THEME VARIABLES
+====================================================== */
 
-.ipo-card h2,.ipo-card h3,.ipo-card h4,.ipo-card strong{color:#0F1830;}
-.ipo-card p,.ipo-card li{color:#475569;}
-.ipo-card a,.ipo-card .card-link,.ipo-card .ctpl-service-link,.ipo-card .ctpl-investor-link{color:#0877E8;}
-
-.ipo-card:hover{background:#F8FBFF;border-color:#A78BFA;box-shadow:0 14px 34px rgba(22,67,135,.11);}
-
-.ctpl-ipo-section{background-color:#F8FAFF;}
-
-
-@media(prefers-reduced-motion:reduce){:host *{scroll-behavior:auto;}}
-
-
-/* CTPL WHITE GLASS / PURPLE ICONS • APPROVED DESIGN SYSTEM */
-:host {--dealer-blue:#7C3AED;--dealer-blue-hover:#6D28D9;--de-primary:#7C3AED;--de-primary-hover:#6D28D9;--sop-blue:#7C3AED;--sop-blue-hover:#6D28D9;--esim-primary:#7C3AED;--vlt-primary:#7C3AED;--sms-primary:#7C3AED;--sms-primary-hover:#6D28D9;--rfc-blue:#7C3AED;}
-.ipo-card {
- background:rgba(255,255,255,.94)!important; color:#21183B; border:1px solid #E9E1F7; border-radius:16px; box-shadow:0 12px 30px rgba(62,30,113,.075);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);}
-.ipo-card h2, .ipo-card h3 {color:#24183F;}
-.ipo-card p {color:#5D5872;}
-.ipo-card {transition:transform .25s cubic-bezier(.2,.75,.2,1),box-shadow .25s ease,border-color .25s ease;}
-.ipo-card:hover {transform:translateY(-3px);background:#FFFFFF!important;border-color:#B69AF2;box-shadow:0 18px 38px rgba(82,42,142,.12);}
-@media(prefers-reduced-motion:reduce){.ipo-card:hover{transform:none;}}
-a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
-
-/* Consistent CTPL light surfaces and purple tokens */
 :host {
-  --de-primary: #7C3AED;
-  --dealer-blue: #7C3AED;
-  --esim-primary: #7C3AED;
-  --rfc-blue: #7C3AED;
-  --sms-primary: #7C3AED;
-  --sop-blue: #7C3AED;
-  --vlt-primary: #7C3AED;
-}
-
-
-/* ==========================================
-   RIGHTS ISSUE PAGE HEADER
-========================================== */
-
-.page-hero.ctpl-rights-hero {
+  display: block;
 
   width: 100%;
-  padding: 45px 0;
+  min-width: 0;
+
+  color-scheme: light;
+
+
+  /* Primary Page Colours */
+
+  --rights-primary: #7C3AED;
+  --rights-primary-hover: #5B21B6;
+
+  --rights-heading: #28183E;
+  --rights-text: #51465F;
+
+  --rights-background: #F8F5FC;
+  --rights-surface: #FFFFFF;
+  --rights-border: #E1D2F5;
+
+
+  /* Obsidian Amethyst Header */
+
+  --rights-hero-dark: #322C48;
+  --rights-hero-medium: #38264F;
+  --rights-hero-light: #745998;
+
+  --rights-hero-text: #FFFFFF;
+  --rights-hero-muted: #F0E6FA;
+
+
+  /* Amethyst Heading Gradient */
+
+  --rights-title-gradient: linear-gradient(
+    115deg,
+    #28183E 15%,
+    #7C3AED 65%,
+    #9666E3 100%
+  );
+
+
+  /* Prism Cut Glass Gradient */
+
+  --rights-prism-gradient: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+
+  /* Document Icon Gradient */
+
+  --rights-icon-gradient: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #F1E7FF 45%,
+    #E5D5F9 100%
+  );
+
+
+  /* Prism Glass Shadows */
+
+  --rights-prism-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --rights-prism-hover-shadow:
+    0 18px 36px rgba(82, 42, 142, .15),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+
+  /* Layout Variables */
+
+  --rights-card-gap: 26px;
+  --rights-card-radius: 16px;
+}
+
+
+/* ======================================================
+   02. COMMON BOX SIZING
+====================================================== */
+
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+
+/* ======================================================
+   03. RIGHTS ISSUE PAGE HEADER
+
+   Obsidian Amethyst
+   Static Design — No Animation
+====================================================== */
+
+:host .page-hero.ctpl-rights-hero {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex !important;
+  align-items: center;
+
+  width: 100%;
+
+  height: auto !important;
+  min-height: 280px !important;
+
+  padding: 45px 0 !important;
 
   background: linear-gradient(
     110deg,
-    #D354CE 0%,
-    #B83CDD 55%,
-    #A329EA 100%
+    var(--rights-hero-dark) 0%,
+    var(--rights-hero-medium) 50%,
+    var(--rights-hero-light) 100%
   ) !important;
-  color: #ffffff;
+
+  color: var(--rights-hero-text);
+
+  text-align: left !important;
+
+  animation: none !important;
+  transition: none !important;
+
+
+  /* ==========================================
+     STATIC DIAGONAL HEADER PANELS
+  ========================================== */
+
+  &::before,
+  &::after {
+    content: '' !important;
+
+    display: block !important;
+
+    position: absolute;
+
+    z-index: 0;
+
+    top: -50%;
+    right: -18%;
+
+    bottom: auto;
+    left: auto;
+
+    height: 200%;
+
+    border: none;
+    border-radius: 0;
+
+    transform: skewX(-35deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Main Diagonal Panel */
+
+  &::before {
+    width: 48%;
+
+    background:
+      rgba(28, 24, 41, .30) !important;
+
+    border-left:
+      2px solid rgba(216, 180, 254, .65);
+  }
+
+
+  /* Secondary Diagonal Edge */
+
+  &::after {
+    width: calc(48% - 55px);
+
+    background: transparent !important;
+
+    border-left:
+      1px solid rgba(216, 180, 254, .40);
+  }
+
+
+  /* ==========================================
+     HEADER CONTAINER
+  ========================================== */
+
+  .container {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    text-align: left !important;
+  }
+
+
+  /* Header Label */
 
   .eyebrow {
-
     display: block;
 
-    color: #d8b4fe !important;
+    margin: 0 0 14px;
+
+    color: #DED3EE !important;
 
     font-size: 11px;
     font-weight: 700;
+
     letter-spacing: 1.5px;
 
-    margin-bottom: 12px;
-
+    text-transform: uppercase;
   }
+
+
+  /* Header Title */
 
   h1 {
+    margin: 0 0 22px;
+    padding: 0;
 
-    margin: 0 0 20px;
+    color: #FFFFFF !important;
 
-    font-size: clamp(32px, 4vw, 48px);
+    font-size: clamp(34px, 4.5vw, 56px);
     font-weight: 800;
     line-height: 1.2;
+
     letter-spacing: -1.5px;
 
-    color: #ffffff !important;
-
+    text-align: left !important;
   }
 
+
+  /* Header Actions */
+
   .page-hero-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
     margin: 0;
   }
 
+
+  /* Disable All Header Animations */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Keep Header Information Visible */
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 
-/* ==========================================
-   BACK TO HOME BUTTON
-========================================== */
+/* ======================================================
+   04. BACK TO HOME BUTTON
+====================================================== */
 
 .rights-back-btn {
-
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
   gap: 10px;
-  padding: 10px 16px;
 
-  background: rgba(255, 255, 255, 0.08);
+  width: fit-content;
+  min-height: 40px;
 
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 5px;
+  padding: 10px 18px;
 
-  color: #ffffff !important;
+  background:
+    rgba(255, 255, 255, .08);
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid rgba(255, 255, 255, .45);
+
+  border-radius: 6px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.5;
+
   text-decoration: none;
 
   cursor: pointer;
 
-  transition: all 0.3s ease;
+  animation: none !important;
+  transition: none !important;
+
+
+  /* Back Arrow */
 
   .back-arrow {
+    display: inline-block;
 
-    font-size: 17px;
+    font-size: 18px;
     line-height: 1;
 
-    transition: transform 0.3s ease;
-
+    transform: none !important;
   }
+
+
+  /* Static Hover Effect */
 
   &:hover {
+    background:
+      rgba(255, 255, 255, .20);
 
-    background: #ffffff;
-    border-color: #ffffff;
+    border-color: #D8B4FE;
 
-    color: #7c3aed !important;
+    color: #FFFFFF !important;
 
-    .back-arrow {
-      transform: translateX(-4px);
-    }
-
+    transform: none !important;
   }
+
+
+  /* Keyboard Accessibility */
 
   &:focus-visible {
-
-    outline: 2px solid #ffffff;
+    outline: 2px solid #FFFFFF;
     outline-offset: 4px;
-
   }
-
 }
 
 
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
+/* ======================================================
+   05. RIGHTS ISSUE MAIN CONTENT SECTION
+====================================================== */
+
+.ctpl-ipo-section.ctpl-rights-section {
+  position: relative;
+
+  isolation: isolate;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+
+  padding: 55px 0 80px;
+
+  background: var(--rights-background) !important;
+
+  color: var(--rights-heading);
+
+
+  /* Remove Previous Decorative Background Effects */
+
+  &::before,
+  &::after {
+    content: none !important;
+
+    display: none !important;
+  }
+
+
+  /* Hide Previous Floating Shapes */
+
+  .ipo-shape {
+    display: none !important;
+  }
+
+
+  /* Content Container */
+
+  .ipo-content {
+    position: relative;
+
+    z-index: 1;
+
+    width: 90%;
+    max-width: 1440px;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 0;
+  }
+}
+
+
+/* ======================================================
+   06. AMETHYST GRADIENT SECTION HEADING
+
+   Premium Typography
+   No Heading Animation
+====================================================== */
+
+.rights-section-heading {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  margin: 0 auto 42px;
+
+  padding: 0;
+
+  text-align: center;
+
+  animation: none !important;
+  transition: none !important;
+
+  opacity: 1;
+  transform: none;
+
+
+  /* ==========================================
+     INVESTORS SECTION LABEL
+  ========================================== */
+
+  .rights-section-label {
+    display: block;
+
+    margin: 0 0 12px;
+
+    color: var(--rights-primary);
+
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    letter-spacing: 2.5px;
+
+    text-transform: uppercase;
+  }
+
+
+  /* ==========================================
+     RIGHTS ISSUE GRADIENT TYPOGRAPHY
+  ========================================== */
+
+  h2 {
+    display: inline-block;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0 4px;
+
+    /* Fallback Text Colour */
+
+    color: var(--rights-heading);
+
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -2px;
+
+    text-align: center;
+    text-transform: none;
+
+    text-shadow: none;
+
+    animation: none !important;
+    transition: none !important;
+
+    opacity: 1 !important;
+    transform: none !important;
+
+
+    /* Remove Previous Heading Decorations */
+
+    &::before,
+    &::after {
+      content: none !important;
+      display: none !important;
+    }
+  }
+
+
+  /* Gradient Typography — Supported Browsers */
+
+  @supports (
+    (background-clip: text) or
+    (-webkit-background-clip: text)
+  ) {
+
+    h2 {
+      background: var(--rights-title-gradient);
+
+      background-clip: text;
+      -webkit-background-clip: text;
+
+      color: transparent !important;
+
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+
+  /* ==========================================
+     SIGNATURE VIOLET UNDERLINE
+  ========================================== */
+
+  .rights-heading-line {
+    display: block;
+
+    width: 80px;
+    height: 4px;
+
+    margin: 18px auto 0;
+
+    background: linear-gradient(
+      90deg,
+      #5B21B6 0%,
+      #7C3AED 50%,
+      #C4B5FD 100%
+    );
+
+    border-radius: 5px;
+
+    animation: none !important;
+  }
+}
+
+
+/* ======================================================
+   07. RIGHTS ISSUE DOCUMENT GRID
+
+   Desktop:
+   Three Cards + Two Centered Cards
+
+   Tablet:
+   Two Cards Per Row
+
+   Mobile:
+   Single Card Per Row
+====================================================== */
+
+.ctpl-rights-section .ipo-grid {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: stretch;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: var(--rights-card-gap);
+
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ======================================================
+   08. PRISM CUT GLASS DOCUMENT CARDS
+====================================================== */
+
+.ctpl-rights-section .ipo-card {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: flex-start;
+
+  flex: 0 0 calc(
+    (100% - var(--rights-card-gap) * 2) / 3
+  );
+
+  width: calc(
+    (100% - var(--rights-card-gap) * 2) / 3
+  );
+
+  min-width: 0;
+  min-height: 315px;
+
+  margin: 0;
+
+  padding: 28px;
+
+  background: var(--rights-prism-gradient);
+
+  color: var(--rights-heading);
+
+  border: 1px solid var(--rights-border);
+
+  border-radius: var(--rights-card-radius);
+
+  box-shadow: var(--rights-prism-shadow);
+
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+
+  text-align: left;
+
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* ==========================================
+     DIAGONAL PRISM GLASS REFLECTION
+  ========================================== */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: -30%;
+    right: -30%;
+
+    width: 65%;
+    height: 170%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56) 0%,
+      rgba(182, 149, 237, .25) 50%,
+      rgba(255, 255, 255, .63) 100%
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform .6s cubic-bezier(.2, .75, .2, 1);
+  }
+
+
+  /* ==========================================
+     CRYSTAL SURFACE HIGHLIGHT
+  ========================================== */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    z-index: -1;
+
+    inset: 1px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .40) 0%,
+      rgba(255, 255, 255, .10) 40%,
+      transparent 70%
+    );
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    border-radius: 15px;
+
+    pointer-events: none;
+  }
+
+
+  /* ==========================================
+     PRISM CARD HOVER EFFECT
+  ========================================== */
+
+  &:hover,
+  &:focus-within {
+    border-color: #B69AF2;
+
+    box-shadow: var(--rights-prism-hover-shadow);
+
+
+    /* Move Diagonal Glass Reflection */
+
+    &::before {
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+    }
+
+
+    /* Document Icon Highlight */
+
+    .rights-document-icon {
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
+
+      border-color: #C4B5FD;
+
+      box-shadow:
+        0 8px 18px rgba(124, 58, 237, .15);
+    }
+  }
+
+
+  /* Hover Elevation */
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+
+/* ======================================================
+   09. DOCUMENT ICON — PRISM GLASS FRAME
+====================================================== */
+
+.rights-document-icon {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 60px;
+  height: 60px;
+
+  margin: 0 0 22px;
+
+  background: var(--rights-icon-gradient);
+
+  color: var(--rights-primary);
+
+  border:
+    1px solid rgba(255, 255, 255, .95);
+
+  border-radius: 13px;
+
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, .09),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  transition:
+    background .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* Original SVG Icon */
+
+  svg {
+    display: block;
+
+    width: 30px;
+    height: 30px;
+
+    fill: none;
+
+    stroke: currentColor;
+    stroke-width: 1.6;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+
+/* ======================================================
+   10. DOCUMENT CARD CONTENT
+====================================================== */
+
+.rights-card-content {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  text-align: left;
+
+
+  /* Document Category */
+
+  .rights-card-label {
+    display: block;
+
+    margin: 0 0 10px;
+
+    color: var(--rights-primary);
+
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    letter-spacing: 1.4px;
+
+    text-transform: uppercase;
+  }
+
+
+  /* ==========================================
+     DOCUMENT TITLE
+  ========================================== */
+
+  h3 {
+    display: block;
+
+    margin: 0 0 12px;
+    padding: 0;
+
+    color: var(--rights-heading) !important;
+
+    font-size: 20px;
+    font-weight: 750;
+    line-height: 1.45;
+
+    letter-spacing: -.4px;
+
+    text-align: left;
+
+    overflow-wrap: break-word;
+
+    opacity: 1;
+  }
+
+
+  /* ==========================================
+     COMPLETE DOCUMENT DESCRIPTION
+  ========================================== */
+
+  p {
+    display: block;
+
+    width: 100%;
+    max-width: none;
+    max-height: none;
+
+    margin: 0 0 26px;
+    padding: 0;
+
+    color: var(--rights-text) !important;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    text-align: left;
+
+    overflow: visible;
+    overflow-wrap: break-word;
+
+    white-space: normal;
+
+    -webkit-line-clamp: unset;
+
+    opacity: 1;
+  }
+}
+
+
+/* ======================================================
+   11. VIEW DOCUMENT BUTTON
+
+   Full Width
+   Royal Violet
+   High Contrast Text
+====================================================== */
+
+.ctpl-rights-section .ipo-download.ipo-download-btn {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+
+  margin: auto 0 0;
+
+  padding: 12px 18px;
+
+  background: var(--rights-primary) !important;
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid var(--rights-primary);
+
+  border-radius: 7px;
+
+  box-shadow:
+    0 5px 12px rgba(124, 58, 237, .10);
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  letter-spacing: .3px;
+
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    background .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+
+
+  /* Remove Old Button Decorations */
+
+  &::before,
+  &::after {
+    content: none !important;
+    display: none !important;
+  }
+
+
+  /* Button Text */
+
+  span {
+    color: #FFFFFF !important;
+  }
+
+
+  /* Button Hover */
+
+  &:hover {
+    background: var(--rights-primary-hover) !important;
+
+    border-color: var(--rights-primary-hover);
+
+    box-shadow:
+      0 8px 18px rgba(91, 33, 182, .18);
+
+
+    .rights-document-arrow {
+      transform: translate(3px, -3px);
+    }
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid var(--rights-primary-hover);
+
+    outline-offset: 4px;
+  }
+}
+
+
+/* ======================================================
+   12. VIEW DOCUMENT ARROW
+====================================================== */
+
+.rights-document-arrow {
+  display: inline-block;
+
+  flex-shrink: 0;
+
+  color: #FFFFFF !important;
+
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1;
+
+  transition: transform .3s ease;
+}
+
+
+/* ======================================================
+   13. LARGE DESKTOP RESPONSIVE DESIGN
+====================================================== */
+
+@media (min-width: 1600px) {
+
+  .ctpl-rights-section .ipo-content {
+    max-width: 1440px;
+  }
+
+
+  .ctpl-rights-section .ipo-card {
+    min-height: 330px;
+
+    padding: 32px;
+  }
+
+
+  .rights-card-content h3 {
+    font-size: 22px;
+  }
+}
+
+
+/* ======================================================
+   14. LARGE TABLET RESPONSIVE DESIGN
+====================================================== */
+
+@media (max-width: 1024px) {
+
+  /* Page Header */
+
+  :host .page-hero.ctpl-rights-hero {
+
+    &::before,
+    &::after {
+      right: -30%;
+    }
+  }
+
+
+  /* Grid Spacing */
+
+  :host {
+    --rights-card-gap: 22px;
+  }
+
+
+  /* Section Body */
+
+  .ctpl-ipo-section.ctpl-rights-section {
+    padding: 45px 0 65px;
+  }
+
+
+  /* Section Heading */
+
+  .rights-section-heading {
+    margin-bottom: 36px;
+
+
+    h2 {
+      font-size: 48px;
+    }
+  }
+
+
+  /* Two Column Document Grid */
+
+  .ctpl-rights-section .ipo-card {
+    flex-basis: calc(
+      (100% - var(--rights-card-gap)) / 2
+    );
+
+    width: calc(
+      (100% - var(--rights-card-gap)) / 2
+    );
+
+    min-height: 300px;
+
+    padding: 25px;
+  }
+
+
+  /* Document Title */
+
+  .rights-card-content h3 {
+    font-size: 19px;
+  }
+}
+
+
+/* ======================================================
+   15. MOBILE RESPONSIVE DESIGN
+====================================================== */
 
 @media (max-width: 768px) {
 
-  .page-hero.ctpl-rights-hero {
+  /* ==========================================
+     PAGE HEADER
+  ========================================== */
 
-    padding: 32px 0;
+  :host .page-hero.ctpl-rights-hero {
+    min-height: 240px !important;
 
-    h1 {
-      font-size: 34px;
+    padding: 32px 0 !important;
+
+
+    &::before,
+    &::after {
+      right: -45%;
+
+      opacity: .55 !important;
     }
 
+
+    h1 {
+      font-size: 36px;
+
+      letter-spacing: -1px;
+    }
+
+
+    .eyebrow {
+      font-size: 10px;
+    }
   }
 
+
+  /* Back To Home Button */
+
+  .rights-back-btn {
+    min-height: 38px;
+
+    padding: 9px 15px;
+  }
+
+
+  /* ==========================================
+     RIGHTS ISSUE CONTENT
+  ========================================== */
+
+  .ctpl-ipo-section.ctpl-rights-section {
+    padding: 35px 0 50px;
+
+
+    .ipo-content {
+      width: 92%;
+    }
+  }
+
+
+  /* Amethyst Gradient Heading */
+
+  .rights-section-heading {
+    margin-bottom: 30px;
+
+
+    h2 {
+      font-size: 42px;
+
+      letter-spacing: -1.5px;
+    }
+
+
+    .rights-section-label {
+      font-size: 10px;
+
+      letter-spacing: 2px;
+    }
+
+
+    .rights-heading-line {
+      width: 65px;
+      height: 3px;
+
+      margin-top: 15px;
+    }
+  }
+
+
+  /* Document Grid */
+
+  :host {
+    --rights-card-gap: 18px;
+  }
+
+
+  /* Prism Glass Cards */
+
+  .ctpl-rights-section .ipo-card {
+    min-height: 285px;
+
+    padding: 22px;
+
+    border-radius: 14px;
+  }
+
+
+  /* Document Icons */
+
+  .rights-document-icon {
+    width: 54px;
+    height: 54px;
+
+    margin-bottom: 18px;
+
+    border-radius: 11px;
+
+
+    svg {
+      width: 27px;
+      height: 27px;
+    }
+  }
+
+
+  /* Document Content */
+
+  .rights-card-content {
+
+    h3 {
+      font-size: 18px;
+    }
+
+
+    p {
+      margin-bottom: 22px;
+
+      font-size: 13px;
+    }
+  }
+
+
+  /* View Document Button */
+
+  .ctpl-rights-section .ipo-download.ipo-download-btn {
+    min-height: 43px;
+
+    padding: 11px 15px;
+
+    font-size: 11px;
+  }
 }
+
+
+/* ======================================================
+   16. SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 550px) {
+
+  /* Section Heading */
+
+  .rights-section-heading {
+
+    h2 {
+      font-size: clamp(32px, 8vw, 40px);
+
+      letter-spacing: -1px;
+    }
+  }
+
+
+  /* Single Column Layout */
+
+  .ctpl-rights-section .ipo-card {
+    flex-basis: 100%;
+
+    width: 100%;
+
+    min-height: 270px;
+
+    padding: 24px;
+  }
+
+
+  /* Document Title */
+
+  .rights-card-content h3 {
+    font-size: 19px;
+  }
+}
+
+
+/* ======================================================
+   17. EXTRA SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 380px) {
+
+  /* Header Title */
+
+  :host .page-hero.ctpl-rights-hero h1 {
+    font-size: 30px;
+  }
+
+
+  /* Section Heading */
+
+  .rights-section-heading h2 {
+    font-size: 32px;
+  }
+
+
+  /* Document Cards */
+
+  .ctpl-rights-section .ipo-card {
+    padding: 20px;
+
+    min-height: 250px;
+  }
+
+
+  /* Document Content */
+
+  .rights-card-content {
+
+    h3 {
+      font-size: 17px;
+    }
+
+
+    p {
+      font-size: 13px;
+    }
+  }
+}
+
+
+/* ======================================================
+   18. HIGH CONTRAST ACCESSIBILITY
+====================================================== */
+
+@media (forced-colors: active) {
+
+  .rights-section-heading h2 {
+    background: none;
+
+    color: CanvasText !important;
+
+    -webkit-text-fill-color: CanvasText;
+  }
+
+
+  .ctpl-rights-section .ipo-card {
+    border: 1px solid CanvasText;
+  }
+
+
+  .ctpl-rights-section .ipo-download.ipo-download-btn {
+    border: 1px solid ButtonText;
+  }
+}
+
+
+/* ======================================================
+   19. REDUCED MOTION ACCESSIBILITY
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :host * {
+    scroll-behavior: auto;
+  }
+
+
+  .ctpl-rights-section .ipo-card,
+  .ctpl-rights-section .ipo-card::before,
+  .ctpl-rights-section .ipo-card::after,
+  .rights-document-icon,
+  .rights-document-arrow,
+  .ctpl-rights-section .ipo-download.ipo-download-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Disable Card Movement */
+
+  .ctpl-rights-section .ipo-card:hover,
+  .ctpl-rights-section .ipo-card:focus-within {
+    transform: none;
+
+
+    &::before {
+      transform: skewX(-35deg);
+    }
+  }
+
+
+  /* Disable Arrow Movement */
+
+  .ctpl-rights-section .ipo-download.ipo-download-btn:hover {
+
+    .rights-document-arrow {
+      transform: none;
+    }
+  }
+}
+
+
+/* ======================================================
+   END — CTPL RIGHTS ISSUE PAGE STYLES
+====================================================== */

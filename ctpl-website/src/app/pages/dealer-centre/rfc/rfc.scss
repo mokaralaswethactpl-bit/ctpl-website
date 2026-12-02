@@ -1,543 +1,1292 @@
+/* ======================================================
+   CTPL RFC / SERVICE CENTRES PAGE
+
+   Header : Titanium Purple
+   Theme  : Light Only
+   Header : Static / No Animation
+====================================================== */
+
 
 /* ==========================================
-   CTPL RFC / SERVICE CENTRES
+   01. THEME VARIABLES
 ========================================== */
 
 :host {
   display: block;
+  width: 100%;
+  min-width: 0;
+
+  color-scheme: light;
+
+  /* Primary Colours */
 
   --rfc-blue: #7C3AED;
-  --rfc-heading: #241438;
-  --rfc-text: #475569;
-  --rfc-background: #ffffff;
-  --rfc-soft: #F8F5FF;
-  --rfc-card: #ffffff;
-  --rfc-border: #E7DEF4;
+  --rfc-blue-hover: #6D28D9;
+  --rfc-accent-light: #A78BFA;
+
+  /* Text Colours */
+
+  --rfc-heading: #24183F;
+  --rfc-text: #635B70;
+
+  /* Light Surfaces */
+
+  --rfc-background: #FAF8FF;
+  --rfc-soft: #F8F5FC;
+  --rfc-card: #FFFFFF;
+  --rfc-border: #DFD1F8;
+  --rfc-icon-bg: #F1EAFE;
+
+  /* Titanium Purple Header */
+
+  --rfc-hero-start: #252135;
+  --rfc-hero-middle: #514363;
+  --rfc-hero-end: #A097B4;
+
+  --rfc-hero-text: #FFFFFF;
+  --rfc-hero-muted: #DED3EE;
+
+  /* Common Card Shadows */
+
+  --rfc-card-shadow:
+    0 12px 30px rgba(62, 30, 113, .075);
+
+  --rfc-card-hover-shadow:
+    0 18px 38px rgba(82, 42, 142, .12);
 }
 
-* {
+
+/* ==========================================
+   02. COMMON PAGE STYLING
+========================================== */
+
+:host,
+:host *,
+:host *::before,
+:host *::after {
   box-sizing: border-box;
 }
 
+
+/* Common Container */
+
 .container {
-  width: min(100% - 40px, 1200px);
-  margin-inline: auto;
+  width: 90%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+  padding: 0;
 }
 
+
 /* ==========================================
-   HERO HEADER
+   03. PAGE HEADER — TITANIUM PURPLE
 ========================================== */
 
-.ctpl-rfc-image-hero {
+:host .ctpl-rfc-image-hero,
+:host .page-hero.ctpl-rfc-image-hero {
   position: relative;
-  display: flex;
-  align-items: center;
 
-  min-height: 300px;
-  padding: 65px 0;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: block !important;
+
+  width: 100%;
+  height: auto !important;
+  min-height: 280px !important;
+
+  margin: 0;
+  padding: 45px 0 !important;
 
   background: linear-gradient(
     110deg,
-    #D354CE 0%,
-    #B83CDD 55%,
-    #A329EA 100%
+    var(--rfc-hero-start) 0%,
+    var(--rfc-hero-middle) 50%,
+    var(--rfc-hero-end) 100%
   ) !important;
 
-  color: #ffffff;
-  overflow: hidden;
+  color: var(--rfc-hero-text);
+
+  text-align: left !important;
+
+  animation: none !important;
+  transition: none !important;
+
+  opacity: 1 !important;
+  transform: none !important;
+
+
+  /* Static Brushed Metallic Texture */
+
+  &::before {
+    content: '' !important;
+
+    display: block !important;
+
+    position: absolute;
+
+    inset: 0;
+    z-index: 0;
+
+    background: repeating-linear-gradient(
+      -3deg,
+      rgba(255, 255, 255, .035) 0px,
+      rgba(255, 255, 255, .035) 1px,
+      transparent 1px,
+      transparent 4px
+    ) !important;
+
+    mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 5%,
+      #000000 70%
+    );
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Static Diagonal Glass Panel */
+
+  &::after {
+    content: '' !important;
+
+    display: block !important;
+
+    position: absolute;
+
+    top: -45%;
+    right: -15%;
+    bottom: auto;
+    left: auto;
+
+    z-index: 0;
+
+    width: 44%;
+    height: 200%;
+
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .13),
+      rgba(255, 255, 255, .04)
+    ) !important;
+
+    border: none;
+
+    border-left:
+      1px solid rgba(255, 255, 255, .38);
+
+    box-shadow:
+      -10px 0 0 rgba(255, 255, 255, .06);
+
+    transform: skewX(-30deg) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none;
+
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+  /* Header Content Container */
+
+  .container {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 90% !important;
+    max-width: none !important;
+
+    min-height: 190px;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    text-align: left !important;
+  }
+
+
+  /* Header Label */
+
+  .eyebrow {
+    display: block;
+
+    margin: 0 0 18px;
+
+    color: var(--rfc-hero-muted) !important;
+
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+
+  /* Main Header Title */
+
+  h1 {
+    margin: 0 0 24px;
+    padding: 0;
+
+    color: var(--rfc-hero-text) !important;
+
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+
+    letter-spacing: -1.8px;
+
+    text-align: left !important;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Optional Header Description */
+
+  p {
+    max-width: 800px;
+
+    margin: 0 0 20px;
+
+    color: var(--rfc-hero-muted) !important;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Header Button Container */
+
+  .page-hero-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 0;
+    padding: 0;
+  }
+
+
+  /* Disable Header Animations Only */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .will-reveal,
+  .will-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
-.ctpl-rfc-image-hero .container {
-  position: relative;
-  z-index: 1;
-}
 
-.ctpl-rfc-image-hero .eyebrow {
-  margin-bottom: 15px;
+/* ==========================================
+   04. BACK TO HOME — GLASS BUTTON
+========================================== */
 
-  color: #C4B5FD;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.ctpl-rfc-image-hero h1 {
-  margin: 0 0 25px;
-
-  color: #ffffff;
-  font-size: clamp(36px, 4.5vw, 62px);
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.page-hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.btn-outline-light {
+:host .ctpl-rfc-image-hero .btn-outline-light {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
-  min-height: 45px;
-  padding: 12px 20px;
+  gap: 12px;
 
-  color: #ffffff;
-  background: transparent;
+  width: fit-content;
+  min-height: 42px !important;
 
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  margin: 0;
+  padding: 10px 20px;
+
+  background:
+    rgba(255, 255, 255, .08) !important;
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid rgba(255, 255, 255, .35) !important;
+
   border-radius: 7px;
 
-  font-size: 14px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  font-size: 13px;
   font-weight: 700;
+  line-height: 1.5;
+
   text-decoration: none;
 
-  transition: background-color 0.2s ease;
+  cursor: pointer;
+
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+
+
+  /* Back Arrow */
+
+  .rfc-back-arrow {
+    display: inline-block;
+
+    color: #FFFFFF;
+
+    font-size: 18px;
+    line-height: 1;
+
+    transform: none !important;
+
+    transition: none !important;
+  }
+
+
+  /* Static Hover Effect */
+
+  &:hover {
+    background:
+      rgba(255, 255, 255, .16) !important;
+
+    border-color:
+      rgba(255, 255, 255, .55) !important;
+
+    color: #FFFFFF !important;
+
+    transform: none !important;
+  }
+
+  &:active {
+    transform: none !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
 }
 
-.btn-outline-light:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
 
 /* ==========================================
-   RFC OVERVIEW SECTION
+   05. RFC OVERVIEW SECTION
 ========================================== */
 
 .ctpl-rfc-overview {
-  padding: 80px 0 90px;
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 60px 0 70px;
+
   background: var(--rfc-background);
+
+  color: var(--rfc-heading);
 }
+
+
+/* ==========================================
+   06. RFC OVERVIEW GRID
+========================================== */
 
 .ctpl-detail-grid {
   display: grid;
+
   grid-template-columns:
     minmax(0, 1.1fr)
     minmax(0, 1fr);
 
   align-items: center;
+
   gap: 50px;
+
+  width: 100%;
 }
+
+
+/* ==========================================
+   07. RFC OVERVIEW CONTENT
+========================================== */
 
 .ctpl-detail-content {
   min-width: 0;
+
+
+  /* Paragraphs */
+
+  p {
+    margin: 0 0 20px;
+
+    color: var(--rfc-text);
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    overflow-wrap: break-word;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+
+  /* Text Colours */
+
+  h2,
+  h3,
+  h4,
+  strong {
+    color: var(--rfc-heading);
+  }
+
+  a {
+    color: var(--rfc-blue);
+
+    &:hover {
+      color: var(--rfc-blue-hover);
+    }
+  }
 }
+
+
+/* Service Heading */
 
 .ctpl-service-heading {
   margin: 0 0 28px;
 
   color: var(--rfc-heading);
+
   font-size: clamp(29px, 3.2vw, 43px);
   font-weight: 800;
   line-height: 1.25;
+
+  letter-spacing: -1px;
+
+  overflow-wrap: break-word;
+
+  span {
+    color: var(--rfc-blue);
+  }
 }
 
-.ctpl-detail-content p {
-  margin: 0 0 20px;
-
-  color: var(--rfc-text);
-  font-size: 16px;
-  line-height: 1.9;
-}
-
-.ctpl-detail-content p:last-child {
-  margin-bottom: 0;
-}
 
 /* ==========================================
-   RFC IMAGE
+   08. RFC SERVICE CENTRE IMAGE PANEL
 ========================================== */
 
 .ctpl-image-panel {
+  position: relative;
+
   display: flex;
+
   align-items: center;
   justify-content: center;
 
+  width: 100%;
   min-width: 0;
   min-height: 350px;
 
   overflow: hidden;
-  border-radius: 15px;
 
-  background: var(--rfc-soft);
+  background: var(--rfc-card);
+
   border: 1px solid var(--rfc-border);
+  border-radius: 16px;
+
+  box-shadow: var(--rfc-card-shadow);
+
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease;
+
+
+  /* Original Service Centre Image */
+
+  img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 350px;
+    max-height: 440px;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: none;
+
+    opacity: 1;
+  }
+
+
+  /* Image Panel Hover */
+
+  &:hover {
+    border-color: var(--rfc-accent-light);
+
+    box-shadow: var(--rfc-card-hover-shadow);
+  }
 }
 
-.ctpl-image-panel img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 350px;
-  max-height: 440px;
 
-  object-fit: cover;
-  object-position: center;
-}
+/* ==========================================
+   09. IMAGE PLACEHOLDER
+========================================== */
 
 .ctpl-image-placeholder {
   display: flex;
+
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
 
-  min-height: 350px;
   width: 100%;
+  min-height: 350px;
+
   padding: 35px;
 
   text-align: center;
+
+
+  /* Placeholder Heading */
+
+  h3 {
+    margin: 0 0 12px;
+
+    color: var(--rfc-heading);
+
+    font-size: 24px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Placeholder Description */
+
+  p {
+    margin: 0;
+
+    color: var(--rfc-text);
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
 }
+
+
+/* Placeholder Icon */
 
 .placeholder-icon {
   display: block;
+
   margin-bottom: 20px;
 
   color: var(--rfc-blue);
+
   font-size: 54px;
+  line-height: 1;
 }
 
-.ctpl-image-placeholder h3 {
-  margin: 0 0 12px;
-  color: var(--rfc-heading);
-  font-size: 24px;
-}
-
-.ctpl-image-placeholder p {
-  margin: 0;
-  color: var(--rfc-text);
-}
 
 /* ==========================================
-   TECHNICAL ASSISTANCE SECTION
+   10. TECHNICAL ASSISTANCE SECTION
 ========================================== */
 
 .ctpl-rfc-support {
-  padding: 80px 0 100px;
+  position: relative;
+
+  width: 100%;
+
+  padding: 60px 0 75px;
+
   background: var(--rfc-soft);
+
+  border-top: 1px solid var(--rfc-border);
+
+
+  /* Section Label */
+
+  .eyebrow {
+    display: block;
+
+    margin: 0 0 12px;
+
+    color: var(--rfc-blue);
+
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    letter-spacing: 2px;
+  }
+
+
+  /* Section Heading */
+
+  h2 {
+    margin: 0 0 35px;
+
+    color: var(--rfc-heading);
+
+    font-size: clamp(29px, 3.5vw, 44px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    letter-spacing: -1px;
+
+    overflow-wrap: break-word;
+  }
 }
 
-.ctpl-rfc-support .eyebrow {
-  margin-bottom: 12px;
-
-  color: var(--rfc-blue);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.ctpl-rfc-support h2 {
-  margin: 0 0 40px;
-
-  color: var(--rfc-heading);
-  font-size: clamp(29px, 3.5vw, 44px);
-  font-weight: 800;
-  line-height: 1.3;
-}
 
 /* ==========================================
-   FOUR SERVICE CARDS
+   11. FOUR SERVICE CARDS GRID
 ========================================== */
 
 .ctpl-support-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  width: 100%;
+
   gap: 22px;
 }
 
+
+/* ==========================================
+   12. WHITE GLASS SERVICE CARDS
+========================================== */
+
 .ctpl-support-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
   min-width: 0;
   min-height: 270px;
 
   padding: 30px 24px;
 
   background: var(--rfc-card);
-  border: 1px solid var(--rfc-border);
-  border-radius: 14px;
 
-  box-shadow: 0 8px 25px rgba(36, 20, 56, 0.05);
+  color: var(--rfc-heading);
+
+  border: 1px solid var(--rfc-border);
+  border-radius: 16px;
+
+  backdrop-filter:
+    blur(14px) saturate(140%);
+
+  -webkit-backdrop-filter:
+    blur(14px) saturate(140%);
+
+  box-shadow: var(--rfc-card-shadow);
 
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    transform .25s cubic-bezier(.2, .75, .2, 1),
+    border-color .25s ease,
+    box-shadow .25s ease;
+
+
+  /* Card Heading */
+
+  h3 {
+    margin: 0 0 14px;
+
+    color: var(--rfc-heading);
+
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Card Description */
+
+  p {
+    flex: 1;
+
+    margin: 0;
+
+    color: var(--rfc-text);
+
+    font-size: 14px;
+    line-height: 1.85;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Additional Text Colours */
+
+  h2,
+  h4,
+  strong {
+    color: var(--rfc-heading);
+  }
+
+  li {
+    color: var(--rfc-text);
+  }
+
+
+  /* Card Links */
+
+  a,
+  .card-link,
+  .ctpl-service-link,
+  .ctpl-investor-link {
+    color: var(--rfc-blue);
+
+    &:hover {
+      color: var(--rfc-blue-hover);
+    }
+  }
+
+
+  /* Card Hover Effect */
+
+  &:hover {
+    transform: translateY(-3px);
+
+    border-color: #B69AF2;
+
+    box-shadow: var(--rfc-card-hover-shadow);
+
+
+    /* Icon Hover */
+
+    .ctpl-support-icon {
+      background: var(--rfc-blue);
+
+      color: #FFFFFF;
+
+      border-color: var(--rfc-blue);
+    }
+  }
 }
 
-.ctpl-support-card:hover {
-  border-color: var(--rfc-blue);
-  box-shadow: 0 12px 30px rgba(36, 20, 56, 0.09);
-}
+
+/* ==========================================
+   13. TECHNICAL ASSISTANCE ICONS
+========================================== */
 
 .ctpl-support-icon {
   display: grid;
   place-items: center;
+
+  flex-shrink: 0;
 
   width: 62px;
   height: 62px;
 
   margin-bottom: 25px;
 
-  background: rgba(124, 58, 237, 0.09);
+  background: var(--rfc-icon-bg);
+
   color: var(--rfc-blue);
 
+  border:
+    1px solid rgba(124, 58, 237, .10);
+
   border-radius: 12px;
+
   font-size: 30px;
+  line-height: 1;
+
+  transition:
+    background-color .25s ease,
+    color .25s ease,
+    border-color .25s ease;
+
+
+  /* Material Symbols Support */
+
+  .material-symbols-outlined {
+    display: inline-block;
+
+    font-family:
+      'Material Symbols Outlined' !important;
+
+    font-weight: normal !important;
+    font-style: normal;
+
+    font-size: 28px;
+    line-height: 1;
+
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+
+    font-feature-settings: 'liga';
+
+    -webkit-font-smoothing: antialiased;
+
+    color: inherit;
+  }
+
+
+  /* SVG Icon Support */
+
+  svg {
+    display: block;
+
+    width: 30px;
+    height: 30px;
+  }
 }
 
-.ctpl-support-card h3 {
-  margin: 0 0 14px;
-
-  color: var(--rfc-heading);
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.4;
-}
-
-.ctpl-support-card p {
-  margin: 0;
-
-  color: var(--rfc-text);
-  font-size: 14px;
-  line-height: 1.85;
-}
 
 /* ==========================================
-   TECHNICAL SUPPORT CONTACT
+   14. TECHNICAL SUPPORT CONTACT SECTION
 ========================================== */
 
 .ctpl-service-contact {
   position: relative;
-  isolation: isolate;
 
-  padding: 95px 0;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+
+  padding: 75px 0;
 
   background: linear-gradient(
-    115deg,
-    #140B24 0%,
-    #3B2359 65%,
-    #5B21B6 100%
-  );
+    120deg,
+    #241438 0%,
+    #34204F 100%
+  ) !important;
 
-  color: #ffffff;
-  overflow: hidden;
+  color: #FFFFFF;
 }
 
-/* NETWORK SVG BACKGROUND */
+
+/* ==========================================
+   15. NETWORK SVG BACKGROUND
+========================================== */
 
 .ctpl-network-background {
   position: absolute;
+
   inset: 0;
   z-index: 0;
 
   pointer-events: none;
+
+  overflow: hidden;
+
+
+  /* Original Network SVG */
+
+  svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: .45;
+  }
 }
 
-.ctpl-network-background svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0.7;
-}
 
-/* CONTACT CONTENT */
+/* ==========================================
+   16. CONTACT SECTION CONTENT
+========================================== */
 
 .ctpl-service-contact-content {
   position: relative;
+
   z-index: 1;
 
   text-align: center;
+
+
+  /* Contact Heading */
+
+  h2 {
+    max-width: 900px;
+
+    margin: 0 auto 25px;
+
+    color: #FFFFFF !important;
+
+    font-size: clamp(29px, 3.5vw, 46px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    letter-spacing: -1px;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Contact Description */
+
+  p {
+    max-width: 850px;
+
+    margin: 0 auto 32px;
+
+    color: #DED4F0 !important;
+
+    font-size: 16px;
+    line-height: 1.9;
+
+    overflow-wrap: break-word;
+  }
 }
 
-.ctpl-service-contact-content h2 {
-  max-width: 900px;
-  margin: 0 auto 25px;
 
-  color: #ffffff;
-  font-size: clamp(29px, 3.5vw, 46px);
-  font-weight: 800;
-  line-height: 1.3;
-}
-
-.ctpl-service-contact-content p {
-  max-width: 850px;
-  margin: 0 auto 32px;
-
-  color: #DED4F0;
-  font-size: 16px;
-  line-height: 1.9;
-}
-
-/* GET IN TOUCH BUTTON */
+/* ==========================================
+   17. GET IN TOUCH BUTTON
+========================================== */
 
 .ctpl-get-in-touch {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
+  gap: 12px;
+
   min-height: 50px;
+  max-width: 100%;
+
   padding: 14px 30px;
 
-  background: var(--rfc-blue);
-  color: #ffffff;
+  background: linear-gradient(
+    120deg,
+    var(--rfc-blue-hover),
+    var(--rfc-blue)
+  );
 
+  color: #FFFFFF !important;
+
+  border: 1px solid transparent;
   border-radius: 7px;
 
   font-size: 14px;
   font-weight: 800;
+  line-height: 1.5;
+
   text-decoration: none;
 
-  transition: background-color 0.2s ease;
+  cursor: pointer;
+
+  transition:
+    background-color .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease,
+    transform .2s ease;
+
+
+  /* Button Hover */
+
+  &:hover {
+    background: var(--rfc-blue-hover);
+
+    color: #FFFFFF !important;
+
+    border-color: #C4B5FD;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 8px 20px rgba(124, 58, 237, .25);
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+  }
 }
 
-.ctpl-get-in-touch:hover {
-  background: #6D28D9;
-}
-
-.ctpl-get-in-touch:focus-visible {
-  outline: 3px solid #C4B5FD;
-  outline-offset: 3px;
-}
 
 /* ==========================================
-   SCROLL REVEAL ANIMATION
+   18. SCROLL REVEAL ANIMATION
+   Body Sections Only
 ========================================== */
 
 .will-reveal {
   opacity: 0;
+
   transform: translateY(22px);
 
   transition:
-    opacity 0.65s ease,
-    transform 0.65s ease;
+    opacity .65s ease,
+    transform .65s ease;
 }
+
 
 .will-reveal.is-visible {
   opacity: 1;
+
   transform: translateY(0);
 }
 
-/* ==========================================
-   AUTOMATIC DARK MODE
-========================================== */
-
-@media (prefers-color-scheme: dark) {
-
-  :host {
-    --rfc-heading: #f1f5f9;
-    --rfc-text: #CBBBE5;
-    --rfc-background: #140B24;
-    --rfc-soft: #1E1035;
-    --rfc-card: #241438;
-    --rfc-border: #493568;
-  }
-
-  .ctpl-rfc-overview {
-    background: #140B24;
-  }
-
-  .ctpl-detail-content p {
-    color: #CBBBE5;
-  }
-
-  .ctpl-service-heading {
-    color: #f1f5f9;
-  }
-
-  .ctpl-image-panel {
-    background: #241438;
-    border-color: #493568;
-  }
-
-  .ctpl-image-placeholder h3 {
-    color: #f1f5f9;
-  }
-
-  .ctpl-image-placeholder p {
-    color: #CBBBE5;
-  }
-
-  .ctpl-rfc-support {
-    background: #1E1035;
-  }
-
-  .ctpl-rfc-support h2 {
-    color: #f1f5f9;
-  }
-
-  .ctpl-support-card {
-    background: #241438;
-    border-color: #493568;
-    box-shadow: none;
-  }
-
-  .ctpl-support-card:hover {
-    border-color: #7C3AED;
-  }
-
-  .ctpl-support-icon {
-    background: #3B2857;
-  }
-
-  .ctpl-support-card h3 {
-    color: #f1f5f9;
-  }
-
-  .ctpl-support-card p {
-    color: #CBBBE5;
-  }
-
-  .ctpl-service-contact {
-    background: linear-gradient(
-      115deg,
-      #10091E 0%,
-      #26173D 65%,
-      #4C1D95 100%
-    );
-  }
-
-}
 
 /* ==========================================
-   TABLET
+   19. LARGE TABLET RESPONSIVE
 ========================================== */
 
 @media (max-width: 1050px) {
+
+  /* Overview Grid */
 
   .ctpl-detail-grid {
     gap: 30px;
   }
 
-  .ctpl-support-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
+  /* Two Column Service Cards */
+
+  .ctpl-support-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+  }
 }
 
+
 /* ==========================================
-   MOBILE
+   20. TABLET HEADER RESPONSIVE
 ========================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
 
-  .container {
-    width: min(100% - 30px, 1200px);
-  }
+  :host .ctpl-rfc-image-hero::after,
+  :host .page-hero.ctpl-rfc-image-hero::after {
+    right: -25%;
 
-  .ctpl-rfc-image-hero {
-    min-height: 230px;
-    padding: 45px 0;
+    width: 48%;
   }
+}
+
+
+/* ==========================================
+   21. SMALL TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+
+  /* Overview Section */
 
   .ctpl-rfc-overview {
     padding: 50px 0 60px;
   }
 
+
+  /* Overview Grid */
+
   .ctpl-detail-grid {
-    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+
+  /* Service Image */
+
+  .ctpl-image-panel,
+  .ctpl-image-placeholder {
+    min-height: 300px;
+  }
+
+  .ctpl-image-panel img {
+    min-height: 300px;
+
+    max-height: 380px;
+  }
+
+
+  /* Technical Assistance */
+
+  .ctpl-rfc-support {
+    padding: 50px 0 60px;
+  }
+
+
+  /* Service Cards */
+
+  .ctpl-support-card {
+    padding: 25px 22px;
+  }
+
+
+  /* Contact Section */
+
+  .ctpl-service-contact {
+    padding: 65px 0;
+  }
+}
+
+
+/* ==========================================
+   22. MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+  /* Common Container */
+
+  .container {
+    width: calc(100% - 30px);
+  }
+
+
+  /* Titanium Purple Header */
+
+  :host .ctpl-rfc-image-hero,
+  :host .page-hero.ctpl-rfc-image-hero {
+    min-height: 240px !important;
+
+    padding: 32px 0 !important;
+
+
+    /* Header Content */
+
+    .container {
+      min-height: 176px;
+    }
+
+
+    /* Diagonal Glass Panel */
+
+    &::after {
+      right: -35%;
+
+      width: 55%;
+
+      opacity: .65 !important;
+    }
+
+
+    /* Header Label */
+
+    .eyebrow {
+      margin-bottom: 14px;
+
+      font-size: 11px;
+    }
+
+
+    /* Header Title */
+
+    h1 {
+      margin-bottom: 20px;
+
+      font-size: clamp(30px, 6vw, 42px);
+
+      letter-spacing: -1px;
+    }
+
+
+    /* Header Description */
+
+    p {
+      font-size: 13px;
+      line-height: 1.7;
+    }
+  }
+
+
+  /* Back to Home Button */
+
+  :host .ctpl-rfc-image-hero .btn-outline-light {
+    min-height: 38px !important;
+
+    padding: 9px 15px;
+
+    font-size: 12px;
+  }
+
+
+  /* RFC Overview */
+
+  .ctpl-rfc-overview {
+    padding: 40px 0 50px;
+  }
+
+
+  /* Single Column Overview */
+
+  .ctpl-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+
     gap: 30px;
   }
 
+
+  /* Service Heading */
+
+  .ctpl-service-heading {
+    margin-bottom: 20px;
+
+    font-size: 29px;
+  }
+
+
+  /* Overview Description */
+
   .ctpl-detail-content p {
     font-size: 14px;
+
+    line-height: 1.8;
   }
+
+
+  /* Service Image */
 
   .ctpl-image-panel,
   .ctpl-image-placeholder {
@@ -546,375 +1295,270 @@
 
   .ctpl-image-panel img {
     min-height: 250px;
+
     max-height: 330px;
   }
 
-  .ctpl-rfc-support {
-    padding: 55px 0 70px;
+
+  /* Image Placeholder */
+
+  .ctpl-image-placeholder {
+    padding: 25px 20px;
+
+    h3 {
+      font-size: 21px;
+    }
   }
 
+
+  /* Technical Assistance Section */
+
+  .ctpl-rfc-support {
+    padding: 40px 0 55px;
+
+    h2 {
+      margin-bottom: 25px;
+
+      font-size: 29px;
+    }
+  }
+
+
+  /* Service Cards Grid */
+
   .ctpl-support-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+
     gap: 18px;
   }
 
+
+  /* Service Cards */
+
   .ctpl-support-card {
     min-height: auto;
+
     padding: 25px;
+
+    h3 {
+      font-size: 19px;
+    }
   }
+
+
+  /* Service Icons */
+
+  .ctpl-support-icon {
+    width: 55px;
+    height: 55px;
+
+    margin-bottom: 20px;
+
+    font-size: 26px;
+  }
+
+
+  /* Contact Section */
 
   .ctpl-service-contact {
-    padding: 65px 0;
+    padding: 50px 0;
   }
 
-  .ctpl-service-contact-content p {
-    font-size: 14px;
-    line-height: 1.8;
-  }
 
+  /* Contact Content */
+
+  .ctpl-service-contact-content {
+
+    h2 {
+      margin-bottom: 18px;
+
+      font-size: 29px;
+    }
+
+    p {
+      margin-bottom: 25px;
+
+      font-size: 14px;
+      line-height: 1.8;
+    }
+  }
 }
 
+
 /* ==========================================
-   REDUCED MOTION
+   23. SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 480px) {
+
+  /* Header Title */
+
+  :host .ctpl-rfc-image-hero h1,
+  :host .page-hero.ctpl-rfc-image-hero h1 {
+    font-size: clamp(28px, 7vw, 34px);
+  }
+
+
+  /* Section Headings */
+
+  .ctpl-service-heading,
+  .ctpl-rfc-support h2 {
+    font-size: 26px;
+  }
+
+
+  /* Overview Section */
+
+  .ctpl-rfc-overview {
+    padding: 30px 0 40px;
+  }
+
+
+  /* Image Panel */
+
+  .ctpl-image-panel,
+  .ctpl-image-placeholder {
+    min-height: 220px;
+  }
+
+  .ctpl-image-panel img {
+    min-height: 220px;
+
+    max-height: 280px;
+  }
+
+
+  /* Technical Assistance */
+
+  .ctpl-rfc-support {
+    padding: 35px 0 45px;
+  }
+
+
+  /* Service Cards */
+
+  .ctpl-support-card {
+    padding: 22px 18px;
+
+    h3 {
+      font-size: 18px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+
+  /* Service Icons */
+
+  .ctpl-support-icon {
+    width: 50px;
+    height: 50px;
+
+    font-size: 24px;
+
+    margin-bottom: 18px;
+  }
+
+
+  /* Contact Button */
+
+  .ctpl-get-in-touch {
+    min-height: 44px;
+
+    padding: 12px 22px;
+
+    font-size: 13px;
+  }
+}
+
+
+/* ==========================================
+   24. VERY SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 380px) {
+
+  .ctpl-service-heading,
+  .ctpl-rfc-support h2,
+  .ctpl-service-contact-content h2 {
+    font-size: 24px;
+  }
+
+
+  .ctpl-support-card {
+    padding: 18px 16px;
+  }
+
+
+  .ctpl-support-grid {
+    gap: 15px;
+  }
+
+
+  .ctpl-image-panel,
+  .ctpl-image-placeholder {
+    min-height: 200px;
+  }
+
+
+  .ctpl-image-panel img {
+    min-height: 200px;
+
+    max-height: 260px;
+  }
+}
+
+
+/* ==========================================
+   25. REDUCED MOTION ACCESSIBILITY
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
+  :host * {
+    scroll-behavior: auto;
+  }
+
+
+  /* Disable Scroll Reveal Animation */
 
   .will-reveal,
   .will-reveal.is-visible {
     opacity: 1 !important;
+
     transform: none !important;
+
+    animation: none !important;
     transition: none !important;
   }
 
+
+  /* Disable Hover Animations */
+
   .ctpl-support-card,
+  .ctpl-support-icon,
+  .ctpl-image-panel,
   .ctpl-get-in-touch,
-  .btn-outline-light {
-    transition: none;
+  .btn-outline-light,
+  .rfc-back-arrow {
+    animation: none !important;
+
+    transition: none !important;
   }
 
-}
 
-
-/* CTPL premium purple theme — page-specific refinements */
-
-.ctpl-support-card { background:#562677; border-color:#704490; border-radius:16px; box-shadow:0 12px 30px rgba(68,27,104,.12); color:#FFF; transition:background-color .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease; }
-.ctpl-support-card:hover { background:#632C89; border-color:#B58BE8; transform:translateY(-3px); box-shadow:0 18px 38px rgba(68,27,104,.19); }
-.ctpl-support-card h2, .ctpl-support-card h3, .ctpl-support-card h4, .ctpl-support-card strong { color:#FFF; }
-.ctpl-support-card p, .ctpl-support-card li { color:#F0E6FA; }
-.ctpl-support-card a, .ctpl-support-card .card-link, .ctpl-support-card .ctpl-service-link, .ctpl-support-card .ctpl-investor-link { color:#FFF; }
-.ctpl-support-icon { color:#7C3AED; background:#F2E8FF; }
-.ctpl-rfc-support .eyebrow { color:#7C3AED; }
-.ctpl-get-in-touch { color:#7C3AED; }
-@media (prefers-reduced-motion: reduce) { .ctpl-support-card, .ctpl-support-card:hover { transform:none; transition:none; } }
-
-
-
-/* CTPL premium purple theme — page-specific refinements */
-
-:host { --de-primary:#7C3AED; --sop-blue:#7C3AED; --vlt-primary:#7C3AED; --esim-primary:#7C3AED; --sms-primary:#7C3AED; --rfc-blue:#7C3AED; }
-.de-form-section,.vlt-info-section,.esim-validity-info,.sms-guide-section,.sop-section,.ctpl-rfc-overview,.cc-office-section,.cc-contact-section { background:#FBF9FF; }
-.de-form-card,.vlt-info-card,.sms-guide-card,.sop-documents-panel,.sop-state-panel { border-radius:18px; border-color:#E8DCF9; box-shadow:0 12px 34px rgba(71,27,120,.08); }
-.de-submit,.vlt-support-button,.sms-support-button,.de-contact-button,.ctpl-get-in-touch,.cc-submit { background:#7C3AED; border-color:#7C3AED; }
-.de-submit:hover,.vlt-support-button:hover,.sms-support-button:hover,.de-contact-button:hover,.ctpl-get-in-touch:hover { background:#6827C1; }
-.de-partner-section,.vlt-support-section,.sms-support-section,.ctpl-service-contact { background:linear-gradient(115deg,#31164D,#6932A4 65%,#8544BD); }
-
-
-/* ================================================
-   INTRA LIGHT PALETTE — CTPL page-specific overrides
-   White cards + blue/cyan actions + lavender icons
-   Original structure and images retained.
-=============================================== */
-
-
-.ctpl-support-card,.sop-state-panel,.sop-documents-panel,.sms-guide-card,.vlt-info-card,.de-form-card,.ctpl-image-panel {background:#FFFFFF;border:1px solid #DCE7F2;color:#0F1830;box-shadow:0 8px 26px rgba(20,65,120,.065);}
-
-.ctpl-support-card h2,.ctpl-support-card h3,.ctpl-support-card h4,.ctpl-support-card strong,.sop-state-panel h2,.sop-state-panel h3,.sop-state-panel h4,.sop-state-panel strong,.sop-documents-panel h2,.sop-documents-panel h3,.sop-documents-panel h4,.sop-documents-panel strong,.sms-guide-card h2,.sms-guide-card h3,.sms-guide-card h4,.sms-guide-card strong,.vlt-info-card h2,.vlt-info-card h3,.vlt-info-card h4,.vlt-info-card strong,.de-form-card h2,.de-form-card h3,.de-form-card h4,.de-form-card strong,.ctpl-image-panel h2,.ctpl-image-panel h3,.ctpl-image-panel h4,.ctpl-image-panel strong{color:#0F1830;}
-.ctpl-support-card p,.ctpl-support-card li,.sop-state-panel p,.sop-state-panel li,.sop-documents-panel p,.sop-documents-panel li,.sms-guide-card p,.sms-guide-card li,.vlt-info-card p,.vlt-info-card li,.de-form-card p,.de-form-card li,.ctpl-image-panel p,.ctpl-image-panel li{color:#475569;}
-.ctpl-support-card a,.ctpl-support-card .card-link,.ctpl-support-card .ctpl-service-link,.ctpl-support-card .ctpl-investor-link,.sop-state-panel a,.sop-state-panel .card-link,.sop-state-panel .ctpl-service-link,.sop-state-panel .ctpl-investor-link,.sop-documents-panel a,.sop-documents-panel .card-link,.sop-documents-panel .ctpl-service-link,.sop-documents-panel .ctpl-investor-link,.sms-guide-card a,.sms-guide-card .card-link,.sms-guide-card .ctpl-service-link,.sms-guide-card .ctpl-investor-link,.vlt-info-card a,.vlt-info-card .card-link,.vlt-info-card .ctpl-service-link,.vlt-info-card .ctpl-investor-link,.de-form-card a,.de-form-card .card-link,.de-form-card .ctpl-service-link,.de-form-card .ctpl-investor-link,.ctpl-image-panel a,.ctpl-image-panel .card-link,.ctpl-image-panel .ctpl-service-link,.ctpl-image-panel .ctpl-investor-link{color:#0877E8;}
-
-.ctpl-support-card:hover,.sop-state-panel:hover,.sop-documents-panel:hover,.sms-guide-card:hover,.vlt-info-card:hover,.de-form-card:hover,.ctpl-image-panel:hover{background:#F8FBFF;border-color:#A78BFA;box-shadow:0 14px 34px rgba(22,67,135,.11);}
-
-.ctpl-support-icon{color:#885CF6;background:#EDE9FE;border-color:#DDD6FE;}
-
-.ctpl-rfc-image-hero{background:linear-gradient(112deg,#163D70 0%,#2563EB 55%,#7751D9 100%);}
-
-.ctpl-service-contact,.de-partner-section,.vlt-support-section,.sms-support-section{background:linear-gradient(112deg,#132C54,#155E9B 70%,#6547BE);}
-
-.ctpl-rfc-support,.cc-office-section,.sop-section,.sms-guide-section,.vlt-info-section,.esim-validity-info,.de-form-section{background-color:#F8FAFF;}
-
-
-@media(prefers-reduced-motion:reduce){:host *{scroll-behavior:auto;}}
-
-
-/* CTPL WHITE GLASS / PURPLE ICONS • APPROVED DESIGN SYSTEM */
-:host {--dealer-blue:#7C3AED;--dealer-blue-hover:#6D28D9;--de-primary:#7C3AED;--de-primary-hover:#6D28D9;--sop-blue:#7C3AED;--sop-blue-hover:#6D28D9;--esim-primary:#7C3AED;--vlt-primary:#7C3AED;--sms-primary:#7C3AED;--sms-primary-hover:#6D28D9;--rfc-blue:#7C3AED;}
-.ctpl-image-panel,
-.ctpl-support-card,
-.de-form-card,
-.sms-guide-card,
-.sop-documents-panel,
-.sop-state-panel,
-.vlt-info-card {
- background:rgba(255,255,255,.94)!important; color:#21183B; border:1px solid #E9E1F7; border-radius:16px; box-shadow:0 12px 30px rgba(62,30,113,.075);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);}
-.ctpl-image-panel,
-.ctpl-support-card,
-.de-form-card,
-.sms-guide-card,
-.sop-documents-panel,
-.sop-state-panel,
-.vlt-info-card h2, .ctpl-image-panel,
-.ctpl-support-card,
-.de-form-card,
-.sms-guide-card,
-.sop-documents-panel,
-.sop-state-panel,
-.vlt-info-card h3 {color:#24183F;}
-.ctpl-image-panel,
-.ctpl-support-card,
-.de-form-card,
-.sms-guide-card,
-.sop-documents-panel,
-.sop-state-panel,
-.vlt-info-card p {color:#5D5872;}
-.ctpl-support-card {transition:transform .25s cubic-bezier(.2,.75,.2,1),box-shadow .25s ease,border-color .25s ease;}
-.ctpl-support-card:hover {transform:translateY(-3px);background:#FFFFFF!important;border-color:#B69AF2;box-shadow:0 18px 38px rgba(82,42,142,.12);}
-@media(prefers-reduced-motion:reduce){.ctpl-support-card:hover{transform:none;}}
-.ctpl-support-icon {color:#7C3AED!important;}
-.ctpl-support-icon {background-color:#F1EAFE!important;}
-a:not(.btn):not(.btn-primary):hover {text-decoration-color:#7C3AED;}
-
-/* Consistent CTPL light surfaces and purple tokens */
-:host {
-  --de-primary: #7C3AED;
-  --dealer-blue: #7C3AED;
-  --esim-primary: #7C3AED;
-  --rfc-background: #FAF8FF;
-  --rfc-blue: #7C3AED;
-  --rfc-border: #E7DEFA;
-  --rfc-card: #FFFFFF;
-  --rfc-heading: #24183F;
-  --rfc-soft: #FAF8FF;
-  --rfc-text: #5D5872;
-  --sms-primary: #7C3AED;
-  --sop-blue: #7C3AED;
-  --vlt-primary: #7C3AED;
+  .ctpl-support-card:hover,
+  .ctpl-get-in-touch:hover,
+  .btn-outline-light:hover,
+  .btn-outline-light:active,
+  .btn-outline-light:hover .rfc-back-arrow {
+    transform: none !important;
+  }
 }
 
 
 /* ======================================================
-   CTPL RFC / SERVICE CENTRES — FINAL HEADER DESIGN
+   END — CTPL RFC / SERVICE CENTRES PAGE
 ====================================================== */
-
-:host .page-hero.ctpl-rfc-image-hero {
-  position: relative;
-
-  display: block !important;
-
-  width: 100%;
-  height: auto !important;
-  min-height: 0 !important;
-
-  padding: 40px 0 35px !important;
-
-  box-sizing: border-box;
-
-  background: linear-gradient(
-    90deg,
-    #D164D5 0%,
-    #B74CE0 50%,
-    #A53BE4 100%
-  ) !important;
-
-  color: #FFFFFF;
-  text-align: left !important;
-}
-
-
-/* ==========================================
-   HEADER CONTAINER
-========================================== */
-
-.ctpl-rfc-image-hero .container {
-  position: relative;
-
-  width: 90%;
-  max-width: 1440px;
-
-  margin: 0 auto;
-  padding: 0;
-
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
-  z-index: 1;
-}
-
-
-/* HEADER LABEL */
-
-.ctpl-rfc-image-hero .eyebrow {
-  display: block;
-
-  margin-bottom: 12px;
-
-  color: #FFFFFF !important;
-
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-
-/* HEADER TITLE */
-
-.ctpl-rfc-image-hero h1 {
-  margin: 0 0 12px;
-
-  color: #FFFFFF !important;
-
-  font-size: clamp(34px, 4.5vw, 56px);
-  font-weight: 750;
-  line-height: 1.15;
-
-  text-align: left !important;
-}
-
-
-/* BUTTON CONTAINER */
-
-.ctpl-rfc-image-hero .page-hero-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-
-  margin-top: 12px;
-}
-
-
-/* ==========================================
-   TRANSPARENT BACK TO HOME BUTTON
-========================================== */
-
-.ctpl-rfc-image-hero .btn-outline-light {
-  display: inline-flex;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 10px;
-  width: fit-content;
-
-  min-height: 0 !important;
-
-  padding: 10px 18px;
-
-  background: rgba(255, 255, 255, 0.12) !important;
-  color: #FFFFFF !important;
-
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
-  border-radius: 6px;
-
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.5;
-
-  text-decoration: none;
-  cursor: pointer;
-
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s ease;
-}
-
-
-/* BUTTON HOVER */
-
-.ctpl-rfc-image-hero .btn-outline-light:hover {
-  background: rgba(255, 255, 255, 0.22) !important;
-
-  border-color: rgba(255, 255, 255, 0.7) !important;
-
-  color: #FFFFFF !important;
-}
-
-
-/* BACK ARROW */
-
-.rfc-back-arrow {
-  display: inline-block;
-
-  color: #FFFFFF;
-
-  font-size: 20px;
-  line-height: 1;
-
-  transition: transform 0.3s ease;
-}
-
-.ctpl-rfc-image-hero .btn-outline-light:hover
-.rfc-back-arrow {
-  transform: translateX(-4px);
-}
-
-
-/* BUTTON ACTIVE */
-
-.ctpl-rfc-image-hero .btn-outline-light:active {
-  transform: scale(0.97);
-}
-
-
-/* KEYBOARD ACCESSIBILITY */
-
-.ctpl-rfc-image-hero .btn-outline-light:focus-visible {
-  outline: 2px solid #FFFFFF;
-  outline-offset: 4px;
-}
-
-
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
-
-@media (max-width: 768px) {
-
-  :host .page-hero.ctpl-rfc-image-hero {
-    padding: 30px 0 25px !important;
-  }
-
-  .ctpl-rfc-image-hero h1 {
-    font-size: clamp(28px, 6vw, 36px);
-  }
-
-  .ctpl-rfc-image-hero .btn-outline-light {
-    padding: 9px 15px;
-    font-size: 12px;
-  }
-
-}
-
-
-/* ==========================================
-   REDUCED MOTION
-========================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .ctpl-rfc-image-hero .btn-outline-light,
-  .rfc-back-arrow {
-    transition: none;
-  }
-
-  .ctpl-rfc-image-hero .btn-outline-light:active,
-  .ctpl-rfc-image-hero .btn-outline-light:hover
-  .rfc-back-arrow {
-    transform: none;
-  }
-
-}
