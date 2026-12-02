@@ -1,4 +1,4 @@
-import { Routes } from '@angular/router';
+﻿import { Routes } from '@angular/router';
 
 
 // ======================================================
@@ -169,7 +169,7 @@ export const routes: Routes = [
 
 
   // ====================================================
-  // 04. SERVICES — MAIN PAGE
+  // 04. SERVICES â€” MAIN PAGE
   // ====================================================
 
   {
@@ -241,7 +241,7 @@ export const routes: Routes = [
   },
 
 
-  // ITMS — COMING SOON
+  // ITMS â€” COMING SOON
 
   {
     path: 'services/itms',
@@ -432,12 +432,7 @@ export const routes: Routes = [
   // 11. MAIN PAGE REDIRECT ALIASES
   // ====================================================
 
-{
-  path: 'login',
-  loadComponent: () =>
-    import('./pages/login/login')
-      .then(m => m.Login)
-},
+
 
   // =========================================
   // MAIN PAGE REDIRECT ALIASES
@@ -651,5 +646,5 @@ export const routes: Routes = [
 
 
 // ======================================================
-// END — CTPL WEBSITE ROUTES
+// END â€” CTPL WEBSITE ROUTES
 // ======================================================
