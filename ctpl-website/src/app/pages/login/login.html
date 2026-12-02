@@ -1,0 +1,123 @@
+
+<!-- ==========================================
+     CTPL LOGIN PAGE
+========================================== -->
+
+<section class="ctpl-login-page">
+
+  <div class="ctpl-login-card">
+
+    <!-- COMPANY LOGO -->
+
+    <div class="ctpl-login-logo">
+      <img
+        src="/assets/images/ctpl-logo.png"
+        alt="Containe Technologies Limited"
+      />
+    </div>
+
+    <!-- HEADING -->
+
+    <div class="ctpl-login-heading">
+      <span>WELCOME BACK</span>
+
+      <h1>Login to CTPL</h1>
+
+      <p>
+        Enter your credentials to access your account.
+      </p>
+    </div>
+
+    <!-- FORM -->
+
+    <form
+      class="ctpl-login-form"
+      #loginForm="ngForm"
+      (ngSubmit)="onLogin()"
+    >
+
+      <!-- EMAIL -->
+
+      <div class="ctpl-form-group">
+
+        <label for="loginEmail">
+          Email Address
+        </label>
+
+        <input
+          id="loginEmail"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your email"
+          autocomplete="username"
+          required
+          email
+        />
+
+      </div>
+
+      <!-- PASSWORD -->
+
+      <div class="ctpl-form-group">
+
+        <label for="loginPassword">
+          Password
+        </label>
+
+        <div class="ctpl-password-field">
+
+          <input
+            id="loginPassword"
+            [type]="showPassword ? 'text' : 'password'"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+
+          <button
+            type="button"
+            class="ctpl-password-toggle"
+            (click)="togglePassword()"
+          >
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- ERROR MESSAGE -->
+
+      @if (errorMessage) {
+        <p class="ctpl-login-error" role="alert">
+          {{ errorMessage }}
+        </p>
+      }
+
+      <!-- LOGIN BUTTON -->
+
+      <button
+        type="submit"
+        class="ctpl-login-submit"
+        [disabled]="loginForm.invalid"
+      >
+        Login
+        <span aria-hidden="true">→</span>
+      </button>
+
+    </form>
+
+    <!-- BACK TO HOME -->
+
+    <div class="ctpl-login-footer">
+      <a routerLink="/">
+        ← Back to Home
+      </a>
+    </div>
+
+  </div>
+
+</section>
