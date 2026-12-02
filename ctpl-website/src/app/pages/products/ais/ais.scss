@@ -1,37 +1,103 @@
 /* ======================================================
    CTPL AIS-140 PRODUCT PAGE
-   Header: Titanium Purple
-   Mode: Light Only
-   Header Animation: None
+
+   Header     : Titanium Purple
+   Card Style : Prism Cut Glass
+   Product    : Brown Cardboard Box Reveal
+   Theme      : Light Only
+   Primary    : #7C3AED
 ====================================================== */
 
-/* 01. THEME VARIABLES */
+
+/* ======================================================
+   01. CENTRALIZED THEME VARIABLES
+====================================================== */
 
 :host {
   display: block;
   width: 100%;
   min-width: 0;
+
   color-scheme: light;
 
   --ais-background: #FAF8FF;
   --ais-section-bg: #F8F5FC;
   --ais-surface: #FFFFFF;
   --ais-image-bg: #FAF8FF;
+
   --ais-border: #DFD1F8;
+
   --ais-heading: #24183F;
   --ais-text: #635B70;
+
   --ais-accent: #7C3AED;
   --ais-accent-hover: #6D28D9;
   --ais-accent-light: #A78BFA;
+
   --ais-icon-bg: #F1EAFE;
 
-  /* Titanium Purple Header */
+
+  /* TITANIUM PURPLE HEADER */
 
   --ais-hero-start: #252135;
   --ais-hero-middle: #514363;
   --ais-hero-end: #A097B4;
+
   --ais-hero-text: #FFFFFF;
   --ais-hero-muted: #DED3EE;
+
+
+  /* PRISM CUT GLASS VARIABLES */
+
+  --ais-card-heading: #28183E;
+  --ais-card-text: #51465F;
+  --ais-card-number: #745998;
+
+  --ais-card-border: #E1D2F5;
+  --ais-card-hover-border: #B69AF2;
+
+  --ais-card-radius: 16px;
+  --ais-card-gap: 18px;
+
+
+  /* PRISM GLASS BACKGROUND */
+
+  --ais-prism-gradient: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+
+  /* GLASS ICON BACKGROUND */
+
+  --ais-icon-gradient: linear-gradient(
+    145deg,
+    #FFFFFF,
+    #F1E7FF 45%,
+    #E5D5F9
+  );
+
+
+  /* CARD SHADOW */
+
+  --ais-card-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+
+  /* CARD HOVER SHADOW */
+
+  --ais-card-hover-shadow:
+    0 18px 36px rgba(82, 42, 142, .15),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+
+  /* COMMON ANIMATION TIMING */
+
+  --ais-easing: cubic-bezier(.2, .75, .2, 1);
 }
 
 
@@ -39,34 +105,57 @@
    02. COMMON PAGE STYLING
 ====================================================== */
 
-.ais-page,
-.ais-page * {
+:host,
+:host *,
+:host *::before,
+:host *::after {
   box-sizing: border-box;
 }
 
 .ais-page {
   width: 100%;
   min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
   overflow: hidden;
+
   color: var(--ais-heading);
   background: var(--ais-background);
 }
 
 .ais-container {
-  width: calc(100% - 2 * var(--container-spacing, 5%));
+  width: calc(
+    100% - 2 * var(--container-spacing, 5%)
+  );
+
   max-width: var(--container-width, 1440px);
+
   margin: 0 auto;
   padding: 0;
+
   box-sizing: border-box;
+}
+
+.ais-page h1,
+.ais-page h2,
+.ais-page h3,
+.ais-page p {
+  overflow-wrap: break-word;
 }
 
 
 /* ======================================================
    03. PRODUCT PAGE HEADER — TITANIUM PURPLE
+
+   Static Header
+   No Animation
 ====================================================== */
 
 .ais-page-header {
   position: relative;
+
   isolation: isolate;
   overflow: hidden;
 
@@ -75,7 +164,9 @@
 
   width: 100%;
   height: auto !important;
+
   min-height: 280px !important;
+
   padding: 45px 0 !important;
 
   box-sizing: border-box;
@@ -88,19 +179,24 @@
   ) !important;
 
   color: var(--ais-hero-text);
+
   text-align: left !important;
 
   animation: none !important;
   transition: none !important;
 
-  /* Static Brushed Metallic Texture */
+
+  /* STATIC BRUSHED METALLIC TEXTURE */
 
   &::before {
     content: '' !important;
+
     display: block !important;
+
     position: absolute;
-    inset: 0;
     z-index: 0;
+
+    inset: 0;
 
     background: repeating-linear-gradient(
       -3deg,
@@ -123,21 +219,27 @@
     );
 
     opacity: 1 !important;
+
     pointer-events: none;
+
     animation: none !important;
     transition: none !important;
   }
 
-  /* Static Diagonal Glass Panel */
+
+  /* STATIC DIAGONAL GLASS PANEL */
 
   &::after {
     content: '' !important;
+
     display: block !important;
+
     position: absolute;
     z-index: 0;
 
     top: -45%;
     right: -15%;
+
     bottom: auto;
     left: auto;
 
@@ -151,21 +253,27 @@
     ) !important;
 
     border: none;
-    border-left: 1px solid rgba(255, 255, 255, .38);
 
-    box-shadow: -10px 0 0 rgba(255, 255, 255, .06);
+    border-left:
+      1px solid rgba(255, 255, 255, .38);
+
+    box-shadow:
+      -10px 0 0 rgba(255, 255, 255, .06);
 
     transform: skewX(-30deg) !important;
 
     opacity: 1 !important;
+
     visibility: visible !important;
 
     pointer-events: none;
+
     animation: none !important;
     transition: none !important;
   }
 
-  /* Header Container — Consistent Alignment */
+
+  /* HEADER CONTAINER */
 
   .ais-container {
     position: relative;
@@ -173,6 +281,7 @@
 
     display: flex;
     flex-direction: column;
+
     align-items: flex-start;
     justify-content: center;
 
@@ -183,24 +292,30 @@
     padding: 0 !important;
 
     box-sizing: border-box;
+
     text-align: left !important;
   }
 
-  /* Header Label */
+
+  /* HEADER LABEL */
 
   .ais-page-header-label {
     display: block;
+
     margin: 0 0 18px;
 
     color: var(--ais-hero-muted) !important;
 
     font-size: 12px;
     font-weight: 800;
+
     letter-spacing: 1.5px;
+
     text-transform: uppercase;
   }
 
-  /* Header Title */
+
+  /* HEADER TITLE */
 
   h1 {
     margin: 0 0 24px;
@@ -210,16 +325,19 @@
 
     font-size: clamp(36px, 4.5vw, 64px);
     font-weight: 800;
+
     line-height: 1.15;
     letter-spacing: -1.8px;
 
     text-align: left;
   }
 
-  /* Optional Header Description */
+
+  /* OPTIONAL HEADER DESCRIPTION */
 
   p {
     max-width: 800px;
+
     margin: 0 0 20px;
 
     color: var(--ais-hero-muted);
@@ -228,7 +346,8 @@
     line-height: 1.8;
   }
 
-  /* Disable Header Animations */
+
+  /* DISABLE HEADER ANIMATIONS */
 
   *,
   *::before,
@@ -240,6 +359,7 @@
   .will-reveal,
   .will-reveal.is-visible {
     opacity: 1 !important;
+
     transform: none !important;
   }
 }
@@ -251,6 +371,7 @@
 
 .ais-page-header .back-home-btn {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
@@ -263,6 +384,7 @@
   padding: 10px 20px;
 
   background: rgba(255, 255, 255, .08);
+
   color: #FFFFFF !important;
 
   border: 1px solid rgba(255, 255, 255, .35);
@@ -276,6 +398,7 @@
   line-height: 1.5;
 
   text-decoration: none;
+
   cursor: pointer;
 
   animation: none !important;
@@ -284,16 +407,21 @@
 
   .back-arrow {
     display: inline-block;
+
     font-size: 18px;
     line-height: 1;
+
     transform: none !important;
     transition: none !important;
   }
 
   &:hover {
     background: rgba(255, 255, 255, .16);
+
     border-color: rgba(255, 255, 255, .55);
+
     color: #FFFFFF !important;
+
     transform: none !important;
   }
 
@@ -310,14 +438,19 @@
 
 /* ======================================================
    05. PRODUCT HERO SECTION
+
+   Original Text Alignment Preserved
 ====================================================== */
 
 .ais-hero {
   position: relative;
+
   padding: 50px 0 60px;
 
   background: #FFFFFF;
-  border-bottom: 1px solid var(--ais-border);
+
+  border-bottom:
+    1px solid var(--ais-border);
 }
 
 .ais-breadcrumb {
@@ -327,6 +460,7 @@
 
   font-size: 12px;
   font-weight: 700;
+
   letter-spacing: 2px;
   line-height: 1.6;
 }
@@ -334,7 +468,9 @@
 .ais-hero-grid {
   display: grid;
 
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
   align-items: center;
 
   gap: 40px;
@@ -343,10 +479,16 @@
 
 /* ======================================================
    06. PRODUCT CONTENT
+
+   Original Typography
+   Original Text Spacing
 ====================================================== */
 
 .ais-content {
   min-width: 0;
+
+
+  /* PRODUCT MAIN TITLE */
 
   h1 {
     margin: 15px 0;
@@ -355,25 +497,34 @@
 
     font-size: clamp(42px, 5.5vw, 72px);
     font-weight: 800;
+
     letter-spacing: -2.5px;
     line-height: 1.08;
 
     span {
       display: block;
+
       color: var(--ais-accent);
+
       font-size: .7em;
+
       letter-spacing: -1px;
     }
   }
 
+
+  /* PRODUCT INTRODUCTION TITLE */
+
   h2 {
     max-width: 650px;
+
     margin: 15px 0 20px;
 
     color: var(--ais-heading);
 
     font-size: clamp(28px, 3.5vw, 42px);
     font-weight: 750;
+
     line-height: 1.3;
 
     span {
@@ -381,8 +532,12 @@
     }
   }
 
+
+  /* PRODUCT DESCRIPTION */
+
   p {
     max-width: 100%;
+
     margin: 0 0 14px;
 
     color: var(--ais-text);
@@ -395,7 +550,7 @@
 }
 
 
-/* Common Section Labels */
+/* COMMON SECTION LABELS */
 
 .ais-eyebrow,
 .ais-section-label {
@@ -405,30 +560,34 @@
 
   font-size: 12px;
   font-weight: 700;
+
   letter-spacing: 2px;
   line-height: 1.5;
 }
 
 
-/* Decorative Line */
+/* DECORATIVE LINE */
 
 .ais-line {
   width: 65px;
   height: 3px;
+
   margin: 25px 0 15px;
 
   background: var(--ais-accent);
+
   border-radius: 10px;
 }
 
 
-/* Company Label */
+/* COMPANY LABEL */
 
 .ais-company {
   color: var(--ais-accent);
 
   font-size: 11px;
   font-weight: 700;
+
   letter-spacing: 2px;
   line-height: 1.6;
 }
@@ -436,84 +595,584 @@
 
 /* ======================================================
    07. PRODUCT IMAGE SECTION
+
+   No Surrounding Card
+   Transparent Background
 ====================================================== */
 
 .ais-visual {
   position: relative;
+
   width: 100%;
   min-width: 0;
 }
 
-/* Remove Old Image Glow */
 
-.ais-glow {
-  display: none;
+/* ======================================================
+   08. BROWN CARDBOARD PACKAGING SCENE
+====================================================== */
+
+.ais-image-frame {
+
+  /* PACKAGING DIMENSIONS */
+
+  --box-width: 40%;
+  --box-height: 25%;
+  --box-depth: 7%;
+  --floor: 9%;
+
+
+  /* NATURAL CARDBOARD COLORS */
+
+  --kraft-front: #C5A477;
+  --kraft-dark: #80603D;
+
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  height: 346px;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+
+  box-shadow: none;
 }
 
 
-/* Product Image Frame */
+/* ======================================================
+   09. REALISTIC FLOOR SHADOW
+====================================================== */
 
-.ais-image-frame {
-  position: relative;
+.ais-kraft-shadow {
+  position: absolute;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  left: 5%;
+  right: 5%;
 
-  width: 100%;
-  min-height: 330px;
-  padding: 22px;
+  bottom: 2%;
 
-  overflow: hidden;
+  height: 16%;
 
-  background: #FFFFFF;
+  background: radial-gradient(
+    ellipse,
+    rgba(73, 55, 34, .19),
+    transparent 70%
+  );
 
-  border: 1px solid var(--ais-border);
-  border-radius: 12px;
+  pointer-events: none;
+}
 
-  box-shadow: 0 8px 25px rgba(124, 58, 237, .08);
+
+/* ======================================================
+   10. OPEN CARDBOARD BOX INTERIOR
+====================================================== */
+
+.ais-kraft-opening {
+  position: absolute;
+
+  z-index: 1;
+
+  left: 50%;
+
+  bottom: calc(
+    var(--floor) + var(--box-height)
+  );
+
+  width: var(--box-width);
+  height: var(--box-depth);
+
+  background: #4C3522;
+
+  border: 5px solid #CDB18A;
+
+  transform:
+    translateX(-50%)
+    skewX(-45deg);
+
+  transform-origin: bottom;
+
+  box-shadow:
+    inset 0 5px 10px rgba(0, 0, 0, .33);
+}
+
+
+/* ======================================================
+   11. ORIGINAL PRODUCT PHOTOGRAPH
+====================================================== */
+
+.ais-kraft-product {
+  position: absolute;
+
+  z-index: 2;
+
+  left: 50%;
+
+  bottom: calc(
+    var(--floor) +
+    var(--box-height) +
+    1%
+  );
+
+  width: 44%;
+  height: 59%;
+
+  transform: translateX(-50%);
+
+  opacity: 1;
 
   img {
     display: block;
 
-    width: auto;
-    height: auto;
-
-    max-width: 100%;
-    max-height: 300px;
+    width: 100%;
+    height: 100%;
 
     object-fit: contain;
     object-position: center;
 
-    color: var(--ais-text);
+    filter: drop-shadow(
+      4px 8px 5px rgba(73, 55, 34, .15)
+    );
 
-    transition: transform .6s ease;
-  }
-
-  &:hover img {
-    transform: scale(1.05);
+    transition: none;
   }
 }
 
 
-/* Product Image Label */
+/* ======================================================
+   12. NATURAL BROWN CARDBOARD BOX
+====================================================== */
+
+.ais-kraft-box {
+  position: absolute;
+
+  z-index: 3;
+
+  left: 50%;
+
+  bottom: var(--floor);
+
+  width: var(--box-width);
+  height: var(--box-height);
+
+  transform: translateX(-50%);
+
+
+  /* THREE-DIMENSIONAL BOX SIDE */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    top: 0;
+    left: 100%;
+
+    width: 12%;
+    height: 100%;
+
+    background: linear-gradient(
+      90deg,
+      #84613D,
+      #AA865B
+    );
+
+    border: 1px solid #92704A;
+
+    transform: skewY(-42deg);
+
+    transform-origin: left top;
+  }
+}
+
+
+/* ======================================================
+   13. CARDBOARD FRONT PANEL
+
+   Natural Kraft Texture
+   Printed CTPL Branding
+====================================================== */
+
+.ais-kraft-front {
+  position: relative;
+
+  height: 100%;
+
+  padding: 9px 12px;
+
+  background:
+
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .03) 0px,
+      rgba(255, 255, 255, .03) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+
+    linear-gradient(
+      135deg,
+      #D2B48B,
+      var(--kraft-front)
+    );
+
+  border: 1px solid #A17E55;
+
+  box-shadow:
+    0 8px 14px rgba(73, 55, 34, .15);
+
+  color: #493722;
+
+
+  /* COMMON PRINTED TEXT */
+
+  strong,
+  span,
+  small {
+    display: block;
+
+    color: #493722;
+  }
+
+
+  /* CTPL BRANDING */
+
+  strong {
+    font-size: clamp(17px, 2vw, 28px);
+
+    font-weight: 900;
+    font-style: italic;
+
+    line-height: 1;
+  }
+
+
+  /* AUTOMOTIVE ELECTRONICS LABEL */
+
+  span {
+    margin-top: 6px;
+
+    font-size: 8px;
+    font-weight: 700;
+
+    line-height: 1.3;
+  }
+
+
+  /* PRODUCT MODEL */
+
+  small {
+    margin-top: 3px;
+
+    font-size: 9px;
+    font-weight: 700;
+  }
+}
+
+
+/* ======================================================
+   14. DECORATIVE CARDBOARD BARCODE
+====================================================== */
+
+.ais-kraft-barcode {
+  position: absolute;
+
+  right: 8px;
+  bottom: 8px;
+
+  width: 26px;
+  height: 12px;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #493722 0px,
+    #493722 1px,
+    transparent 1px,
+    transparent 3px,
+    #493722 3px,
+    #493722 5px,
+    transparent 5px,
+    transparent 7px
+  );
+}
+
+
+/* ======================================================
+   15. DETACHABLE BROWN CARDBOARD LID
+====================================================== */
+
+.ais-kraft-lid {
+  position: absolute;
+
+  z-index: 4;
+
+  left: 50%;
+
+  bottom: calc(
+    var(--floor) + var(--box-height)
+  );
+
+  width: var(--box-width);
+  height: 7%;
+
+  background: linear-gradient(
+    110deg,
+    #C9A87E,
+    #A17E55
+  );
+
+  border: 1px solid #987044;
+
+
+  /* FINAL LID POSITION */
+
+  transform:
+    translate(-118%, 285%)
+    rotate(-18deg)
+    scale(.72);
+
+  filter: drop-shadow(
+    0 5px 4px rgba(73, 55, 34, .15)
+  );
+
+  pointer-events: none;
+
+
+  /* TOP CARDBOARD SURFACE */
+
+  &::before {
+    content: 'CTPL';
+
+    position: absolute;
+
+    bottom: 100%;
+    left: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: #493722;
+
+    font-size: 15px;
+    font-weight: 900;
+    font-style: italic;
+
+    background: linear-gradient(
+      145deg,
+      #E1C6A3,
+      #C4A27A
+    );
+
+    border: 1px solid #B18E65;
+
+    transform: skewX(-45deg);
+
+    transform-origin: bottom;
+  }
+}
+
+
+/* ======================================================
+   16. INITIAL CLOSED BOX STATE
+
+   Applied Before Animation Starts
+====================================================== */
+
+.ais-kraft-scene.is-packaging-ready:not(
+  .is-packaging-active
+) {
+
+  .ais-kraft-lid {
+    transform: translateX(-50%);
+  }
+
+  .ais-kraft-product {
+    opacity: 0;
+
+    transform:
+      translate(-50%, 65%)
+      scale(.55);
+  }
+}
+
+
+/* ======================================================
+   17. AUTOMATIC BOX OPENING
+
+   Plays Once When Visible
+====================================================== */
+
+.ais-kraft-scene.is-packaging-active {
+
+  .ais-kraft-lid {
+    animation:
+      aisKraftLidFall
+      2.6s
+      cubic-bezier(.3, .6, .3, 1)
+      both;
+  }
+
+  .ais-kraft-product {
+    animation:
+      aisKraftProductRise
+      3.2s
+      var(--ais-easing)
+      both;
+  }
+}
+
+
+/* ======================================================
+   18. DETACHABLE LID ANIMATION
+
+   Closed
+   Lift
+   Detach
+   Fall
+   Bounce
+   Settle
+====================================================== */
+
+@keyframes aisKraftLidFall {
+
+
+  /* CLOSED BOX */
+
+  0%,
+  10% {
+    transform: translateX(-50%);
+  }
+
+
+  /* LID LIFTS UP */
+
+  35% {
+    transform:
+      translate(-50%, -350%)
+      rotate(5deg);
+  }
+
+
+  /* LID DETACHES AND ROTATES */
+
+  65% {
+    transform:
+      translate(-120%, -100%)
+      rotate(-48deg)
+      scale(.8);
+  }
+
+
+  /* LID FALLS TO THE LEFT */
+
+  84% {
+    transform:
+      translate(-118%, 300%)
+      rotate(-23deg)
+      scale(.72);
+  }
+
+
+  /* SMALL LANDING BOUNCE */
+
+  93% {
+    transform:
+      translate(-118%, 255%)
+      rotate(-14deg)
+      scale(.72);
+  }
+
+
+  /* FINAL RESTING POSITION */
+
+  100% {
+    transform:
+      translate(-118%, 285%)
+      rotate(-18deg)
+      scale(.72);
+  }
+}
+
+
+/* ======================================================
+   19. PRODUCT RISE ANIMATION
+====================================================== */
+
+@keyframes aisKraftProductRise {
+
+
+  /* PRODUCT INSIDE THE BOX */
+
+  0%,
+  30% {
+    opacity: 0;
+
+    transform:
+      translate(-50%, 65%)
+      scale(.55);
+  }
+
+
+  /* PRODUCT BECOMES VISIBLE */
+
+  48% {
+    opacity: 1;
+  }
+
+
+  /* PRODUCT RISES OUT OF BOX */
+
+  82% {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -3%)
+      scale(1.02);
+  }
+
+
+  /* PRODUCT SETTLES */
+
+  100% {
+    opacity: 1;
+
+    transform: translateX(-50%);
+  }
+}
+
+
+/* ======================================================
+   20. ORIGINAL PRODUCT IMAGE LABEL
+====================================================== */
 
 .ais-image-label {
   display: flex;
+
   align-items: center;
 
   gap: 10px;
+
   margin-top: 15px;
 
   color: var(--ais-text);
 
   font-size: 11px;
   font-weight: 700;
+
   letter-spacing: 1.5px;
 }
 
 
-/* Status Dot */
+/* STATUS DOT */
 
 .ais-dot {
   flex-shrink: 0;
@@ -522,26 +1181,32 @@
   height: 9px;
 
   background: #00B78A;
+
   border-radius: 50%;
 
-  box-shadow: 0 0 12px rgba(0, 183, 138, .5);
+  box-shadow:
+    0 0 12px rgba(0, 183, 138, .5);
 }
 
 
 /* ======================================================
-   08. PRODUCT OVERVIEW SECTION
+   21. PRODUCT OVERVIEW SECTION
 ====================================================== */
 
 .ais-overview {
   padding: 60px 0;
+
   background: var(--ais-background);
 }
 
 
-/* Common Section Heading */
+/* ======================================================
+   22. COMMON SECTION HEADINGS
+====================================================== */
 
 .ais-heading {
   max-width: 850px;
+
   margin-bottom: 30px;
 
   h2 {
@@ -551,6 +1216,7 @@
 
     font-size: clamp(28px, 3.5vw, 42px);
     font-weight: 750;
+
     line-height: 1.25;
     letter-spacing: -1px;
 
@@ -569,92 +1235,247 @@
   }
 }
 
-
 /* ======================================================
-   09. COMMON WHITE GLASS CARD STYLING
+   23. PRODUCT OVERVIEW CARD — PRISM CUT GLASS
 ====================================================== */
 
-.ais-overview-card,
-.ais-card {
-  background: var(--ais-surface);
-  color: var(--ais-heading);
+.ais-overview-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 
-  border: 1px solid var(--ais-border);
-  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 55px minmax(0, 1fr);
 
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  align-items: start;
+  gap: 20px;
 
-  box-shadow: 0 12px 30px rgba(62, 30, 113, .075);
+  width: 100%;
+  min-width: 0;
+
+  padding: 24px;
+
+  /* PRISM GLASS BACKGROUND */
+
+  background: var(--ais-prism-gradient);
+  color: var(--ais-card-heading);
+
+  border: 1px solid var(--ais-card-border);
+  border-radius: var(--ais-card-radius);
+
+  box-shadow: var(--ais-card-shadow);
 
   transition:
-    transform .25s cubic-bezier(.2, .75, .2, 1),
-    box-shadow .25s ease,
-    border-color .25s ease;
+    transform .4s var(--ais-easing),
+    box-shadow .35s ease,
+    border-color .35s ease;
+
+
+  /* DIAGONAL CRYSTAL GLASS REFLECTION */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -45%;
+    right: -20%;
+
+    width: 45%;
+    height: 200%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56),
+      rgba(182, 149, 237, .25),
+      rgba(255, 255, 255, .63)
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform .6s var(--ais-easing);
+  }
+
+
+  /* CRYSTAL SURFACE HIGHLIGHT */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 1px;
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    border-radius: 15px;
+
+    pointer-events: none;
+  }
+
+
+  /* CONTENT CONTAINER */
+
+  > div {
+    min-width: 0;
+  }
+
+
+  /* COMMON TEXT COLORS */
 
   h2,
   h3,
   h4,
   strong {
-    color: var(--ais-heading);
+    color: var(--ais-card-heading);
   }
 
   p,
   li {
-    color: var(--ais-text);
+    color: var(--ais-card-text);
   }
 
   a {
     color: var(--ais-accent);
+
+    &:hover {
+      color: var(--ais-accent-hover);
+    }
   }
 
-  &:hover {
-    border-color: #B69AF2;
-    box-shadow: 0 18px 38px rgba(82, 42, 142, .12);
-  }
-}
 
-
-/* ======================================================
-   10. PRODUCT OVERVIEW CARD
-====================================================== */
-
-.ais-overview-card {
-  display: grid;
-
-  grid-template-columns: 55px minmax(0, 1fr);
-  align-items: start;
-
-  gap: 20px;
-
-  width: 100%;
-  padding: 24px;
+  /* CARD TITLE */
 
   h3 {
+    position: relative;
+
     margin: 0 0 10px;
 
     font-size: 21px;
     font-weight: 700;
+
     line-height: 1.4;
+
+    overflow-wrap: break-word;
   }
 
+
+  /* COMPLETE CARD DESCRIPTION */
+
   p {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+
     margin: 0;
 
     font-size: 14px;
     line-height: 1.85;
 
+    white-space: normal;
+
+    overflow: visible;
     overflow-wrap: break-word;
+
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
   }
+
+
+  /* DECORATIVE PURPLE GRADIENT LINE */
+
+  > div:last-child::after {
+    content: '';
+
+    display: block;
+
+    width: 40px;
+    height: 3px;
+
+    margin-top: 18px;
+
+    background: linear-gradient(
+      90deg,
+      #5B21B6,
+      #7C3AED,
+      #C4B5FD
+    );
+
+    border-radius: 10px;
+
+    transition: width .4s ease;
+  }
+
+
+  /* PREMIUM GLASS HOVER EFFECT */
 
   &:hover {
     transform: translateY(-3px);
+
+    border-color: var(--ais-card-hover-border);
+    box-shadow: var(--ais-card-hover-shadow);
+
+
+    /* CRYSTAL REFLECTION MOVEMENT */
+
+    &::before {
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+    }
+
+
+    /* GLASS ICON EFFECT */
+
+    .ais-icon {
+      transform:
+        translateY(-3px)
+        rotate(-5deg);
+
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
+
+      color: var(--ais-accent);
+
+      border-color: #FFFFFF;
+
+      box-shadow:
+        0 8px 20px rgba(124, 58, 237, .16);
+    }
+
+
+    /* DECORATIVE LINE MOVEMENT */
+
+    > div:last-child::after {
+      width: 65px;
+    }
   }
 }
 
-
 /* ======================================================
-   11. TECHNOLOGY APPLICATIONS SECTION
+   24. TECHNOLOGY & INDUSTRY APPLICATIONS SECTION
 ====================================================== */
 
 .ais-applications {
@@ -662,27 +1483,41 @@
 
   background: var(--ais-section-bg);
 
-  border-top: 1px solid var(--ais-border);
-  border-bottom: 1px solid var(--ais-border);
-}
+  border-top:
+    1px solid var(--ais-border);
 
-.ais-card-grid {
-  display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-
-  width: 100%;
-  gap: 18px;
+  border-bottom:
+    1px solid var(--ais-border);
 }
 
 
 /* ======================================================
-   12. APPLICATION CARDS
+   25. RESPONSIVE CARD GRID
+====================================================== */
+
+.ais-card-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  width: 100%;
+
+  gap: var(--ais-card-gap);
+}
+
+
+/* ======================================================
+   26. PRISM CUT GLASS FEATURE CARDS
 ====================================================== */
 
 .ais-card {
   position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
 
   display: flex;
   flex-direction: column;
@@ -694,136 +1529,640 @@
   min-height: 0;
 
   padding: 24px;
-  overflow: hidden;
 
-  h3 {
-    margin: 0 0 12px;
+  background: var(--ais-prism-gradient);
 
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1.4;
+  color: var(--ais-card-heading);
+
+  border:
+    1px solid var(--ais-card-border);
+
+  border-radius:
+    var(--ais-card-radius);
+
+  box-shadow:
+    var(--ais-card-shadow);
+
+  transition:
+    transform .4s var(--ais-easing),
+    box-shadow .35s ease,
+    border-color .35s ease;
+
+
+  /* DIAGONAL CRYSTAL GLASS REFLECTION */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -30%;
+    right: -30%;
+
+    width: 65%;
+    height: 170%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56),
+      rgba(182, 149, 237, .25),
+      rgba(255, 255, 255, .63)
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform .6s var(--ais-easing);
   }
 
-  p {
-    flex: 1;
-    margin: 0 0 20px;
 
-    font-size: 14px;
-    line-height: 1.75;
+  /* CRYSTAL SURFACE HIGHLIGHT */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 1px;
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    border-radius: 15px;
+
+    pointer-events: none;
+  }
+
+
+  /* CARD TITLE */
+
+  h3 {
+    position: relative;
+
+    margin: 0 0 12px;
+
+    color: var(--ais-card-heading);
+
+    font-size: 19px;
+    font-weight: 750;
+
+    line-height: 1.4;
+    letter-spacing: -.3px;
 
     overflow-wrap: break-word;
   }
 
+
+  /* CARD DESCRIPTION */
+
+  p {
+    position: relative;
+
+    display: block;
+
+    flex: 1;
+
+    max-width: 100%;
+    max-height: none;
+
+    margin: 0 0 20px;
+
+    color: var(--ais-card-text);
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    white-space: normal;
+
+    overflow: visible;
+    overflow-wrap: break-word;
+
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+  }
+
+
+  /* ADDITIONAL TEXT ELEMENTS */
+
+  h2,
+  h4,
+  strong {
+    color: var(--ais-card-heading);
+  }
+
+  li {
+    color: var(--ais-card-text);
+  }
+
+  a {
+    color: var(--ais-accent);
+  }
+
+
+  /* PREMIUM CARD HOVER */
+
   &:hover {
     transform: translateY(-5px);
-    border-color: #8B5CF6;
 
-    box-shadow: 0 10px 25px rgba(124, 58, 237, .13);
+    border-color:
+      var(--ais-card-hover-border);
+
+    box-shadow:
+      var(--ais-card-hover-shadow);
+
+    &::before {
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+    }
+
+    .ais-card-icon {
+      transform:
+        translateY(-3px)
+        rotate(-5deg);
+
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
+
+      border-color: #FFFFFF;
+
+      box-shadow:
+        0 8px 20px rgba(124, 58, 237, .16);
+    }
+
+    .ais-card-number {
+      color: var(--ais-accent);
+    }
+
+    .ais-card-line {
+      width: 65px;
+    }
   }
-
-  &:hover .ais-card-line {
-    width: 48px;
-  }
-}
-
-
-/* Application Number */
-
-.ais-card-number {
-  position: absolute;
-
-  top: 22px;
-  right: 22px;
-
-  color: #584672;
-
-  font-size: 36px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-
-/* Decorative Card Line */
-
-.ais-card-line {
-  width: 40px;
-  height: 3px;
-
-  margin-top: auto;
-
-  background: var(--ais-accent);
-  border-radius: 10px;
-
-  transition: width .3s ease;
 }
 
 
 /* ======================================================
-   13. OVERVIEW & APPLICATION ICONS
+   27. PREMIUM CARD NUMBER
+====================================================== */
+
+/* ======================================================
+   27. CONTACT SECTION — SILK WAVE TEXTURE
+
+   Theme     : Royal Violet
+   Texture   : Premium Silk Wave
+   Animation : None
+====================================================== */
+
+.ais-contact {
+
+  /* CENTRALIZED CONTACT COLORS */
+
+  --silk-start: #FFFFFF;
+  --silk-middle: #F5EFFC;
+  --silk-end: #DED0F5;
+
+  --silk-heading: #24183F;
+  --silk-text: #635B70;
+
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+
+  padding: 45px 0;
+
+  background: linear-gradient(
+    115deg,
+    var(--silk-start) 0%,
+    var(--silk-middle) 50%,
+    var(--silk-end) 100%
+  );
+
+  border-top: 1px solid #E1D2F5;
+
+  animation: none;
+  transition: none;
+
+
+  /* ==================================================
+     STATIC SILK WAVE BACKGROUND
+  ================================================== */
+
+  &::before {
+
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 0;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='silk' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23D8C4F3' stop-opacity='0'/%3E%3Cstop offset='.6' stop-color='%23B69AF2' stop-opacity='.28'/%3E%3Cstop offset='1' stop-color='%23FFFFFF' stop-opacity='.85'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M480 340 C740 0 1080 270 1440 -50 V340 Z' fill='url(%23silk)'/%3E%3Cpath d='M420 340 C840 0 980 340 1480 20' fill='none' stroke='%23FFFFFF' stroke-width='32' opacity='.8'/%3E%3Cpath d='M560 340 C840 30 1120 280 1480 -10' fill='none' stroke='%23B69AF2' stroke-width='18' opacity='.16'/%3E%3Cg fill='none' stroke='%238B5CF6' stroke-width='1' opacity='.14'%3E%3Cpath d='M340 340 C760 -20 980 290 1480 -80'/%3E%3Cpath d='M365 340 C780 -10 1000 290 1480 -60'/%3E%3Cpath d='M390 340 C800 0 1020 290 1480 -40'/%3E%3Cpath d='M415 340 C820 10 1040 290 1480 -20'/%3E%3Cpath d='M440 340 C840 20 1060 290 1480 0'/%3E%3Cpath d='M465 340 C860 30 1080 290 1480 20'/%3E%3Cpath d='M490 340 C880 40 1100 290 1480 40'/%3E%3Cpath d='M515 340 C900 50 1120 290 1480 60'/%3E%3Cpath d='M540 340 C920 60 1140 290 1480 80'/%3E%3Cpath d='M565 340 C940 70 1160 290 1480 100'/%3E%3Cpath d='M590 340 C960 80 1180 290 1480 120'/%3E%3Cpath d='M615 340 C980 90 1200 290 1480 140'/%3E%3Cpath d='M640 340 C1000 100 1220 290 1480 160'/%3E%3Cpath d='M665 340 C1020 110 1240 290 1480 180'/%3E%3Cpath d='M690 340 C1040 120 1260 290 1480 200'/%3E%3Cpath d='M715 340 C1060 130 1280 290 1480 220'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    pointer-events: none;
+
+    animation: none;
+    transition: none;
+
+  }
+
+
+  /* ==================================================
+     SOFT SILK LIGHT REFLECTION
+  ================================================== */
+
+  &::after {
+
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 0;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .85) 0%,
+      rgba(255, 255, 255, .45) 35%,
+      transparent 75%
+    );
+
+    pointer-events: none;
+
+    animation: none;
+    transition: none;
+
+  }
+
+
+  /* ORIGINAL CONTACT CONTAINER */
+
+  .ais-container {
+
+    position: relative;
+    z-index: 1;
+
+  }
+
+
+  /* COMPANY LABEL */
+
+  .ais-section-label {
+
+    display: inline-block;
+
+    color: var(--ais-accent);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+    line-height: 1.5;
+
+  }
+
+
+  /* CONTACT HEADING */
+
+  h2 {
+
+    max-width: 800px;
+
+    margin: 12px 0;
+
+    color: var(--silk-heading);
+
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 750;
+
+    line-height: 1.3;
+
+  }
+
+
+  /* CONTACT DESCRIPTION */
+
+  p {
+
+    max-width: 700px;
+
+    margin: 0;
+
+    color: var(--silk-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    overflow-wrap: break-word;
+
+  }
+
+}
+
+
+/* ======================================================
+   ORIGINAL CONTACT CONTENT ALIGNMENT
+
+   Text Left
+   Button Right
+====================================================== */
+
+.ais-contact-inner {
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 35px;
+
+  > div {
+
+    flex: 1;
+
+    min-width: 0;
+
+  }
+
+}
+
+
+/* ======================================================
+   28. EXPLORE PRODUCTS BUTTON
+
+   Static Royal Violet Button
+   No Animation
+====================================================== */
+
+.ais-contact a {
+
+  position: relative;
+
+  display: inline-flex;
+
+  flex-shrink: 0;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  padding: 13px 22px;
+
+  background: linear-gradient(
+    120deg,
+    #6D28D9,
+    #7C3AED
+  );
+
+  color: #FFFFFF;
+
+  border: 1px solid rgba(124, 58, 237, .15);
+
+  border-radius: 7px;
+
+  box-shadow:
+    0 6px 18px rgba(124, 58, 237, .18),
+    inset 0 1px 1px rgba(255, 255, 255, .20);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  line-height: 1.6;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+
+
+  /* BUTTON ARROW */
+
+  span {
+
+    display: inline-block;
+
+    color: #FFFFFF;
+
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+
+  }
+
+
+  /* STATIC HOVER COLOR */
+
+  &:hover {
+
+    background: linear-gradient(
+      120deg,
+      #5B21B6,
+      #6D28D9
+    );
+
+    color: #FFFFFF;
+
+    box-shadow:
+      0 8px 20px rgba(124, 58, 237, .25);
+
+    transform: none !important;
+
+    span {
+
+      transform: none !important;
+
+    }
+
+  }
+
+
+  /* STATIC CLICK EFFECT */
+
+  &:active {
+
+    transform: none !important;
+
+  }
+
+
+  /* KEYBOARD ACCESSIBILITY */
+
+  &:focus-visible {
+
+    outline: 2px solid var(--ais-accent);
+    outline-offset: 4px;
+
+  }
+
+}
+
+
+/* ======================================================
+   SILK WAVE — RESPONSIVE TEXTURE
+====================================================== */
+
+@media (max-width: 768px) {
+
+  .ais-contact {
+
+    &::before {
+
+      background-size: cover;
+
+      background-position: right center;
+
+      opacity: .75;
+
+    }
+
+    &::after {
+
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, .85),
+        rgba(255, 255, 255, .20)
+      );
+
+    }
+
+  }
+
+}
+/* ======================================================
+   29. COMMON ICON STYLING
 ====================================================== */
 
 .ais-icon,
 .ais-card-icon {
   display: flex;
+
   align-items: center;
   justify-content: center;
 
-  background: var(--ais-icon-bg);
+  flex-shrink: 0;
+
   color: var(--ais-accent);
 
   border-radius: 12px;
 
   .material-symbols-outlined {
-    font-family: 'Material Symbols Outlined' !important;
+    font-family:
+      'Material Symbols Outlined' !important;
 
     font-size: 22px;
+
     font-weight: normal !important;
     font-style: normal;
 
     line-height: 1;
+
     letter-spacing: normal;
+
     text-transform: none;
+
     white-space: nowrap;
 
     font-feature-settings: 'liga';
+
     -webkit-font-smoothing: antialiased;
 
     color: var(--ais-accent);
   }
 }
 
+
+/* ORIGINAL PRODUCT OVERVIEW ICON */
+
 .ais-icon {
   width: 55px;
   height: 55px;
+
+  background: var(--ais-icon-bg);
+
   font-size: 29px;
 }
 
+
+/* PRISM CUT GLASS CARD ICON */
+
 .ais-card-icon {
+  position: relative;
+
   width: 50px;
   height: 50px;
 
   margin-bottom: 20px;
-  font-size: 25px;
+
+  background: var(--ais-icon-gradient);
+
+  border: 1px solid #FFFFFF;
+  border-radius: 11px;
+
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, .10),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  transition:
+    transform .35s ease,
+    background .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+  .material-symbols-outlined {
+    font-size: 25px;
+  }
 }
 
 
 /* ======================================================
-   14. CONNECTED MOBILITY SECTION
+   30. CONNECTED MOBILITY SECTION
 ====================================================== */
 
 .ais-ecosystem {
   padding: 60px 0;
+
   background: var(--ais-background);
 }
 
 .ais-ecosystem-grid {
   display: grid;
 
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
   align-items: center;
 
   gap: 40px;
 }
+
+
+/* CONNECTED MOBILITY CONTENT */
 
 .ais-ecosystem-content {
   min-width: 0;
@@ -835,6 +2174,7 @@
 
     font-size: clamp(28px, 3.5vw, 42px);
     font-weight: 750;
+
     line-height: 1.3;
     letter-spacing: -1px;
 
@@ -861,12 +2201,14 @@
 
 
 /* ======================================================
-   15. CONNECTED VEHICLE NETWORK VISUAL
+   31. CONNECTED VEHICLE NETWORK VISUAL
 ====================================================== */
 
 .ais-ecosystem-visual {
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
   justify-content: center;
 
@@ -875,6 +2217,7 @@
   min-height: 335px;
 
   padding: 24px;
+
   overflow: hidden;
 
   background: var(--ais-image-bg);
@@ -882,18 +2225,20 @@
   border: 1px solid var(--ais-border);
   border-radius: 18px;
 
-  box-shadow: 0 8px 25px rgba(124, 58, 237, .06);
+  box-shadow:
+    0 8px 25px rgba(124, 58, 237, .06);
 }
 
 
 /* ======================================================
-   16. NETWORK DIAGRAM
+   32. NETWORK DIAGRAM
 ====================================================== */
 
 .ais-network {
   position: relative;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
@@ -902,17 +2247,21 @@
 
   max-width: 100%;
 
-  border: 2px dashed rgba(124, 58, 237, .4);
+  border:
+    2px dashed rgba(124, 58, 237, .4);
+
   border-radius: 50%;
 }
 
 
-/* Internal Network Rings */
+/* INTERNAL NETWORK RINGS */
 
 .ais-network-ring {
   position: absolute;
 
-  border: 1px solid rgba(124, 58, 237, .25);
+  border:
+    1px solid rgba(124, 58, 237, .25);
+
   border-radius: 50%;
 
   pointer-events: none;
@@ -927,14 +2276,18 @@
 }
 
 
-/* Network Center */
+/* ======================================================
+   33. NETWORK CENTER
+====================================================== */
 
 .ais-network-center {
   position: relative;
   z-index: 2;
 
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
   justify-content: center;
 
@@ -951,7 +2304,8 @@
 
   border-radius: 50%;
 
-  box-shadow: 0 0 30px rgba(124, 58, 237, .2);
+  box-shadow:
+    0 0 30px rgba(124, 58, 237, .2);
 
   span {
     font-size: 32px;
@@ -964,18 +2318,22 @@
 
     font-size: 9px;
     font-weight: 700;
+
     letter-spacing: 1px;
   }
 }
 
 
-/* Network Nodes */
+/* ======================================================
+   34. CONNECTED NETWORK NODES
+====================================================== */
 
 .ais-network-node {
   position: absolute;
   z-index: 2;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
@@ -983,14 +2341,18 @@
   height: 42px;
 
   background: #FFFFFF;
+
   color: var(--ais-accent);
 
-  border: 1px solid rgba(124, 58, 237, .4);
+  border:
+    1px solid rgba(124, 58, 237, .4);
+
   border-radius: 50%;
 
   font-size: 21px;
 
-  box-shadow: 0 5px 15px rgba(124, 58, 237, .12);
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, .12);
 
   transition:
     background .3s ease,
@@ -999,18 +2361,21 @@
 
   &:hover {
     background: var(--ais-accent);
+
     color: #FFFFFF;
 
-    box-shadow: 0 0 18px rgba(124, 58, 237, .3);
+    box-shadow:
+      0 0 18px rgba(124, 58, 237, .3);
   }
 }
 
 
-/* Network Node Positions */
+/* NETWORK NODE POSITIONS */
 
 .ais-node-one {
   top: 12px;
   left: 50%;
+
   transform: translateX(-50%);
 }
 
@@ -1025,7 +2390,7 @@
 }
 
 
-/* Network Caption */
+/* NETWORK CAPTION */
 
 .ais-network-caption {
   margin-top: 20px;
@@ -1034,6 +2399,7 @@
 
   font-size: 11px;
   font-weight: 700;
+
   letter-spacing: 1.5px;
   line-height: 1.6;
 
@@ -1042,28 +2408,33 @@
 
 
 /* ======================================================
-   17. CONTACT SECTION
+   35. CONTACT SECTION
 ====================================================== */
 
 .ais-contact {
   padding: 45px 0;
 
   background: #FFFFFF;
-  border-top: 1px solid var(--ais-border);
+
+  border-top:
+    1px solid var(--ais-border);
 
   h2 {
     max-width: 800px;
+
     margin: 12px 0;
 
     color: var(--ais-heading);
 
     font-size: clamp(26px, 3vw, 38px);
     font-weight: 750;
+
     line-height: 1.3;
   }
 
   p {
     max-width: 700px;
+
     margin: 0;
 
     color: var(--ais-text);
@@ -1083,21 +2454,26 @@
 
   > div {
     flex: 1;
+
     min-width: 0;
   }
 }
 
 
-/* Contact Button */
+/* ======================================================
+   36. EXPLORE PRODUCTS BUTTON
+====================================================== */
 
 .ais-contact a {
   display: inline-flex;
 
   flex-shrink: 0;
+
   align-items: center;
   justify-content: center;
 
   gap: 12px;
+
   padding: 13px 22px;
 
   background: linear-gradient(
@@ -1107,6 +2483,7 @@
   );
 
   color: #FFFFFF;
+
   border-radius: 7px;
 
   font-size: 14px;
@@ -1120,13 +2497,15 @@
 
   span {
     display: inline-block;
+
     transition: transform .3s ease;
   }
 
   &:hover {
     transform: translateY(-3px);
 
-    box-shadow: 0 8px 20px rgba(124, 58, 237, .25);
+    box-shadow:
+      0 8px 20px rgba(124, 58, 237, .25);
 
     span {
       transform: translate(3px, -3px);
@@ -1135,18 +2514,27 @@
 
   &:focus-visible {
     outline: 2px solid var(--ais-accent);
+
     outline-offset: 4px;
   }
 }
 
 
 /* ======================================================
-   18. TABLET RESPONSIVE DESIGN
+   37. TABLET RESPONSIVE DESIGN
+
+   Maximum Width: 1024px
 ====================================================== */
 
 @media (max-width: 1024px) {
+
+  :host {
+    --ais-card-gap: 16px;
+  }
+
   .ais-page-header::after {
     right: -25%;
+
     width: 48%;
   }
 
@@ -1155,71 +2543,122 @@
     gap: 30px;
   }
 
-  .ais-card-grid {
-    gap: 16px;
-  }
-
   .ais-card {
     padding: 20px;
   }
 
-  .ais-image-frame {
-    min-height: 300px;
+  .ais-card-number {
+    top: 20px;
+    right: 20px;
 
-    img {
-      max-height: 270px;
+    font-size: 34px;
+  }
+
+
+  /* BROWN BOX SHOWCASE */
+
+  .ais-image-frame {
+    height: 315px;
+  }
+
+  .ais-kraft-front {
+    padding: 8px 10px;
+
+    strong {
+      font-size: 22px;
     }
   }
+
 }
+
+
+/* ======================================================
+   38. TWO-COLUMN TABLET CARD LAYOUT
+
+   Maximum Width: 992px
+====================================================== */
 
 @media (max-width: 992px) {
+
   .ais-card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
   }
+
 }
 
+
+/* ======================================================
+   39. PRODUCT LAYOUT RESPONSIVE
+
+   Maximum Width: 900px
+====================================================== */
+
 @media (max-width: 900px) {
+
   .ais-hero-grid,
   .ais-ecosystem-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns:
+      minmax(0, 1fr);
+
     gap: 30px;
   }
 
   .ais-contact-inner {
     align-items: flex-start;
+
     flex-direction: column;
+
     gap: 25px;
   }
+
+
+  /* CENTER PACKAGING ON TABLET */
+
+  .ais-image-frame {
+    max-width: 620px;
+
+    margin: 0 auto;
+  }
+
 }
 
 
 /* ======================================================
-   19. MOBILE RESPONSIVE DESIGN
+   40. MOBILE RESPONSIVE DESIGN
+
+   Maximum Width: 768px
 ====================================================== */
 
 @media (max-width: 768px) {
 
-  /* Titanium Purple Header */
+
+  /* TITANIUM PURPLE HEADER */
 
   .ais-page-header {
     min-height: 240px !important;
+
     padding: 32px 0 !important;
 
     &::after {
       right: -35%;
+
       width: 55%;
+
       opacity: .65 !important;
     }
 
     .ais-page-header-label {
-      font-size: 11px;
       margin-bottom: 14px;
+
+      font-size: 11px;
     }
 
     h1 {
       margin-bottom: 20px;
 
       font-size: clamp(30px, 6vw, 42px);
+
       letter-spacing: -1px;
     }
 
@@ -1229,18 +2668,22 @@
 
     .back-home-btn {
       min-height: 38px;
+
       padding: 9px 15px;
+
       font-size: 12px;
     }
   }
 
-  /* Common Container */
+
+  /* COMMON CONTAINER */
 
   .ais-container {
     width: 90%;
   }
 
-  /* Product Hero */
+
+  /* PRODUCT HERO */
 
   .ais-hero {
     padding: 35px 0 40px;
@@ -1248,39 +2691,62 @@
 
   .ais-breadcrumb {
     margin-bottom: 25px;
+
     font-size: 10px;
+
     letter-spacing: 1.2px;
   }
 
   .ais-content {
+
     h1 {
       font-size: clamp(38px, 8vw, 55px);
+
       letter-spacing: -1.5px;
     }
 
     h2 {
       margin: 18px 0 15px;
+
       font-size: 28px;
     }
 
     p {
       font-size: 14px;
+
       line-height: 1.8;
     }
   }
 
-  /* Product Image */
+
+  /* BROWN CARDBOARD PRODUCT SHOWCASE */
 
   .ais-image-frame {
-    min-height: 260px;
-    padding: 15px;
+    height: 280px;
+  }
 
-    img {
-      max-height: 230px;
+  .ais-kraft-front {
+
+    strong {
+      font-size: 21px;
+    }
+
+    span {
+      font-size: 7px;
+    }
+
+    small {
+      font-size: 8px;
     }
   }
 
-  /* Body Sections */
+  .ais-kraft-barcode {
+    width: 20px;
+    height: 10px;
+  }
+
+
+  /* BODY SECTION SPACING */
 
   .ais-overview,
   .ais-applications,
@@ -1302,61 +2768,126 @@
     font-size: 14px;
   }
 
-  /* Cards */
+
+  /* OVERVIEW CARD */
 
   .ais-overview-card {
     padding: 20px;
+
     gap: 15px;
   }
 
+
+  /* PRISM CUT GLASS CARDS */
+
   .ais-card {
     padding: 20px;
+
+    border-radius: 14px;
+
+    h3 {
+      font-size: 19px;
+    }
+
+    &::after {
+      border-radius: 13px;
+    }
   }
 
-  /* Ecosystem Visual */
+
+  /* CONNECTED ECOSYSTEM VISUAL */
 
   .ais-ecosystem-visual {
     min-height: 310px;
+
     padding: 20px;
   }
 
-  /* Contact */
+
+  /* CONTACT SECTION */
 
   .ais-contact {
     padding: 35px 0;
   }
+
 }
 
 
 /* ======================================================
-   20. SMALL MOBILE SCREENS
+   41. SMALL MOBILE SCREENS
+
+   Maximum Width: 600px
 ====================================================== */
 
 @media (max-width: 600px) {
-  .ais-card-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 15px;
+
+  :host {
+    --ais-card-gap: 15px;
   }
+
+
+  /* SINGLE COLUMN CARD GRID */
+
+  .ais-card-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+
+  /* OVERVIEW CARD */
 
   .ais-overview-card {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns:
+      minmax(0, 1fr);
   }
 
-  .ais-card h3 {
-    font-size: 18px;
+
+  /* PRISM CUT GLASS CARD CONTENT */
+
+  .ais-card {
+
+    h3 {
+      font-size: 18px;
+    }
+
+    p {
+      font-size: 13px;
+
+      line-height: 1.8;
+    }
   }
+
+
+  /* CARD NUMBER */
 
   .ais-card-number {
     font-size: 32px;
   }
 
+
+  /* CARD ICON */
+
   .ais-card-icon {
     margin-bottom: 16px;
   }
 
-  .ais-card p {
-    font-size: 13px;
+
+  /* BROWN CARDBOARD BOX */
+
+  .ais-kraft-front {
+    padding: 7px 9px;
+
+    strong {
+      font-size: 19px;
+    }
   }
+
+  .ais-kraft-barcode {
+    display: none;
+  }
+
+
+  /* CONNECTED NETWORK */
 
   .ais-network {
     width: 220px;
@@ -1379,27 +2910,71 @@
   .ais-network-node {
     width: 36px;
     height: 36px;
+
     font-size: 19px;
   }
 
   .ais-ecosystem-visual {
     min-height: 290px;
+
     padding: 15px;
   }
 
   .ais-network-caption {
     font-size: 10px;
+
     letter-spacing: 1px;
   }
+
 }
 
+
+/* ======================================================
+   42. COMPACT MOBILE SCREENS
+
+   Maximum Width: 480px
+====================================================== */
+
 @media (max-width: 480px) {
+
   .ais-page-header h1 {
     font-size: clamp(28px, 7vw, 34px);
   }
+
+  .ais-image-frame {
+    height: 260px;
+  }
+
+  .ais-kraft-front {
+
+    strong {
+      font-size: 17px;
+    }
+
+    span {
+      font-size: 6px;
+    }
+
+    small {
+      font-size: 7px;
+    }
+  }
+
+  .ais-kraft-lid::before {
+    font-size: 12px;
+  }
+
 }
 
+
+/* ======================================================
+   43. EXTRA SMALL MOBILE SCREENS
+
+   Maximum Width: 320px
+====================================================== */
+
 @media (max-width: 320px) {
+
   .ais-network {
     width: 190px;
     height: 190px;
@@ -1413,21 +2988,80 @@
     width: 70px;
     height: 70px;
   }
+
+  .ais-kraft-front {
+    padding: 6px;
+
+    strong {
+      font-size: 15px;
+    }
+  }
+
 }
 
 
 /* ======================================================
-   21. REDUCED MOTION ACCESSIBILITY
+   44. HIGH CONTRAST ACCESSIBILITY
+====================================================== */
+
+@media (forced-colors: active) {
+
+  .ais-card,
+  .ais-overview-card {
+    border: 1px solid CanvasText;
+  }
+
+  .ais-card::before,
+  .ais-card::after {
+    display: none;
+  }
+
+  .ais-card-icon {
+    border: 1px solid CanvasText;
+  }
+
+}
+
+
+/* ======================================================
+   45. REDUCED MOTION ACCESSIBILITY
 ====================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   :host * {
     scroll-behavior: auto;
   }
 
-  .ais-image-frame img,
+
+  /* DISABLE BOX OPENING FOR REDUCED MOTION */
+
+  .ais-kraft-scene .ais-kraft-lid {
+    animation: none !important;
+
+    transform:
+      translate(-118%, 285%)
+      rotate(-18deg)
+      scale(.72) !important;
+  }
+
+  .ais-kraft-scene .ais-kraft-product {
+    animation: none !important;
+
+    opacity: 1 !important;
+
+    transform: translateX(-50%) !important;
+  }
+
+
+  /* DISABLE OTHER MOTION EFFECTS */
+
   .ais-overview-card,
   .ais-card,
+  .ais-card::before,
+  .ais-card::after,
+  .ais-card-icon,
+  .ais-card-number,
   .ais-card-line,
   .ais-network-node,
   .ais-contact a,
@@ -1435,12 +3069,16 @@
   .back-home-btn,
   .back-arrow {
     transition: none !important;
+
     animation: none !important;
   }
 
-  .ais-image-frame:hover img,
+
+  /* DISABLE HOVER TRANSFORMATIONS */
+
   .ais-overview-card:hover,
   .ais-card:hover,
+  .ais-card:hover .ais-card-icon,
   .ais-contact a:hover,
   .ais-contact a:hover span {
 <<<<<<< HEAD
@@ -1555,6 +3193,20 @@
     transform: none !important;
 >>>>>>> 6b8c4de8 (website updated)
   }
+
+
+  /* KEEP STATIC PRISM REFLECTION */
+
+  .ais-card:hover::before {
+    transform: skewX(-35deg);
+  }
+
 }
 
-/* END — CTPL AIS-140 PRODUCT PAGE */
+
+/* ======================================================
+   END — CTPL AIS-140 PRODUCT PAGE
+
+   BROWN CARDBOARD BOX REVEAL
+   PRISM CUT GLASS EDITION
+====================================================== */

@@ -1,37 +1,107 @@
 /* ======================================================
    CTPL LIMITS EPI PRODUCT PAGE
-   Header: Titanium Purple
-   Mode: Light Only
-   Header Animation: None
+
+   Header     : Titanium Purple
+   Product    : Brown Cardboard Box Opening
+   Cards      : Prism Cut Glass
+   Contact    : Silk Wave Texture
+   Theme      : Light Only
+   Primary    : #7C3AED
 ====================================================== */
 
-/* 01. THEME VARIABLES */
+
+/* ======================================================
+   01. CENTRALIZED THEME VARIABLES
+====================================================== */
 
 :host {
+
   display: block;
   width: 100%;
   min-width: 0;
+
   color-scheme: light;
+
+
+  /* COMMON THEME COLORS */
 
   --limits-background: #FAF8FF;
   --limits-section-bg: #F8F5FC;
   --limits-surface: #FFFFFF;
   --limits-image-bg: #FAF8FF;
+
   --limits-border: #DFD1F8;
+
   --limits-heading: #24183F;
   --limits-text: #635B70;
+
   --limits-accent: #7C3AED;
   --limits-accent-hover: #6D28D9;
   --limits-accent-light: #A78BFA;
+
   --limits-icon-bg: #F1EAFE;
 
-  /* Titanium Purple Header */
+
+  /* TITANIUM PURPLE HEADER */
 
   --limits-hero-start: #252135;
   --limits-hero-middle: #514363;
   --limits-hero-end: #A097B4;
+
   --limits-hero-text: #FFFFFF;
   --limits-hero-muted: #DED3EE;
+
+
+  /* PRISM CUT GLASS VARIABLES */
+
+  --limits-card-heading: #28183E;
+  --limits-card-text: #51465F;
+  --limits-card-number: #745998;
+
+  --limits-card-border: #E1D2F5;
+  --limits-card-hover-border: #B69AF2;
+
+  --limits-card-radius: 16px;
+  --limits-card-gap: 18px;
+
+
+  /* PRISM GLASS BACKGROUND */
+
+  --limits-prism-gradient: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+
+  /* GLASS ICON BACKGROUND */
+
+  --limits-icon-gradient: linear-gradient(
+    145deg,
+    #FFFFFF,
+    #F1E7FF 45%,
+    #E5D5F9
+  );
+
+
+  /* CARD SHADOWS */
+
+  --limits-card-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --limits-card-hover-shadow:
+    0 18px 36px rgba(82, 42, 142, .15),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+
+  /* COMMON ANIMATION TIMING */
+
+  --limits-easing:
+    cubic-bezier(.2, .75, .2, 1);
+
 }
 
 
@@ -39,34 +109,51 @@
    02. COMMON PAGE STYLING
 ====================================================== */
 
-.limits-page,
-.limits-page * {
+:host,
+:host *,
+:host *::before,
+:host *::after {
+
   box-sizing: border-box;
+
 }
 
 .limits-page {
+
   width: 100%;
   min-width: 0;
+
   overflow: hidden;
+
   background: var(--limits-background);
   color: var(--limits-heading);
+
 }
 
 .limits-container {
+
   width: 90%;
   max-width: 1440px;
+
   margin: 0 auto;
   padding: 0;
+
   box-sizing: border-box;
+
 }
 
 
 /* ======================================================
    03. PRODUCT PAGE HEADER — TITANIUM PURPLE
+
+   Static Header
+   No Animation
 ====================================================== */
 
 .limits-page-header {
+
   position: relative;
+
   isolation: isolate;
   overflow: hidden;
 
@@ -74,8 +161,10 @@
   align-items: center;
 
   width: 100%;
+
   height: auto !important;
   min-height: 280px !important;
+
   padding: 45px 0 !important;
 
   box-sizing: border-box;
@@ -95,18 +184,23 @@
   ) !important;
 
   color: var(--limits-hero-text);
+
   text-align: left !important;
 
   animation: none !important;
   transition: none !important;
 
-  /* Static Brushed Metallic Texture */
+
+  /* STATIC BRUSHED METALLIC TEXTURE */
 
   &::before {
+
     content: '' !important;
+
     display: block !important;
 
     position: absolute;
+
     inset: 0;
     z-index: 0;
 
@@ -131,16 +225,21 @@
     );
 
     opacity: 1 !important;
+
     pointer-events: none;
 
     animation: none !important;
     transition: none !important;
+
   }
 
-  /* Static Diagonal Glass Panel */
+
+  /* STATIC DIAGONAL GLASS PANEL */
 
   &::after {
+
     content: '' !important;
+
     display: block !important;
 
     position: absolute;
@@ -148,6 +247,7 @@
 
     top: -45%;
     right: -15%;
+
     bottom: auto;
     left: auto;
 
@@ -161,9 +261,12 @@
     ) !important;
 
     border: none;
-    border-left: 1px solid rgba(255, 255, 255, .38);
 
-    box-shadow: -10px 0 0 rgba(255, 255, 255, .06);
+    border-left:
+      1px solid rgba(255, 255, 255, .38);
+
+    box-shadow:
+      -10px 0 0 rgba(255, 255, 255, .06);
 
     transform: skewX(-30deg) !important;
 
@@ -171,18 +274,24 @@
     visibility: visible !important;
 
     pointer-events: none;
+
     animation: none !important;
     transition: none !important;
+
   }
 
-  /* Header Container */
+
+  /* HEADER CONTAINER */
 
   .limits-container {
+
     position: relative;
     z-index: 2;
 
     display: flex;
+
     flex-direction: column;
+
     align-items: flex-start;
     justify-content: center;
 
@@ -193,26 +302,36 @@
     padding: 0 !important;
 
     box-sizing: border-box;
+
     text-align: left !important;
+
   }
 
-  /* Header Label */
+
+  /* HEADER LABEL */
 
   .limits-page-header-label {
+
     display: block;
+
     margin: 0 0 18px;
 
     color: var(--limits-hero-muted) !important;
 
     font-size: 12px;
     font-weight: 800;
+
     letter-spacing: 1.5px;
+
     text-transform: uppercase;
+
   }
 
-  /* Header Title */
+
+  /* HEADER TITLE */
 
   h1 {
+
     margin: 0 0 24px;
     padding: 0;
 
@@ -220,38 +339,50 @@
 
     font-size: clamp(36px, 4.5vw, 64px);
     font-weight: 800;
+
     line-height: 1.15;
     letter-spacing: -1.8px;
 
     text-align: left;
+
   }
 
-  /* Optional Header Description */
+
+  /* OPTIONAL HEADER DESCRIPTION */
 
   p {
+
     max-width: 800px;
+
     margin: 0 0 20px;
 
     color: var(--limits-hero-muted);
 
     font-size: 14px;
     line-height: 1.8;
+
   }
 
-  /* Disable Header Animations */
+
+  /* DISABLE HEADER ANIMATIONS */
 
   *,
   *::before,
   *::after {
+
     animation: none !important;
     transition: none !important;
+
   }
 
   .will-reveal,
   .will-reveal.is-visible {
+
     opacity: 1 !important;
     transform: none !important;
+
   }
+
 }
 
 
@@ -260,7 +391,9 @@
 ====================================================== */
 
 .limits-page-header .back-home-btn {
+
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
@@ -272,12 +405,14 @@
   margin: 0;
   padding: 10px 20px;
 
-  box-sizing: border-box;
+  background:
+    rgba(255, 255, 255, .08);
 
-  background: rgba(255, 255, 255, .08);
   color: #FFFFFF !important;
 
-  border: 1px solid rgba(255, 255, 255, .35);
+  border:
+    1px solid rgba(255, 255, 255, .35);
+
   border-radius: 7px;
 
   backdrop-filter: blur(10px);
@@ -288,13 +423,18 @@
   line-height: 1.5;
 
   text-decoration: none;
+
   cursor: pointer;
 
   animation: none !important;
   transition: none !important;
   transform: none !important;
 
+
+  /* BACK ARROW */
+
   .back-arrow {
+
     display: inline-block;
 
     font-size: 18px;
@@ -302,33 +442,52 @@
 
     transform: none !important;
     transition: none !important;
+
   }
 
+
+  /* STATIC HOVER */
+
   &:hover {
-    background: rgba(255, 255, 255, .16);
-    border-color: rgba(255, 255, 255, .55);
+
+    background:
+      rgba(255, 255, 255, .16);
+
+    border-color:
+      rgba(255, 255, 255, .55);
 
     color: #FFFFFF !important;
+
     transform: none !important;
+
   }
 
   &:active {
+
     transform: none !important;
+
   }
 
   &:focus-visible {
+
     outline: 2px solid #FFFFFF;
     outline-offset: 4px;
+
   }
+
 }
 
 
 /* ======================================================
    05. PRODUCT HERO SECTION
+
+   Original Layout And Text Alignment
 ====================================================== */
 
 .limits-hero {
+
   position: relative;
+
   padding: 50px 0 60px;
 
   background: #FFFFFF !important;
@@ -336,44 +495,67 @@
 
   &::before,
   &::after {
+
     background: none !important;
+
   }
+
 }
 
 .limits-hero-grid {
+
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
 
   align-items: center;
+
   gap: 40px;
+
 }
 
 
 /* ======================================================
-   06. PRODUCT CONTENT
+   06. ORIGINAL PRODUCT CONTENT
 ====================================================== */
 
 .limits-content {
+
   min-width: 0;
 
+
+  /* PRODUCT TITLE */
+
   h2 {
+
     max-width: 650px;
+
     margin: 15px 0 20px;
 
     color: var(--limits-heading);
 
     font-size: clamp(28px, 3.5vw, 42px);
     font-weight: 750;
+
     line-height: 1.3;
     letter-spacing: -1px;
 
     span {
+
       color: var(--limits-accent);
+
     }
+
   }
 
+
+  /* PRODUCT DESCRIPTION */
+
   p {
+
     max-width: 100%;
+
     margin: 0;
 
     color: var(--limits-text);
@@ -382,319 +564,1265 @@
     line-height: 1.85;
 
     overflow-wrap: break-word;
+
   }
 
   p + p {
+
     margin-top: 14px;
+
   }
+
 }
 
 
-/* Common Section Labels */
+/* COMMON SECTION LABELS */
 
 .limits-eyebrow,
 .limits-section-label {
+
   display: inline-block;
 
   color: var(--limits-accent);
 
   font-size: 12px;
   font-weight: 700;
+
   letter-spacing: 2px;
   line-height: 1.5;
+
 }
 
 
-/* Decorative Line */
+/* DECORATIVE LINE */
 
 .limits-line {
+
   width: 65px;
   height: 3px;
 
   margin: 25px 0 15px;
 
   background: var(--limits-accent);
+
   border-radius: 10px;
+
 }
 
 
-/* Company Label */
+/* COMPANY LABEL */
 
 .limits-company {
+
   color: var(--limits-accent);
 
   font-size: 11px;
   font-weight: 700;
+
   letter-spacing: 2px;
   line-height: 1.6;
+
 }
 
 
 /* ======================================================
-   07. PRODUCT IMAGE SECTION
+   07. PRODUCT VISUAL
+
+   No Surrounding Card
+   No Border
+   Transparent Background
 ====================================================== */
 
 .limits-visual {
+
   position: relative;
+
   width: 100%;
   min-width: 0;
-}
 
-/* Remove Old Image Glow */
-
-.limits-glow {
-  display: none;
 }
 
 
-/* Product Image Frame */
+/* ======================================================
+   08. BROWN CARDBOARD PACKAGING SCENE
+====================================================== */
 
-.limits-image-frame {
+.limits-image-frame.limits-kraft-scene {
+
+
+  /* PACKAGING DIMENSIONS */
+
+  --kraft-box-width: 40%;
+  --kraft-box-height: 28%;
+  --kraft-box-depth: 24px;
+  --kraft-floor: 10%;
+  --kraft-lid-height: 24px;
+
+
+  /* NATURAL CARDBOARD COLORS */
+
+  --kraft-front-light: #D4B58E;
+  --kraft-front-dark: #B9976B;
+
+  --kraft-side-light: #AA865B;
+  --kraft-side-dark: #84613D;
+
+  --kraft-top-light: #E1C6A3;
+  --kraft-top-dark: #C4A27A;
+
+  --kraft-border: #987044;
+  --kraft-print: #493722;
+
+
+  /* ANIMATION SETTINGS */
+
+  --kraft-lid-duration: 2.8s;
+  --kraft-product-duration: 3.4s;
+  --kraft-animation-delay: .4s;
+
+
+  /* SCENE LAYOUT */
+
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  display: block;
+
+  width: 100%;
+
+  height: 330px;
+  min-height: 330px;
+
+  padding: 0;
+
+  background: transparent !important;
+  background-image: none !important;
+
+  border: none;
+  border-radius: 0;
+
+  box-shadow: none;
+
+}
+
+
+/* ======================================================
+   09. REALISTIC FLOOR SHADOW
+====================================================== */
+
+.limits-kraft-shadow {
+
+  position: absolute;
+  z-index: 0;
+
+  left: 5%;
+  right: 5%;
+
+  bottom: 2%;
+
+  height: 18%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(73, 55, 34, .22),
+    rgba(73, 55, 34, .06) 45%,
+    transparent 72%
+  );
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+}
+
+
+/* ======================================================
+   10. OPEN CARDBOARD BOX INTERIOR
+====================================================== */
+
+.limits-kraft-opening {
+
+  position: absolute;
+  z-index: 1;
+
+  left: 50%;
+
+  bottom: calc(
+    var(--kraft-floor) +
+    var(--kraft-box-height)
+  );
+
+  width: var(--kraft-box-width);
+  height: var(--kraft-box-depth);
+
+  background: linear-gradient(
+    145deg,
+    #39291C,
+    #58412C
+  );
+
+  border: 5px solid #CDB18A;
+
+  box-shadow:
+    inset 0 6px 12px rgba(0, 0, 0, .30);
+
+  transform:
+    translateX(-50%)
+    skewX(-45deg);
+
+  transform-origin: bottom;
+
+  pointer-events: none;
+
+}
+
+
+/* ======================================================
+   11. ORIGINAL LIMITS EPI PRODUCT IMAGE
+====================================================== */
+
+.limits-kraft-product {
+
+  position: absolute;
+  z-index: 2;
+
+  left: 50%;
+
+  bottom: calc(
+    var(--kraft-floor) +
+    var(--kraft-box-height) +
+    2%
+  );
+
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: center;
+
+  width: 58%;
+  height: 54%;
+
+  opacity: 1;
+
+  transform: translateX(-50%);
+
+  filter: drop-shadow(
+    4px 8px 6px rgba(73, 55, 34, .15)
+  );
+
+
+  /* AUTOMATIC PRODUCT REVEAL */
+
+  animation:
+    limitsKraftProductRise
+    var(--kraft-product-duration)
+    var(--limits-easing)
+    var(--kraft-animation-delay)
+    1
+    both;
+
+
+  /* ORIGINAL PRODUCT PHOTOGRAPH */
+
+  img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    transform: none;
+
+    transition: none;
+
+  }
+
+}
+
+
+/* ======================================================
+   12. NATURAL BROWN CARDBOARD BOX
+====================================================== */
+
+.limits-kraft-box {
+
+  position: absolute;
+  z-index: 3;
+
+  left: 50%;
+
+  bottom: var(--kraft-floor);
+
+  width: var(--kraft-box-width);
+  height: var(--kraft-box-height);
+
+  transform: translateX(-50%);
+
+}
+
+
+/* ======================================================
+   13. CARDBOARD FRONT PANEL
+
+   Natural Kraft Texture
+   Printed CTPL Branding
+====================================================== */
+
+.limits-kraft-front {
+
   position: relative;
 
   display: flex;
+
+  flex-direction: column;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 12px;
+
+  overflow: hidden;
+
+  background:
+
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .035) 0px,
+      rgba(255, 255, 255, .035) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+
+    linear-gradient(
+      135deg,
+      var(--kraft-front-light),
+      var(--kraft-front-dark)
+    );
+
+  color: var(--kraft-print);
+
+  border: 1px solid var(--kraft-border);
+
+  box-shadow:
+    0 8px 15px rgba(73, 55, 34, .17),
+    inset 0 1px 1px rgba(255, 255, 255, .22);
+
+
+  /* CTPL BRANDING */
+
+  strong {
+
+    display: block;
+
+    color: var(--kraft-print);
+
+    font-size: clamp(17px, 2vw, 28px);
+    font-weight: 900;
+
+    font-style: italic;
+
+    line-height: 1;
+    letter-spacing: 1.5px;
+
+  }
+
+
+  /* PRODUCT CATEGORY */
+
+  span {
+
+    display: block;
+
+    margin-top: 7px;
+
+    color: var(--kraft-print);
+
+    font-size: 8px;
+    font-weight: 700;
+
+    line-height: 1.4;
+    letter-spacing: .5px;
+
+  }
+
+
+  /* PRODUCT MODEL */
+
+  small {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--kraft-print);
+
+    font-size: 9px;
+    font-weight: 700;
+
+    line-height: 1.4;
+    letter-spacing: .4px;
+
+  }
+
+}
+
+
+/* ======================================================
+   14. THREE-DIMENSIONAL BOX SIDE
+====================================================== */
+
+.limits-kraft-side {
+
+  position: absolute;
+
+  top: 0;
+  left: 100%;
+
+  width: var(--kraft-box-depth);
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    var(--kraft-side-dark),
+    var(--kraft-side-light)
+  );
+
+  border: 1px solid var(--kraft-border);
+
+  transform: skewY(-45deg);
+
+  transform-origin: left top;
+
+  box-shadow:
+    inset 1px 0 2px rgba(255, 255, 255, .08);
+
+}
+
+
+/* ======================================================
+   15. DECORATIVE CARDBOARD BARCODE
+====================================================== */
+
+.limits-kraft-barcode {
+
+  position: absolute;
+
+  right: 7px;
+  bottom: 7px;
+
+  width: 24px;
+  height: 11px;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #493722 0px,
+    #493722 1px,
+    transparent 1px,
+    transparent 3px,
+    #493722 3px,
+    #493722 5px,
+    transparent 5px,
+    transparent 7px
+  );
+
+  opacity: .75;
+
+}
+
+
+/* ======================================================
+   16. DETACHABLE FALLING LID
+
+   Automatic CSS Animation
+   No TypeScript Trigger Required
+====================================================== */
+
+.limits-kraft-lid {
+
+  position: absolute;
+  z-index: 4;
+
+  left: 50%;
+
+  bottom: calc(
+    var(--kraft-floor) +
+    var(--kraft-box-height) -
+    var(--kraft-lid-height)
+  );
+
+  width: var(--kraft-box-width);
+  height: var(--kraft-lid-height);
+
+
+  /* FINAL RESTING POSITION */
+
+  transform:
+    translate(
+      -122%,
+      calc(
+        var(--kraft-box-height) - var(--kraft-lid-height)
+      )
+    )
+    rotate(-12deg)
+    scale(.68);
+
+  transform-origin: center;
+
+  filter: drop-shadow(
+    0 6px 5px rgba(73, 55, 34, .18)
+  );
+
+  pointer-events: none;
+
+
+  /* AUTOMATIC LID OPENING */
+
+  animation:
+    limitsKraftLidFall
+    var(--kraft-lid-duration)
+    cubic-bezier(.3, .6, .3, 1)
+    var(--kraft-animation-delay)
+    1
+    both;
+
+}
+
+
+/* ======================================================
+   17. LID TOP SURFACE
+====================================================== */
+
+.limits-kraft-lid-top {
+
+  position: absolute;
+
+  left: 0;
+  bottom: 100%;
+
+  display: flex;
+
   align-items: center;
   justify-content: center;
 
   width: 100%;
-  min-height: 330px;
+  height: var(--kraft-box-depth);
 
-  padding: 22px;
-  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    var(--kraft-top-light),
+    var(--kraft-top-dark)
+  );
 
-  background: #FFFFFF !important;
-  background-image: none !important;
+  color: var(--kraft-print);
 
-  border: 1px solid var(--limits-border);
-  border-radius: 12px;
+  border: 1px solid #B18E65;
 
-  box-shadow: 0 8px 25px rgba(124, 58, 237, .08);
+  font-size: 15px;
+  font-weight: 900;
 
-  img {
-    display: block;
+  font-style: italic;
 
-    width: auto;
-    height: auto;
+  letter-spacing: 1.5px;
 
-    max-width: 100%;
-    max-height: 300px;
+  transform: skewX(-45deg);
 
-    object-fit: contain;
-    object-position: center;
+  transform-origin: bottom;
 
-    color: var(--limits-text);
-
-    transition: transform .6s ease;
-  }
-
-  &:hover img {
-    transform: scale(1.05);
-  }
 }
 
 
-/* Product Image Label */
+/* ======================================================
+   18. LID FRONT SURFACE
+====================================================== */
+
+.limits-kraft-lid-front {
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .025) 0px,
+      rgba(255, 255, 255, .025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+
+    linear-gradient(
+      110deg,
+      #C9A87E,
+      #A17E55
+    );
+
+  border: 1px solid var(--kraft-border);
+
+}
+
+
+/* ======================================================
+   19. LID SIDE SURFACE
+====================================================== */
+
+.limits-kraft-lid-side {
+
+  position: absolute;
+
+  top: 0;
+  left: 100%;
+
+  width: var(--kraft-box-depth);
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #84613D,
+    #AA865B
+  );
+
+  border: 1px solid var(--kraft-border);
+
+  transform: skewY(-45deg);
+
+  transform-origin: left top;
+
+}
+
+
+/* ======================================================
+   20. BROWN BOX OPENING KEYFRAMES
+
+   01. Closed Box
+   02. Lid Lifts
+   03. Lid Detaches
+   04. Lid Falls Left
+   05. Landing Bounce
+   06. Final Resting Position
+====================================================== */
+
+@keyframes limitsKraftLidFall {
+
+
+  /* CLOSED BOX */
+
+  0%,
+  12% {
+
+    transform:
+      translate(-50%, 0)
+      rotate(0deg)
+      scale(1);
+
+  }
+
+
+  /* LID LIFTS UPWARD */
+
+  35% {
+
+    transform:
+      translate(-50%, -90px)
+      rotate(5deg)
+      scale(1);
+
+  }
+
+
+  /* LID DETACHES AND ROTATES */
+
+  60% {
+
+    transform:
+      translate(-122%, -25px)
+      rotate(-45deg)
+      scale(.85);
+
+  }
+
+
+  /* LID FALLS TO THE LEFT */
+
+  82% {
+
+    transform:
+      translate(-122%, 270%)
+      rotate(-20deg)
+      scale(.68);
+
+  }
+
+
+  /* SMALL LANDING BOUNCE */
+
+  92% {
+
+    transform:
+      translate(-122%, 220%)
+      rotate(-9deg)
+      scale(.68);
+
+  }
+
+
+  /* FINAL RESTING POSITION */
+
+  100% {
+
+    transform:
+      translate(-122%, 270%)
+      rotate(-12deg)
+      scale(.68);
+
+  }
+
+}
+
+
+/* ======================================================
+   21. PRODUCT RISING ANIMATION
+====================================================== */
+
+@keyframes limitsKraftProductRise {
+
+
+  /* PRODUCT INSIDE THE CLOSED BOX */
+
+  0%,
+  30% {
+
+    opacity: 0;
+
+    transform:
+      translate(-50%, 65%)
+      scale(.55);
+
+  }
+
+
+  /* PRODUCT BECOMES VISIBLE */
+
+  45% {
+
+    opacity: 1;
+
+    transform:
+      translate(-50%, 35%)
+      scale(.75);
+
+  }
+
+
+  /* PRODUCT RISES FROM BOX */
+
+  80% {
+
+    opacity: 1;
+
+    transform:
+      translate(-50%, -5%)
+      scale(1.03);
+
+  }
+
+
+  /* FINAL PRODUCT POSITION */
+
+  100% {
+
+    opacity: 1;
+
+    transform:
+      translate(-50%, 0)
+      scale(1);
+
+  }
+
+}
+
+
+/* ======================================================
+   22. ORIGINAL PRODUCT IMAGE LABEL
+====================================================== */
 
 .limits-image-label {
+
   position: relative;
 
   display: flex;
+
   align-items: center;
 
   gap: 10px;
+
   margin-top: 15px;
 
   color: var(--limits-text);
 
   font-size: 11px;
   font-weight: 700;
+
   letter-spacing: 1.5px;
+
 }
 
 
-/* Status Dot */
+/* STATUS DOT */
 
 .limits-dot {
+
   flex-shrink: 0;
 
   width: 9px;
   height: 9px;
 
   background: #00B78A;
+
   border-radius: 50%;
 
-  box-shadow: 0 0 12px rgba(0, 183, 138, .5);
+  box-shadow:
+    0 0 12px rgba(0, 183, 138, .5);
+
 }
 
 
 /* ======================================================
-   08. PRODUCT OVERVIEW SECTION
+   23. PRODUCT OVERVIEW SECTION
 ====================================================== */
 
 .limits-overview {
+
   padding: 60px 0;
+
   background: var(--limits-background);
+
 }
 
 
-/* Common Section Heading */
+/* ======================================================
+   24. COMMON SECTION HEADINGS
+====================================================== */
 
 .limits-heading {
+
   max-width: 850px;
+
   margin-bottom: 30px;
 
+
+  /* SECTION TITLE */
+
   h2 {
+
     margin: 14px 0;
 
     color: var(--limits-heading);
 
     font-size: clamp(28px, 3.5vw, 42px);
     font-weight: 750;
+
     line-height: 1.25;
     letter-spacing: -1px;
 
     span {
+
       color: var(--limits-accent);
+
     }
+
   }
 
+
+  /* SECTION DESCRIPTION */
+
   p {
+
     margin: 0;
 
     color: var(--limits-text);
 
     font-size: 15px;
     line-height: 1.8;
+
   }
 
   p + p {
+
     margin-top: 12px;
+
   }
+
 }
 
 
 /* ======================================================
-   09. COMMON WHITE GLASS CARD STYLING
-====================================================== */
+   25. PRODUCT OVERVIEW CARD
 
-.limits-overview-card,
-.limits-card {
-  background: var(--limits-surface);
-  color: var(--limits-heading);
-
-  border: 1px solid var(--limits-border);
-  border-radius: 16px;
-
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-
-  box-shadow: 0 12px 30px rgba(62, 30, 113, .075);
-
-  transition:
-    transform .25s cubic-bezier(.2, .75, .2, 1),
-    box-shadow .25s ease,
-    border-color .25s ease;
-
-  h2,
-  h3,
-  h4,
-  strong {
-    color: var(--limits-heading);
-  }
-
-  p,
-  li {
-    color: var(--limits-text);
-  }
-
-  a {
-    color: var(--limits-accent);
-
-    &:hover {
-      color: var(--limits-accent-hover);
-    }
-  }
-
-  &:hover {
-    border-color: #B69AF2;
-    box-shadow: 0 18px 38px rgba(82, 42, 142, .12);
-  }
-}
-
-
-/* ======================================================
-   10. PRODUCT OVERVIEW CARD
+   Original White Glass Design
 ====================================================== */
 
 .limits-overview-card {
+
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
   display: grid;
 
-  grid-template-columns: 55px minmax(0, 1fr);
+  grid-template-columns:
+    55px minmax(0, 1fr);
+
   align-items: start;
 
   gap: 20px;
 
   width: 100%;
+  min-width: 0;
+
   padding: 24px;
 
+
+  /* PRISM GLASS BACKGROUND */
+
+  background:
+    var(--limits-prism-gradient);
+
+  color:
+    var(--limits-card-heading);
+
+  border:
+    1px solid var(--limits-card-border);
+
+  border-radius:
+    var(--limits-card-radius);
+
+  box-shadow:
+    var(--limits-card-shadow);
+
+  transition:
+    transform .4s var(--limits-easing),
+    box-shadow .35s ease,
+    border-color .35s ease;
+
+
+  /* ==================================================
+     DIAGONAL CRYSTAL GLASS REFLECTION
+  ================================================== */
+
+  &::before {
+
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -45%;
+    right: -20%;
+
+    width: 45%;
+    height: 200%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56),
+      rgba(182, 149, 237, .25),
+      rgba(255, 255, 255, .63)
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform .6s var(--limits-easing);
+
+  }
+
+
+  /* ==================================================
+     CRYSTAL SURFACE HIGHLIGHT
+  ================================================== */
+
+  &::after {
+
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 1px;
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    border-radius: 15px;
+
+    pointer-events: none;
+
+  }
+
+
+  /* CONTENT CONTAINER */
+
+  > div {
+
+    min-width: 0;
+
+  }
+
+
+  /* COMMON TEXT COLORS */
+
+  h2,
+  h3,
+  h4,
+  strong {
+
+    color: var(--limits-card-heading);
+
+  }
+
+  p,
+  li {
+
+    color: var(--limits-card-text);
+
+  }
+
+  a {
+
+    color: var(--limits-accent);
+
+    &:hover {
+
+      color: var(--limits-accent-hover);
+
+    }
+
+  }
+
+
+  /* ==================================================
+     CARD TITLE
+  ================================================== */
+
   h3 {
+
+    position: relative;
+
     margin: 0 0 10px;
+
+    color: var(--limits-card-heading);
 
     font-size: 21px;
     font-weight: 700;
+
     line-height: 1.4;
+
+    overflow-wrap: break-word;
+
   }
 
+
+  /* ==================================================
+     COMPLETE CARD DESCRIPTION
+  ================================================== */
+
   p {
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+    max-height: none;
+
     margin: 0;
+
+    color: var(--limits-card-text);
 
     font-size: 14px;
     line-height: 1.85;
 
+    white-space: normal;
+
+    overflow: visible;
     overflow-wrap: break-word;
+
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+
   }
+
+
+  /* ==================================================
+     DECORATIVE PURPLE GRADIENT LINE
+
+     No HTML Changes Required
+  ================================================== */
+
+  > div:last-child::after {
+
+    content: '';
+
+    display: block;
+
+    width: 40px;
+    height: 3px;
+
+    margin-top: 18px;
+
+    background: linear-gradient(
+      90deg,
+      #5B21B6,
+      #7C3AED,
+      #C4B5FD
+    );
+
+    border-radius: 10px;
+
+    transition:
+      width .4s ease;
+
+  }
+
+
+  /* ==================================================
+     PREMIUM GLASS HOVER EFFECT
+  ================================================== */
 
   &:hover {
+
     transform: translateY(-3px);
+
+    border-color:
+      var(--limits-card-hover-border);
+
+    box-shadow:
+      var(--limits-card-hover-shadow);
+
+
+    /* CRYSTAL REFLECTION MOVEMENT */
+
+    &::before {
+
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+
+    }
+
+
+    /* GLASS ICON EFFECT */
+
+    .limits-icon {
+
+      transform:
+        translateY(-3px)
+        rotate(-5deg);
+
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
+
+      color: var(--limits-accent);
+
+      border-color: #FFFFFF;
+
+      box-shadow:
+        0 8px 20px rgba(124, 58, 237, .16);
+
+    }
+
+
+    /* DECORATIVE LINE MOVEMENT */
+
+    > div:last-child::after {
+
+      width: 65px;
+
+    }
+
   }
+
 }
 
-
 /* ======================================================
-   11. PRODUCT APPLICATION SECTION
+   26. PRODUCT APPLICATION SECTION
 ====================================================== */
 
 .limits-application {
+
   padding: 60px 0;
 
   background: var(--limits-section-bg);
 
-  border-top: 1px solid var(--limits-border);
-  border-bottom: 1px solid var(--limits-border);
-}
+  border-top:
+    1px solid var(--limits-border);
 
+  border-bottom:
+    1px solid var(--limits-border);
 
-/* Application Card Grid */
-
-.limits-card-grid {
-  display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-
-  width: 100%;
-  gap: 18px;
 }
 
 
 /* ======================================================
-   12. APPLICATION CARDS
+   27. APPLICATION CARD GRID
+====================================================== */
+
+.limits-card-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  width: 100%;
+
+  gap: var(--limits-card-gap);
+
+}
+
+
+/* ======================================================
+   28. PRISM CUT GLASS APPLICATION CARDS
 ====================================================== */
 
 .limits-card {
+
   position: relative;
 
+  isolation: isolate;
+  overflow: hidden;
+
   display: flex;
+
   flex-direction: column;
 
   width: 100%;
@@ -704,167 +1832,566 @@
   min-height: 0;
 
   padding: 24px;
-  overflow: hidden;
+
+  background: var(--limits-prism-gradient);
+
+  color: var(--limits-card-heading);
+
+  border:
+    1px solid var(--limits-card-border);
+
+  border-radius:
+    var(--limits-card-radius);
+
+  box-shadow:
+    var(--limits-card-shadow);
+
+  transition:
+    transform .4s var(--limits-easing),
+    box-shadow .35s ease,
+    border-color .35s ease;
+
+
+  /* DIAGONAL CRYSTAL GLASS REFLECTION */
+
+  &::before {
+
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -30%;
+    right: -30%;
+
+    width: 65%;
+    height: 170%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .56),
+      rgba(182, 149, 237, .25),
+      rgba(255, 255, 255, .63)
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform .6s var(--limits-easing);
+
+  }
+
+
+  /* CRYSTAL SURFACE HIGHLIGHT */
+
+  &::after {
+
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 1px;
+
+    border-top:
+      1px solid rgba(255, 255, 255, .90);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .60);
+
+    border-radius: 15px;
+
+    pointer-events: none;
+
+  }
+
+
+  /* CARD TITLE */
 
   h3 {
+
+    position: relative;
+
     margin: 0 0 12px;
 
+    color: var(--limits-card-heading);
+
     font-size: 19px;
-    font-weight: 700;
+    font-weight: 750;
+
     line-height: 1.4;
-  }
-
-  p {
-    flex: 1;
-    margin: 0;
-
-    font-size: 14px;
-    line-height: 1.75;
+    letter-spacing: -.3px;
 
     overflow-wrap: break-word;
+
   }
+
+
+  /* COMPLETE CARD DESCRIPTION */
+
+  p {
+
+    position: relative;
+
+    display: block;
+
+    flex: 1;
+
+    max-width: 100%;
+    max-height: none;
+
+    margin: 0 0 20px;
+
+    color: var(--limits-card-text);
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    white-space: normal;
+
+    overflow: visible;
+    overflow-wrap: break-word;
+
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+
+  }
+
+
+  /* ADDITIONAL TEXT ELEMENTS */
+
+  h2,
+  h4,
+  strong {
+
+    color: var(--limits-card-heading);
+
+  }
+
+  li {
+
+    color: var(--limits-card-text);
+
+  }
+
+  a {
+
+    color: var(--limits-accent);
+
+    &:hover {
+
+      color: var(--limits-accent-hover);
+
+    }
+
+  }
+
+
+  /* PREMIUM GLASS HOVER EFFECT */
 
   &:hover {
+
     transform: translateY(-5px);
-    border-color: #8B5CF6;
 
-    box-shadow: 0 10px 25px rgba(124, 58, 237, .13);
+    border-color:
+      var(--limits-card-hover-border);
+
+    box-shadow:
+      var(--limits-card-hover-shadow);
+
+
+    /* CRYSTAL REFLECTION MOVEMENT */
+
+    &::before {
+
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+
+    }
+
+
+    /* GLASS ICON EFFECT */
+
+    .limits-card-icon {
+
+      transform:
+        translateY(-3px)
+        rotate(-5deg);
+
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
+
+      color: var(--limits-accent);
+
+      border-color: #FFFFFF;
+
+      box-shadow:
+        0 8px 20px rgba(124, 58, 237, .16);
+
+    }
+
+
+    /* CARD NUMBER */
+
+    .limits-card-number {
+
+      color: var(--limits-accent);
+
+    }
+
+
+    /* DECORATIVE LINE */
+
+    .limits-card-line {
+
+      width: 65px;
+
+    }
+
   }
 
-  /* Icon Hover Effect */
-
-  &:hover .limits-card-icon {
-    background: var(--limits-accent);
-    color: #FFFFFF;
-  }
-
-  /* Decorative Line Hover Effect */
-
-  &:hover .limits-card-line {
-    width: 65px;
-  }
 }
 
 
-/* Application Card Number */
+/* ======================================================
+   29. APPLICATION CARD NUMBER
+====================================================== */
 
 .limits-card-number {
+
   position: absolute;
 
   top: 22px;
   right: 22px;
 
-  color: #584672;
+  color: var(--limits-card-number);
 
   font-size: 36px;
   font-weight: 800;
+
   line-height: 1;
-}
 
+  letter-spacing: -1px;
 
-/* Decorative Card Line */
+  transition:
+    color .3s ease;
 
-.limits-card-line {
-  width: 40px;
-  height: 3px;
-
-  margin-top: 20px;
-
-  background: var(--limits-accent);
-  border-radius: 10px;
-
-  transition: width .3s ease;
 }
 
 
 /* ======================================================
-   13. OVERVIEW & APPLICATION ICONS
+   30. DECORATIVE CARD GRADIENT LINE
+====================================================== */
+
+.limits-card-line {
+
+  width: 40px;
+  height: 3px;
+
+  margin-top: auto;
+
+  background: linear-gradient(
+    90deg,
+    #5B21B6,
+    #7C3AED,
+    #C4B5FD
+  );
+
+  border-radius: 10px;
+
+  transition:
+    width .4s ease;
+
+}
+
+
+/* ======================================================
+   31. COMMON OVERVIEW AND APPLICATION ICONS
 ====================================================== */
 
 .limits-icon,
 .limits-card-icon {
+
   display: flex;
+
   align-items: center;
   justify-content: center;
 
-  background: var(--limits-icon-bg);
+  flex-shrink: 0;
+
   color: var(--limits-accent);
 
   border-radius: 12px;
 
+
+  /* MATERIAL SYMBOLS SUPPORT */
+
   .material-symbols-outlined {
-    font-family: 'Material Symbols Outlined' !important;
+
+    font-family:
+      'Material Symbols Outlined' !important;
 
     font-size: 22px;
+
     font-weight: normal !important;
     font-style: normal;
 
     line-height: 1;
+
     letter-spacing: normal;
+
     text-transform: none;
+
     white-space: nowrap;
 
     font-feature-settings: 'liga';
+
     -webkit-font-smoothing: antialiased;
 
     color: inherit;
+
   }
+
 }
 
+
+/* ORIGINAL PRODUCT OVERVIEW ICON */
+
 .limits-icon {
+
   width: 55px;
   height: 55px;
 
+  background: var(--limits-icon-bg);
+
   font-size: 29px;
+
 }
 
+
+/* PRISM CUT GLASS CARD ICON */
+
 .limits-card-icon {
+
+  position: relative;
+
   width: 50px;
   height: 50px;
 
   margin-bottom: 20px;
 
+  background: var(--limits-icon-gradient);
+
+  border: 1px solid #FFFFFF;
+
+  border-radius: 11px;
+
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, .10),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
   font-size: 25px;
 
   transition:
-    background .3s ease,
-    color .3s ease;
+    transform .35s ease,
+    background .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+  .material-symbols-outlined {
+
+    font-size: 25px;
+
+  }
+
 }
 
 
 /* ======================================================
-   14. CONTACT SECTION
+   32. CONTACT SECTION — SILK WAVE TEXTURE
+
+   Static Pearl Lavender Background
+   No Animation
+   Original Text Alignment
 ====================================================== */
 
 .limits-contact {
+
+
+  /* CONTACT COLOR PALETTE */
+
+  --silk-start: #FFFFFF;
+  --silk-middle: #F5EFFC;
+  --silk-end: #DED0F5;
+
+  --silk-heading: #24183F;
+  --silk-text: #635B70;
+
+
+  /* CONTACT LAYOUT */
+
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+
   padding: 45px 0;
 
-  background: #FFFFFF;
-  border-top: 1px solid var(--limits-border);
+  background: linear-gradient(
+    115deg,
+    var(--silk-start) 0%,
+    var(--silk-middle) 50%,
+    var(--silk-end) 100%
+  );
+
+  border-top: 1px solid #E1D2F5;
+
+  animation: none;
+  transition: none;
+
+
+  /* ==============================================
+     STATIC SILK WAVE BACKGROUND
+  ============================================== */
+
+  &::before {
+
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 0;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='silk' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23D8C4F3' stop-opacity='0'/%3E%3Cstop offset='.6' stop-color='%23B69AF2' stop-opacity='.28'/%3E%3Cstop offset='1' stop-color='%23FFFFFF' stop-opacity='.85'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M480 340 C740 0 1080 270 1440 -50 V340 Z' fill='url(%23silk)'/%3E%3Cpath d='M420 340 C840 0 980 340 1480 20' fill='none' stroke='%23FFFFFF' stroke-width='32' opacity='.8'/%3E%3Cpath d='M560 340 C840 30 1120 280 1480 -10' fill='none' stroke='%23B69AF2' stroke-width='18' opacity='.16'/%3E%3Cg fill='none' stroke='%238B5CF6' stroke-width='1' opacity='.14'%3E%3Cpath d='M340 340 C760 -20 980 290 1480 -80'/%3E%3Cpath d='M365 340 C780 -10 1000 290 1480 -60'/%3E%3Cpath d='M390 340 C800 0 1020 290 1480 -40'/%3E%3Cpath d='M415 340 C820 10 1040 290 1480 -20'/%3E%3Cpath d='M440 340 C840 20 1060 290 1480 0'/%3E%3Cpath d='M465 340 C860 30 1080 290 1480 20'/%3E%3Cpath d='M490 340 C880 40 1100 290 1480 40'/%3E%3Cpath d='M515 340 C900 50 1120 290 1480 60'/%3E%3Cpath d='M540 340 C920 60 1140 290 1480 80'/%3E%3Cpath d='M565 340 C940 70 1160 290 1480 100'/%3E%3Cpath d='M590 340 C960 80 1180 290 1480 120'/%3E%3Cpath d='M615 340 C980 90 1200 290 1480 140'/%3E%3Cpath d='M640 340 C1000 100 1220 290 1480 160'/%3E%3Cpath d='M665 340 C1020 110 1240 290 1480 180'/%3E%3Cpath d='M690 340 C1040 120 1260 290 1480 200'/%3E%3Cpath d='M715 340 C1060 130 1280 290 1480 220'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    pointer-events: none;
+
+    animation: none;
+    transition: none;
+
+  }
+
+
+  /* ==============================================
+     SOFT SILK LIGHT REFLECTION
+  ============================================== */
+
+  &::after {
+
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 0;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .85) 0%,
+      rgba(255, 255, 255, .45) 35%,
+      transparent 75%
+    );
+
+    pointer-events: none;
+
+    animation: none;
+    transition: none;
+
+  }
+
+
+  /* CONTACT CONTAINER */
+
+  .limits-container {
+
+    position: relative;
+    z-index: 1;
+
+  }
+
+
+  /* COMPANY LABEL */
+
+  .limits-section-label {
+
+    color: var(--limits-accent);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    line-height: 1.5;
+
+  }
+
+
+  /* ORIGINAL CONTACT HEADING */
 
   h2 {
+
     max-width: 800px;
+
     margin: 12px 0;
 
-    color: var(--limits-heading);
+    color: var(--silk-heading);
 
     font-size: clamp(26px, 3vw, 38px);
     font-weight: 750;
+
     line-height: 1.3;
+
   }
 
+
+  /* ORIGINAL CONTACT DESCRIPTION */
+
   p {
+
     max-width: 700px;
+
     margin: 0;
 
-    color: var(--limits-text);
+    color: var(--silk-text);
 
     font-size: 15px;
     line-height: 1.8;
+
+    overflow-wrap: break-word;
+
   }
+
 }
 
+
+/* ======================================================
+   33. ORIGINAL CONTACT LAYOUT
+
+   Text Left
+   Button Right
+====================================================== */
+
 .limits-contact-inner {
+
   display: flex;
 
   align-items: center;
@@ -873,15 +2400,28 @@
   gap: 35px;
 
   > div {
+
     flex: 1;
+
     min-width: 0;
+
   }
+
 }
 
 
-/* Contact Button */
+/* ======================================================
+   34. EXPLORE PRODUCTS BUTTON
+
+   Royal Violet
+   Static Button
+   No Hover Movement
+====================================================== */
 
 .limits-contact a {
+
+  position: relative;
+
   display: inline-flex;
 
   flex-shrink: 0;
@@ -890,6 +2430,7 @@
   justify-content: center;
 
   gap: 12px;
+
   padding: 13px 22px;
 
   background: linear-gradient(
@@ -899,293 +2440,789 @@
   );
 
   color: #FFFFFF;
+
+  border:
+    1px solid rgba(124, 58, 237, .15);
+
   border-radius: 7px;
+
+  box-shadow:
+    0 6px 18px rgba(124, 58, 237, .18),
+    inset 0 1px 1px rgba(255, 255, 255, .20);
 
   font-size: 14px;
   font-weight: 700;
 
+  line-height: 1.6;
+
   text-decoration: none;
 
-  transition:
-    transform .3s ease,
-    box-shadow .3s ease;
+  cursor: pointer;
+
+  animation: none;
+  transition: none;
+  transform: none;
+
+
+  /* BUTTON ARROW */
 
   span {
+
     display: inline-block;
-    transition: transform .3s ease;
+
+    color: #FFFFFF;
+
+    animation: none;
+    transition: none;
+    transform: none;
+
   }
+
+
+  /* STATIC HOVER COLOR */
 
   &:hover {
-    transform: translateY(-3px);
 
-    box-shadow: 0 8px 20px rgba(124, 58, 237, .25);
+    background: linear-gradient(
+      120deg,
+      #5B21B6,
+      #6D28D9
+    );
+
+    color: #FFFFFF;
+
+    box-shadow:
+      0 8px 20px rgba(124, 58, 237, .25);
+
+    transform: none;
 
     span {
-      transform: translate(3px, -3px);
+
+      transform: none;
+
     }
+
   }
 
+
+  /* KEYBOARD ACCESSIBILITY */
+
   &:focus-visible {
+
     outline: 2px solid var(--limits-accent);
     outline-offset: 4px;
+
   }
+
 }
 
 
 /* ======================================================
-   15. TABLET RESPONSIVE DESIGN
+   35. TABLET RESPONSIVE DESIGN
+
+   Maximum Width: 1024px
 ====================================================== */
 
 @media (max-width: 1024px) {
-  .limits-page-header::after {
-    right: -25%;
-    width: 48%;
+
+  :host {
+
+    --limits-card-gap: 16px;
+
   }
+
+
+  /* TITANIUM PURPLE HEADER */
+
+  .limits-page-header::after {
+
+    right: -25%;
+
+    width: 48%;
+
+  }
+
+
+  /* PRODUCT GRID SPACING */
 
   .limits-hero-grid {
+
     gap: 30px;
+
   }
 
-  .limits-card-grid {
-    gap: 16px;
-  }
+
+  /* APPLICATION CARDS */
 
   .limits-card {
+
     padding: 20px;
+
   }
 
-  .limits-image-frame {
+
+  /* BROWN BOX SHOWCASE */
+
+  .limits-image-frame.limits-kraft-scene {
+
+    height: 300px;
     min-height: 300px;
 
-    img {
-      max-height: 270px;
+    --kraft-box-depth: 21px;
+    --kraft-lid-height: 21px;
+
+  }
+
+  .limits-kraft-front {
+
+    padding: 9px 10px;
+
+    strong {
+
+      font-size: 22px;
+
     }
-  }
-}
 
-@media (max-width: 992px) {
-  .limits-card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+    span {
 
-@media (max-width: 900px) {
-  .limits-hero-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
+      font-size: 7px;
+
+    }
+
+    small {
+
+      font-size: 8px;
+
+    }
+
   }
 
-  .limits-contact-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 25px;
-  }
 }
 
 
 /* ======================================================
-   16. MOBILE RESPONSIVE DESIGN
+   36. TWO-COLUMN APPLICATION GRID
+
+   Maximum Width: 992px
+====================================================== */
+
+@media (max-width: 992px) {
+
+  .limits-card-grid {
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+  }
+
+}
+
+
+/* ======================================================
+   37. PRODUCT LAYOUT RESPONSIVE
+
+   Maximum Width: 900px
+====================================================== */
+
+@media (max-width: 900px) {
+
+  .limits-hero-grid {
+
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 30px;
+
+  }
+
+
+  /* CONTACT LAYOUT */
+
+  .limits-contact-inner {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 25px;
+
+  }
+
+
+  /* CENTER PRODUCT ANIMATION */
+
+  .limits-image-frame.limits-kraft-scene {
+
+    max-width: 620px;
+
+    margin: 0 auto;
+
+  }
+
+}
+
+
+/* ======================================================
+   38. MOBILE RESPONSIVE DESIGN
+
+   Maximum Width: 768px
 ====================================================== */
 
 @media (max-width: 768px) {
 
-  /* Titanium Purple Header */
+
+  /* TITANIUM PURPLE HEADER */
 
   .limits-page-header {
+
     min-height: 240px !important;
+
     padding: 32px 0 !important;
 
     &::after {
+
       right: -35%;
+
       width: 55%;
+
       opacity: .65 !important;
+
     }
 
     .limits-page-header-label {
-      font-size: 11px;
+
       margin-bottom: 14px;
+
+      font-size: 11px;
+
     }
 
     h1 {
+
       margin-bottom: 20px;
 
       font-size: clamp(30px, 6vw, 42px);
+
       letter-spacing: -1px;
+
     }
 
     p {
+
       font-size: 13px;
+
     }
 
     .back-home-btn {
+
       min-height: 38px;
+
       padding: 9px 15px;
+
       font-size: 12px;
+
     }
+
   }
 
-  /* Common Container */
+
+  /* COMMON CONTAINER */
 
   .limits-container {
+
     width: 90%;
+
   }
 
-  /* Product Introduction */
+
+  /* ORIGINAL PRODUCT INTRODUCTION */
 
   .limits-hero {
+
     padding: 35px 0 40px;
+
   }
 
   .limits-content {
+
     h2 {
+
       font-size: 28px;
+
     }
 
     p {
+
       font-size: 14px;
+
       line-height: 1.8;
+
     }
+
   }
 
-  /* Product Image */
 
-  .limits-image-frame {
+  /* BROWN CARDBOARD BOX */
+
+  .limits-image-frame.limits-kraft-scene {
+
+    height: 260px;
     min-height: 260px;
-    padding: 15px;
 
-    img {
-      max-height: 230px;
-    }
+    --kraft-box-depth: 18px;
+    --kraft-lid-height: 18px;
+
   }
 
-  /* Body Sections */
+  .limits-kraft-front {
+
+    strong {
+
+      font-size: 20px;
+
+    }
+
+    span {
+
+      font-size: 7px;
+
+    }
+
+    small {
+
+      font-size: 8px;
+
+    }
+
+  }
+
+  .limits-kraft-barcode {
+
+    width: 20px;
+    height: 10px;
+
+  }
+
+
+  /* BODY SECTION SPACING */
 
   .limits-overview,
   .limits-application {
+
     padding: 40px 0;
+
   }
 
+
+  /* SECTION HEADINGS */
+
   .limits-heading {
+
     margin-bottom: 24px;
 
     h2 {
+
       font-size: 29px;
+
     }
 
     p {
+
       font-size: 14px;
+
     }
+
   }
 
-  /* Cards */
+
+  /* OVERVIEW CARD */
 
   .limits-overview-card {
+
     padding: 20px;
+
     gap: 15px;
+
   }
+
+
+  /* PRISM CUT GLASS CARDS */
 
   .limits-card {
+
     padding: 20px;
+
+    border-radius: 14px;
+
+    &::after {
+
+      border-radius: 13px;
+
+    }
+
   }
 
-  /* Contact */
+
+  /* SILK WAVE CONTACT SECTION */
 
   .limits-contact {
+
     padding: 35px 0;
+
+    &::before {
+
+      background-size: cover;
+
+      background-position: right center;
+
+      opacity: .75;
+
+    }
+
+    &::after {
+
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, .85),
+        rgba(255, 255, 255, .20)
+      );
+
+    }
+
   }
+
 }
 
 
 /* ======================================================
-   17. SMALL MOBILE SCREENS
+   39. SMALL MOBILE SCREENS
+
+   Maximum Width: 600px
 ====================================================== */
 
 @media (max-width: 600px) {
-  .limits-card-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 15px;
+
+  :host {
+
+    --limits-card-gap: 15px;
+
   }
+
+
+  /* SINGLE COLUMN APPLICATION CARDS */
+
+  .limits-card-grid {
+
+    grid-template-columns:
+      minmax(0, 1fr);
+
+  }
+
+
+  /* OVERVIEW CARD */
 
   .limits-overview-card {
-    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-columns:
+      minmax(0, 1fr);
+
   }
 
+
+  /* APPLICATION CARD CONTENT */
+
   .limits-card h3 {
+
     font-size: 18px;
+
   }
 
   .limits-card-number {
+
     font-size: 32px;
+
   }
 
   .limits-card-icon {
+
     margin-bottom: 16px;
+
   }
 
   .limits-card p {
-    font-size: 13px;
-  }
-}
 
-@media (max-width: 480px) {
-  .limits-page-header h1 {
-    font-size: clamp(28px, 7vw, 34px);
+    font-size: 13px;
+
   }
+
+
+  /* BROWN CARDBOARD BOX */
+
+  .limits-image-frame.limits-kraft-scene {
+
+    --kraft-box-width: 36%;
+
+  }
+
+  .limits-kraft-front {
+
+    padding: 7px 8px;
+
+    strong {
+
+      font-size: 18px;
+
+    }
+
+    span {
+
+      font-size: 6px;
+
+    }
+
+    small {
+
+      font-size: 7px;
+
+    }
+
+  }
+
+  .limits-kraft-barcode {
+
+    display: none;
+
+  }
+
+  .limits-kraft-lid-top {
+
+    font-size: 12px;
+
+  }
+
 }
 
 
 /* ======================================================
-   18. VERY SMALL MOBILE SCREENS
+   40. COMPACT MOBILE SCREENS
+
+   Maximum Width: 480px
+====================================================== */
+
+@media (max-width: 480px) {
+
+  .limits-page-header h1 {
+
+    font-size: clamp(28px, 7vw, 34px);
+
+  }
+
+
+  /* COMPACT PACKAGING TEXT */
+
+  .limits-kraft-front {
+
+    strong {
+
+      font-size: 17px;
+
+    }
+
+    span {
+
+      font-size: 6px;
+
+      letter-spacing: 0;
+
+    }
+
+    small {
+
+      font-size: 7px;
+
+      letter-spacing: 0;
+
+    }
+
+  }
+
+}
+
+
+/* ======================================================
+   41. VERY SMALL MOBILE SCREENS
+
+   Maximum Width: 380px
 ====================================================== */
 
 @media (max-width: 380px) {
+
+
+  /* ORIGINAL TEXT SIZES */
+
   .limits-heading h2 {
+
     font-size: 26px;
+
   }
 
   .limits-content h2 {
+
     font-size: 25px;
+
   }
+
+
+  /* APPLICATION CARDS */
 
   .limits-card {
+
     padding: 18px;
+
   }
 
-  .limits-image-frame {
+
+  /* COMPACT BOX SHOWCASE */
+
+  .limits-image-frame.limits-kraft-scene {
+
+    height: 220px;
     min-height: 220px;
+
+    --kraft-box-depth: 16px;
+    --kraft-lid-height: 16px;
+
   }
+
+
+  /* SMALL PACKAGING LABEL */
+
+  .limits-kraft-front {
+
+    padding: 6px;
+
+    strong {
+
+      font-size: 15px;
+
+    }
+
+  }
+
 }
 
 
 /* ======================================================
-   19. REDUCED MOTION ACCESSIBILITY
+   42. HIGH CONTRAST ACCESSIBILITY
+====================================================== */
+
+@media (forced-colors: active) {
+
+  .limits-card,
+  .limits-overview-card,
+  .limits-card-icon {
+
+    border: 1px solid CanvasText;
+
+  }
+
+  .limits-card::before,
+  .limits-card::after {
+
+    display: none;
+
+  }
+
+}
+
+
+/* ======================================================
+   43. REDUCED MOTION ACCESSIBILITY
 ====================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   :host * {
+
     scroll-behavior: auto;
+
   }
+
+
+  /* OPEN BOX WITHOUT ANIMATION */
+
+  .limits-kraft-product {
+
+    animation: none !important;
+
+    opacity: 1 !important;
+
+    transform:
+      translateX(-50%) !important;
+
+  }
+
+  .limits-kraft-lid {
+
+    animation: none !important;
+
+    transform:
+      translate(-122%, 270%)
+      rotate(-12deg)
+      scale(.68) !important;
+
+  }
+
+
+  /* DISABLE OTHER MOTION EFFECTS */
 
   .limits-page-header .back-home-btn,
   .limits-page-header .back-arrow,
-  .limits-image-frame img,
   .limits-overview-card,
   .limits-card,
+  .limits-card::before,
+  .limits-card::after,
   .limits-card-icon,
+  .limits-card-number,
   .limits-card-line,
   .limits-contact a,
   .limits-contact a span {
+
     transition: none !important;
+
     animation: none !important;
+
   }
 
-  .limits-image-frame:hover img,
+
+  /* DISABLE HOVER TRANSFORMATIONS */
+
   .limits-overview-card:hover,
   .limits-card:hover,
+  .limits-card:hover .limits-card-icon,
   .limits-contact a:hover,
   .limits-contact a:hover span {
+
     transform: none !important;
+
   }
+
+
+  /* KEEP STATIC PRISM REFLECTION */
+
+  .limits-card:hover::before {
+
+    transform: skewX(-35deg);
+
+  }
+
 }
 
-/* END — CTPL LIMITS EPI PRODUCT PAGE */
+
+/* ======================================================
+   END — CTPL LIMITS EPI PRODUCT PAGE
+
+   BROWN CARDBOARD BOX REVEAL
+   PRISM CUT GLASS CARDS
+   SILK WAVE CONTACT TEXTURE
+====================================================== */

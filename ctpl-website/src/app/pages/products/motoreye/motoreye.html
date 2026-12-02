@@ -1,7 +1,8 @@
-
 <section class="motoreye-page">
 
-  <!-- PAGE HEADER -->
+  <!-- ==========================================
+       01. PAGE HEADER
+  ========================================== -->
 
   <section class="motoreye-page-header">
 
@@ -14,11 +15,8 @@
       <h1>MotorEye EFRT</h1>
 
       <a routerLink="/" class="back-home-btn">
-
         <span class="back-arrow">←</span>
-
         Back to Home
-
       </a>
 
     </div>
@@ -26,13 +24,17 @@
   </section>
 
 
-  <!-- HERO SECTION -->
+  <!-- ==========================================
+       02. PRODUCT HERO SECTION
+  ========================================== -->
 
   <section class="motoreye-hero">
 
     <div class="motoreye-container">
 
       <div class="motoreye-hero-grid">
+
+        <!-- ORIGINAL PRODUCT CONTENT -->
 
         <div class="motoreye-content">
 
@@ -56,20 +58,87 @@
         </div>
 
 
-        <!-- PRODUCT IMAGE -->
+        <!-- ======================================
+             BROWN CARDBOARD BOX ANIMATION
+        ====================================== -->
 
         <div class="motoreye-visual">
 
-          <div class="motoreye-glow"></div>
+          <div class="motoreye-image-frame motoreye-kraft-scene">
 
-          <div class="motoreye-image-frame">
+            <!-- FLOOR SHADOW -->
 
-            <img
-              [src]="image"
-              alt="MotorEye EFRT speed limiting product"
+            <div
+              class="motoreye-kraft-shadow"
+              aria-hidden="true"
+            ></div>
+
+
+            <!-- BOX INTERIOR -->
+
+            <div
+              class="motoreye-kraft-opening"
+              aria-hidden="true"
+            ></div>
+
+
+            <!-- ORIGINAL PRODUCT IMAGE -->
+
+            <div class="motoreye-kraft-product">
+
+              <img
+                [src]="image"
+                alt="MotorEye EFRT speed limiting product"
+              >
+
+            </div>
+
+
+            <!-- BROWN CARDBOARD BOX -->
+
+            <div
+              class="motoreye-kraft-box"
+              aria-hidden="true"
             >
 
+              <div class="motoreye-kraft-front">
+
+                <strong>CTPL</strong>
+
+                <span>VEHICLE SAFETY SOLUTIONS</span>
+
+                <small>MOTOREYE EFRT</small>
+
+                <div class="motoreye-kraft-barcode"></div>
+
+              </div>
+
+              <div class="motoreye-kraft-side"></div>
+
+            </div>
+
+
+            <!-- DETACHABLE FALLING LID -->
+
+            <div
+              class="motoreye-kraft-lid"
+              aria-hidden="true"
+            >
+
+              <div class="motoreye-kraft-lid-top">
+                CTPL
+              </div>
+
+              <div class="motoreye-kraft-lid-front"></div>
+
+              <div class="motoreye-kraft-lid-side"></div>
+
+            </div>
+
           </div>
+
+
+          <!-- ORIGINAL PRODUCT LABEL -->
 
           <div class="motoreye-image-label">
 
@@ -88,7 +157,9 @@
   </section>
 
 
-  <!-- PRODUCT OVERVIEW -->
+  <!-- ==========================================
+       03. PRODUCT OVERVIEW
+  ========================================== -->
 
   <section class="motoreye-overview">
 
@@ -115,7 +186,7 @@
       </div>
 
 
-      <!-- PRODUCT OVERVIEW CARD -->
+      <!-- PRISM CUT GLASS OVERVIEW CARD -->
 
       <div class="motoreye-overview-card">
 
@@ -129,6 +200,8 @@
 
           <p>{{ summary }}</p>
 
+          <div class="motoreye-card-line"></div>
+
         </div>
 
       </div>
@@ -138,7 +211,11 @@
   </section>
 
 
-  <!-- CONTACT SECTION -->
+  <!-- ==========================================
+       04. CONTACT SECTION
+
+       Static Silk Wave Texture
+  ========================================== -->
 
   <section class="motoreye-contact">
 
