@@ -1,10 +1,11 @@
+
 /* ======================================================
    CTPL TECHNICAL & CUSTOMER SUPPORT SERVICES
 
    Technical Support
    Customer Support Journey
    Customer Support Timings
-   Live IST Clock
+   Live IST Clock + Automatic Sleep Mode
 ====================================================== */
 
 import {
@@ -56,18 +57,12 @@ interface SupportInformation {
 @Component({
   selector: 'app-technical-support',
   standalone: true,
-
-  imports: [
-    RouterLink
-  ],
-
+  imports: [RouterLink],
   templateUrl: './technical-support.html',
   styleUrl: './technical-support.scss'
 })
-
 export class TechnicalSupportComponent
   implements AfterViewInit, OnDestroy {
-
 
   // ====================================================
   // 03. ELEMENT REFERENCES
@@ -117,15 +112,11 @@ export class TechnicalSupportComponent
 
   readonly supportServices: SupportService[] = [
 
-    // DEVICE FITMENT & INSTALLATION
-
     {
       id: 'installation',
       number: '01',
       category: 'Installation Support',
-
       title: 'Device Fitment & Installation Support',
-
       icon: 'build',
 
       description:
@@ -140,16 +131,11 @@ export class TechnicalSupportComponent
       ]
     },
 
-
-    // CERTIFICATE GENERATION
-
     {
       id: 'certification',
       number: '02',
       category: 'Regulatory Assistance',
-
       title: 'Certificate Generation & Government Portal Support',
-
       icon: 'verified',
 
       description:
@@ -164,16 +150,11 @@ export class TechnicalSupportComponent
       ]
     },
 
-
-    // DEVICE ACTIVATION
-
     {
       id: 'activation',
       number: '03',
       category: 'Device Setup',
-
       title: 'Device Activation & Configuration',
-
       icon: 'settings',
 
       description:
@@ -188,16 +169,11 @@ export class TechnicalSupportComponent
       ]
     },
 
-
-    // ESIM CONNECTIVITY
-
     {
       id: 'connectivity',
       number: '04',
       category: 'Connectivity Support',
-
       title: 'eSIM & IoT Connectivity Support',
-
       icon: 'sim_card',
 
       description:
@@ -212,16 +188,11 @@ export class TechnicalSupportComponent
       ]
     },
 
-
-    // TECHNICAL TROUBLESHOOTING
-
     {
       id: 'troubleshooting',
       number: '05',
       category: 'Technical Assistance',
-
       title: 'Technical Troubleshooting & Issue Resolution',
-
       icon: 'monitor_heart',
 
       description:
@@ -236,16 +207,11 @@ export class TechnicalSupportComponent
       ]
     },
 
-
-    // AFTER-SALES SUPPORT
-
     {
       id: 'after-sales',
       number: '06',
       category: 'Continued Support',
-
       title: 'After-Sales & Customer Assistance',
-
       icon: 'support_agent',
 
       description:
@@ -273,7 +239,6 @@ export class TechnicalSupportComponent
       number: '01',
       icon: 'groups',
       title: 'Customers',
-
       description:
         'Device-related guidance and operational assistance.'
     },
@@ -282,7 +247,6 @@ export class TechnicalSupportComponent
       number: '02',
       icon: 'factory',
       title: 'OEMs',
-
       description:
         'Technical assistance for supplied devices and connected applications.'
     },
@@ -291,7 +255,6 @@ export class TechnicalSupportComponent
       number: '03',
       icon: 'storefront',
       title: 'Dealers',
-
       description:
         'Device installation and customer service coordination.'
     },
@@ -300,7 +263,6 @@ export class TechnicalSupportComponent
       number: '04',
       icon: 'engineering',
       title: 'Fitment Partners',
-
       description:
         'Technical guidance during device fitment and configuration.'
     }
@@ -317,7 +279,6 @@ export class TechnicalSupportComponent
     {
       number: '01',
       title: 'Product Delivery',
-
       description:
         'Customer receives the device.'
     },
@@ -325,7 +286,6 @@ export class TechnicalSupportComponent
     {
       number: '02',
       title: 'Fitment Assistance',
-
       description:
         'Technical guidance during device installation.'
     },
@@ -333,7 +293,6 @@ export class TechnicalSupportComponent
     {
       number: '03',
       title: 'Activation & Configuration',
-
       description:
         'Device setup and connectivity assistance.'
     },
@@ -341,7 +300,6 @@ export class TechnicalSupportComponent
     {
       number: '04',
       title: 'Certificate Generation',
-
       description:
         'VAHAN and applicable government portal assistance.'
     },
@@ -349,7 +307,6 @@ export class TechnicalSupportComponent
     {
       number: '05',
       title: 'Operational Support',
-
       description:
         'Device functionality and troubleshooting.'
     },
@@ -357,7 +314,6 @@ export class TechnicalSupportComponent
     {
       number: '06',
       title: 'After-Sales Support',
-
       description:
         'Continued technical and customer assistance.'
     }
@@ -380,9 +336,6 @@ export class TechnicalSupportComponent
 
   // ====================================================
   // 09. CUSTOMER SUPPORT TIMINGS
-  //
-  // UPDATE ACTUAL COMPANY INFORMATION HERE.
-  // No changes to HTML or SCSS are required.
   // ====================================================
 
   readonly supportInformation: SupportInformation[] = [
@@ -454,19 +407,21 @@ export class TechnicalSupportComponent
   // ====================================================
 
   readonly currentTime = signal('--:--:--');
-
   readonly currentDate = signal('');
 
   readonly hourRotation = signal(0);
-
   readonly minuteRotation = signal(0);
-
   readonly secondRotation = signal(0);
 
   readonly clockPaused = signal(false);
 
+  // NEW: Automatic Sleep Mode
+  // Sleep at 6 PM IST, wake at 6 AM IST.
 
-  // Clock minute markings.
+  readonly sleepMode = signal(false);
+
+
+  // CLOCK MINUTE MARKINGS
 
   readonly clockTicks = Array.from(
     { length: 60 },
@@ -478,88 +433,67 @@ export class TechnicalSupportComponent
 
 
   // ====================================================
-  // 12. UPDATE CLOCK
+  // 12. UPDATE CLOCK + AUTOMATIC SLEEP MODE
   // ====================================================
 
-  private updateClock(): void {
+  
+private updateClock(): void {
 
-    if (this.clockPaused()) {
-      return;
-    }
+  const now = new Date();
 
-    const now = new Date();
+  // Convert current time to IST
+  const ist = new Date(
+    now.getTime() + (330 * 60 * 1000)
+  );
 
+  const hours = ist.getUTCHours();
+  const minutes = ist.getUTCMinutes();
+  const seconds = ist.getUTCSeconds();
 
-    // Format current time in Asia/Kolkata.
+  // Sleep: 6:00 PM to 9:30 AM IST
+  const currentMinutes = hours * 60 + minutes;
+  const closingTime = 18 * 60;
+  const openingTime = 9 * 60 + 30;
 
-    this.currentTime.set(
+  this.sleepMode.set(
+    currentMinutes >= closingTime ||
+    currentMinutes < openingTime
+  );
 
-      new Intl.DateTimeFormat('en-IN', {
+  // Digital clock
+  this.currentTime.set(
+    new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    }).format(now)
+  );
 
-        timeZone: 'Asia/Kolkata',
+  // Current date
+  this.currentDate.set(
+    new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      weekday: 'long',
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    }).format(now)
+  );
 
-        hour: '2-digit',
+  // Analog clock hands
+  this.hourRotation.set(
+    (hours % 12) * 30 + minutes * 0.5
+  );
 
-        minute: '2-digit',
+  this.minuteRotation.set(
+    minutes * 6 + seconds * 0.1
+  );
 
-        second: '2-digit',
+  this.secondRotation.set(seconds * 6);
+}
 
-        hour12: true
-
-      }).format(now)
-
-    );
-
-
-    // Format current date.
-
-    this.currentDate.set(
-
-      new Intl.DateTimeFormat('en-IN', {
-
-        timeZone: 'Asia/Kolkata',
-
-        weekday: 'long',
-
-        day: '2-digit',
-
-        month: 'long',
-
-        year: 'numeric'
-
-      }).format(now)
-
-    );
-
-
-    // Convert current time to IST for analog clock.
-
-    const ist = new Date(
-      now.getTime() + (330 * 60 * 1000)
-    );
-
-    const hours = ist.getUTCHours();
-
-    const minutes = ist.getUTCMinutes();
-
-    const seconds = ist.getUTCSeconds();
-
-
-    // Calculate clock hand positions.
-
-    this.hourRotation.set(
-      (hours % 12) * 30 + minutes * 0.5
-    );
-
-    this.minuteRotation.set(
-      minutes * 6 + seconds * 0.1
-    );
-
-    this.secondRotation.set(
-      seconds * 6
-    );
-
-  }
 
 
   // ====================================================
@@ -573,9 +507,7 @@ export class TechnicalSupportComponent
     );
 
     if (!this.clockPaused()) {
-
       this.updateClock();
-
     }
 
   }
@@ -596,11 +528,8 @@ export class TechnicalSupportComponent
     ).matches;
 
     this.supportTimings?.nativeElement.scrollIntoView({
-
       behavior: reducedMotion ? 'auto' : 'smooth',
-
       block: 'start'
-
     });
 
   }
@@ -616,16 +545,18 @@ export class TechnicalSupportComponent
       return;
     }
 
+    // START LIVE CLOCK IMMEDIATELY
 
-    // Start live clock.
+    this.updateClock();
+
+    // ONE TIMER FOR CLOCK + SLEEP MODE
 
     this.clockInterval = setInterval(
       () => this.updateClock(),
       1000
     );
 
-
-    // Respect reduced-motion preferences.
+    // RESPECT REDUCED MOTION
 
     if (
       window.matchMedia(
@@ -635,27 +566,22 @@ export class TechnicalSupportComponent
 
       this.clockPaused.set(true);
 
-      // Display a single static time snapshot.
+      // Keep original static clock behavior.
+
       this.clockPaused.set(false);
       this.updateClock();
       this.clockPaused.set(true);
 
       return;
-
     }
 
-
-    // Animation fallback.
+    // INITIALIZE SCROLL ANIMATIONS
 
     if (typeof IntersectionObserver === 'undefined') {
       return;
     }
 
-
-    // Initialize viewport animations.
-
     this.observer = new IntersectionObserver(
-
       entries => {
 
         for (const entry of entries) {
@@ -669,48 +595,34 @@ export class TechnicalSupportComponent
           );
 
           this.observer?.unobserve(entry.target);
-
         }
 
       },
-
       {
         root: null,
         threshold: 0,
         rootMargin: '0px 0px -40px 0px'
       }
-
     );
 
-
     const sections = [
-
       this.supportIllustration?.nativeElement,
-
       this.supportGrid?.nativeElement,
-
       this.supportJourney?.nativeElement,
-
       this.supportTimings?.nativeElement
-
     ];
 
-
     for (const section of sections) {
-
       if (section) {
-
         this.observer.observe(section);
-
       }
-
     }
 
   }
 
 
   // ====================================================
-  // 16. COMPONENT CLEANUP
+  // 16. CLEAN UP
   // ====================================================
 
   ngOnDestroy(): void {
@@ -718,11 +630,13 @@ export class TechnicalSupportComponent
     this.observer?.disconnect();
 
     if (this.clockInterval !== undefined) {
-
       clearInterval(this.clockInterval);
-
     }
 
   }
 
 }
+
+/* ======================================================
+   END — CTPL TECHNICAL SUPPORT
+====================================================== */

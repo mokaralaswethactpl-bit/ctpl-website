@@ -1245,6 +1245,95 @@
               stroke-width="2"
             />
 
+
+<!-- ==========================================
+     CTPL CLOCK — AUTOMATIC SLEEP ANIMATION
+========================================== -->
+
+@if (sleepMode()) {
+
+  <g class="ts-clock-sleep-face">
+
+    <!-- SOFT SLEEPING CLOCK FACE -->
+
+    <circle
+      cx="160"
+      cy="160"
+      r="108"
+      fill="#FBE9F7"
+      stroke="#D8B4FE"
+      stroke-width="2"
+    />
+
+    <!-- LEFT CLOSED EYE -->
+
+    <path
+      class="ts-sleep-eye ts-sleep-eye-left"
+      d="M92 145 Q116 169 140 145"
+      fill="none"
+      stroke="#48214D"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+
+    <!-- RIGHT CLOSED EYE -->
+
+    <path
+      class="ts-sleep-eye ts-sleep-eye-right"
+      d="M180 145 Q204 169 228 145"
+      fill="none"
+      stroke="#48214D"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+
+    <!-- SLEEPY YAWNING MOUTH -->
+
+    <ellipse
+      class="ts-sleep-mouth"
+      cx="160"
+      cy="206"
+      rx="12"
+      ry="17"
+      fill="#C65391"
+    />
+
+    <!-- FLOATING ZZZ -->
+
+    <g
+      class="ts-sleep-zzz"
+      fill="#7C3AED"
+      font-family="Arial, sans-serif"
+      font-weight="800"
+    >
+
+      <text
+        class="ts-sleep-z ts-sleep-z-one"
+        x="207"
+        y="100"
+        font-size="26"
+      >Z</text>
+
+      <text
+        class="ts-sleep-z ts-sleep-z-two"
+        x="233"
+        y="78"
+        font-size="19"
+      >z</text>
+
+      <text
+        class="ts-sleep-z ts-sleep-z-three"
+        x="251"
+        y="59"
+        font-size="14"
+      >z</text>
+
+    </g>
+
+  </g>
+
+}
+
           </svg>
 
 
@@ -1269,40 +1358,64 @@
           </span>
 
 
-          <!-- CLOCK CONTROLS -->
+<!-- ==========================================
+     CTPL AUTOMATIC SUPPORT STATUS
+========================================== -->
 
-          <button
-            type="button"
-            class="ts-clock-button"
-            (click)="toggleClock()"
-          >
+<div
+  class="ts-clock-support-status"
+  aria-live="polite"
+>
 
-            <span
-              class="material-symbols-outlined"
-              aria-hidden="true"
-            >
+  @if (sleepMode()) {
 
-              {{ clockPaused() ? 'play_arrow' : 'pause' }}
+    <div class="ts-clock-sleep-message">
 
-            </span>
+      <span class="ts-clock-status-icon">
+        ☾
+      </span>
 
-            {{ clockPaused()
-              ? 'Resume Clock'
-              : 'Pause Clock'
-            }}
+      <h3>Our Support Team Is Resting</h3>
 
-          </button>
+      <p>
+        We're currently outside our support hours.
+        Our team will be available again at
+        <strong>9:30 AM IST.</strong>
+      </p>
 
-          @if (clockPaused()) {
+      <span class="ts-clock-status-label">
+        SUPPORT CURRENTLY CLOSED
+      </span>
 
-            <span class="ts-clock-status">
+    </div>
 
-              Clock paused — displayed time is not live.
+  } @else {
 
-            </span>
+    <div class="ts-clock-active-message">
 
-          }
+      <span class="ts-clock-status-icon">
+        ☀
+      </span>
 
+      <h3>Our Support Team Is Available</h3>
+
+      <p>
+        Welcome to CTPL Customer Support.
+        Our scheduled support hours are
+        <strong>9:30 AM – 6:00 PM IST.</strong>
+      </p>
+
+      <span class="ts-clock-status-label">
+        WITHIN SUPPORT HOURS
+      </span>
+
+    </div>
+
+  }
+
+</div>
+
+          
         </div>
 
       </div>

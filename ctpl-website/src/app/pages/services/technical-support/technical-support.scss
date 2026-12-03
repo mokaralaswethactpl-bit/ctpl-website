@@ -2579,3 +2579,201 @@ line-clamp: unset;
 /* ======================================================
    END — CTPL TECHNICAL & CUSTOMER SUPPORT SERVICES
 ====================================================== */
+
+/* ==========================================
+   CTPL CLOCK — SLEEPING ANIMATION
+========================================== */
+
+/* SLEEP FACE APPEARANCE */
+
+.ts-clock-sleep-face {
+  transform-origin: 160px 160px;
+  animation: tsSleepAppear 1s ease both;
+}
+
+/* CLOSED EYES */
+
+.ts-sleep-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tsCloseEyes 1.2s ease-out both;
+}
+
+/* BREATHING / YAWNING MOUTH */
+
+.ts-sleep-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: tsSleepYawn 3s ease-in-out infinite;
+}
+
+/* FLOATING ZZZ */
+
+.ts-sleep-z {
+  animation: tsFloatingZ 2.4s ease-in-out infinite;
+}
+
+.ts-sleep-z-two {
+  animation-delay: 0.4s;
+}
+
+.ts-sleep-z-three {
+  animation-delay: 0.8s;
+}
+
+/* ENTER SLEEP MODE */
+
+@keyframes tsSleepAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* EYES CLOSE */
+
+@keyframes tsCloseEyes {
+  from {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+/* SLEEPY BREATHING */
+
+@keyframes tsSleepYawn {
+  0%, 100% {
+    transform: scale(0.8);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* FLOATING ZZZ */
+
+@keyframes tsFloatingZ {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-clock-sleep-face,
+  .ts-sleep-eye,
+  .ts-sleep-mouth,
+  .ts-sleep-z {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================
+   CTPL CLOCK — SUPPORT STATUS MESSAGE
+========================================== */
+
+.ts-clock-support-status {
+  width: 100%;
+  max-width: 360px;
+  margin: 22px auto 0;
+  text-align: center;
+}
+
+.ts-clock-sleep-message,
+.ts-clock-active-message {
+  padding: 20px 18px;
+  border-radius: 16px;
+  animation: tsStatusFadeIn 0.7s ease both;
+}
+
+.ts-clock-sleep-message {
+  background: rgba(124, 58, 237, 0.07);
+  border: 1px solid #E9D5FF;
+}
+
+.ts-clock-active-message {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid #DDD0FF;
+}
+
+.ts-clock-status-icon {
+  display: block;
+  margin-bottom: 8px;
+  color: #7C3AED;
+  font-size: 26px;
+}
+
+.ts-clock-support-status h3 {
+  margin: 0 0 10px;
+  color: #32264A;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ts-clock-support-status p {
+  margin: 0;
+  color: #625477;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ts-clock-support-status strong {
+  color: #7C3AED;
+}
+
+.ts-clock-status-label {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 7px 12px;
+  border-radius: 20px;
+
+  background: #F3E8FF;
+  color: #6D28D9;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+@keyframes tsStatusFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-clock-sleep-message,
+  .ts-clock-active-message {
+    animation: none;
+  }
+}

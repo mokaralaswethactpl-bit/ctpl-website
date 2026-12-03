@@ -9,7 +9,7 @@ export const EXTERNAL_LINKS = {
 
   intra: 'https://intra.containe.in/',
 
-  whatsapp: 'https://wa.me/919100777440',
+  whatsapp: 'https://wa.me/919100830636',
 
   // Official VLTD portals
 
