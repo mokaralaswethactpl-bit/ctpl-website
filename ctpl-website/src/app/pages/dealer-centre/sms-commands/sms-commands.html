@@ -1,7 +1,11 @@
+<!-- ==================================================
+     CTPL TRANO PRO VLTD SMS COMMANDS
+================================================== -->
 
-<!-- =====================================
-     TRANO PRO VLTD SMS COMMANDS HEADER
-===================================== -->
+
+<!-- ==========================================
+     01. PAGE HEADER — TITANIUM PURPLE
+========================================== -->
 
 <section class="sms-image-hero">
 
@@ -19,11 +23,20 @@
       technical troubleshooting.
     </p>
 
+
     <!-- BACK TO HOME BUTTON -->
 
-    <a routerLink="/" class="sms-back-home-btn">
+    <a
+      routerLink="/"
+      class="sms-back-home-btn"
+    >
 
-      <span class="sms-back-arrow" aria-hidden="true">←</span>
+      <span
+        class="sms-back-arrow"
+        aria-hidden="true"
+      >
+        ←
+      </span>
 
       Back to Home
 
@@ -34,17 +47,22 @@
 </section>
 
 
-<!-- =====================================
-     COMMAND REFERENCE GUIDE
-===================================== -->
+<!-- ==========================================
+     02. COMMAND REFERENCE GUIDE
+========================================== -->
 
 <section class="sms-guide-section">
 
   <div class="sms-guide-card">
 
+    <!-- GUIDE HEADING -->
+
     <h2>
       TRANO PRO VLTD – Command Reference Guide
     </h2>
+
+
+    <!-- GUIDE INTRODUCTION -->
 
     <div class="sms-guide-introduction">
 
@@ -68,13 +86,20 @@
     </div>
 
 
-    <!-- =====================================
-         SMS COMMAND TABLE
-    ===================================== -->
+    <!-- ======================================
+         03. SMS COMMAND TABLE
+    ====================================== -->
 
-    <div class="sms-table-scroll">
+    <div
+      class="sms-table-scroll"
+      tabindex="0"
+      role="region"
+      aria-label="TRANO PRO VLTD SMS command reference table"
+    >
 
       <table class="sms-command-table">
+
+        <!-- TABLE HEADER -->
 
         <thead>
 
@@ -87,25 +112,41 @@
 
         </thead>
 
+
+        <!-- DYNAMIC SMS COMMAND DATA -->
+
         <tbody>
 
           @for (item of smsCommands; track item.field) {
 
             <tr>
 
+              <!-- FIELD -->
+
               <td>
                 {{ item.field }}
               </td>
+
+
+              <!-- DESCRIPTION -->
 
               <td>
                 {{ item.description }}
               </td>
 
+
+              <!-- SMS COMMAND -->
+
               <td>
+
                 <span class="sms-command-text">
                   {{ item.command }}
                 </span>
+
               </td>
+
+
+              <!-- COMMAND RESPONSE -->
 
               <td class="sms-response-cell">
                 {{ item.response }}
@@ -126,107 +167,221 @@
 </section>
 
 
-<!-- =====================================
-     TECHNICAL SUPPORT SECTION
-===================================== -->
+<!-- ==================================================
+     04. TECHNICAL SUPPORT SECTION
+         LUXURY SILK WAVE
+================================================== -->
 
 <section class="sms-support-section">
 
+  <div class="sms-silk-card">
 
-  <!-- DIGITAL NETWORK BACKGROUND -->
 
-  <div
-    class="sms-network-background"
-    aria-hidden="true"
-  >
+    <!-- ======================================
+         STATIC SILK WAVE BACKGROUND
+    ====================================== -->
 
-    <svg
-      viewBox="0 0 1200 320"
-      preserveAspectRatio="xMidYMid slice"
+    <div
+      class="sms-silk-background"
+      aria-hidden="true"
     >
 
-      <g
-        fill="none"
-        stroke="#66818c"
-        stroke-width="0.8"
-        opacity="0.48"
+      <svg
+        viewBox="0 0 1440 500"
+        preserveAspectRatio="none"
+        focusable="false"
       >
 
-        <path d="M40 40 L150 20 L120 95 L70 130 L40 40"/>
-        <path d="M40 40 L120 95 L150 20"/>
+        <!-- SILK GRADIENT DEFINITIONS -->
 
-        <path d="M330 20 L450 55 L650 30 L720 125"/>
+        <defs>
 
-        <path d="M790 15 L900 65 L840 160 L790 15"/>
+          <!-- MAIN SILK GRADIENT -->
 
-        <path d="M900 65 L850 220 L940 285 L840 160"/>
+          <linearGradient
+            id="smsSilkGradient"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
 
-        <path d="M45 210 L130 250 L85 310 L45 210"/>
+            <stop
+              offset="0%"
+              stop-color="#B79AE5"
+            />
 
-        <path d="M1030 20 L1150 60"/>
-        <path d="M1140 190 L1130 270"/>
+            <stop
+              offset="35%"
+              stop-color="#EEE5FC"
+            />
 
-      </g>
+            <stop
+              offset="65%"
+              stop-color="#FFFFFF"
+            />
 
+            <stop
+              offset="100%"
+              stop-color="#BFA2E9"
+            />
 
-      <!-- NETWORK POINTS -->
-
-      <g fill="#66818c" opacity="0.65">
-
-        <circle cx="40" cy="40" r="2"/>
-        <circle cx="150" cy="20" r="2"/>
-        <circle cx="120" cy="95" r="2"/>
-        <circle cx="70" cy="130" r="2"/>
-
-        <circle cx="330" cy="20" r="2"/>
-        <circle cx="450" cy="55" r="2"/>
-        <circle cx="650" cy="30" r="2"/>
-
-        <circle cx="790" cy="15" r="2"/>
-        <circle cx="900" cy="65" r="2"/>
-        <circle cx="850" cy="220" r="2"/>
-
-        <circle cx="45" cy="210" r="2"/>
-        <circle cx="130" cy="250" r="2"/>
-
-        <circle cx="1030" cy="20" r="2"/>
-        <circle cx="1150" cy="60" r="2"/>
-
-      </g>
-
-    </svg>
-
-  </div>
+          </linearGradient>
 
 
-  <!-- =====================================
-       TECHNICAL SUPPORT CONTENT
-  ===================================== -->
+          <!-- SILK HIGHLIGHT GRADIENT -->
 
-  <div class="container sms-support-content">
+          <linearGradient
+            id="smsSilkHighlight"
+            x1="0%"
+            y1="0%"
+            x2="0%"
+            y2="100%"
+          >
 
-    <h2>
-      Need Assistance with VLTD Commands or Configuration?
-    </h2>
+            <stop
+              offset="0%"
+              stop-color="#FFFFFF"
+            />
 
-    <p>
-      If you require help understanding command responses,
-      configuring device parameters, or troubleshooting
-      operational issues, our technical team is available
-      to assist. Connect with us for documentation support
-      and configuration guidance.
-    </p>
+            <stop
+              offset="50%"
+              stop-color="#D9C5F4"
+            />
+
+            <stop
+              offset="100%"
+              stop-color="#A98ADB"
+            />
+
+          </linearGradient>
+
+        </defs>
 
 
-    <!-- CONTACT TECHNICAL SUPPORT BUTTON -->
+        <!-- TOP SILK WAVE -->
 
-    <a
-      routerLink="/page/customer-centre"
-      class="sms-support-button"
-    >
-      CONTACT TECHNICAL SUPPORT
-    </a>
+        <path
+          d="M0 0 H1440
+             V85
+             C1140 160 1100 -50 800 15
+             S250 190 0 100 Z"
+          fill="url(#smsSilkGradient)"
+          opacity="0.65"
+        />
+
+
+        <!-- TOP SILK HIGHLIGHT -->
+
+        <path
+          d="M0 0 H550
+             C320 15 190 190 0 125 Z"
+          fill="url(#smsSilkHighlight)"
+          opacity="0.65"
+          stroke="#FFFFFF"
+          stroke-width="2"
+        />
+
+
+        <!-- BOTTOM SILK WAVE — LAYER 01 -->
+
+        <path
+          d="M0 365
+             C280 280 420 540 750 435
+             S1200 270 1440 365
+             V500 H0 Z"
+          fill="url(#smsSilkGradient)"
+          opacity="0.85"
+        />
+
+
+        <!-- BOTTOM SILK WAVE — LAYER 02 -->
+
+        <path
+          d="M0 410
+             C280 315 450 570 800 465
+             S1200 310 1440 390
+             V500 H0 Z"
+          fill="url(#smsSilkHighlight)"
+          opacity="0.70"
+          stroke="#FFFFFF"
+          stroke-width="2"
+        />
+
+
+        <!-- BOTTOM SILK WAVE — LAYER 03 -->
+
+        <path
+          d="M0 450
+             C300 360 480 580 850 480
+             S1250 345 1440 420
+             V500 H0 Z"
+          fill="url(#smsSilkGradient)"
+          opacity="0.80"
+          stroke="#FFFFFF"
+          stroke-width="1.5"
+        />
+
+      </svg>
+
+    </div>
+
+
+    <!-- ======================================
+         05. TECHNICAL SUPPORT CONTENT
+    ====================================== -->
+
+    <div class="container sms-support-content">
+
+
+      <!-- SUPPORT LABEL -->
+
+      <span class="sms-support-eyebrow">
+        CTPL CUSTOMER ASSISTANCE
+      </span>
+
+
+      <!-- SUPPORT HEADING -->
+
+      <h2>
+        Need Assistance with VLTD Commands
+        or Configuration?
+      </h2>
+
+
+      <!-- SUPPORT DESCRIPTION -->
+
+      <p>
+        If you require help understanding command responses,
+        configuring device parameters, or troubleshooting
+        operational issues, our technical team is available
+        to assist. Connect with us for documentation support
+        and configuration guidance.
+      </p>
+
+
+      <!-- CONTACT TECHNICAL SUPPORT BUTTON -->
+
+      <a
+        routerLink="/page/customer-centre"
+        class="sms-support-button"
+      >
+
+        CONTACT TECHNICAL SUPPORT
+
+        <span aria-hidden="true">
+          ↗
+        </span>
+
+      </a>
+
+    </div>
 
   </div>
 
 </section>
+
+
+<!-- ==================================================
+     END — CTPL TRANO PRO VLTD SMS COMMANDS
+================================================== -->

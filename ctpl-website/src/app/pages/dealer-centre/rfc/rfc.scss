@@ -1,14 +1,16 @@
 /* ======================================================
    CTPL RFC / SERVICE CENTRES PAGE
 
-   Header : Titanium Purple
-   Theme  : Light Only
-   Header : Static / No Animation
+   Theme       : Light Only
+   Header      : Titanium Purple
+   Cards       : Prism Cut Glass
+   Contact     : Luxury Silk Wave
+   Accent      : #7C3AED
 ====================================================== */
 
 
 /* ==========================================
-   01. THEME VARIABLES
+   01. CENTRALIZED THEME VARIABLES
 ========================================== */
 
 :host {
@@ -18,16 +20,18 @@
 
   color-scheme: light;
 
-  /* Primary Colours */
+  /* Primary Brand Colours */
 
   --rfc-blue: #7C3AED;
   --rfc-blue-hover: #6D28D9;
+  --rfc-blue-active: #5B21B6;
   --rfc-accent-light: #A78BFA;
 
   /* Text Colours */
 
   --rfc-heading: #24183F;
   --rfc-text: #635B70;
+  --rfc-white: #FFFFFF;
 
   /* Light Surfaces */
 
@@ -46,13 +50,84 @@
   --rfc-hero-text: #FFFFFF;
   --rfc-hero-muted: #DED3EE;
 
-  /* Common Card Shadows */
+  /* Prism Cut Glass Card Surface */
+
+  --rfc-prism-gradient: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+  /* Prism Cut Glass Icon Surface */
+
+  --rfc-prism-icon-gradient: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #F1E7FF 45%,
+    #E5D5F9 100%
+  );
+
+  /* Prism Card Colours */
+
+  --rfc-prism-heading: #28183E;
+  --rfc-prism-text: #51465F;
+  --rfc-prism-number: #967BB7;
+  --rfc-prism-border: #E1D2F5;
+  --rfc-prism-hover-border: #B69AF2;
+
+  /* Luxury Silk Wave Colours */
+
+  --rfc-silk-white: #FFFFFF;
+  --rfc-silk-light: #F5EFFC;
+  --rfc-silk-lavender: #E1D0F6;
+  --rfc-silk-border: #E2D2F7;
+
+  --rfc-silk-heading: #28183E;
+  --rfc-silk-text: #51465F;
+
+  /* Border Radius */
+
+  --rfc-prism-radius: 16px;
+  --rfc-icon-radius: 12px;
+  --rfc-silk-radius: 24px;
+
+  /* Animation Settings */
+
+  --rfc-easing:
+    cubic-bezier(.2, .75, .2, 1);
+
+  --rfc-hover-duration: .4s;
+  --rfc-reflection-duration: .6s;
+
+  /* Common Shadows */
 
   --rfc-card-shadow:
     0 12px 30px rgba(62, 30, 113, .075);
 
   --rfc-card-hover-shadow:
     0 18px 38px rgba(82, 42, 142, .12);
+
+  /* Prism Card Shadows */
+
+  --rfc-prism-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --rfc-prism-hover-shadow:
+    0 18px 36px rgba(82, 42, 142, .15),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  /* Silk Wave Shadow */
+
+  --rfc-silk-shadow:
+    0 15px 40px rgba(75, 40, 125, .10);
+
+  /* Button Shadow */
+
+  --rfc-button-shadow:
+    0 8px 20px rgba(124, 58, 237, .22);
 }
 
 
@@ -122,12 +197,11 @@
   &::before {
     content: '' !important;
 
-    display: block !important;
-
     position: absolute;
-
     inset: 0;
     z-index: 0;
+
+    display: block !important;
 
     background: repeating-linear-gradient(
       -3deg,
@@ -164,8 +238,6 @@
   &::after {
     content: '' !important;
 
-    display: block !important;
-
     position: absolute;
 
     top: -45%;
@@ -174,6 +246,8 @@
     left: auto;
 
     z-index: 0;
+
+    display: block !important;
 
     width: 44%;
     height: 200%;
@@ -204,11 +278,10 @@
   }
 
 
-  /* Header Content Container */
+  /* Header Content */
 
   .container {
     position: relative;
-
     z-index: 2;
 
     display: flex;
@@ -247,7 +320,7 @@
   }
 
 
-  /* Main Header Title */
+  /* Header Title */
 
   h1 {
     margin: 0 0 24px;
@@ -300,7 +373,7 @@
   }
 
 
-  /* Disable Header Animations Only */
+  /* Disable Header Animations */
 
   *,
   *::before,
@@ -309,11 +382,13 @@
     transition: none !important;
   }
 
+
   .will-reveal,
   .will-reveal.is-visible {
     opacity: 1 !important;
     transform: none !important;
   }
+
 }
 
 
@@ -338,7 +413,7 @@
   background:
     rgba(255, 255, 255, .08) !important;
 
-  color: #FFFFFF !important;
+  color: var(--rfc-white) !important;
 
   border:
     1px solid rgba(255, 255, 255, .35) !important;
@@ -366,13 +441,12 @@
   .rfc-back-arrow {
     display: inline-block;
 
-    color: #FFFFFF;
+    color: var(--rfc-white);
 
     font-size: 18px;
     line-height: 1;
 
     transform: none !important;
-
     transition: none !important;
   }
 
@@ -386,19 +460,22 @@
     border-color:
       rgba(255, 255, 255, .55) !important;
 
-    color: #FFFFFF !important;
+    color: var(--rfc-white) !important;
 
     transform: none !important;
   }
+
 
   &:active {
     transform: none !important;
   }
 
+
   &:focus-visible {
-    outline: 2px solid #FFFFFF;
+    outline: 2px solid var(--rfc-white);
     outline-offset: 4px;
   }
+
 }
 
 
@@ -449,7 +526,7 @@
   min-width: 0;
 
 
-  /* Paragraphs */
+  /* Overview Paragraphs */
 
   p {
     margin: 0 0 20px;
@@ -467,7 +544,7 @@
   }
 
 
-  /* Text Colours */
+  /* Heading Colours */
 
   h2,
   h3,
@@ -476,6 +553,9 @@
     color: var(--rfc-heading);
   }
 
+
+  /* Overview Links */
+
   a {
     color: var(--rfc-blue);
 
@@ -483,6 +563,7 @@
       color: var(--rfc-blue-hover);
     }
   }
+
 }
 
 
@@ -552,7 +633,6 @@
     object-position: center;
 
     filter: none;
-
     opacity: 1;
   }
 
@@ -564,6 +644,7 @@
 
     box-shadow: var(--rfc-card-hover-shadow);
   }
+
 }
 
 
@@ -595,7 +676,6 @@
 
     font-size: 24px;
     font-weight: 700;
-
     line-height: 1.4;
 
     overflow-wrap: break-word;
@@ -612,6 +692,7 @@
     font-size: 14px;
     line-height: 1.8;
   }
+
 }
 
 
@@ -637,6 +718,7 @@
   position: relative;
 
   width: 100%;
+  min-width: 0;
 
   padding: 60px 0 75px;
 
@@ -677,6 +759,7 @@
 
     overflow-wrap: break-word;
   }
+
 }
 
 
@@ -693,54 +776,123 @@
   align-items: stretch;
 
   width: 100%;
+  min-width: 0;
 
   gap: 22px;
 }
 
 
+/* ======================================================
+   PRISM CUT GLASS — SERVICE CARDS
+====================================================== */
+
+
 /* ==========================================
-   12. WHITE GLASS SERVICE CARDS
+   12. PRISM CUT GLASS CARD
 ========================================== */
 
 .ctpl-support-card {
   position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
 
   display: flex;
   flex-direction: column;
 
   width: 100%;
   min-width: 0;
-  min-height: 270px;
+  min-height: 290px;
 
-  padding: 30px 24px;
+  padding: 26px 22px;
 
-  background: var(--rfc-card);
+  background: var(--rfc-prism-gradient);
 
-  color: var(--rfc-heading);
+  color: var(--rfc-prism-heading);
 
-  border: 1px solid var(--rfc-border);
-  border-radius: 16px;
+  border: 1px solid var(--rfc-prism-border);
+  border-radius: var(--rfc-prism-radius);
 
-  backdrop-filter:
-    blur(14px) saturate(140%);
-
-  -webkit-backdrop-filter:
-    blur(14px) saturate(140%);
-
-  box-shadow: var(--rfc-card-shadow);
+  box-shadow: var(--rfc-prism-shadow);
 
   transition:
-    transform .25s cubic-bezier(.2, .75, .2, 1),
-    border-color .25s ease,
-    box-shadow .25s ease;
+    transform var(--rfc-hover-duration) var(--rfc-easing),
+    border-color .35s ease,
+    box-shadow .35s ease;
+
+
+  /* ======================================
+     DIAGONAL PRISM GLASS REFLECTION
+  ====================================== */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    top: -45%;
+    right: -24%;
+
+    z-index: -1;
+
+    width: 58%;
+    height: 200%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .55) 0%,
+      rgba(182, 149, 237, .25) 48%,
+      rgba(255, 255, 255, .65) 100%
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -13px 0 0 rgba(255, 255, 255, .25);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform
+      var(--rfc-reflection-duration)
+      var(--rfc-easing);
+  }
+
+
+  /* Glass Edge Highlight */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    inset: 1px;
+    z-index: -1;
+
+    border-top:
+      1px solid rgba(255, 255, 255, .9);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .6);
+
+    border-radius:
+      calc(var(--rfc-prism-radius) - 1px);
+
+    pointer-events: none;
+  }
 
 
   /* Card Heading */
 
   h3 {
+    position: relative;
+
     margin: 0 0 14px;
 
-    color: var(--rfc-heading);
+    color: var(--rfc-prism-heading);
 
     font-size: 20px;
     font-weight: 800;
@@ -753,16 +905,30 @@
   /* Card Description */
 
   p {
-    flex: 1;
+    position: relative;
+
+    display: block;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
 
     margin: 0;
 
-    color: var(--rfc-text);
+    color: var(--rfc-prism-text);
 
     font-size: 14px;
     line-height: 1.85;
 
+    white-space: normal;
+
+    overflow: visible;
     overflow-wrap: break-word;
+
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
   }
 
 
@@ -771,11 +937,11 @@
   h2,
   h4,
   strong {
-    color: var(--rfc-heading);
+    color: var(--rfc-prism-heading);
   }
 
   li {
-    color: var(--rfc-text);
+    color: var(--rfc-prism-text);
   }
 
 
@@ -793,34 +959,93 @@
   }
 
 
-  /* Card Hover Effect */
+  /* ======================================
+     PREMIUM CARD HOVER EFFECT
+  ====================================== */
 
   &:hover {
-    transform: translateY(-3px);
+    border-color: var(--rfc-prism-hover-border);
 
-    border-color: #B69AF2;
-
-    box-shadow: var(--rfc-card-hover-shadow);
+    box-shadow: var(--rfc-prism-hover-shadow);
 
 
-    /* Icon Hover */
+    /* Moving Glass Reflection */
+
+    &::before {
+      transform:
+        translateX(-22px)
+        skewX(-35deg);
+    }
+
+
+    /* Animated Icon */
 
     .ctpl-support-icon {
-      background: var(--rfc-blue);
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #DCC8FC
+      );
 
-      color: #FFFFFF;
+      color: var(--rfc-blue);
 
-      border-color: var(--rfc-blue);
+      border-color: var(--rfc-white);
+
+      transform:
+        translateY(-3px)
+        rotate(-5deg);
+
+      box-shadow:
+        0 8px 20px rgba(124, 58, 237, .16);
     }
+
+
+    /* Card Number Highlight */
+
+    .ctpl-support-number {
+      color: var(--rfc-blue);
+    }
+
+
+    /* Expanding Accent Line */
+
+    .ctpl-support-line {
+      width: 65px;
+    }
+
   }
+
 }
 
 
 /* ==========================================
-   13. TECHNICAL ASSISTANCE ICONS
+   13. CARD TOP ROW
+========================================== */
+
+.ctpl-support-card-top {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: 12px;
+
+  margin-bottom: 25px;
+}
+
+
+/* ==========================================
+   14. PRISM GLASS SUPPORT ICONS
 ========================================== */
 
 .ctpl-support-icon {
+  position: relative;
+
   display: grid;
   place-items: center;
 
@@ -829,27 +1054,50 @@
   width: 62px;
   height: 62px;
 
-  margin-bottom: 25px;
+  margin: 0;
 
-  background: var(--rfc-icon-bg);
+  background: var(--rfc-prism-icon-gradient);
 
   color: var(--rfc-blue);
 
-  border:
-    1px solid rgba(124, 58, 237, .10);
+  border: 1px solid var(--rfc-white);
+  border-radius: var(--rfc-icon-radius);
 
-  border-radius: 12px;
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, .10),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
 
   font-size: 30px;
   line-height: 1;
 
   transition:
-    background-color .25s ease,
-    color .25s ease,
-    border-color .25s ease;
+    transform .35s ease,
+    background-color .35s ease,
+    color .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
 
 
-  /* Material Symbols Support */
+  /* Professional SVG Icons */
+
+  svg {
+    display: block;
+
+    width: 30px;
+    height: 30px;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    color: inherit;
+
+    stroke: currentColor;
+
+    pointer-events: none;
+  }
+
+
+  /* Material Symbols Compatibility */
 
   .material-symbols-outlined {
     display: inline-block;
@@ -865,6 +1113,7 @@
 
     letter-spacing: normal;
     text-transform: none;
+
     white-space: nowrap;
 
     font-feature-settings: 'liga';
@@ -874,58 +1123,145 @@
     color: inherit;
   }
 
-
-  /* SVG Icon Support */
-
-  svg {
-    display: block;
-
-    width: 30px;
-    height: 30px;
-  }
 }
 
 
 /* ==========================================
-   14. TECHNICAL SUPPORT CONTACT SECTION
+   15. SERVICE CARD NUMBER
+========================================== */
+
+.ctpl-support-number {
+  display: block;
+
+  color: var(--rfc-prism-number);
+
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+
+  letter-spacing: -1.5px;
+
+  font-variant-numeric: tabular-nums;
+
+  user-select: none;
+
+  transition:
+    color .35s ease;
+}
+
+
+/* ==========================================
+   16. ANIMATED ACCENT LINE
+========================================== */
+
+.ctpl-support-line {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 3px;
+
+  margin-top: 22px;
+
+  background: linear-gradient(
+    90deg,
+    var(--rfc-blue-active) 0%,
+    var(--rfc-blue) 50%,
+    #C4B5FD 100%
+  );
+
+  border-radius: 10px;
+
+  transition:
+    width var(--rfc-hover-duration) var(--rfc-easing);
+}
+
+
+/* ======================================================
+   LUXURY SILK WAVE — CONTACT SECTION
+   SAME DESIGN FAMILY AS E-SIM VALIDITY PAGE
+====================================================== */
+
+
+/* ==========================================
+   17. CONTACT SECTION WRAPPER
 ========================================== */
 
 .ctpl-service-contact {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 30px 5% 70px;
+
+  background: var(--rfc-background) !important;
+
+  color: var(--rfc-heading);
+}
+
+
+/* ==========================================
+   18. LUXURY SILK WAVE CARD
+========================================== */
+
+.rfc-silk-card {
   position: relative;
 
   isolation: isolate;
   overflow: hidden;
 
   width: 100%;
+  min-width: 0;
 
-  padding: 75px 0;
+  margin: 0 auto;
+  padding: 75px 30px;
 
-  background: linear-gradient(
-    120deg,
-    #241438 0%,
-    #34204F 100%
-  ) !important;
+  background: radial-gradient(
+    ellipse at center,
+    var(--rfc-silk-white) 0%,
+    var(--rfc-silk-light) 45%,
+    var(--rfc-silk-lavender) 100%
+  );
 
-  color: #FFFFFF;
+  border: 1px solid var(--rfc-silk-border);
+  border-radius: var(--rfc-silk-radius);
+
+  box-shadow:
+    var(--rfc-silk-shadow),
+    inset 0 2px 3px rgba(255, 255, 255, .95);
+
+  animation: none;
+  transition: none;
 }
 
 
 /* ==========================================
-   15. NETWORK SVG BACKGROUND
+   19. STATIC SILK WAVE BACKGROUND
 ========================================== */
 
-.ctpl-network-background {
+.rfc-silk-background {
   position: absolute;
 
   inset: 0;
   z-index: 0;
 
-  pointer-events: none;
+  width: 100%;
+  height: 100%;
 
   overflow: hidden;
 
+  pointer-events: none;
 
-  /* Original Network SVG */
+  animation: none !important;
+  transition: none !important;
+
+
+  /* Original SVG Wave Layers */
 
   svg {
     display: block;
@@ -933,37 +1269,102 @@
     width: 100%;
     height: 100%;
 
-    opacity: .45;
+    max-width: none;
+
+    opacity: 1;
+
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
   }
+
 }
 
 
 /* ==========================================
-   16. CONTACT SECTION CONTENT
+   20. CONTACT SECTION CONTENT
 ========================================== */
 
 .ctpl-service-contact-content {
   position: relative;
 
-  z-index: 1;
+  z-index: 2;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 1100px;
+  min-width: 0;
+
+  margin: 0 auto;
+  padding: 0;
 
   text-align: center;
+
+
+  /* Customer Assistance Label */
+
+  .rfc-support-eyebrow {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    max-width: 100%;
+
+    margin: 0 0 24px;
+    padding: 10px 22px;
+
+    background: linear-gradient(
+      145deg,
+      #F8F4FF,
+      #E2D2F8
+    );
+
+    color: var(--rfc-blue-active);
+
+    border: 1px solid var(--rfc-white);
+    border-radius: 50px;
+
+    box-shadow:
+      0 4px 12px rgba(92, 48, 145, .08),
+      inset 0 1px 2px rgba(255, 255, 255, .95);
+
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    text-align: center;
+
+    overflow-wrap: break-word;
+  }
 
 
   /* Contact Heading */
 
   h2 {
-    max-width: 900px;
+    position: relative;
 
-    margin: 0 auto 25px;
+    max-width: 950px;
 
-    color: #FFFFFF !important;
+    margin: 0 auto 24px;
 
-    font-size: clamp(29px, 3.5vw, 46px);
+    color: var(--rfc-silk-heading) !important;
+
+    font-size: clamp(28px, 3.5vw, 46px);
     font-weight: 800;
-    line-height: 1.3;
+    line-height: 1.25;
 
-    letter-spacing: -1px;
+    letter-spacing: -1.2px;
+
+    text-align: center;
 
     overflow-wrap: break-word;
   }
@@ -972,47 +1373,62 @@
   /* Contact Description */
 
   p {
+    position: relative;
+
     max-width: 850px;
 
     margin: 0 auto 32px;
 
-    color: #DED4F0 !important;
+    color: var(--rfc-silk-text) !important;
 
     font-size: 16px;
+    font-weight: 400;
     line-height: 1.9;
+
+    text-align: center;
 
     overflow-wrap: break-word;
   }
+
 }
 
 
 /* ==========================================
-   17. GET IN TOUCH BUTTON
+   21. PREMIUM GET IN TOUCH BUTTON
 ========================================== */
 
 .ctpl-get-in-touch {
+  position: relative;
+
   display: inline-flex;
 
   align-items: center;
   justify-content: center;
 
-  gap: 12px;
+  gap: 14px;
 
-  min-height: 50px;
+  min-width: 180px;
+  min-height: 48px;
   max-width: 100%;
 
-  padding: 14px 30px;
+  padding: 14px 28px;
 
   background: linear-gradient(
-    120deg,
-    var(--rfc-blue-hover),
-    var(--rfc-blue)
+    135deg,
+    var(--rfc-blue),
+    var(--rfc-blue-hover)
   );
 
-  color: #FFFFFF !important;
+  color: var(--rfc-white) !important;
 
-  border: 1px solid transparent;
-  border-radius: 7px;
+  border:
+    1px solid rgba(255, 255, 255, .5);
+
+  border-radius: 10px;
+
+  box-shadow:
+    var(--rfc-button-shadow),
+    inset 0 1px 2px rgba(255, 255, 255, .20);
 
   font-size: 14px;
   font-weight: 800;
@@ -1022,11 +1438,23 @@
 
   cursor: pointer;
 
+  animation: none;
+
   transition:
-    background-color .2s ease,
-    border-color .2s ease,
-    box-shadow .2s ease,
-    transform .2s ease;
+    background-color .25s ease,
+    box-shadow .25s ease;
+
+
+  /* Button Arrow */
+
+  span {
+    display: inline-block;
+
+    color: var(--rfc-white);
+
+    font-size: 18px;
+    line-height: 1;
+  }
 
 
   /* Button Hover */
@@ -1034,29 +1462,39 @@
   &:hover {
     background: var(--rfc-blue-hover);
 
-    color: #FFFFFF !important;
-
-    border-color: #C4B5FD;
-
-    transform: translateY(-3px);
+    color: var(--rfc-white) !important;
 
     box-shadow:
-      0 8px 20px rgba(124, 58, 237, .25);
+      0 10px 24px rgba(124, 58, 237, .28);
+
+    transform: none;
+
+    text-decoration: none;
+  }
+
+
+  /* Button Active State */
+
+  &:active {
+    background: var(--rfc-blue-active);
+
+    transform: none;
   }
 
 
   /* Keyboard Accessibility */
 
   &:focus-visible {
-    outline: 2px solid #FFFFFF;
-    outline-offset: 4px;
+    outline: 2px solid var(--rfc-blue);
+    outline-offset: 5px;
   }
+
 }
 
 
 /* ==========================================
-   18. SCROLL REVEAL ANIMATION
-   Body Sections Only
+   22. SCROLL REVEAL ANIMATION
+       BODY SECTIONS ONLY
 ========================================== */
 
 .will-reveal {
@@ -1070,6 +1508,8 @@
 }
 
 
+/* Visible State */
+
 .will-reveal.is-visible {
   opacity: 1;
 
@@ -1077,8 +1517,36 @@
 }
 
 
+/* Support Card Reveal Transition */
+
+.ctpl-support-card.will-reveal {
+  transition:
+    opacity .65s ease,
+    transform .65s var(--rfc-easing),
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+
+/* Card Hover Lift After Reveal */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .ctpl-support-card:not(.will-reveal):hover,
+  .ctpl-support-card.will-reveal.is-visible:hover {
+    transform: translateY(-4px);
+  }
+
+}
+
+
+/* ======================================================
+   RESPONSIVE DESIGN
+====================================================== */
+
+
 /* ==========================================
-   19. LARGE TABLET RESPONSIVE
+   23. LARGE TABLET RESPONSIVE
 ========================================== */
 
 @media (max-width: 1050px) {
@@ -1090,7 +1558,7 @@
   }
 
 
-  /* Two Column Service Cards */
+  /* Two Column Support Cards */
 
   .ctpl-support-grid {
     grid-template-columns:
@@ -1098,11 +1566,19 @@
 
     gap: 20px;
   }
+
+
+  /* Support Card */
+
+  .ctpl-support-card {
+    min-height: 270px;
+  }
+
 }
 
 
 /* ==========================================
-   20. TABLET HEADER RESPONSIVE
+   24. TABLET HEADER RESPONSIVE
 ========================================== */
 
 @media (max-width: 1024px) {
@@ -1113,11 +1589,12 @@
 
     width: 48%;
   }
+
 }
 
 
 /* ==========================================
-   21. SMALL TABLET RESPONSIVE
+   25. SMALL TABLET RESPONSIVE
 ========================================== */
 
 @media (max-width: 900px) {
@@ -1136,7 +1613,7 @@
   }
 
 
-  /* Service Image */
+  /* Service Centre Image */
 
   .ctpl-image-panel,
   .ctpl-image-placeholder {
@@ -1157,23 +1634,31 @@
   }
 
 
-  /* Service Cards */
+  /* Prism Cards */
 
   .ctpl-support-card {
     padding: 25px 22px;
   }
 
 
-  /* Contact Section */
+  /* Luxury Silk Contact Section */
 
   .ctpl-service-contact {
-    padding: 65px 0;
+    padding: 25px 4% 55px;
   }
+
+
+  /* Luxury Silk Card */
+
+  .rfc-silk-card {
+    padding: 60px 25px;
+  }
+
 }
 
 
 /* ==========================================
-   22. MOBILE RESPONSIVE DESIGN
+   26. MOBILE RESPONSIVE DESIGN
 ========================================== */
 
 @media (max-width: 768px) {
@@ -1238,10 +1723,11 @@
       font-size: 13px;
       line-height: 1.7;
     }
+
   }
 
 
-  /* Back to Home Button */
+  /* Back To Home Button */
 
   :host .ctpl-rfc-image-hero .btn-outline-light {
     min-height: 38px !important;
@@ -1286,7 +1772,7 @@
   }
 
 
-  /* Service Image */
+  /* Service Centre Image */
 
   .ctpl-image-panel,
   .ctpl-image-placeholder {
@@ -1324,7 +1810,7 @@
   }
 
 
-  /* Service Cards Grid */
+  /* Single Column Support Grid */
 
   .ctpl-support-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1333,16 +1819,34 @@
   }
 
 
-  /* Service Cards */
+  /* Prism Glass Support Cards */
 
   .ctpl-support-card {
     min-height: auto;
 
-    padding: 25px;
+    padding: 24px;
+
+    border-radius: 14px;
+
+    &::after {
+      border-radius: 13px;
+    }
 
     h3 {
       font-size: 19px;
     }
+
+    p {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+  }
+
+
+  /* Card Top Row */
+
+  .ctpl-support-card-top {
+    margin-bottom: 20px;
   }
 
 
@@ -1352,41 +1856,92 @@
     width: 55px;
     height: 55px;
 
-    margin-bottom: 20px;
-
     font-size: 26px;
+
+    svg {
+      width: 28px;
+      height: 28px;
+    }
   }
 
 
-  /* Contact Section */
+  /* Card Number */
+
+  .ctpl-support-number {
+    font-size: 30px;
+  }
+
+
+  /* Accent Line */
+
+  .ctpl-support-line {
+    margin-top: 18px;
+  }
+
+
+  /* Luxury Silk Contact Section */
 
   .ctpl-service-contact {
-    padding: 50px 0;
+    padding: 20px 15px 45px;
+  }
+
+
+  /* Luxury Silk Card */
+
+  .rfc-silk-card {
+    padding: 50px 22px;
+
+    border-radius: 18px;
   }
 
 
   /* Contact Content */
 
   .ctpl-service-contact-content {
+    width: 100%;
+
+
+    /* Customer Assistance Label */
+
+    .rfc-support-eyebrow {
+      margin-bottom: 20px;
+
+      padding: 8px 15px;
+
+      font-size: 10px;
+
+      letter-spacing: 1px;
+    }
+
+
+    /* Contact Heading */
 
     h2 {
       margin-bottom: 18px;
 
       font-size: 29px;
+
+      letter-spacing: -.5px;
     }
+
+
+    /* Contact Description */
 
     p {
       margin-bottom: 25px;
 
       font-size: 14px;
+
       line-height: 1.8;
     }
+
   }
+
 }
 
 
 /* ==========================================
-   23. SMALL MOBILE SCREENS
+   27. SMALL MOBILE SCREENS
 ========================================== */
 
 @media (max-width: 480px) {
@@ -1414,7 +1969,7 @@
   }
 
 
-  /* Image Panel */
+  /* Service Centre Image */
 
   .ctpl-image-panel,
   .ctpl-image-placeholder {
@@ -1435,7 +1990,7 @@
   }
 
 
-  /* Service Cards */
+  /* Prism Glass Service Cards */
 
   .ctpl-support-card {
     padding: 22px 18px;
@@ -1450,7 +2005,14 @@
   }
 
 
-  /* Service Icons */
+  /* Card Top Row */
+
+  .ctpl-support-card-top {
+    margin-bottom: 18px;
+  }
+
+
+  /* Support Icons */
 
   .ctpl-support-icon {
     width: 50px;
@@ -1458,61 +2020,164 @@
 
     font-size: 24px;
 
-    margin-bottom: 18px;
+    svg {
+      width: 25px;
+      height: 25px;
+    }
   }
 
 
-  /* Contact Button */
+  /* Card Number */
+
+  .ctpl-support-number {
+    font-size: 28px;
+  }
+
+
+  /* Luxury Silk Contact Section */
+
+  .ctpl-service-contact {
+    padding: 15px 12px 35px;
+  }
+
+
+  /* Luxury Silk Card */
+
+  .rfc-silk-card {
+    padding: 40px 16px;
+
+    border-radius: 15px;
+  }
+
+
+  /* Contact Content */
+
+  .ctpl-service-contact-content {
+
+    h2 {
+      font-size: 25px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+
+  }
+
+
+  /* Get In Touch Button */
 
   .ctpl-get-in-touch {
+    min-width: 150px;
     min-height: 44px;
 
-    padding: 12px 22px;
+    padding: 12px 20px;
 
     font-size: 13px;
   }
+
+
+  /* Reduce Silk Wave Intensity On Mobile */
+
+  .rfc-silk-background {
+    opacity: .6;
+  }
+
 }
 
 
 /* ==========================================
-   24. VERY SMALL MOBILE SCREENS
+   28. VERY SMALL MOBILE SCREENS
 ========================================== */
 
 @media (max-width: 380px) {
 
+  /* Section Headings */
+
   .ctpl-service-heading,
-  .ctpl-rfc-support h2,
-  .ctpl-service-contact-content h2 {
+  .ctpl-rfc-support h2 {
     font-size: 24px;
   }
 
+
+  /* Prism Glass Support Card */
 
   .ctpl-support-card {
     padding: 18px 16px;
   }
 
 
+  /* Support Grid */
+
   .ctpl-support-grid {
     gap: 15px;
   }
 
+
+  /* Image Panel */
 
   .ctpl-image-panel,
   .ctpl-image-placeholder {
     min-height: 200px;
   }
 
-
   .ctpl-image-panel img {
     min-height: 200px;
 
     max-height: 260px;
   }
+
+
+  /* Luxury Silk Card */
+
+  .rfc-silk-card {
+    padding: 35px 14px;
+  }
+
+
+  /* Contact Heading */
+
+  .ctpl-service-contact-content h2 {
+    font-size: 23px;
+  }
+
+}
+
+
+/* ======================================================
+   ACCESSIBILITY
+====================================================== */
+
+
+/* ==========================================
+   29. TOUCH SCREEN SUPPORT
+========================================== */
+
+@media (hover: none) {
+
+  /* Prevent Sticky Card Hover Movement */
+
+  .ctpl-support-card:hover {
+
+    &::before {
+      transform: skewX(-35deg);
+    }
+
+    .ctpl-support-icon {
+      transform: none;
+    }
+
+    .ctpl-support-line {
+      width: 40px;
+    }
+
+  }
+
 }
 
 
 /* ==========================================
-   25. REDUCED MOTION ACCESSIBILITY
+   30. REDUCED MOTION ACCESSIBILITY
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1535,11 +2200,18 @@
   }
 
 
-  /* Disable Hover Animations */
+  /* Disable Card Animations */
 
   .ctpl-support-card,
+  .ctpl-support-card::before,
+  .ctpl-support-card::after,
   .ctpl-support-icon,
+  .ctpl-support-number,
+  .ctpl-support-line,
   .ctpl-image-panel,
+  .rfc-silk-card,
+  .rfc-silk-background,
+  .rfc-silk-background svg,
   .ctpl-get-in-touch,
   .btn-outline-light,
   .rfc-back-arrow {
@@ -1549,13 +2221,146 @@
   }
 
 
+  /* Disable Hover Movement */
+
   .ctpl-support-card:hover,
+  .ctpl-support-card:hover .ctpl-support-icon,
   .ctpl-get-in-touch:hover,
+  .ctpl-get-in-touch:active,
   .btn-outline-light:hover,
   .btn-outline-light:active,
   .btn-outline-light:hover .rfc-back-arrow {
     transform: none !important;
   }
+
+
+  /* Preserve Static Prism Texture */
+
+  .ctpl-support-card:hover::before {
+    transform: skewX(-35deg) !important;
+  }
+
+
+  /* Static Accent Line */
+
+  .ctpl-support-card:hover .ctpl-support-line {
+    width: 40px;
+  }
+
+}
+
+
+/* ==========================================
+   31. HIGH CONTRAST ACCESSIBILITY
+========================================== */
+
+@media (forced-colors: active) {
+
+  /* Support Card */
+
+  .ctpl-support-card {
+    background: Canvas;
+
+    color: CanvasText;
+
+    border: 1px solid CanvasText;
+
+    box-shadow: none;
+
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+
+    h3,
+    p,
+    strong {
+      color: CanvasText;
+    }
+
+  }
+
+
+  /* Support Icons */
+
+  .ctpl-support-icon {
+    background: Canvas;
+
+    color: CanvasText;
+
+    border: 1px solid CanvasText;
+
+    box-shadow: none;
+  }
+
+
+  /* Card Number */
+
+  .ctpl-support-number {
+    color: CanvasText;
+  }
+
+
+  /* Accent Line */
+
+  .ctpl-support-line {
+    background: Highlight;
+
+    forced-color-adjust: none;
+  }
+
+
+  /* Luxury Silk Card */
+
+  .rfc-silk-card {
+    background: Canvas;
+
+    color: CanvasText;
+
+    border: 1px solid CanvasText;
+
+    box-shadow: none;
+  }
+
+
+  /* Hide Decorative Background */
+
+  .rfc-silk-background {
+    display: none;
+  }
+
+
+  /* Contact Text */
+
+  .ctpl-service-contact-content {
+
+    h2,
+    p,
+    .rfc-support-eyebrow {
+      color: CanvasText !important;
+    }
+
+  }
+
+
+  /* Contact Button */
+
+  .ctpl-get-in-touch {
+    background: ButtonFace;
+
+    color: ButtonText !important;
+
+    border: 1px solid ButtonText;
+
+    box-shadow: none;
+
+    span {
+      color: ButtonText !important;
+    }
+  }
+
 }
 
 
