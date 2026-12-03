@@ -176,10 +176,7 @@
               Dealership Enquiry
             </option>
 
-            <option value="Channel Partnership">
-              Channel Partnership
-            </option>
-
+          
             <option value="Product Information">
               Product Information
             </option>
@@ -233,26 +230,31 @@
            SUBMIT BUTTON
       ===================================== -->
 
-      <button
-        type="submit"
-        class="de-submit"
-      >
-        Submit
-      </button>
+      
+<!-- =====================================
+     SUBMIT BUTTON
+===================================== -->
 
+<button
+  type="submit"
+  class="de-submit"
+  [disabled]="isSubmitting"
+>
+  {{ isSubmitting ? 'Sending...' : 'Submit' }}
+</button>
 
-      <!-- SUBMISSION NOTICE -->
+<!-- SUBMISSION NOTICE -->
 
-      @if (formNotice) {
+@if (formNotice) {
+  <p
+    class="de-form-notice"
+    role="status"
+    aria-live="polite"
+  >
+    {{ formNotice }}
+  </p>
+}
 
-        <p
-          class="de-form-notice"
-          role="status"
-        >
-          {{ formNotice }}
-        </p>
-
-      }
 
     </form>
 
