@@ -342,13 +342,13 @@ export class TechnicalSupportComponent
 
     {
       label: 'Working Days',
-      value: 'To be confirmed',
+      value: 'Mon-Sat',
       icon: 'calendar_month'
     },
 
     {
       label: 'Support Hours',
-      value: 'To be confirmed',
+      value: '9:30AM-6:00PM',
       icon: 'schedule'
     },
 
@@ -360,13 +360,13 @@ export class TechnicalSupportComponent
 
     {
       label: 'Contact Number',
-      value: 'To be confirmed',
+      value: '+91 9100830636',
       icon: 'call'
     },
 
     {
       label: 'Support Email',
-      value: 'To be confirmed',
+      value: 'info@containe.in',
       icon: 'mail'
     }
 
