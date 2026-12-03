@@ -251,16 +251,7 @@ export const routes: Routes = [
   },
 
 
-  // CUSTOMER SUPPORT TIMINGS
-  //
-  // Integrated into Technical Support.
-  // No separate component required.
-
-  {
-    path: 'services/support-timings',
-    redirectTo: 'services/technical-support',
-    pathMatch: 'full'
-  },
+  
 
 
   // ====================================================

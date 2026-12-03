@@ -64,12 +64,6 @@ export class Services {
     'itms':
       '/services/itms',
 
-
-    // Customer Support Timings
-
-    'support-timings':
-      '/services/support-timings'
-
   };
 
 

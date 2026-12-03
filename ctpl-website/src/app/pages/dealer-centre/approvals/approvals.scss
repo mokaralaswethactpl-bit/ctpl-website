@@ -1290,3 +1290,233 @@
 /* ======================================================
    END — CTPL APPROVALS & SOP PAGE
 ====================================================== */
+
+/* ==========================================
+   CTPL APPROVALS & SOP
+   STATE-WISE PDF DOCUMENT LAYOUT
+========================================== */
+
+/* TWO COLUMN LAYOUT */
+
+.sop-detail-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(220px, 0.9fr)
+    minmax(0, 2.7fr);
+
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* PANELS */
+
+.sop-state-panel,
+.sop-documents-panel {
+  background: #FFFFFF;
+  border: 1px solid #E3D7F9;
+  border-radius: 15px;
+
+  box-shadow:
+    0 8px 22px rgba(66, 34, 115, 0.06);
+}
+
+/* LEFT STATE PANEL */
+
+.sop-state-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 200px;
+  padding: 22px;
+
+  text-align: center;
+}
+
+.sop-state-panel p {
+  color: #7B728A;
+}
+
+/* RIGHT DOCUMENTS PANEL */
+
+.sop-documents-panel {
+  min-width: 0;
+  padding: 26px 28px;
+}
+
+.sop-documents-panel > h3 {
+  margin: 0 0 17px;
+  padding-bottom: 17px;
+
+  border-bottom: 1px solid #EFEDF4;
+
+  color: #252044;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+/* DOCUMENT LIST */
+
+.sop-documents-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* INDIVIDUAL DOCUMENT ROW */
+
+.sop-file-row {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 65px;
+  padding: 10px 0;
+
+  border-bottom: 1px solid #EEEAF4;
+}
+
+.sop-file-row:last-child {
+  border-bottom: none;
+}
+
+/* DOCUMENT ICON */
+
+.sop-file-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+
+  border-radius: 10px;
+
+  background: #F1EBFF;
+  color: #7C3AED;
+
+  font-size: 21px;
+  font-weight: 800;
+}
+
+/* APPROVAL ICON */
+
+.sop-file-icon.sop-approval-icon {
+  background: #E9F7EF;
+  color: #1B985C;
+  font-size: 20px;
+}
+
+/* DOCUMENT TITLE */
+
+.sop-document-title {
+  flex: 1;
+  min-width: 0;
+
+  color: #292348;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* BUTTON CONTAINER */
+
+.sop-file-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+/* VIEW / DOWNLOAD BUTTONS */
+
+.sop-file-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 53px;
+  height: 39px;
+
+  border: 1px solid #7C3AED;
+  border-radius: 9px;
+
+  background: #FFFFFF;
+  color: #7C3AED;
+
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.sop-file-action:hover {
+  background: #7C3AED;
+  color: #FFFFFF;
+}
+
+.sop-file-action svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* NO DOCUMENTS AVAILABLE */
+
+.sop-empty-message {
+  color: #777185;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+  .sop-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .sop-state-panel {
+    min-height: 155px;
+  }
+
+  .sop-documents-panel {
+    padding: 18px 16px;
+  }
+
+  .sop-file-action {
+    width: 42px;
+    height: 36px;
+  }
+
+}
+
+.sop-map-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.sop-state-logo {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  display: block;
+}
+
+.sop-state-logo-placeholder {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #f4efff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7c3aed;
+  font-size: 34px;
+}

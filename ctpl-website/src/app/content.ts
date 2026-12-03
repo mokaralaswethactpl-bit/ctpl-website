@@ -395,37 +395,7 @@ export const services: ContentPage[] = [
   },
 
 
-  // ==========================================
-  // 06. CUSTOMER SUPPORT TIMINGS
-  // ==========================================
-
-  {
-    slug: 'support-timings',
-
-    title: 'Customer Support Timings',
-
-    group: 'Services',
-
-    eyebrow: 'Service Availability',
-
-    summary:
-      'Designated service hours and customer assistance channels.',
-
-    source: 'https://containe.in/services/',
-
-    image: '',
-
-    bullets: [
-
-      'We’re Here to Support Your Operations.',
-
-      'At CTPL, we understand the importance of timely assistance for automotive electronics and connected-device solutions.',
-
-      'Our customer support team assists with product inquiries, technical issues, SIM connectivity and after-sales coordination during designated service hours.'
-
-    ]
-  }
-
+  
 ];
 /* =========================================
    ABOUT, INVESTORS, DEALER & CUSTOMER

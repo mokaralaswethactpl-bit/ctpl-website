@@ -11,17 +11,15 @@
       CTPL / DEALER CENTRE
     </div>
 
-    <h1>Approvals & SOP</h1>
+    <h1>Approvals &amp; SOP</h1>
 
     <div class="page-hero-actions">
-
       <a
         routerLink="/"
         class="btn btn-outline-light"
       >
         ← Back to homepage
       </a>
-
     </div>
 
   </div>
@@ -66,52 +64,51 @@
 
 
     <!-- =====================================
-         SELECTED STATE AND DOCUMENTS
+         STATE AND DOCUMENT PANELS
     ===================================== -->
 
     <div class="sop-detail-grid">
 
 
-      <!-- LEFT PANEL -->
+      <!-- =====================================
+           LEFT PANEL — SELECTED STATE
+      ===================================== -->
 
       <div class="sop-state-panel">
 
         <div class="sop-map-icon">
 
-          <svg
-            viewBox="0 0 48 48"
-            width="45"
-            height="45"
-            fill="none"
-            aria-hidden="true"
-          >
+  @if (selectedState()) {
 
-            <path
-              d="M7 12L18 8V37L7 41V12Z"
-              fill="#A7C3EF"
-            />
+    <img
+      [src]="selectedStateLogo()"
+      [alt]="selectedState() + ' logo'"
+      class="sop-state-logo"
+    />
 
-            <path
-              d="M20 8L30 12V41L20 37V8Z"
-              fill="#BCD0F1"
-            />
+  } @else {
 
-            <path
-              d="M32 12L42 8V37L32 41V12Z"
-              fill="#A7C3EF"
-            />
+    <div class="sop-state-logo-placeholder">
+      <span>🏛️</span>
+    </div>
 
-          </svg>
+  }
 
-        </div>
+</div>
 
         @if (selectedState()) {
 
           <h3>{{ selectedState() }}</h3>
 
-          <p>
-            State selected
-          </p>
+          @if (selectedDocuments().length > 0) {
+
+            <p>Documents available below</p>
+
+          } @else {
+
+            <p>Documents will be added soon</p>
+
+          }
 
         } @else {
 
@@ -128,29 +125,38 @@
 
 
       <!-- =====================================
-           RIGHT DOCUMENTS PANEL
+           RIGHT PANEL — DOCUMENTS
       ===================================== -->
 
       <div class="sop-documents-panel">
 
-        <h3>Documents</h3>
+        <h3>
+          @if (selectedState()) {
+            {{ selectedState() }} — Documents
+          } @else {
+            Documents
+          }
+        </h3>
 
         <div class="sop-documents-content">
 
           @if (!selectedState()) {
 
             <p class="sop-empty-message">
-              Please select a state to view available documents.
+              Please select a state to view
+              available documents.
             </p>
 
           } @else if (selectedDocuments().length === 0) {
 
             <p class="sop-empty-message">
               Documents for {{ selectedState() }}
-              have not been added yet.
+              will be added soon.
             </p>
 
           } @else {
+
+            <!-- AVAILABLE PDF DOCUMENTS -->
 
             <div class="sop-documents-list">
 
@@ -159,26 +165,112 @@
                 track document.url
               ) {
 
-                <a
-                  class="sop-document-link"
-                  [href]="document.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <div class="sop-file-row">
 
-                  <span class="sop-document-icon">
-                    📄
+                  <!-- DOCUMENT ICON -->
+
+                  <span
+                    class="sop-file-icon"
+                    [class.sop-approval-icon]="
+                      document.kind === 'approval'
+                    "
+                    aria-hidden="true"
+                  >
+
+                    @if (document.kind === 'approval') {
+                      ✓
+                    } @else {
+                      ▤
+                    }
+
                   </span>
+
+
+                  <!-- DOCUMENT NAME -->
 
                   <span class="sop-document-title">
                     {{ document.title }}
                   </span>
 
-                  <span class="sop-view-label">
-                    VIEW PDF
-                  </span>
 
-                </a>
+                  <!-- VIEW AND DOWNLOAD BUTTONS -->
+
+                  <div class="sop-file-actions">
+
+                    <!-- VIEW PDF -->
+
+                    <a
+                      class="sop-file-action"
+                      [href]="document.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      [attr.aria-label]="
+                        'View ' + document.title + ' PDF'
+                      "
+                      title="View PDF"
+                    >
+
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.9"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M2 12s3.7-6 10-6
+                             10 6 10 6
+                             -3.7 6-10 6
+                             -10-6-10-6Z"
+                        />
+
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="3"
+                        />
+                      </svg>
+
+                    </a>
+
+
+                    <!-- DOWNLOAD PDF -->
+
+                    <a
+                      class="sop-file-action"
+                      [href]="document.url"
+                      download
+                      [attr.aria-label]="
+                        'Download ' + document.title + ' PDF'
+                      "
+                      title="Download PDF"
+                    >
+
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.9"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+
+                        <path
+                          d="M12 3v12
+                             m-4-4 4 4 4-4
+                             M4 17v4h16v-4"
+                        />
+
+                      </svg>
+
+                    </a>
+
+                  </div>
+
+                </div>
 
               }
 
