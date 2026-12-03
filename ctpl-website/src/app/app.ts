@@ -139,10 +139,6 @@ export class App {
           path: '/products/e-sim'
         },
 
-        {
-          name: 'GSLD',
-          path: '/products/gsld'
-        },
 
         {
           name: 'LIMITS',

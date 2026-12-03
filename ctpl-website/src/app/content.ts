@@ -49,16 +49,7 @@ export const products: ContentPage[] = [
       'Original detail URL displayed unrelated shopping content during review. Verify specifications against approved product literature.'
   },
 
-  {
-    slug: 'geo-limits-gsld',
-    title: 'Geo-Limits · GSLD',
-    group: 'Products',
-    eyebrow: 'Geofencing',
-    summary:
-      'Geofencing-based speed control with secure mobile profile management.',
-    source: 'https://containe.in/geo-limits-model-gsld/',
-    image: 'assets/images/geo-limits-gsld.png'
-  },
+ 
 
   {
     slug: 'ais-140-is16833',
@@ -461,7 +452,7 @@ export const corporate: ContentPage[] = [
 
       'Technology Expertise: Our capabilities include embedded electronics, GPS-based tracking, M2M communication, automotive software and connected vehicle technologies.',
 
-      'Product Development: CTPL develops solutions such as MotorEye EFRT, LIMITS EPI, Geo-Limits GSLD, TRANO PRO VLTD, embedded e-SIM and TRANOGO-4G.',
+      'Product Development: CTPL develops solutions such as MotorEye EFRT, LIMITS EPI, TRANO PRO VLTD, embedded e-SIM and TRANOGO-4G.',
 
       'Manufacturing Excellence: Our operations combine electronics manufacturing, engineering, quality management and product testing to support reliable automotive solutions.',
 

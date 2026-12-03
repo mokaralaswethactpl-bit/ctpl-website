@@ -43,7 +43,6 @@ export class ProductSlideshowComponent
   productRoutes: Record<string, string> = {
     'motoreye-efrt': '/products/motoreye',
     'limits-epi': '/products/limits',
-    'geo-limits-gsld': '/products/gsld',
     'ais-140-is16833': '/products/ais',
     'embedded-esim': '/products/e-sim',
     'tranogo-4g': '/products/tranogo-4g'

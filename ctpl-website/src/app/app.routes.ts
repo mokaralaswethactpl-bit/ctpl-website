@@ -26,7 +26,6 @@ import { MarketPresenceComponent } from './pages/about/market-presence/market-pr
 import { Products } from './pages/products/products';
 import { Ais140Is16833Component } from './pages/products/ais/ais';
 import { EmbeddedEsimComponent } from './pages/products/e-sim/e-sim';
-import { GeoLimitsGsldComponent } from './pages/products/gsld/gsld';
 import { LimitsEpiComponent } from './pages/products/limits/limits';
 import { MotoreyeEfrtComponent } from './pages/products/motoreye/motoreye';
 import { Tranogo4gComponent } from './pages/products/TRANOGO-4G/TRANOGO-4G';
@@ -147,10 +146,7 @@ export const routes: Routes = [
     component: EmbeddedEsimComponent
   },
 
-  {
-    path: 'products/gsld',
-    component: GeoLimitsGsldComponent
-  },
+ 
 
   {
     path: 'products/limits',
@@ -498,11 +494,7 @@ export const routes: Routes = [
     pathMatch: 'full'
   },
 
-  {
-    path: 'page/geo-limits-gsld',
-    redirectTo: 'products/gsld',
-    pathMatch: 'full'
-  },
+  
 
   {
     path: 'page/limits-epi',

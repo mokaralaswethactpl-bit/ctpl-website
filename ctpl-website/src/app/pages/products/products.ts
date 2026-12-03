@@ -35,8 +35,6 @@ export class Products {
 
     'limits-epi': '/products/limits',
 
-    'geo-limits-gsld': '/products/gsld',
-
     'ais-140-is16833': '/products/ais',
 
     'embedded-esim': '/products/e-sim',

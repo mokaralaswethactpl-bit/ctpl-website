@@ -7133,3 +7133,43 @@ section.stat-strip .experience-about:hover {
 /* =========================================================
    END OF CTPL HOME PAGE STYLES
 ========================================================= */
+
+
+/* ==========================================
+   CTPL SERVICE CARD NUMBER ICONS
+========================================== */
+
+.digital-services .service-icon
+.placeholder-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  color: #7C3AED;
+
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* COMING SOON LABEL */
+
+.digital-services .service-coming-soon {
+  display: inline-flex;
+
+  margin-top: 12px;
+  padding: 7px 12px;
+
+  border: 1px solid #DDD0FF;
+  border-radius: 8px;
+
+  background: #F3E8FF;
+
+  color: #7C3AED;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}

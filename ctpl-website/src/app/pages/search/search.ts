@@ -26,9 +26,7 @@ export class SearchComponent {
     'limits-epi':
       'Electronic speed control for safer driving.',
 
-    'geo-limits-gsld':
-      'Location-aware and geofencing speed control.',
-
+   
     'ais-140-is16833':
       'AIS-140 vehicle location tracking and safety.',
 
