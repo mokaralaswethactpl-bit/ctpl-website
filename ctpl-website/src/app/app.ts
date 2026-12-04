@@ -314,6 +314,21 @@ export class App {
   ];
 
 
+// ==========================================
+// CTPL FLOATING WHATSAPP POPUP
+// ==========================================
+
+whatsappPopupOpen = false;
+
+toggleWhatsappPopup(): void {
+  this.whatsappPopupOpen = !this.whatsappPopupOpen;
+}
+
+closeWhatsappPopup(): void {
+  this.whatsappPopupOpen = false;
+}
+
+
   // ====================================================
   // 07. TOGGLE MEGA DROPDOWN MENU
   // ====================================================

@@ -1945,3 +1945,265 @@ max-height: calc(100dvh - 98px) !important;
   background: #F3E8FF !important;
   border-color: #7C3AED !important;
 }
+
+
+/* ==========================================
+   CTPL FLOATING WHATSAPP POPUP
+========================================== */
+
+.ctpl-whatsapp-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+
+  z-index: 99999;
+
+  font-family: inherit;
+}
+
+/* FLOATING BUTTON */
+
+.ctpl-whatsapp-float {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+  margin-left: auto;
+
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+
+  background: #25D366;
+  color: #FFFFFF;
+
+  box-shadow:
+    0 5px 20px rgba(37, 211, 102, 0.3);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ctpl-whatsapp-float:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0 8px 25px rgba(37, 211, 102, 0.42);
+}
+
+.ctpl-whatsapp-float svg {
+  width: 30px;
+  height: 30px;
+}
+
+.ctpl-whatsapp-button-close {
+  font-size: 35px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* POPUP */
+
+.ctpl-whatsapp-popup {
+  width: 355px;
+  max-width: calc(100vw - 32px);
+
+  margin-bottom: 14px;
+  padding: 16px;
+
+  box-sizing: border-box;
+
+  background: #FFFFFF;
+
+  border: 1px solid #E9DDFB;
+  border-radius: 20px;
+
+  box-shadow:
+    0 15px 50px rgba(42, 24, 75, 0.18);
+
+  animation: ctplWhatsappOpen 0.25s ease both;
+}
+
+/* HEADER */
+
+.ctpl-whatsapp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ctpl-whatsapp-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ctpl-whatsapp-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  background: #E9F9EF;
+  color: #168A45;
+
+  border-radius: 12px;
+  font-size: 21px;
+}
+
+.ctpl-whatsapp-heading h3 {
+  margin: 0;
+  color: #24183F;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.ctpl-whatsapp-heading p {
+  margin: 4px 0 0;
+  color: #80758D;
+  font-size: 11px;
+}
+
+.ctpl-whatsapp-close {
+  width: 30px;
+  height: 30px;
+
+  background: #F3E8FF;
+  border: none;
+  border-radius: 8px;
+
+  color: #7C3AED;
+  font-size: 22px;
+
+  cursor: pointer;
+}
+
+/* CONTACT OPTIONS */
+
+.ctpl-whatsapp-contact {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+  padding: 13px 10px;
+
+  border: 1px solid #E9DDFB;
+  border-radius: 12px;
+
+  margin-bottom: 9px;
+
+  background: #FFFFFF;
+  text-decoration: none !important;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.ctpl-whatsapp-contact:last-child {
+  margin-bottom: 0;
+}
+
+.ctpl-whatsapp-contact:hover {
+  background: #F8F3FF;
+  border-color: #B69AF2;
+  transform: translateX(3px);
+}
+
+.ctpl-whatsapp-contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  background: #F3E8FF;
+  border-radius: 10px;
+
+  font-size: 18px;
+}
+
+.ctpl-whatsapp-contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.ctpl-whatsapp-contact-info strong {
+  color: #24183F;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ctpl-whatsapp-contact-info small {
+  color: #746884;
+  font-size: 12px;
+}
+
+.ctpl-whatsapp-contact-arrow {
+  color: #7C3AED;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* OPEN ANIMATION */
+
+@keyframes ctplWhatsappOpen {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .ctpl-whatsapp-container {
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .ctpl-whatsapp-popup {
+    width: calc(100vw - 30px);
+    max-width: 355px;
+    padding: 14px;
+  }
+
+  .ctpl-whatsapp-float {
+    width: 54px;
+    height: 54px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctpl-whatsapp-popup {
+    animation: none;
+  }
+
+  .ctpl-whatsapp-float,
+  .ctpl-whatsapp-contact {
+    transition: none;
+  }
+}

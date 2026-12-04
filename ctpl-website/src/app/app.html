@@ -421,30 +421,144 @@
 </footer>
 
 
-<!-- ======================================
-     FLOATING WHATSAPP BUTTON
-====================================== -->
 
-<a
-  class="floating-contact"
-  href="https://wa.me/919100830636"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Chat with CTPL on WhatsApp"
-  title="Chat with us on WhatsApp"
->
+<!-- ==========================================
+     CTPL FLOATING WHATSAPP
+========================================== -->
 
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="30"
-    height="30"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    aria-hidden="true"
+<div class="ctpl-whatsapp-container">
+
+  <!-- WHATSAPP CONTACT POPUP -->
+
+  @if (whatsappPopupOpen) {
+
+    <div class="ctpl-whatsapp-popup">
+
+      <!-- POPUP HEADER -->
+
+      <div class="ctpl-whatsapp-header">
+
+        <div class="ctpl-whatsapp-heading">
+
+          <span class="ctpl-whatsapp-heading-icon">
+            ☎
+          </span>
+
+          <div>
+            <h3>Chat with CTPL</h3>
+            <p>Select a department to start chatting</p>
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="ctpl-whatsapp-close"
+          (click)="closeWhatsappPopup()"
+          aria-label="Close WhatsApp contacts"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <!-- SALES AND GENERAL ENQUIRIES -->
+
+      <a
+        class="ctpl-whatsapp-contact"
+        href="https://wa.me/919701841216"
+        target="_blank"
+        rel="noopener noreferrer"
+        (click)="closeWhatsappPopup()"
+      >
+
+        <span class="ctpl-whatsapp-contact-icon">💬</span>
+
+        <span class="ctpl-whatsapp-contact-info">
+          <strong>Sales &amp; General Enquiries</strong>
+          <small>+91 9701841216</small>
+        </span>
+
+        <span class="ctpl-whatsapp-contact-arrow">↗</span>
+
+      </a>
+
+      <!-- ACTIVATION AND RENEWAL -->
+
+      <a
+        class="ctpl-whatsapp-contact"
+        href="https://wa.me/919100777440"
+        target="_blank"
+        rel="noopener noreferrer"
+        (click)="closeWhatsappPopup()"
+      >
+
+        <span class="ctpl-whatsapp-contact-icon">💬</span>
+
+        <span class="ctpl-whatsapp-contact-info">
+          <strong>Activation &amp; Renewal Enquiries</strong>
+          <small>+91 9100777440</small>
+        </span>
+
+        <span class="ctpl-whatsapp-contact-arrow">↗</span>
+
+      </a>
+
+      <!-- CUSTOMER SUPPORT -->
+
+      <a
+        class="ctpl-whatsapp-contact"
+        href="https://wa.me/919100830636"
+        target="_blank"
+        rel="noopener noreferrer"
+        (click)="closeWhatsappPopup()"
+      >
+
+        <span class="ctpl-whatsapp-contact-icon">💬</span>
+
+        <span class="ctpl-whatsapp-contact-info">
+          <strong>Customer Support / Device Issues</strong>
+          <small>+91 9100830636</small>
+        </span>
+
+        <span class="ctpl-whatsapp-contact-arrow">↗</span>
+
+      </a>
+
+    </div>
+
+  }
+
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+
+  <button
+    type="button"
+    class="ctpl-whatsapp-float"
+    (click)="toggleWhatsappPopup()"
+    [attr.aria-expanded]="whatsappPopupOpen"
+    aria-label="Open CTPL WhatsApp contacts"
   >
 
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.793.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.214 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.004 0C5.373 0 .001 5.373.001 12c0 2.116.552 4.183 1.6 6.006L0 24l6.146-1.614A11.95 11.95 0 0012.004 24C18.627 24 24 18.627 24 12S18.627 0 12.004 0zm0 21.966a9.94 9.94 0 01-5.07-1.386l-.364-.216-3.647.957.973-3.555-.237-.365A9.94 9.94 0 012.034 12c0-5.494 4.472-9.966 9.97-9.966 5.494 0 9.962 4.472 9.962 9.966s-4.468 9.966-9.962 9.966z"/>
+    @if (whatsappPopupOpen) {
 
-  </svg>
+      <span class="ctpl-whatsapp-button-close">×</span>
 
-</a>
+    } @else {
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 32 32"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          d="M16 .8A15.1 15.1 0 0 0 3 23.5L.9 31l7.7-2A15.2 15.2 0 1 0 16 .8Zm0 27.5a12.2 12.2 0 0 1-6.2-1.7l-.4-.3-4.5 1.2 1.2-4.4-.3-.5A12.3 12.3 0 1 1 16 28.3Zm6.8-9.2c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7.4-.6c.1-.2 0-.5 0-.7l-1.2-2.8c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.3 1.6 3.5 3.9 5.5c2.3 2 4.5 2.8 5.9 3.2 1 .3 1.9.3 2.6.2.8-.1 2.2-.9 2.5-1.8.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.5Z"
+        />
+      </svg>
+
+    }
+
+  </button>
+
+</div>
