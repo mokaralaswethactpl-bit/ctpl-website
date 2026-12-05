@@ -1,14 +1,17 @@
 /* ======================================================
    CTPL E-SIM VALIDITY PAGE
 
-   Header : Titanium Purple
-   Theme  : Light Only
-   Header : Static / No Animation
+   Theme       : Light Only
+   Header      : Titanium Purple
+   Portal      : Muted Royal Amethyst
+   Animation   : Precision Border Reveal
+   Support     : Luxury Silk Wave
+   Accent      : #7C3AED
 ====================================================== */
 
 
 /* ==========================================
-   01. THEME VARIABLES
+   01. CENTRALIZED THEME VARIABLES
 ========================================== */
 
 :host {
@@ -18,23 +21,29 @@
 
   color-scheme: light;
 
-  /* Primary Colours */
+
+  /* Primary Brand Colours */
 
   --esim-primary: #7C3AED;
   --esim-primary-hover: #6D28D9;
+  --esim-primary-active: #5B21B6;
   --esim-accent-light: #A78BFA;
+
 
   /* Text Colours */
 
   --esim-navy: #24183F;
   --esim-text: #635B70;
+  --esim-white: #FFFFFF;
 
-  /* Light Surfaces */
+
+  /* Light Page Surfaces */
 
   --esim-bg: #FAF8FF;
   --esim-card: #FFFFFF;
   --esim-border: #DFD1F8;
   --esim-icon-bg: #F1EAFE;
+
 
   /* Titanium Purple Header */
 
@@ -45,6 +54,52 @@
   --esim-hero-text: #FFFFFF;
   --esim-hero-muted: #DED3EE;
 
+
+  /* Muted Royal Amethyst Logo Panel */
+
+  --esim-portal-start: #47335F;
+  --esim-portal-middle: #594374;
+  --esim-portal-end: #654C85;
+
+
+  /* Portal Card Surface */
+
+  --esim-portal-surface: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #F4EEFC 50%,
+    #E9DDF7 100%
+  );
+
+
+  /* Luxury Silk Wave Colours */
+
+  --esim-silk-white: #FFFFFF;
+  --esim-silk-light: #F5EFFC;
+  --esim-silk-lavender: #E1D0F6;
+  --esim-silk-border: #E2D2F7;
+
+  --esim-silk-heading: #28183E;
+  --esim-silk-text: #51465F;
+
+
+  /* Card Radius */
+
+  --esim-portal-radius: 14px;
+  --esim-logo-radius: 10px;
+  --esim-silk-radius: 24px;
+
+
+  /* Animation Settings */
+
+  --esim-animation-colour: var(--esim-primary);
+
+  --esim-border-duration: 1.3s;
+
+  --esim-animation-easing:
+    cubic-bezier(.25, .7, .25, 1);
+
+
   /* Common Shadows */
 
   --esim-card-shadow:
@@ -52,6 +107,13 @@
 
   --esim-card-hover-shadow:
     0 18px 38px rgba(82, 42, 142, .12);
+
+  --esim-button-shadow:
+    0 6px 18px rgba(124, 58, 237, .22);
+
+  --esim-silk-shadow:
+    0 15px 40px rgba(75, 40, 125, .10);
+
 }
 
 
@@ -109,12 +171,12 @@
   &::before {
     content: '' !important;
 
-    display: block !important;
-
     position: absolute;
 
     inset: 0;
     z-index: 0;
+
+    display: block !important;
 
     background: repeating-linear-gradient(
       -3deg,
@@ -151,8 +213,6 @@
   &::after {
     content: '' !important;
 
-    display: block !important;
-
     position: absolute;
 
     top: -45%;
@@ -161,6 +221,8 @@
     left: auto;
 
     z-index: 0;
+
+    display: block !important;
 
     width: 44%;
     height: 200%;
@@ -216,7 +278,7 @@
   }
 
 
-  /* Header Label */
+  /* Header Eyebrow */
 
   .esim-validity-eyebrow {
     display: block;
@@ -234,7 +296,7 @@
   }
 
 
-  /* Main Header Title */
+  /* Header Title */
 
   h1 {
     position: relative;
@@ -272,7 +334,7 @@
   }
 
 
-  /* Disable Header Animations */
+  /* Disable All Header Animations */
 
   *,
   *::before,
@@ -281,11 +343,13 @@
     transition: none !important;
   }
 
+
   .will-reveal,
   .will-reveal.is-visible {
     opacity: 1 !important;
     transform: none !important;
   }
+
 }
 
 
@@ -310,7 +374,7 @@
   background:
     rgba(255, 255, 255, .08) !important;
 
-  color: #FFFFFF !important;
+  color: var(--esim-white) !important;
 
   border:
     1px solid rgba(255, 255, 255, .35);
@@ -338,7 +402,7 @@
   .esim-validity-back-arrow {
     display: inline-block;
 
-    color: #FFFFFF;
+    color: var(--esim-white);
 
     font-size: 18px;
     line-height: 1;
@@ -356,19 +420,23 @@
     border-color:
       rgba(255, 255, 255, .55);
 
-    color: #FFFFFF !important;
+    color: var(--esim-white) !important;
 
     transform: none !important;
   }
+
 
   &:active {
     transform: none !important;
   }
 
+
   &:focus-visible {
-    outline: 2px solid #FFFFFF;
+    outline: 2px solid var(--esim-white);
+
     outline-offset: 4px;
   }
+
 }
 
 
@@ -388,6 +456,7 @@
   padding: 60px 20px 70px;
 
   background: var(--esim-bg);
+
   color: var(--esim-navy);
 }
 
@@ -437,7 +506,7 @@
   }
 
 
-  /* Common Text Colours */
+  /* Common Heading Colours */
 
   h3,
   h4,
@@ -445,10 +514,16 @@
     color: var(--esim-navy);
   }
 
+
+  /* Common Description Colours */
+
   p,
   li {
     color: var(--esim-text);
   }
+
+
+  /* Common Links */
 
   a {
     color: var(--esim-primary);
@@ -457,6 +532,7 @@
       color: var(--esim-primary-hover);
     }
   }
+
 }
 
 
@@ -481,7 +557,7 @@
 
 
 /* ==========================================
-   08. THREE LOGO CARDS GRID
+   08. THREE PORTAL CARDS GRID
 ========================================== */
 
 .esim-validity-grid {
@@ -493,17 +569,22 @@
   align-items: stretch;
 
   width: 100%;
+  min-width: 0;
 
   gap: 25px;
 }
 
 
 /* ==========================================
-   09. E-SIM LOGO CARDS
+   09. PORTAL CARDS
+       PRECISION BORDER REVEAL
 ========================================== */
 
 .esim-validity-grid .esim-validity-logo {
   position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
 
   display: flex;
 
@@ -513,48 +594,113 @@
 
   width: 100%;
   min-width: 0;
-  min-height: 250px;
+  min-height: 270px;
 
-  padding: 30px 20px 24px;
+  margin: 0;
+  padding: 18px;
 
-  background: #FAF8FF;
+  background: var(--esim-portal-surface);
 
   border: 1px solid var(--esim-border);
-  border-radius: 14px;
+  border-radius: var(--esim-portal-radius);
 
   text-align: center;
 
-  box-shadow:
-    0 6px 18px rgba(62, 30, 113, .04);
+  box-shadow: var(--esim-card-shadow);
 
   transform: none !important;
 
   transition:
-    border-color .25s ease,
-    background-color .25s ease,
-    box-shadow .25s ease;
+    border-color .35s ease,
+    box-shadow .35s ease;
 
 
-  /* Static Card Hover Effect */
+  /* Card Hover And Keyboard Focus */
 
-  &:hover {
-    background: #FFFFFF;
-
+  &:hover,
+  &:focus-within {
     border-color: var(--esim-accent-light);
 
-    box-shadow:
-      var(--esim-card-hover-shadow);
+    box-shadow: var(--esim-card-hover-shadow);
 
     transform: none !important;
+
+
+    /* Reveal Animated Border */
+
+    .esim-precision-border rect {
+      stroke-dashoffset: 0;
+    }
+
+
+    /* Button Background */
+
+    .esim-go-label {
+      background: var(--esim-primary-hover);
+
+      border-color:
+        var(--esim-primary-hover);
+    }
+
+
+    /* Arrow Movement */
+
+    .esim-go-arrow {
+      transform: translate(3px, -3px);
+    }
+
   }
+
 }
 
 
 /* ==========================================
-   10. ORIGINAL LOGO IMAGES
+   10. MUTED ROYAL AMETHYST LOGO PANEL
+========================================== */
+
+.esim-validity-grid .esim-logo-panel {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex: 1 1 auto;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 180px;
+
+  padding: 18px;
+
+  background: linear-gradient(
+    135deg,
+    var(--esim-portal-start) 0%,
+    var(--esim-portal-middle) 50%,
+    var(--esim-portal-end) 100%
+  );
+
+  border:
+    1px solid rgba(255, 255, 255, .18);
+
+  border-radius: var(--esim-logo-radius);
+
+  overflow: hidden;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, .08);
+
+}
+
+
+/* ==========================================
+   11. ORIGINAL LOGO IMAGES
 ========================================== */
 
 .esim-validity-grid .esim-validity-logo img {
+  position: relative;
+
   display: block;
 
   width: 100%;
@@ -562,6 +708,7 @@
   height: 140px;
 
   margin: 0 auto;
+  padding: 0;
 
   object-fit: contain;
   object-position: center;
@@ -570,6 +717,10 @@
 
   filter: none !important;
   opacity: 1 !important;
+  visibility: visible !important;
+
+  mix-blend-mode: normal;
+
   transform: none !important;
 
   animation: none !important;
@@ -578,30 +729,37 @@
 
 
 /* ==========================================
-   11. GO LABEL
-   Original non-clickable element
+   12. FUNCTIONAL GO BUTTON
 ========================================== */
 
 .esim-validity-grid .esim-go-label {
+  position: relative;
+
+  z-index: 2;
+
   display: inline-flex;
 
   align-items: center;
   justify-content: center;
 
+  gap: 12px;
+
   flex-shrink: 0;
 
-  min-width: 85px;
-  min-height: 39px;
+  min-width: 110px;
+  min-height: 42px;
 
-  margin-top: 22px;
-  padding: 9px 20px;
+  max-width: 100%;
+
+  margin-top: 20px;
+  padding: 10px 22px;
 
   background: var(--esim-primary);
 
-  color: #FFFFFF !important;
+  color: var(--esim-white) !important;
 
   border: 1px solid var(--esim-primary);
-  border-radius: 6px;
+  border-radius: 7px;
 
   font-size: 14px;
   font-weight: 700;
@@ -609,49 +767,224 @@
 
   text-decoration: none;
 
+  cursor: pointer;
+
+  pointer-events: auto;
+
   transform: none !important;
+
+  transition:
+    background-color .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+
+
+  /* Button Hover Effect */
+
+  &:hover {
+    background: var(--esim-primary-hover);
+
+    color: var(--esim-white) !important;
+
+    border-color:
+      var(--esim-primary-hover);
+
+    text-decoration: none;
+
+    box-shadow: var(--esim-button-shadow);
+  }
+
+
+  /* Button Active State */
+
+  &:active {
+    background: var(--esim-primary-active);
+
+    color: var(--esim-white) !important;
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 2px solid var(--esim-primary);
+
+    outline-offset: 4px;
+  }
+
 }
 
 
 /* ==========================================
-   12. E-SIM SUPPORT SECTION
+   13. GO BUTTON ARROW
+========================================== */
+
+.esim-validity-grid .esim-go-arrow {
+  display: inline-block;
+
+  color: var(--esim-white) !important;
+
+  font-size: 17px;
+  line-height: 1;
+
+  pointer-events: none;
+
+  transition:
+    transform .3s var(--esim-animation-easing);
+}
+
+
+/* ==========================================
+   14. PRECISION BORDER REVEAL ANIMATION
+
+   Trigger  : Hover / Keyboard Focus
+   Duration : 1.3 Seconds
+========================================== */
+
+.esim-validity-grid .esim-precision-border {
+  position: absolute;
+
+  inset: 0;
+  z-index: 3;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: none;
+  max-height: none;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+
+  overflow: visible;
+
+  pointer-events: none;
+
+
+  /* Animated SVG Outline */
+
+  rect {
+    x: 1px;
+    y: 1px;
+
+    width: calc(100% - 2px);
+    height: calc(100% - 2px);
+
+    rx: 13px;
+    ry: 13px;
+
+    fill: none;
+
+    stroke: var(--esim-animation-colour);
+    stroke-width: 2px;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+
+    vector-effect: non-scaling-stroke;
+
+    transition:
+      stroke-dashoffset
+      var(--esim-border-duration)
+      var(--esim-animation-easing);
+
+    pointer-events: none;
+  }
+
+}
+
+
+/* ======================================================
+   LUXURY SILK WAVE — SUPPORT SECTION
+====================================================== */
+
+
+/* ==========================================
+   15. SUPPORT SECTION WRAPPER
 ========================================== */
 
 .esim-validity-support {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 30px 5% 70px;
+
+  background: var(--esim-bg) !important;
+
+  color: var(--esim-navy);
+}
+
+
+/* ==========================================
+   16. LUXURY SILK WAVE CARD
+========================================== */
+
+.esim-silk-card {
   position: relative;
 
   isolation: isolate;
   overflow: hidden;
 
   width: 100%;
+  min-width: 0;
 
-  padding: 75px 20px;
+  margin: 0 auto;
+  padding: 75px 30px;
 
-  background: linear-gradient(
-    120deg,
-    #241438 0%,
-    #34204F 100%
-  ) !important;
+  background: radial-gradient(
+    ellipse at center,
+    var(--esim-silk-white) 0%,
+    var(--esim-silk-light) 45%,
+    var(--esim-silk-lavender) 100%
+  );
 
-  color: #FFFFFF;
+  border: 1px solid var(--esim-silk-border);
+
+  border-radius: var(--esim-silk-radius);
+
+  box-shadow:
+    var(--esim-silk-shadow),
+    inset 0 2px 3px rgba(255, 255, 255, .95);
+
+  animation: none;
+  transition: none;
 }
 
 
 /* ==========================================
-   13. NETWORK BACKGROUND GRAPHIC
+   17. STATIC SILK WAVE BACKGROUND
 ========================================== */
 
-.esim-validity-support .vlt-network-background {
+.esim-silk-background {
   position: absolute;
 
   inset: 0;
   z-index: 0;
 
-  pointer-events: none;
+  width: 100%;
+  height: 100%;
+
   overflow: hidden;
 
+  pointer-events: none;
 
-  /* Original Network SVG */
+  animation: none !important;
+  transition: none !important;
+
+
+  /* Original SVG Wave Layers */
 
   svg {
     display: block;
@@ -659,42 +992,102 @@
     width: 100%;
     height: 100%;
 
-    opacity: .45;
+    max-width: none;
+
+    opacity: 1;
+
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
   }
+
 }
 
 
 /* ==========================================
-   14. SUPPORT CONTENT
+   18. SILK WAVE CONTENT
 ========================================== */
 
 .esim-validity-support .vlt-support-content {
   position: relative;
 
-  z-index: 1;
+  z-index: 2;
 
-  width: 90%;
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
   max-width: 1100px;
+  min-width: 0;
 
   margin: 0 auto;
+  padding: 0;
 
   text-align: center;
+
+
+  /* Support Eyebrow */
+
+  .esim-support-eyebrow {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    max-width: 100%;
+
+    margin: 0 0 24px;
+    padding: 10px 22px;
+
+    background: linear-gradient(
+      145deg,
+      #F8F4FF,
+      #E2D2F8
+    );
+
+    color: var(--esim-primary-active);
+
+    border: 1px solid var(--esim-white);
+    border-radius: 50px;
+
+    box-shadow:
+      0 4px 12px rgba(92, 48, 145, .08),
+      inset 0 1px 2px rgba(255, 255, 255, .95);
+
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    text-align: center;
+
+    overflow-wrap: break-word;
+  }
 
 
   /* Support Heading */
 
   h2 {
+    position: relative;
+
     max-width: 950px;
 
     margin: 0 auto 24px;
 
-    color: #FFFFFF !important;
+    color: var(--esim-silk-heading) !important;
 
-    font-size: clamp(28px, 3.4vw, 46px);
+    font-size: clamp(28px, 3.5vw, 46px);
     font-weight: 800;
-    line-height: 1.3;
+    line-height: 1.25;
 
-    letter-spacing: -1px;
+    letter-spacing: -1.2px;
+
+    text-align: center;
 
     overflow-wrap: break-word;
   }
@@ -703,47 +1096,62 @@
   /* Support Description */
 
   p {
+    position: relative;
+
     max-width: 850px;
 
     margin: 0 auto 32px;
 
-    color: #DED4F0 !important;
+    color: var(--esim-silk-text) !important;
 
     font-size: 16px;
+    font-weight: 400;
     line-height: 1.9;
+
+    text-align: center;
 
     overflow-wrap: break-word;
   }
+
 }
 
 
 /* ==========================================
-   15. GET SUPPORT BUTTON
+   19. PREMIUM GET SUPPORT BUTTON
 ========================================== */
 
 .esim-validity-support .vlt-support-button {
+  position: relative;
+
   display: inline-flex;
 
   align-items: center;
   justify-content: center;
 
-  gap: 12px;
+  gap: 14px;
 
+  min-width: 180px;
   min-height: 48px;
   max-width: 100%;
 
-  padding: 13px 28px;
+  padding: 14px 28px;
 
   background: linear-gradient(
-    120deg,
-    var(--esim-primary-hover),
-    var(--esim-primary)
+    135deg,
+    var(--esim-primary),
+    var(--esim-primary-hover)
   );
 
-  color: #FFFFFF !important;
+  color: var(--esim-white) !important;
 
-  border: 1px solid transparent;
-  border-radius: 7px;
+  border:
+    1px solid rgba(255, 255, 255, .5);
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 8px 20px rgba(124, 58, 237, .22),
+    inset 0 1px 2px rgba(255, 255, 255, .20);
 
   font-size: 14px;
   font-weight: 800;
@@ -753,56 +1161,87 @@
 
   cursor: pointer;
 
+  animation: none;
+
   transition:
-    background-color .2s ease,
-    border-color .2s ease,
-    box-shadow .2s ease,
-    transform .2s ease;
+    background-color .25s ease,
+    box-shadow .25s ease;
 
 
-  /* Support Button Hover */
+  /* Support Button Arrow */
+
+  span {
+    display: inline-block;
+
+    color: var(--esim-white);
+
+    font-size: 18px;
+    line-height: 1;
+  }
+
+
+  /* Button Hover Effect */
 
   &:hover {
     background: var(--esim-primary-hover);
 
-    color: #FFFFFF !important;
-
-    border-color: #C4B5FD;
-
-    transform: translateY(-3px);
+    color: var(--esim-white) !important;
 
     box-shadow:
-      0 8px 20px rgba(124, 58, 237, .25);
+      0 10px 24px rgba(124, 58, 237, .28);
+
+    transform: none;
+
+    text-decoration: none;
+  }
+
+
+  /* Button Active State */
+
+  &:active {
+    background: var(--esim-primary-active);
+
+    transform: none;
   }
 
 
   /* Keyboard Accessibility */
 
   &:focus-visible {
-    outline: 2px solid #FFFFFF;
-    outline-offset: 4px;
+    outline: 2px solid var(--esim-primary);
+
+    outline-offset: 5px;
   }
+
 }
 
 
+/* ======================================================
+   RESPONSIVE DESIGN
+====================================================== */
+
+
 /* ==========================================
-   16. TABLET HEADER RESPONSIVE
+   20. TABLET HEADER RESPONSIVE
 ========================================== */
 
 @media (max-width: 1024px) {
 
   :host .esim-validity-hero::after {
     right: -25%;
+
     width: 48%;
   }
+
 }
 
 
 /* ==========================================
-   17. TABLET RESPONSIVE DESIGN
+   21. TABLET RESPONSIVE DESIGN
 ========================================== */
 
 @media (max-width: 900px) {
+
 
   /* Information Section */
 
@@ -811,49 +1250,76 @@
   }
 
 
-  /* Main Information Card */
+  /* Information Card */
 
   .esim-validity-info .vlt-info-card {
     padding: 35px;
   }
 
 
-  /* Logo Cards Grid */
+  /* Portal Cards Grid */
 
   .esim-validity-grid {
     gap: 15px;
   }
 
 
-  /* Logo Cards */
+  /* Portal Cards */
 
   .esim-validity-grid .esim-validity-logo {
-    min-height: 220px;
+    min-height: 230px;
 
-    padding: 24px 14px;
+    padding: 14px;
   }
 
 
-  /* Logo Images */
+  /* Logo Panel */
+
+  .esim-validity-grid .esim-logo-panel {
+    min-height: 150px;
+
+    padding: 15px;
+  }
+
+
+  /* Original Logo Images */
 
   .esim-validity-grid .esim-validity-logo img {
     height: 120px;
   }
 
 
-  /* Support Section */
+  /* Go Button */
+
+  .esim-validity-grid .esim-go-label {
+    min-width: 100px;
+
+    margin-top: 18px;
+  }
+
+
+  /* Luxury Silk Support Section */
 
   .esim-validity-support {
-    padding: 65px 20px;
+    padding: 25px 4% 55px;
   }
+
+
+  /* Luxury Silk Card */
+
+  .esim-silk-card {
+    padding: 60px 25px;
+  }
+
 }
 
 
 /* ==========================================
-   18. MOBILE RESPONSIVE DESIGN
+   22. MOBILE RESPONSIVE DESIGN
 ========================================== */
 
 @media (max-width: 768px) {
+
 
   /* Titanium Purple Header */
 
@@ -874,6 +1340,7 @@
 
     &::after {
       right: -35%;
+
       width: 55%;
 
       opacity: .65 !important;
@@ -904,12 +1371,14 @@
 
     p {
       font-size: 13px;
+
       line-height: 1.7;
     }
+
   }
 
 
-  /* Back to Home Button */
+  /* Back To Home Button */
 
   :host .esim-validity-hero .esim-validity-back-btn {
     min-height: 38px;
@@ -927,7 +1396,7 @@
   }
 
 
-  /* Main Information Card */
+  /* Information Card */
 
   .esim-validity-info .vlt-info-card {
     padding: 25px 20px;
@@ -946,11 +1415,12 @@
     margin-bottom: 28px;
 
     font-size: 14px;
+
     line-height: 1.8;
   }
 
 
-  /* Single Column Logo Grid */
+  /* Single Column Portal Cards */
 
   .esim-validity-grid {
     grid-template-columns:
@@ -960,12 +1430,21 @@
   }
 
 
-  /* Logo Cards */
+  /* Portal Cards */
 
   .esim-validity-grid .esim-validity-logo {
-    min-height: 200px;
+    min-height: 230px;
 
-    padding: 24px 18px;
+    padding: 16px;
+  }
+
+
+  /* Logo Panel */
+
+  .esim-validity-grid .esim-logo-panel {
+    min-height: 150px;
+
+    padding: 15px;
   }
 
 
@@ -973,50 +1452,84 @@
 
   .esim-validity-grid .esim-validity-logo img {
     max-width: 230px;
+
     height: 120px;
   }
 
 
-  /* GO Label */
+  /* Go Button */
 
   .esim-validity-grid .esim-go-label {
     margin-top: 18px;
   }
 
 
-  /* Support Section */
+  /* Luxury Silk Support Section */
 
   .esim-validity-support {
-    padding: 50px 15px;
+    padding: 20px 15px 45px;
+  }
+
+
+  /* Luxury Silk Card */
+
+  .esim-silk-card {
+    padding: 50px 22px;
+
+    border-radius: 18px;
   }
 
 
   /* Support Content */
 
   .esim-validity-support .vlt-support-content {
-    width: 100%;
+
+
+    /* Support Label */
+
+    .esim-support-eyebrow {
+      margin-bottom: 20px;
+
+      padding: 8px 15px;
+
+      font-size: 10px;
+
+      letter-spacing: 1px;
+    }
+
+
+    /* Support Heading */
 
     h2 {
       margin-bottom: 18px;
 
       font-size: 29px;
+
+      letter-spacing: -.5px;
     }
+
+
+    /* Support Description */
 
     p {
       margin-bottom: 25px;
 
       font-size: 14px;
+
       line-height: 1.8;
     }
+
   }
+
 }
 
 
 /* ==========================================
-   19. SMALL MOBILE SCREENS
+   23. SMALL MOBILE SCREENS
 ========================================== */
 
 @media (max-width: 480px) {
+
 
   /* Header Title */
 
@@ -1043,28 +1556,40 @@
   }
 
 
-  /* Logo Card */
+  /* Portal Cards */
 
   .esim-validity-grid .esim-validity-logo {
-    min-height: 190px;
+    min-height: 210px;
 
-    padding: 20px 14px;
+    padding: 12px;
   }
 
 
-  /* Logo Image */
+  /* Logo Panel */
+
+  .esim-validity-grid .esim-logo-panel {
+    min-height: 135px;
+
+    padding: 12px;
+  }
+
+
+  /* Original Logo Images */
 
   .esim-validity-grid .esim-validity-logo img {
     max-width: 200px;
+
     height: 110px;
   }
 
 
-  /* GO Label */
+  /* Go Button */
 
   .esim-validity-grid .esim-go-label {
-    min-width: 80px;
-    min-height: 36px;
+    min-width: 90px;
+    min-height: 44px;
+
+    margin-top: 16px;
 
     padding: 8px 18px;
 
@@ -1072,23 +1597,73 @@
   }
 
 
+  /* Go Arrow */
+
+  .esim-validity-grid .esim-go-arrow {
+    font-size: 15px;
+  }
+
+
+  /* Luxury Silk Support Section */
+
+  .esim-validity-support {
+    padding: 15px 12px 35px;
+  }
+
+
+  /* Luxury Silk Card */
+
+  .esim-silk-card {
+    padding: 40px 16px;
+
+    border-radius: 15px;
+  }
+
+
+  /* Support Content */
+
+  .esim-validity-support .vlt-support-content {
+
+    h2 {
+      font-size: 25px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+
+  }
+
+
   /* Support Button */
 
   .esim-validity-support .vlt-support-button {
+    min-width: 150px;
     min-height: 44px;
 
-    padding: 12px 22px;
+    padding: 12px 20px;
 
     font-size: 13px;
   }
+
+
+  /* Reduce Wave Intensity On Mobile */
+
+  .esim-silk-background {
+    opacity: .6;
+  }
+
 }
 
 
 /* ==========================================
-   20. VERY SMALL MOBILE SCREENS
+   24. VERY SMALL MOBILE SCREENS
 ========================================== */
 
 @media (max-width: 380px) {
+
+
+  /* Information Card */
 
   .esim-validity-info .vlt-info-card {
     padding: 18px 14px;
@@ -1099,24 +1674,76 @@
   }
 
 
+  /* Portal Cards Grid */
+
   .esim-validity-grid {
     gap: 14px;
   }
 
 
+  /* Portal Cards */
+
   .esim-validity-grid .esim-validity-logo {
-    min-height: 180px;
+    min-height: 200px;
   }
 
+
+  /* Logo Panel */
+
+  .esim-validity-grid .esim-logo-panel {
+    min-height: 125px;
+
+    padding: 10px;
+  }
+
+
+  /* Luxury Silk Card */
+
+  .esim-silk-card {
+    padding: 35px 14px;
+  }
+
+
+  /* Support Heading */
 
   .esim-validity-support .vlt-support-content h2 {
-    font-size: 26px;
+    font-size: 23px;
   }
+
+}
+
+
+/* ======================================================
+   ACCESSIBILITY
+====================================================== */
+
+
+/* ==========================================
+   25. TOUCH SCREEN SUPPORT
+========================================== */
+
+@media (hover: none) {
+
+  .esim-validity-grid .esim-validity-logo {
+
+    &:active {
+      border-color: var(--esim-primary);
+
+      .esim-precision-border rect {
+        stroke-dashoffset: 0;
+
+        transition: none;
+      }
+
+    }
+
+  }
+
 }
 
 
 /* ==========================================
-   21. REDUCED MOTION ACCESSIBILITY
+   26. REDUCED MOTION ACCESSIBILITY
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1126,26 +1753,137 @@
   }
 
 
+  /* Disable Animations And Transitions */
+
   .esim-validity-logo,
   .esim-validity-logo img,
+  .esim-logo-panel,
   .esim-go-label,
+  .esim-go-arrow,
+  .esim-precision-border rect,
+  .esim-silk-card,
+  .esim-silk-background,
+  .esim-silk-background svg,
   .vlt-support-button,
   .esim-validity-back-btn,
   .esim-validity-back-arrow {
+
     animation: none !important;
+
     transition: none !important;
+
   }
 
 
+  /* Disable Movement */
+
   .esim-validity-logo:hover,
   .esim-validity-logo:hover img,
+  .esim-validity-logo:hover .esim-go-arrow,
+  .esim-validity-logo:focus-within .esim-go-arrow,
   .vlt-support-button:hover,
+  .vlt-support-button:active,
   .esim-validity-back-btn:hover,
   .esim-validity-back-btn:active,
   .esim-validity-back-btn:hover
   .esim-validity-back-arrow {
+
     transform: none !important;
+
   }
+
+}
+
+
+/* ==========================================
+   27. HIGH CONTRAST ACCESSIBILITY
+========================================== */
+
+@media (forced-colors: active) {
+
+
+  /* Portal Card Border */
+
+  .esim-validity-grid .esim-validity-logo {
+    border: 1px solid CanvasText;
+  }
+
+
+  /* Preserve Original Logo Contrast */
+
+  .esim-validity-grid .esim-logo-panel {
+    forced-color-adjust: none;
+  }
+
+
+  /* Go Button */
+
+  .esim-validity-grid .esim-go-label {
+    background: ButtonFace;
+
+    color: ButtonText !important;
+
+    border: 1px solid ButtonText;
+  }
+
+
+  /* Go Arrow */
+
+  .esim-validity-grid .esim-go-arrow {
+    color: ButtonText !important;
+  }
+
+
+  /* Animated Border */
+
+  .esim-validity-grid .esim-precision-border rect {
+    stroke: Highlight;
+  }
+
+
+  /* Luxury Silk Card */
+
+  .esim-silk-card {
+    background: Canvas;
+
+    border: 1px solid CanvasText;
+  }
+
+
+  /* Disable Decorative Background */
+
+  .esim-silk-background {
+    display: none;
+  }
+
+
+  /* Support Text */
+
+  .esim-validity-support .vlt-support-content {
+
+    h2,
+    p,
+    .esim-support-eyebrow {
+      color: CanvasText !important;
+    }
+
+  }
+
+
+  /* Support Button */
+
+  .esim-validity-support .vlt-support-button {
+    background: ButtonFace;
+
+    color: ButtonText !important;
+
+    border: 1px solid ButtonText;
+
+    span {
+      color: ButtonText !important;
+    }
+  }
+
 }
 
 

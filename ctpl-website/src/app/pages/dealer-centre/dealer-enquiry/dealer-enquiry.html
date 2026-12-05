@@ -1,7 +1,10 @@
+<!-- ==================================================
+     CTPL DEALER ENQUIRY PAGE
+================================================== -->
 
-<!-- =====================================
-     DEALER ENQUIRY PAGE HEADER
-===================================== -->
+<!-- ==========================================
+     01. PAGE HEADER — TITANIUM PURPLE
+========================================== -->
 
 <section class="de-image-hero">
 
@@ -18,14 +21,9 @@
       partnerships and grow your business with CTPL.
     </p>
 
-    <!-- BACK TO HOME BUTTON -->
-
     <a routerLink="/" class="de-back-home-btn">
-
-      <span class="de-back-arrow">←</span>
-
+      <span class="de-back-arrow" aria-hidden="true">←</span>
       Back to Home
-
     </a>
 
   </div>
@@ -33,49 +31,56 @@
 </section>
 
 
-<!-- =====================================
-     BECOME AN AUTHORIZED DEALER
-===================================== -->
+<!-- ==========================================
+     02. DEALER ENQUIRY FORM SECTION
+========================================== -->
 
 <section class="de-form-section">
 
   <div class="de-form-card">
 
-    <h2>Become an Authorized Dealer</h2>
+    <!-- FORM HEADING -->
 
-    <p>
-      Join our growing network of authorized dealers
-      and partners. We work closely with our channel
-      partners to deliver certified technology
-      solutions, product support, and long-term
-      collaboration opportunities.
-    </p>
+    <div class="de-form-heading">
+
+      <h2>Become an Authorized Dealer</h2>
+
+      <p>
+        Join our growing network of authorized dealers
+        and partners. We work closely with our channel
+        partners to deliver certified technology
+        solutions, product support, and long-term
+        collaboration opportunities.
+      </p>
+
+    </div>
+
+
+    <!-- FORM INSTRUCTION -->
 
     <p class="de-form-instruction">
-
       <strong>
         Submit your details to explore dealership
         requirements, onboarding process, and
         partnership benefits
       </strong>
-
     </p>
 
 
-    <!-- =====================================
-         DEALER ENQUIRY FORM
-    ===================================== -->
+    <!-- ======================================
+         03. DEALER ENQUIRY FORM
+    ====================================== -->
 
     <form
       [formGroup]="dealerForm"
       (ngSubmit)="submitEnquiry()"
+      [attr.aria-busy]="isSubmitting"
       novalidate
     >
 
       <div class="de-form-grid">
 
-
-        <!-- NAME -->
+        <!-- NAME FIELD -->
 
         <div class="de-field">
 
@@ -83,17 +88,41 @@
             Name <span>*</span>
           </label>
 
-          <input
-            id="de-name"
-            type="text"
-            formControlName="name"
-            placeholder="Name"
-            autocomplete="name"
-          />
+          <div class="de-input-wrapper">
+
+            <svg
+              class="de-field-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+            </svg>
+
+            <input
+              id="de-name"
+              type="text"
+              formControlName="name"
+              placeholder="Enter your name"
+              autocomplete="name"
+              aria-required="true"
+              [attr.aria-invalid]="showError('name')"
+              [attr.aria-describedby]="
+                showError('name') ? 'de-name-error' : null
+              "
+            />
+
+          </div>
 
           @if (showError('name')) {
 
-            <small>
+            <small id="de-name-error">
               Please enter your name.
             </small>
 
@@ -102,7 +131,7 @@
         </div>
 
 
-        <!-- PHONE NUMBER -->
+        <!-- PHONE NUMBER FIELD -->
 
         <div class="de-field">
 
@@ -110,16 +139,52 @@
             Phone Number <span>*</span>
           </label>
 
-          <input
-            id="de-phone"
-            type="tel"
-            formControlName="phone"
-            autocomplete="tel"
-          />
+          <div class="de-input-wrapper">
+
+            <svg
+              class="de-field-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M22 16.9v3a2 2 0 0 1-2.2 2
+                   19.8 19.8 0 0 1-8.6-3.1
+                   19.5 19.5 0 0 1-6-6
+                   19.8 19.8 0 0 1-3.1-8.7
+                   A2 2 0 0 1 4.1 2h3
+                   a2 2 0 0 1 2 1.7l.7 3
+                   a2 2 0 0 1-.5 2L8 10
+                   a16 16 0 0 0 6 6l1.3-1.3
+                   a2 2 0 0 1 2-.5l3 .7
+                   a2 2 0 0 1 1.7 2Z"
+              />
+            </svg>
+
+            <input
+              id="de-phone"
+              type="tel"
+              formControlName="phone"
+              placeholder="Enter phone number"
+              autocomplete="tel"
+              inputmode="tel"
+              aria-required="true"
+              [attr.aria-invalid]="showError('phone')"
+              [attr.aria-describedby]="
+                showError('phone') ? 'de-phone-error' : null
+              "
+            />
+
+          </div>
 
           @if (showError('phone')) {
 
-            <small>
+            <small id="de-phone-error">
               Enter a valid 10-digit phone number.
             </small>
 
@@ -128,7 +193,7 @@
         </div>
 
 
-        <!-- EMAIL -->
+        <!-- EMAIL FIELD -->
 
         <div class="de-field">
 
@@ -136,17 +201,41 @@
             Email <span>*</span>
           </label>
 
-          <input
-            id="de-email"
-            type="email"
-            formControlName="email"
-            placeholder="Email Address"
-            autocomplete="email"
-          />
+          <div class="de-input-wrapper">
+
+            <svg
+              class="de-field-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="3"/>
+              <path d="m3 7 9 6 9-6"/>
+            </svg>
+
+            <input
+              id="de-email"
+              type="email"
+              formControlName="email"
+              placeholder="Enter email address"
+              autocomplete="email"
+              aria-required="true"
+              [attr.aria-invalid]="showError('email')"
+              [attr.aria-describedby]="
+                showError('email') ? 'de-email-error' : null
+              "
+            />
+
+          </div>
 
           @if (showError('email')) {
 
-            <small>
+            <small id="de-email-error">
               Please enter a valid email address.
             </small>
 
@@ -155,7 +244,7 @@
         </div>
 
 
-        <!-- ENQUIRY TYPE -->
+        <!-- ENQUIRY TYPE FIELD -->
 
         <div class="de-field">
 
@@ -163,33 +252,71 @@
             Enquiry Type <span>*</span>
           </label>
 
-          <select
-            id="de-type"
-            formControlName="enquiryType"
-          >
+          <div class="de-input-wrapper">
 
-            <option value="">
-              - Select -
-            </option>
+            <svg
+              class="de-field-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <rect x="5" y="4" width="14" height="17" rx="2"/>
+              <rect x="9" y="2" width="6" height="4" rx="1"/>
+              <path d="M9 11h6M9 15h6"/>
+            </svg>
 
-            <option value="Dealership Enquiry">
-              Dealership Enquiry
-            </option>
+            <select
+              id="de-type"
+              formControlName="enquiryType"
+              aria-required="true"
+              [attr.aria-invalid]="showError('enquiryType')"
+              [attr.aria-describedby]="
+                showError('enquiryType') ? 'de-type-error' : null
+              "
+            >
 
-          
-            <option value="Product Information">
-              Product Information
-            </option>
+              <option value="">- Select -</option>
 
-            <option value="Other Enquiry">
-              Other Enquiry
-            </option>
+              <option value="Dealership Enquiry">
+                Dealership Enquiry
+              </option>
 
-          </select>
+              <option value="Product Information">
+                Product Information
+              </option>
+
+              <option value="Other Enquiry">
+                Other Enquiry
+              </option>
+
+            </select>
+
+            <!-- CUSTOM DROPDOWN ARROW -->
+
+            <svg
+              class="de-select-arrow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+
+          </div>
 
           @if (showError('enquiryType')) {
 
-            <small>
+            <small id="de-type-error">
               Please select an enquiry type.
             </small>
 
@@ -198,7 +325,7 @@
         </div>
 
 
-        <!-- MESSAGE -->
+        <!-- MESSAGE FIELD -->
 
         <div class="de-field de-full-width">
 
@@ -206,16 +333,46 @@
             Message <span>*</span>
           </label>
 
-          <textarea
-            id="de-message"
-            formControlName="message"
-            placeholder="Message"
-            rows="4"
-          ></textarea>
+          <div class="de-input-wrapper de-message-wrapper">
+
+            <svg
+              class="de-field-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                       8.5 8.5 0 0 1-7.6 4.7
+                       8.4 8.4 0 0 1-3.8-.9
+                       L3 21l1.9-5.7
+                       a8.4 8.4 0 0 1-.9-3.8
+                       8.5 8.5 0 0 1 4.7-7.6
+                       8.4 8.4 0 0 1 3.8-.9h.5
+                       a8.5 8.5 0 0 1 8 8v.5Z"/>
+            </svg>
+
+            <textarea
+              id="de-message"
+              formControlName="message"
+              placeholder="Tell us about your enquiry"
+              rows="4"
+              aria-required="true"
+              [attr.aria-invalid]="showError('message')"
+              [attr.aria-describedby]="
+                showError('message') ? 'de-message-error' : null
+              "
+            ></textarea>
+
+          </div>
 
           @if (showError('message')) {
 
-            <small>
+            <small id="de-message-error">
               Please enter your message.
             </small>
 
@@ -226,35 +383,64 @@
       </div>
 
 
-      <!-- =====================================
-           SUBMIT BUTTON
-      ===================================== -->
+      <!-- ======================================
+           04. SUBMIT BUTTON
+      ====================================== -->
 
-      
-<!-- =====================================
-     SUBMIT BUTTON
-===================================== -->
+      <div class="de-form-actions">
 
-<button
-  type="submit"
-  class="de-submit"
-  [disabled]="isSubmitting"
->
-  {{ isSubmitting ? 'Sending...' : 'Submit' }}
-</button>
+        <button
+          type="submit"
+          class="de-submit"
+          [disabled]="isSubmitting"
+        >
 
-<!-- SUBMISSION NOTICE -->
+          @if (isSubmitting) {
 
-@if (formNotice) {
-  <p
-    class="de-form-notice"
-    role="status"
-    aria-live="polite"
-  >
-    {{ formNotice }}
-  </p>
-}
+            <span
+              class="de-loading-spinner"
+              aria-hidden="true"
+            ></span>
 
+          }
+
+          {{ isSubmitting ? 'Sending...' : 'Submit' }}
+
+          @if (!isSubmitting) {
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+
+          }
+
+        </button>
+
+      </div>
+
+
+      <!-- FORM SUBMISSION NOTICE -->
+
+      @if (formNotice) {
+
+        <p
+          class="de-form-notice"
+          role="status"
+          aria-live="polite"
+        >
+          {{ formNotice }}
+        </p>
+
+      }
 
     </form>
 
@@ -263,106 +449,169 @@
 </section>
 
 
-<!-- =====================================
-     READY TO PARTNER WITH US
-===================================== -->
+<!-- ==================================================
+     05. READY TO PARTNER WITH US
+         LUXURY SILK WAVE
+================================================== -->
 
 <section class="de-partner-section">
 
+  <div class="de-silk-card">
 
-  <!-- NETWORK BACKGROUND -->
 
-  <div
-    class="de-network-background"
-    aria-hidden="true"
-  >
+    <!-- ======================================
+         STATIC SILK WAVE BACKGROUND
+    ====================================== -->
 
-    <svg
-      viewBox="0 0 1200 320"
-      preserveAspectRatio="xMidYMid slice"
+    <div
+      class="de-silk-background"
+      aria-hidden="true"
     >
 
-      <g
-        fill="none"
-        stroke="#66818c"
-        stroke-width="0.8"
-        opacity="0.48"
+      <svg
+        viewBox="0 0 1440 500"
+        preserveAspectRatio="none"
+        focusable="false"
       >
 
-        <path d="M40 40 L150 20 L120 95 L70 130 L40 40"/>
-        <path d="M40 40 L120 95 L150 20"/>
+        <!-- GRADIENT DEFINITIONS -->
 
-        <path d="M330 20 L450 55 L650 30 L720 125"/>
+        <defs>
 
-        <path d="M790 15 L900 65 L840 160 L790 15"/>
+          <linearGradient
+            id="deSilkGradient"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
+            <stop offset="0%" stop-color="#B79AE5"/>
+            <stop offset="35%" stop-color="#EEE5FC"/>
+            <stop offset="65%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#BFA2E9"/>
+          </linearGradient>
 
-        <path d="M900 65 L850 220 L940 285 L840 160"/>
+          <linearGradient
+            id="deSilkHighlight"
+            x1="0%"
+            y1="0%"
+            x2="0%"
+            y2="100%"
+          >
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="50%" stop-color="#D9C5F4"/>
+            <stop offset="100%" stop-color="#A98ADB"/>
+          </linearGradient>
 
-        <path d="M45 210 L130 250 L85 310 L45 210"/>
-
-        <path d="M1030 20 L1150 60"/>
-
-        <path d="M1140 190 L1130 270"/>
-
-      </g>
-
-
-      <g fill="#66818c" opacity="0.65">
-
-        <circle cx="40" cy="40" r="2"/>
-        <circle cx="150" cy="20" r="2"/>
-        <circle cx="120" cy="95" r="2"/>
-        <circle cx="70" cy="130" r="2"/>
-
-        <circle cx="330" cy="20" r="2"/>
-        <circle cx="450" cy="55" r="2"/>
-        <circle cx="650" cy="30" r="2"/>
-
-        <circle cx="790" cy="15" r="2"/>
-        <circle cx="900" cy="65" r="2"/>
-        <circle cx="850" cy="220" r="2"/>
-        <circle cx="940" cy="285" r="2"/>
-
-        <circle cx="45" cy="210" r="2"/>
-        <circle cx="130" cy="250" r="2"/>
-
-        <circle cx="1030" cy="20" r="2"/>
-        <circle cx="1150" cy="60" r="2"/>
-
-      </g>
-
-    </svg>
-
-  </div>
+        </defs>
 
 
-  <!-- =====================================
-       PARTNERSHIP CONTENT
-  ===================================== -->
+        <!-- TOP SILK WAVE -->
 
-  <div class="container de-partner-content">
-
-    <h2>Ready to Partner With Us?</h2>
-
-    <p>
-      We are looking to collaborate with reliable
-      dealers and channel partners to expand our
-      reach and deliver certified technology
-      solutions. Connect with our team to understand
-      dealership criteria, onboarding requirements,
-      and partnership support.
-    </p>
+        <path
+          d="M0 0 H1440
+             V85
+             C1140 160 1100 -50 800 15
+             S250 190 0 100 Z"
+          fill="url(#deSilkGradient)"
+          opacity="0.65"
+        />
 
 
-    <!-- GET IN TOUCH BUTTON -->
+        <!-- TOP SILK HIGHLIGHT -->
 
-    <a
-      routerLink="/page/customer-centre"
-      class="de-contact-button"
-    >
-      GET IN TOUCH
-    </a>
+        <path
+          d="M0 0 H550
+             C320 15 190 190 0 125 Z"
+          fill="url(#deSilkHighlight)"
+          opacity="0.65"
+          stroke="#FFFFFF"
+          stroke-width="2"
+        />
+
+
+        <!-- BOTTOM SILK WAVE — LAYER 01 -->
+
+        <path
+          d="M0 365
+             C280 280 420 540 750 435
+             S1200 270 1440 365
+             V500 H0 Z"
+          fill="url(#deSilkGradient)"
+          opacity="0.85"
+        />
+
+
+        <!-- BOTTOM SILK WAVE — LAYER 02 -->
+
+        <path
+          d="M0 410
+             C280 315 450 570 800 465
+             S1200 310 1440 390
+             V500 H0 Z"
+          fill="url(#deSilkHighlight)"
+          opacity="0.70"
+          stroke="#FFFFFF"
+          stroke-width="2"
+        />
+
+
+        <!-- BOTTOM SILK WAVE — LAYER 03 -->
+
+        <path
+          d="M0 450
+             C300 360 480 580 850 480
+             S1250 345 1440 420
+             V500 H0 Z"
+          fill="url(#deSilkGradient)"
+          opacity="0.80"
+          stroke="#FFFFFF"
+          stroke-width="1.5"
+        />
+
+      </svg>
+
+    </div>
+
+
+    <!-- ======================================
+         06. PARTNERSHIP CONTENT
+    ====================================== -->
+
+    <div class="container de-partner-content">
+
+      <span class="de-partner-eyebrow">
+        CTPL CHANNEL PARTNERSHIP
+      </span>
+
+      <h2>Ready to Partner With Us?</h2>
+
+      <p>
+        We are looking to collaborate with reliable
+        dealers and channel partners to expand our
+        reach and deliver certified technology
+        solutions. Connect with our team to understand
+        dealership criteria, onboarding requirements,
+        and partnership support.
+      </p>
+
+
+      <!-- GET IN TOUCH BUTTON -->
+
+      <a
+        routerLink="/page/customer-centre"
+        class="de-contact-button"
+      >
+        GET IN TOUCH
+        <span aria-hidden="true">↗</span>
+      </a>
+
+    </div>
 
   </div>
 
 </section>
+
+<!-- ==================================================
+     END — CTPL DEALER ENQUIRY PAGE
+================================================== -->

@@ -1,32 +1,39 @@
 /* ======================================================
    CTPL TRANO PRO VLTD SMS COMMANDS
 
-   Header : Titanium Purple
-   Theme  : Light Only
-   Header : Static / No Animation
+   Theme   : Light Only
+   Header  : Titanium Purple
+   Support : Luxury Silk Wave
+   Accent  : #7C3AED
 ====================================================== */
 
 
 /* ==========================================
-   01. THEME VARIABLES
+   01. CENTRALIZED THEME VARIABLES
 ========================================== */
 
 :host {
   display: block;
   width: 100%;
   min-width: 0;
+
   color-scheme: light;
 
-  /* Primary Colours */
+
+  /* Primary Brand Colours */
 
   --sms-primary: #7C3AED;
   --sms-primary-hover: #6D28D9;
+  --sms-primary-active: #5B21B6;
   --sms-accent-light: #A78BFA;
+
 
   /* Text Colours */
 
   --sms-navy: #24183F;
   --sms-text: #635B70;
+  --sms-white: #FFFFFF;
+
 
   /* Light Surfaces */
 
@@ -35,12 +42,14 @@
   --sms-border: #DFD1F8;
   --sms-icon-bg: #F1EAFE;
 
+
   /* Table Colours */
 
   --sms-table-head: #EDE5FA;
   --sms-table-row: #FFFFFF;
   --sms-table-alt: #FAF8FF;
   --sms-table-hover: #F3EDFF;
+
 
   /* Titanium Purple Header */
 
@@ -51,10 +60,36 @@
   --sms-hero-text: #FFFFFF;
   --sms-hero-muted: #DED3EE;
 
+
+  /* Luxury Silk Wave Colours */
+
+  --sms-silk-white: #FFFFFF;
+  --sms-silk-light: #F5EFFC;
+  --sms-silk-lavender: #E1D0F6;
+  --sms-silk-border: #E2D2F7;
+
+  --sms-silk-heading: #28183E;
+  --sms-silk-text: #51465F;
+
+
+  /* Border Radius */
+
+  --sms-card-radius: 16px;
+  --sms-table-radius: 10px;
+  --sms-silk-radius: 24px;
+
+
   /* Common Shadows */
 
   --sms-card-shadow:
     0 12px 30px rgba(62, 30, 113, .075);
+
+  --sms-silk-shadow:
+    0 15px 40px rgba(75, 40, 125, .10);
+
+  --sms-button-shadow:
+    0 8px 20px rgba(124, 58, 237, .22);
+
 }
 
 
@@ -112,12 +147,12 @@
   &::before {
     content: '' !important;
 
-    display: block !important;
-
     position: absolute;
 
     inset: 0;
     z-index: 0;
+
+    display: block !important;
 
     background: repeating-linear-gradient(
       -3deg,
@@ -154,8 +189,6 @@
   &::after {
     content: '' !important;
 
-    display: block !important;
-
     position: absolute;
 
     top: -45%;
@@ -164,6 +197,8 @@
     left: auto;
 
     z-index: 0;
+
+    display: block !important;
 
     width: 44%;
     height: 200%;
@@ -237,7 +272,7 @@
   }
 
 
-  /* Main Header Title */
+  /* Header Title */
 
   h1 {
     position: relative;
@@ -275,7 +310,7 @@
   }
 
 
-  /* Disable Header Animations Only */
+  /* Disable Header Animations */
 
   *,
   *::before,
@@ -284,11 +319,13 @@
     transition: none !important;
   }
 
+
   .will-reveal,
   .will-reveal.is-visible {
     opacity: 1 !important;
     transform: none !important;
   }
+
 }
 
 
@@ -313,7 +350,7 @@
   background:
     rgba(255, 255, 255, .08) !important;
 
-  color: #FFFFFF !important;
+  color: var(--sms-white) !important;
 
   border:
     1px solid rgba(255, 255, 255, .35);
@@ -341,7 +378,7 @@
   .sms-back-arrow {
     display: inline-block;
 
-    color: #FFFFFF;
+    color: var(--sms-white);
 
     font-size: 18px;
     line-height: 1;
@@ -360,19 +397,22 @@
     border-color:
       rgba(255, 255, 255, .55);
 
-    color: #FFFFFF !important;
+    color: var(--sms-white) !important;
 
     transform: none !important;
   }
+
 
   &:active {
     transform: none !important;
   }
 
+
   &:focus-visible {
-    outline: 2px solid #FFFFFF;
+    outline: 2px solid var(--sms-white);
     outline-offset: 4px;
   }
+
 }
 
 
@@ -414,7 +454,7 @@
   color: var(--sms-navy);
 
   border: 1px solid var(--sms-border);
-  border-radius: 16px;
+  border-radius: var(--sms-card-radius);
 
   backdrop-filter:
     blur(14px) saturate(140%);
@@ -442,7 +482,7 @@
   }
 
 
-  /* Additional Text Colours */
+  /* Additional Heading Colours */
 
   h3,
   h4,
@@ -450,10 +490,16 @@
     color: var(--sms-navy);
   }
 
+
+  /* Common Text Colours */
+
   p,
   li {
     color: var(--sms-text);
   }
+
+
+  /* Common Links */
 
   a {
     color: var(--sms-primary);
@@ -462,6 +508,7 @@
       color: var(--sms-primary-hover);
     }
   }
+
 }
 
 
@@ -489,7 +536,9 @@
     &:last-child {
       margin-bottom: 0;
     }
+
   }
+
 }
 
 
@@ -509,7 +558,7 @@
   background: var(--sms-table-row);
 
   border: 1px solid var(--sms-border);
-  border-radius: 10px;
+  border-radius: var(--sms-table-radius);
 
   -webkit-overflow-scrolling: touch;
 
@@ -523,15 +572,18 @@
     height: 8px;
   }
 
+
   &::-webkit-scrollbar-track {
     background: #F1EAFE;
   }
+
 
   &::-webkit-scrollbar-thumb {
     background: #B8A4DE;
 
     border-radius: 10px;
   }
+
 
   &::-webkit-scrollbar-thumb:hover {
     background: var(--sms-accent-light);
@@ -542,8 +594,10 @@
 
   &:focus-visible {
     outline: 2px solid var(--sms-primary);
+
     outline-offset: 3px;
   }
+
 }
 
 
@@ -637,6 +691,7 @@
   tbody tr:last-child td {
     border-bottom: none;
   }
+
 }
 
 
@@ -650,6 +705,7 @@
 .sms-command-table th:first-child {
   min-width: 110px;
 }
+
 
 .sms-command-table td:first-child {
   color: var(--sms-navy);
@@ -737,46 +793,91 @@
 }
 
 
+/* ======================================================
+   LUXURY SILK WAVE — TECHNICAL SUPPORT
+   MATCHING E-SIM AND RFC PAGES
+====================================================== */
+
+
 /* ==========================================
-   13. TECHNICAL SUPPORT SECTION
+   13. SUPPORT SECTION WRAPPER
 ========================================== */
 
 .sms-support-section {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 30px 5% 70px;
+
+  background: var(--sms-background) !important;
+
+  color: var(--sms-navy);
+}
+
+
+/* ==========================================
+   14. LUXURY SILK WAVE CARD
+========================================== */
+
+.sms-silk-card {
   position: relative;
 
   isolation: isolate;
   overflow: hidden;
 
   width: 100%;
+  min-width: 0;
 
-  padding: 75px 20px;
+  margin: 0 auto;
+  padding: 75px 30px;
 
-  background: linear-gradient(
-    120deg,
-    #241438 0%,
-    #34204F 100%
-  ) !important;
+  background: radial-gradient(
+    ellipse at center,
+    var(--sms-silk-white) 0%,
+    var(--sms-silk-light) 45%,
+    var(--sms-silk-lavender) 100%
+  );
 
-  color: #FFFFFF;
+  border: 1px solid var(--sms-silk-border);
+
+  border-radius: var(--sms-silk-radius);
+
+  box-shadow:
+    var(--sms-silk-shadow),
+    inset 0 2px 3px rgba(255, 255, 255, .95);
+
+  animation: none;
+  transition: none;
 }
 
 
 /* ==========================================
-   14. NETWORK SVG BACKGROUND
+   15. STATIC SILK WAVE BACKGROUND
 ========================================== */
 
-.sms-network-background {
+.sms-silk-background {
   position: absolute;
 
   inset: 0;
   z-index: 0;
 
-  pointer-events: none;
+  width: 100%;
+  height: 100%;
 
   overflow: hidden;
 
+  pointer-events: none;
 
-  /* Original Network SVG */
+  animation: none !important;
+  transition: none !important;
+
+
+  /* SVG Silk Wave Layers */
 
   svg {
     display: block;
@@ -784,91 +885,166 @@
     width: 100%;
     height: 100%;
 
-    opacity: .45;
+    max-width: none;
+
+    opacity: 1;
+
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
   }
+
 }
 
 
 /* ==========================================
-   15. TECHNICAL SUPPORT CONTENT
+   16. TECHNICAL SUPPORT CONTENT
 ========================================== */
 
 .sms-support-content {
   position: relative;
 
-  z-index: 1;
+  z-index: 2;
 
-  width: 90%;
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
   max-width: 1100px;
+  min-width: 0;
 
   margin: 0 auto;
+  padding: 0;
 
   text-align: center;
 
 
-  /* Support Heading */
+  /* Customer Assistance Label */
+
+  .sms-support-eyebrow {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    max-width: 100%;
+
+    margin: 0 0 24px;
+    padding: 10px 22px;
+
+    background: linear-gradient(
+      145deg,
+      #F8F4FF,
+      #E2D2F8
+    );
+
+    color: var(--sms-primary-active);
+
+    border: 1px solid var(--sms-white);
+    border-radius: 50px;
+
+    box-shadow:
+      0 4px 12px rgba(92, 48, 145, .08),
+      inset 0 1px 2px rgba(255, 255, 255, .95);
+
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    text-align: center;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Technical Support Heading */
 
   h2 {
+    position: relative;
+
     max-width: 950px;
 
     margin: 0 auto 24px;
 
-    color: #FFFFFF !important;
+    color: var(--sms-silk-heading) !important;
 
     font-size: clamp(28px, 3.5vw, 46px);
     font-weight: 800;
-    line-height: 1.3;
+    line-height: 1.25;
 
-    letter-spacing: -1px;
+    letter-spacing: -1.2px;
+
+    text-align: center;
 
     overflow-wrap: break-word;
   }
 
 
-  /* Support Description */
+  /* Technical Support Description */
 
   p {
+    position: relative;
+
     max-width: 850px;
 
     margin: 0 auto 32px;
 
-    color: #DED4F0 !important;
+    color: var(--sms-silk-text) !important;
 
     font-size: 16px;
+    font-weight: 400;
     line-height: 1.9;
+
+    text-align: center;
 
     overflow-wrap: break-word;
   }
+
 }
 
 
 /* ==========================================
-   16. GET SUPPORT BUTTON
+   17. CONTACT TECHNICAL SUPPORT BUTTON
 ========================================== */
 
 .sms-support-button {
+  position: relative;
+
   display: inline-flex;
 
   align-items: center;
   justify-content: center;
 
-  gap: 12px;
+  gap: 14px;
 
   min-height: 49px;
+  min-width: 0;
   max-width: 100%;
 
   padding: 14px 28px;
 
   background: linear-gradient(
-    120deg,
-    var(--sms-primary-hover),
-    var(--sms-primary)
+    135deg,
+    var(--sms-primary),
+    var(--sms-primary-hover)
   );
 
-  color: #FFFFFF !important;
+  color: var(--sms-white) !important;
 
-  border: 1px solid transparent;
-  border-radius: 7px;
+  border:
+    1px solid rgba(255, 255, 255, .5);
+
+  border-radius: 10px;
+
+  box-shadow:
+    var(--sms-button-shadow),
+    inset 0 1px 2px rgba(255, 255, 255, .20);
 
   font-size: 14px;
   font-weight: 800;
@@ -877,13 +1053,29 @@
   text-align: center;
   text-decoration: none;
 
+  overflow-wrap: anywhere;
+
   cursor: pointer;
 
+  animation: none;
+
   transition:
-    background-color .2s ease,
-    border-color .2s ease,
-    box-shadow .2s ease,
-    transform .2s ease;
+    background-color .25s ease,
+    box-shadow .25s ease;
+
+
+  /* Support Button Arrow */
+
+  span {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    color: var(--sms-white);
+
+    font-size: 18px;
+    line-height: 1;
+  }
 
 
   /* Button Hover */
@@ -891,28 +1083,44 @@
   &:hover {
     background: var(--sms-primary-hover);
 
-    color: #FFFFFF !important;
-
-    border-color: #C4B5FD;
-
-    transform: translateY(-3px);
+    color: var(--sms-white) !important;
 
     box-shadow:
-      0 8px 20px rgba(124, 58, 237, .25);
+      0 10px 24px rgba(124, 58, 237, .28);
+
+    transform: none;
+
+    text-decoration: none;
+  }
+
+
+  /* Button Active State */
+
+  &:active {
+    background: var(--sms-primary-active);
+
+    transform: none;
   }
 
 
   /* Keyboard Accessibility */
 
   &:focus-visible {
-    outline: 2px solid #FFFFFF;
-    outline-offset: 4px;
+    outline: 2px solid var(--sms-primary);
+
+    outline-offset: 5px;
   }
+
 }
 
 
+/* ======================================================
+   RESPONSIVE DESIGN
+====================================================== */
+
+
 /* ==========================================
-   17. TABLET HEADER RESPONSIVE
+   18. TABLET HEADER RESPONSIVE
 ========================================== */
 
 @media (max-width: 1024px) {
@@ -922,14 +1130,16 @@
 
     width: 48%;
   }
+
 }
 
 
 /* ==========================================
-   18. TABLET RESPONSIVE DESIGN
+   19. TABLET RESPONSIVE DESIGN
 ========================================== */
 
 @media (max-width: 900px) {
+
 
   /* Command Guide Section */
 
@@ -953,22 +1163,32 @@
     td {
       padding: 15px 14px;
     }
+
   }
 
 
-  /* Support Section */
+  /* Luxury Silk Support Section */
 
   .sms-support-section {
-    padding: 65px 18px;
+    padding: 25px 4% 55px;
   }
+
+
+  /* Luxury Silk Card */
+
+  .sms-silk-card {
+    padding: 60px 25px;
+  }
+
 }
 
 
 /* ==========================================
-   19. MOBILE RESPONSIVE DESIGN
+   20. MOBILE RESPONSIVE DESIGN
 ========================================== */
 
 @media (max-width: 768px) {
+
 
   /* Titanium Purple Header */
 
@@ -1020,12 +1240,14 @@
 
     p {
       font-size: 13px;
+
       line-height: 1.7;
     }
+
   }
 
 
-  /* Back to Home Button */
+  /* Back To Home Button */
 
   :host .sms-image-hero .sms-back-home-btn {
     min-height: 38px;
@@ -1056,6 +1278,7 @@
 
       font-size: 29px;
     }
+
   }
 
 
@@ -1067,8 +1290,10 @@
 
     p {
       font-size: 14px;
+
       line-height: 1.8;
     }
+
   }
 
 
@@ -1093,6 +1318,7 @@
 
       font-size: 13px;
     }
+
   }
 
 
@@ -1109,14 +1335,24 @@
 
   .sms-command-table .sms-response-cell {
     font-size: 12px;
+
     line-height: 1.8;
   }
 
 
-  /* Support Section */
+  /* Luxury Silk Support Section */
 
   .sms-support-section {
-    padding: 50px 15px;
+    padding: 20px 15px 45px;
+  }
+
+
+  /* Luxury Silk Card */
+
+  .sms-silk-card {
+    padding: 50px 22px;
+
+    border-radius: 18px;
   }
 
 
@@ -1126,28 +1362,51 @@
     width: 100%;
 
 
+    /* Customer Assistance Label */
+
+    .sms-support-eyebrow {
+      margin-bottom: 20px;
+
+      padding: 8px 15px;
+
+      font-size: 10px;
+
+      letter-spacing: 1px;
+    }
+
+
+    /* Support Heading */
+
     h2 {
       margin-bottom: 18px;
 
       font-size: 29px;
+
+      letter-spacing: -.5px;
     }
 
+
+    /* Support Description */
 
     p {
       margin-bottom: 25px;
 
       font-size: 14px;
+
       line-height: 1.8;
     }
+
   }
+
 }
 
 
 /* ==========================================
-   20. SMALL MOBILE SCREENS
+   21. SMALL MOBILE SCREENS
 ========================================== */
 
 @media (max-width: 480px) {
+
 
   /* Header Title */
 
@@ -1172,6 +1431,7 @@
     h2 {
       font-size: 26px;
     }
+
   }
 
 
@@ -1190,26 +1450,78 @@
     td {
       padding: 12px 10px;
     }
+
   }
 
 
-  /* Support Button */
+  /* Luxury Silk Support Section */
+
+  .sms-support-section {
+    padding: 15px 12px 35px;
+  }
+
+
+  /* Luxury Silk Card */
+
+  .sms-silk-card {
+    padding: 40px 16px;
+
+    border-radius: 15px;
+  }
+
+
+  /* Support Content */
+
+  .sms-support-content {
+
+    h2 {
+      font-size: 25px;
+    }
+
+
+    p {
+      font-size: 13px;
+    }
+
+  }
+
+
+  /* Contact Technical Support Button */
 
   .sms-support-button {
     min-height: 44px;
 
-    padding: 12px 22px;
+    padding: 12px 20px;
+
+    gap: 10px;
 
     font-size: 13px;
+
+
+    span {
+      font-size: 16px;
+    }
+
   }
+
+
+  /* Reduce Silk Wave Intensity On Mobile */
+
+  .sms-silk-background {
+    opacity: .6;
+  }
+
 }
 
 
 /* ==========================================
-   21. VERY SMALL MOBILE SCREENS
+   22. VERY SMALL MOBILE SCREENS
 ========================================== */
 
 @media (max-width: 380px) {
+
+
+  /* Command Guide Card */
 
   .sms-guide-card {
     padding: 18px 14px;
@@ -1218,22 +1530,49 @@
     h2 {
       font-size: 24px;
     }
+
   }
 
+
+  /* Guide Introduction */
 
   .sms-guide-introduction {
     margin-bottom: 20px;
   }
 
 
-  .sms-support-content h2 {
-    font-size: 26px;
+  /* Luxury Silk Card */
+
+  .sms-silk-card {
+    padding: 35px 14px;
   }
+
+
+  /* Support Heading */
+
+  .sms-support-content h2 {
+    font-size: 23px;
+  }
+
+
+  /* Contact Button */
+
+  .sms-support-button {
+    padding: 12px 14px;
+
+    font-size: 12px;
+  }
+
 }
 
 
+/* ======================================================
+   ACCESSIBILITY
+====================================================== */
+
+
 /* ==========================================
-   22. REDUCED MOTION ACCESSIBILITY
+   23. REDUCED MOTION ACCESSIBILITY
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1243,8 +1582,13 @@
   }
 
 
+  /* Disable Animations And Transitions */
+
   .sms-command-table td,
   .sms-support-button,
+  .sms-silk-card,
+  .sms-silk-background,
+  .sms-silk-background svg,
   .sms-back-home-btn,
   .sms-back-arrow {
     animation: none !important;
@@ -1253,12 +1597,147 @@
   }
 
 
+  /* Disable Movement */
+
   .sms-support-button:hover,
+  .sms-support-button:active,
   .sms-back-home-btn:hover,
   .sms-back-home-btn:active,
   .sms-back-home-btn:hover .sms-back-arrow {
     transform: none !important;
   }
+
+}
+
+
+/* ==========================================
+   24. HIGH CONTRAST ACCESSIBILITY
+========================================== */
+
+@media (forced-colors: active) {
+
+
+  /* Guide Card */
+
+  .sms-guide-card {
+    background: Canvas;
+
+    color: CanvasText;
+
+    border: 1px solid CanvasText;
+
+    box-shadow: none;
+  }
+
+
+  /* Guide Text */
+
+  .sms-guide-card h2,
+  .sms-guide-introduction p {
+    color: CanvasText;
+  }
+
+
+  /* Table Container */
+
+  .sms-table-scroll {
+    border: 1px solid CanvasText;
+  }
+
+
+  /* Table Cells */
+
+  .sms-command-table {
+
+    th,
+    td {
+      background: Canvas !important;
+
+      color: CanvasText !important;
+
+      border-bottom: 1px solid CanvasText;
+    }
+
+  }
+
+
+  /* SMS Command Label */
+
+  .sms-command-text {
+    background: Canvas;
+
+    color: CanvasText;
+
+    border: 1px solid CanvasText;
+  }
+
+
+  /* Response Cell */
+
+  .sms-command-table .sms-response-cell {
+    color: CanvasText;
+  }
+
+
+  /* Luxury Silk Card */
+
+  .sms-silk-card {
+    background: Canvas;
+
+    color: CanvasText;
+
+    border: 1px solid CanvasText;
+
+    box-shadow: none;
+  }
+
+
+  /* Disable Decorative Background */
+
+  .sms-silk-background {
+    display: none;
+  }
+
+
+  /* Support Text */
+
+  .sms-support-content {
+
+    h2,
+    p,
+    .sms-support-eyebrow {
+      color: CanvasText !important;
+    }
+
+    .sms-support-eyebrow {
+      background: Canvas;
+
+      border-color: CanvasText;
+
+      box-shadow: none;
+    }
+
+  }
+
+
+  /* Contact Technical Support Button */
+
+  .sms-support-button {
+    background: ButtonFace;
+
+    color: ButtonText !important;
+
+    border: 1px solid ButtonText;
+
+    box-shadow: none;
+
+
+    span {
+      color: ButtonText !important;
+    }
+
+  }
+
 }
 
 

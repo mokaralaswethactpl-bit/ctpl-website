@@ -1,14 +1,17 @@
 /* ======================================================
    CTPL VLT DATA VALIDITY PAGE
 
-   Header : Titanium Purple
-   Theme  : Light Only
-   Header : Static / No Animation
+   Theme   : Light Only
+   Header  : Titanium Purple
+   Cards   : Prism Cut Glass
+   Images  : Realistic Technology
+   Support : Luxury Silk Wave
+   Accent  : #7C3AED
 ====================================================== */
 
 
 /* ==========================================
-   01. THEME VARIABLES
+   01. CENTRALIZED THEME VARIABLES
 ========================================== */
 
 :host {
@@ -17,24 +20,24 @@
   min-width: 0;
   color-scheme: light;
 
-  /* Primary Colours */
+  /* Primary Brand Colours */
 
   --vlt-primary: #7C3AED;
   --vlt-primary-hover: #6D28D9;
+  --vlt-primary-active: #5B21B6;
   --vlt-accent-light: #A78BFA;
 
   /* Text Colours */
 
   --vlt-navy: #24183F;
   --vlt-text: #635B70;
+  --vlt-white: #FFFFFF;
 
   /* Light Surfaces */
 
   --vlt-background: #FAF8FF;
   --vlt-card: #FFFFFF;
-  --vlt-logo-background: #FAF8FF;
   --vlt-border: #DFD1F8;
-  --vlt-icon-bg: #F1EAFE;
 
   /* Titanium Purple Header */
 
@@ -45,6 +48,48 @@
   --vlt-hero-text: #FFFFFF;
   --vlt-hero-muted: #DED3EE;
 
+  /* Prism Cut Glass Cards */
+
+  --vlt-prism-gradient: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FAF7FF 25%,
+    #E4D3FA 65%,
+    #F9F5FF 100%
+  );
+
+  --vlt-prism-heading: #28183E;
+  --vlt-prism-text: #51465F;
+  --vlt-prism-border: #E1D2F5;
+  --vlt-prism-hover-border: #B69AF2;
+
+  /* Technology Image Background */
+
+  --vlt-image-background: #EDE3FA;
+
+  /* Luxury Silk Wave Colours */
+
+  --vlt-silk-white: #FFFFFF;
+  --vlt-silk-light: #F5EFFC;
+  --vlt-silk-lavender: #E1D0F6;
+  --vlt-silk-border: #E2D2F7;
+
+  --vlt-silk-heading: #28183E;
+  --vlt-silk-text: #51465F;
+
+  /* Border Radius */
+
+  --vlt-card-radius: 16px;
+  --vlt-image-radius: 12px;
+  --vlt-silk-radius: 24px;
+
+  /* Animation Settings */
+
+  --vlt-easing: cubic-bezier(.2, .75, .2, 1);
+
+  --vlt-hover-duration: .4s;
+  --vlt-image-duration: .65s;
+
   /* Common Shadows */
 
   --vlt-card-shadow:
@@ -52,6 +97,25 @@
 
   --vlt-card-hover-shadow:
     0 18px 38px rgba(82, 42, 142, .12);
+
+  /* Prism Glass Shadows */
+
+  --vlt-prism-shadow:
+    0 10px 26px rgba(73, 49, 103, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
+
+  --vlt-prism-hover-shadow:
+    0 18px 36px rgba(82, 42, 142, .15);
+
+  /* Luxury Silk Shadow */
+
+  --vlt-silk-shadow:
+    0 15px 40px rgba(75, 40, 125, .10);
+
+  /* Button Shadow */
+
+  --vlt-button-shadow:
+    0 8px 20px rgba(124, 58, 237, .22);
 }
 
 
@@ -109,12 +173,12 @@
   &::before {
     content: '' !important;
 
-    display: block !important;
-
     position: absolute;
 
     inset: 0;
     z-index: 0;
+
+    display: block !important;
 
     background: repeating-linear-gradient(
       -3deg,
@@ -151,8 +215,6 @@
   &::after {
     content: '' !important;
 
-    display: block !important;
-
     position: absolute;
 
     top: -45%;
@@ -161,6 +223,8 @@
     left: auto;
 
     z-index: 0;
+
+    display: block !important;
 
     width: 44%;
     height: 200%;
@@ -216,7 +280,7 @@
   }
 
 
-  /* Header Label */
+  /* Header Eyebrow */
 
   .vlt-hero-eyebrow {
     display: block;
@@ -234,7 +298,7 @@
   }
 
 
-  /* Main Header Title */
+  /* Header Title */
 
   h1 {
     position: relative;
@@ -272,7 +336,7 @@
   }
 
 
-  /* Disable Header Animations Only */
+  /* Disable Header Animations */
 
   *,
   *::before,
@@ -281,11 +345,13 @@
     transition: none !important;
   }
 
+
   .will-reveal,
   .will-reveal.is-visible {
     opacity: 1 !important;
     transform: none !important;
   }
+
 }
 
 
@@ -310,7 +376,7 @@
   background:
     rgba(255, 255, 255, .08) !important;
 
-  color: #FFFFFF !important;
+  color: var(--vlt-white) !important;
 
   border:
     1px solid rgba(255, 255, 255, .35);
@@ -338,7 +404,7 @@
   .vlt-back-arrow {
     display: inline-block;
 
-    color: #FFFFFF;
+    color: var(--vlt-white);
 
     font-size: 18px;
     line-height: 1;
@@ -357,13 +423,13 @@
     border-color:
       rgba(255, 255, 255, .55);
 
-    color: #FFFFFF !important;
+    color: var(--vlt-white) !important;
 
     transform: none !important;
   }
 
 
-  /* Button Active */
+  /* Active State */
 
   &:active {
     transform: none !important;
@@ -373,9 +439,10 @@
   /* Keyboard Accessibility */
 
   &:focus-visible {
-    outline: 2px solid #FFFFFF;
+    outline: 2px solid var(--vlt-white);
     outline-offset: 4px;
   }
+
 }
 
 
@@ -417,7 +484,7 @@
   color: var(--vlt-navy);
 
   border: 1px solid var(--vlt-border);
-  border-radius: 16px;
+  border-radius: var(--vlt-card-radius);
 
   backdrop-filter:
     blur(14px) saturate(140%);
@@ -447,13 +514,16 @@
   }
 
 
-  /* Common Text Colours */
+  /* Common Heading Colours */
 
   h3,
   h4,
   strong {
     color: var(--vlt-navy);
   }
+
+
+  /* Common Text Colours */
 
   p,
   li {
@@ -470,6 +540,7 @@
       color: var(--vlt-primary-hover);
     }
   }
+
 }
 
 
@@ -493,11 +564,16 @@
 }
 
 
+/* ======================================================
+   REALISTIC TECHNOLOGY INFORMATION CARDS
+====================================================== */
+
+
 /* ==========================================
-   08. THREE LOGO CARDS GRID
+   08. TECHNOLOGY CARDS GRID
 ========================================== */
 
-.vlt-logo-grid {
+.vlt-technology-grid {
   display: grid;
 
   grid-template-columns:
@@ -506,136 +582,359 @@
   align-items: stretch;
 
   width: 100%;
+  min-width: 0;
 
   gap: 25px;
 }
 
 
 /* ==========================================
-   09. VLT LOGO CARDS
+   09. PRISM CUT GLASS TECHNOLOGY CARD
 ========================================== */
 
-.vlt-logo-card {
+.vlt-technology-card {
   position: relative;
 
-  display: flex;
+  isolation: isolate;
+  overflow: hidden;
 
-  align-items: center;
-  justify-content: center;
+  display: flex;
+  flex-direction: column;
 
   width: 100%;
   min-width: 0;
-  min-height: 220px;
 
-  padding: 25px;
+  margin: 0;
+  padding: 12px;
 
-  background: var(--vlt-logo-background);
+  background: var(--vlt-prism-gradient);
 
-  color: var(--vlt-navy);
+  color: var(--vlt-prism-heading);
 
-  border: 1px solid var(--vlt-border);
-  border-radius: 14px;
+  border: 1px solid var(--vlt-prism-border);
+  border-radius: var(--vlt-card-radius);
 
-  box-shadow:
-    0 6px 18px rgba(62, 30, 113, .04);
+  box-shadow: var(--vlt-prism-shadow);
 
   transition:
-    opacity .6s ease,
-    transform .6s ease,
-    border-color .25s ease,
-    background-color .25s ease,
-    box-shadow .25s ease;
+    opacity .65s ease,
+    transform var(--vlt-hover-duration) var(--vlt-easing),
+    border-color .35s ease,
+    box-shadow .35s ease;
 
 
-  /* Static Hover Effect
-     No additional card movement */
+  /* Diagonal Prism Reflection */
 
-  &:hover {
-    background: #FFFFFF;
+  &::before {
+    content: '';
 
-    border-color: var(--vlt-accent-light);
+    position: absolute;
 
-    box-shadow: var(--vlt-card-hover-shadow);
+    top: -40%;
+    right: -25%;
+
+    z-index: -1;
+
+    width: 60%;
+    height: 200%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .55) 0%,
+      rgba(182, 149, 237, .20) 50%,
+      rgba(255, 255, 255, .65) 100%
+    );
+
+    border-left:
+      2px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+      -12px 0 0 rgba(255, 255, 255, .20);
+
+    transform: skewX(-35deg);
+
+    pointer-events: none;
+
+    transition:
+      transform .6s var(--vlt-easing);
   }
 
 
-  /* Optional Card Text */
+  /* Glass Edge Highlight */
 
-  h2,
-  h3,
-  h4,
-  strong {
-    color: var(--vlt-navy);
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    inset: 1px;
+    z-index: -1;
+
+    border-top:
+      1px solid rgba(255, 255, 255, .95);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .70);
+
+    border-radius:
+      calc(var(--vlt-card-radius) - 1px);
+
+    pointer-events: none;
   }
 
-  p,
-  li {
-    color: var(--vlt-text);
-  }
-
-  a {
-    color: var(--vlt-primary);
-
-    &:hover {
-      color: var(--vlt-primary-hover);
-    }
-  }
-
-
-  /* Keyboard Accessibility */
-
-  &:focus-visible,
-  a:focus-visible {
-    outline: 2px solid var(--vlt-primary);
-    outline-offset: 4px;
-  }
 }
 
 
 /* ==========================================
-   10. ORIGINAL LOGO IMAGES
+   10. TECHNOLOGY IMAGE CONTAINER
 ========================================== */
 
-.vlt-logo-card img {
+.vlt-technology-image {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
   display: block;
 
   width: 100%;
-  max-width: 235px;
-  height: 145px;
 
-  margin: 0 auto;
+  aspect-ratio: 5 / 4;
 
-  object-fit: contain;
-  object-position: center;
+  flex-shrink: 0;
 
-  background: transparent !important;
+  background: var(--vlt-image-background);
 
-  filter: none !important;
-  opacity: 1 !important;
+  border: 1px solid rgba(255, 255, 255, .85);
 
-  mix-blend-mode: normal !important;
+  border-radius: var(--vlt-image-radius);
 
-  transform: none !important;
 
-  animation: none !important;
-  transition: none !important;
+  /* Realistic Technology Image */
+
+  img {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: transparent;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    filter: none !important;
+
+    mix-blend-mode: normal;
+
+    transform: scale(1);
+
+    transition:
+      transform
+      var(--vlt-image-duration)
+      var(--vlt-easing);
+  }
+
+
+  /* Premium Image Glass Reflection */
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: -100%;
+
+    z-index: 1;
+
+    width: 55%;
+
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, .32),
+      transparent
+    );
+
+    transform: skewX(-20deg);
+
+    pointer-events: none;
+
+    transition:
+      left .75s var(--vlt-easing);
+  }
+
 }
 
 
 /* ==========================================
-   11. LOGO CARD SCROLL REVEAL ANIMATION
+   11. TECHNOLOGY CARD NUMBER
 ========================================== */
 
-.vlt-logo-card.will-reveal {
+.vlt-card-number {
+  position: absolute;
+
+  top: 12px;
+  right: 12px;
+
+  z-index: 2;
+
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  background:
+    rgba(255, 255, 255, .78);
+
+  color: var(--vlt-primary-active);
+
+  border: 1px solid rgba(255, 255, 255, .95);
+
+  border-radius: 10px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 4px 12px rgba(75, 40, 125, .08);
+
+  font-size: 13px;
+  font-weight: 800;
+
+  font-variant-numeric: tabular-nums;
+
+  user-select: none;
+
+  transition:
+    color .3s ease,
+    background-color .3s ease;
+}
+
+
+/* ==========================================
+   12. TECHNOLOGY CARD CONTENT
+========================================== */
+
+.vlt-technology-content {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  flex: 1 1 auto;
+
+  min-width: 0;
+
+  padding: 24px 12px 14px;
+
+  text-align: left;
+
+
+  /* Card Title */
+
+  h3 {
+    margin: 0 0 12px;
+
+    color: var(--vlt-prism-heading) !important;
+
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    letter-spacing: -.4px;
+
+    overflow-wrap: break-word;
+  }
+
+
+  /* Card Description */
+
+  p {
+    display: block;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+
+    margin: 0;
+
+    color: var(--vlt-prism-text) !important;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.85;
+
+    white-space: normal;
+
+    overflow: visible;
+    overflow-wrap: break-word;
+
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+  }
+
+}
+
+
+/* ==========================================
+   13. ANIMATED CARD ACCENT LINE
+========================================== */
+
+.vlt-card-line {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 3px;
+
+  margin-top: 22px;
+
+  background: linear-gradient(
+    90deg,
+    var(--vlt-primary-active) 0%,
+    var(--vlt-primary) 50%,
+    #C4B5FD 100%
+  );
+
+  border-radius: 10px;
+
+  transition:
+    width var(--vlt-hover-duration) var(--vlt-easing);
+}
+
+
+/* ==========================================
+   14. TECHNOLOGY CARD REVEAL ANIMATION
+========================================== */
+
+.vlt-technology-card.will-reveal {
   opacity: 0;
 
   transform: translateY(22px);
 }
 
 
-/* Visible Logo Card */
+/* Visible Card */
 
-.vlt-logo-card.will-reveal.is-visible {
+.vlt-technology-card.will-reveal.is-visible {
   opacity: 1;
 
   transform: translateY(0);
@@ -643,45 +942,157 @@
 
 
 /* ==========================================
-   12. VLT TECHNICAL SUPPORT SECTION
+   15. PREMIUM CARD HOVER EFFECTS
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .vlt-technology-card:hover {
+    border-color: var(--vlt-prism-hover-border);
+
+    box-shadow: var(--vlt-prism-hover-shadow);
+
+
+    /* Prism Reflection Movement */
+
+    &::before {
+      transform:
+        translateX(-20px)
+        skewX(-35deg);
+    }
+
+
+    /* Smooth Technology Image Zoom */
+
+    .vlt-technology-image img {
+      transform: scale(1.06);
+    }
+
+
+    /* Glass Reflection Across Image */
+
+    .vlt-technology-image::after {
+      left: 145%;
+    }
+
+
+    /* Card Number Highlight */
+
+    .vlt-card-number {
+      background: var(--vlt-primary);
+
+      color: var(--vlt-white);
+    }
+
+
+    /* Expanding Accent Line */
+
+    .vlt-card-line {
+      width: 70px;
+    }
+
+  }
+
+
+  /* Card Lift After Scroll Reveal */
+
+  .vlt-technology-card:not(.will-reveal):hover,
+  .vlt-technology-card.will-reveal.is-visible:hover {
+    transform: translateY(-4px);
+  }
+
+}
+
+
+/* ======================================================
+   LUXURY SILK WAVE — TECHNICAL SUPPORT
+
+   Same Design As:
+   E-SIM Validity
+   RFC Service Centres
+   TRANO PRO SMS Commands
+====================================================== */
+
+
+/* ==========================================
+   16. SUPPORT SECTION WRAPPER
 ========================================== */
 
 .vlt-support-section {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 30px 5% 70px;
+
+  background: var(--vlt-background) !important;
+
+  color: var(--vlt-navy);
+}
+
+
+/* ==========================================
+   17. LUXURY SILK WAVE CARD
+========================================== */
+
+.vlt-silk-card {
   position: relative;
 
   isolation: isolate;
   overflow: hidden;
 
   width: 100%;
+  min-width: 0;
 
-  padding: 75px 20px;
+  margin: 0 auto;
+  padding: 75px 30px;
 
-  background: linear-gradient(
-    120deg,
-    #241438 0%,
-    #34204F 100%
-  ) !important;
+  background: radial-gradient(
+    ellipse at center,
+    var(--vlt-silk-white) 0%,
+    var(--vlt-silk-light) 45%,
+    var(--vlt-silk-lavender) 100%
+  );
 
-  color: #FFFFFF;
+  border: 1px solid var(--vlt-silk-border);
+
+  border-radius: var(--vlt-silk-radius);
+
+  box-shadow:
+    var(--vlt-silk-shadow),
+    inset 0 2px 3px rgba(255, 255, 255, .95);
+
+  animation: none;
+  transition: none;
 }
 
 
 /* ==========================================
-   13. NETWORK BACKGROUND GRAPHIC
+   18. STATIC SILK WAVE BACKGROUND
 ========================================== */
 
-.vlt-network-background {
+.vlt-silk-background {
   position: absolute;
 
   inset: 0;
   z-index: 0;
 
-  pointer-events: none;
+  width: 100%;
+  height: 100%;
 
   overflow: hidden;
 
+  pointer-events: none;
 
-  /* Original Network SVG */
+  animation: none !important;
+  transition: none !important;
+
+
+  /* SVG Silk Wave Layers */
 
   svg {
     display: block;
@@ -689,42 +1100,102 @@
     width: 100%;
     height: 100%;
 
-    opacity: .45;
+    max-width: none;
+
+    opacity: 1;
+
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
   }
+
 }
 
 
 /* ==========================================
-   14. TECHNICAL SUPPORT CONTENT
+   19. TECHNICAL SUPPORT CONTENT
 ========================================== */
 
 .vlt-support-content {
   position: relative;
 
-  z-index: 1;
+  z-index: 2;
 
-  width: 90%;
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
   max-width: 1100px;
+  min-width: 0;
 
   margin: 0 auto;
+  padding: 0;
 
   text-align: center;
+
+
+  /* Customer Assistance Label */
+
+  .vlt-support-eyebrow {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    max-width: 100%;
+
+    margin: 0 0 24px;
+    padding: 10px 22px;
+
+    background: linear-gradient(
+      145deg,
+      #F8F4FF,
+      #E2D2F8
+    );
+
+    color: var(--vlt-primary-active);
+
+    border: 1px solid var(--vlt-white);
+    border-radius: 50px;
+
+    box-shadow:
+      0 4px 12px rgba(92, 48, 145, .08),
+      inset 0 1px 2px rgba(255, 255, 255, .95);
+
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    text-align: center;
+
+    overflow-wrap: break-word;
+  }
 
 
   /* Support Heading */
 
   h2 {
+    position: relative;
+
     max-width: 950px;
 
     margin: 0 auto 24px;
 
-    color: #FFFFFF !important;
+    color: var(--vlt-silk-heading) !important;
 
     font-size: clamp(28px, 3.5vw, 46px);
     font-weight: 800;
-    line-height: 1.3;
+    line-height: 1.25;
 
-    letter-spacing: -1px;
+    letter-spacing: -1.2px;
+
+    text-align: center;
 
     overflow-wrap: break-word;
   }
@@ -733,47 +1204,63 @@
   /* Support Description */
 
   p {
+    position: relative;
+
     max-width: 850px;
 
     margin: 0 auto 32px;
 
-    color: #DED4F0 !important;
+    color: var(--vlt-silk-text) !important;
 
     font-size: 16px;
+    font-weight: 400;
     line-height: 1.9;
+
+    text-align: center;
 
     overflow-wrap: break-word;
   }
+
 }
 
 
 /* ==========================================
-   15. GET SUPPORT BUTTON
+   20. PREMIUM GET SUPPORT BUTTON
 ========================================== */
 
 .vlt-support-button {
+  position: relative;
+
   display: inline-flex;
 
   align-items: center;
   justify-content: center;
 
-  gap: 12px;
+  gap: 14px;
 
+  min-width: 180px;
   min-height: 49px;
+
   max-width: 100%;
 
   padding: 14px 28px;
 
   background: linear-gradient(
-    120deg,
-    var(--vlt-primary-hover),
-    var(--vlt-primary)
+    135deg,
+    var(--vlt-primary),
+    var(--vlt-primary-hover)
   );
 
-  color: #FFFFFF !important;
+  color: var(--vlt-white) !important;
 
-  border: 1px solid transparent;
-  border-radius: 7px;
+  border:
+    1px solid rgba(255, 255, 255, .5);
+
+  border-radius: 10px;
+
+  box-shadow:
+    var(--vlt-button-shadow),
+    inset 0 1px 2px rgba(255, 255, 255, .20);
 
   font-size: 14px;
   font-weight: 800;
@@ -784,11 +1271,25 @@
 
   cursor: pointer;
 
+  animation: none;
+
   transition:
-    background-color .2s ease,
-    border-color .2s ease,
-    box-shadow .2s ease,
-    transform .2s ease;
+    background-color .25s ease,
+    box-shadow .25s ease;
+
+
+  /* Support Button Arrow */
+
+  span {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    color: var(--vlt-white);
+
+    font-size: 18px;
+    line-height: 1;
+  }
 
 
   /* Button Hover */
@@ -796,28 +1297,44 @@
   &:hover {
     background: var(--vlt-primary-hover);
 
-    color: #FFFFFF !important;
-
-    border-color: #C4B5FD;
-
-    transform: translateY(-3px);
+    color: var(--vlt-white) !important;
 
     box-shadow:
-      0 8px 20px rgba(124, 58, 237, .25);
+      0 10px 24px rgba(124, 58, 237, .28);
+
+    transform: none;
+
+    text-decoration: none;
+  }
+
+
+  /* Button Active State */
+
+  &:active {
+    background: var(--vlt-primary-active);
+
+    transform: none;
   }
 
 
   /* Keyboard Accessibility */
 
   &:focus-visible {
-    outline: 2px solid #FFFFFF;
-    outline-offset: 4px;
+    outline: 2px solid var(--vlt-primary);
+
+    outline-offset: 5px;
   }
+
 }
 
 
+/* ======================================================
+   RESPONSIVE DESIGN
+====================================================== */
+
+
 /* ==========================================
-   16. TABLET HEADER RESPONSIVE
+   21. TABLET HEADER RESPONSIVE
 ========================================== */
 
 @media (max-width: 1024px) {
@@ -827,14 +1344,16 @@
 
     width: 48%;
   }
+
 }
 
 
 /* ==========================================
-   17. TABLET RESPONSIVE DESIGN
+   22. TABLET RESPONSIVE DESIGN
 ========================================== */
 
 @media (max-width: 900px) {
+
 
   /* Information Section */
 
@@ -850,42 +1369,57 @@
   }
 
 
-  /* Logo Grid */
+  /* Technology Cards Grid */
 
-  .vlt-logo-grid {
+  .vlt-technology-grid {
     gap: 15px;
   }
 
 
-  /* Logo Cards */
+  /* Technology Cards */
 
-  .vlt-logo-card {
-    min-height: 195px;
-
-    padding: 18px;
+  .vlt-technology-card {
+    padding: 10px;
   }
 
 
-  /* Original Logo Images */
+  /* Technology Card Content */
 
-  .vlt-logo-card img {
-    height: 120px;
+  .vlt-technology-content {
+    padding: 20px 10px 12px;
+
+    h3 {
+      font-size: 19px;
+    }
+
+    p {
+      font-size: 13px;
+    }
   }
 
 
-  /* Support Section */
+  /* Luxury Silk Support Section */
 
   .vlt-support-section {
-    padding: 65px 20px;
+    padding: 25px 4% 55px;
   }
+
+
+  /* Luxury Silk Card */
+
+  .vlt-silk-card {
+    padding: 60px 25px;
+  }
+
 }
 
 
 /* ==========================================
-   18. MOBILE RESPONSIVE DESIGN
+   23. MOBILE RESPONSIVE DESIGN
 ========================================== */
 
 @media (max-width: 768px) {
+
 
   /* Titanium Purple Header */
 
@@ -939,10 +1473,11 @@
       font-size: 13px;
       line-height: 1.7;
     }
+
   }
 
 
-  /* Back to Home Button */
+  /* Back To Home Button */
 
   :host .vlt-image-hero .vlt-back-home-btn {
     min-height: 38px;
@@ -967,7 +1502,6 @@
 
     border-radius: 14px;
 
-
     h2 {
       font-size: 29px;
     }
@@ -984,38 +1518,68 @@
   }
 
 
-  /* Single Column Logo Grid */
+  /* Single Column Technology Cards */
 
-  .vlt-logo-grid {
-    grid-template-columns:
-      minmax(0, 1fr);
+  .vlt-technology-grid {
+    grid-template-columns: minmax(0, 1fr);
 
-    gap: 18px;
+    gap: 20px;
   }
 
 
-  /* Logo Cards */
+  /* Technology Cards */
 
-  .vlt-logo-card {
-    min-height: 180px;
+  .vlt-technology-card {
+    padding: 12px;
 
-    padding: 22px 18px;
+    border-radius: 14px;
   }
 
 
-  /* Original Logo Images */
+  /* Technology Images */
 
-  .vlt-logo-card img {
-    max-width: 230px;
-
-    height: 120px;
+  .vlt-technology-image {
+    aspect-ratio: 5 / 4;
   }
 
 
-  /* Support Section */
+  /* Technology Content */
+
+  .vlt-technology-content {
+    padding: 22px 12px 14px;
+
+    h3 {
+      font-size: 21px;
+    }
+
+    p {
+      font-size: 14px;
+
+      line-height: 1.8;
+    }
+  }
+
+
+  /* Card Accent Line */
+
+  .vlt-card-line {
+    margin-top: 18px;
+  }
+
+
+  /* Luxury Silk Support Section */
 
   .vlt-support-section {
-    padding: 50px 15px;
+    padding: 20px 15px 45px;
+  }
+
+
+  /* Luxury Silk Card */
+
+  .vlt-silk-card {
+    padding: 50px 22px;
+
+    border-radius: 18px;
   }
 
 
@@ -1025,28 +1589,51 @@
     width: 100%;
 
 
+    /* Customer Assistance Label */
+
+    .vlt-support-eyebrow {
+      margin-bottom: 20px;
+
+      padding: 8px 15px;
+
+      font-size: 10px;
+
+      letter-spacing: 1px;
+    }
+
+
+    /* Support Heading */
+
     h2 {
       margin-bottom: 18px;
 
       font-size: 29px;
+
+      letter-spacing: -.5px;
     }
 
+
+    /* Support Description */
 
     p {
       margin-bottom: 25px;
 
       font-size: 14px;
+
       line-height: 1.8;
     }
+
   }
+
 }
 
 
 /* ==========================================
-   19. SMALL MOBILE SCREENS
+   24. SMALL MOBILE SCREENS
 ========================================== */
 
 @media (max-width: 480px) {
+
 
   /* Header Title */
 
@@ -1067,54 +1654,119 @@
   .vlt-info-card {
     padding: 22px 16px;
 
-
     h2 {
       font-size: 26px;
     }
   }
 
 
-  /* Logo Card */
+  /* Technology Cards */
 
-  .vlt-logo-card {
-    min-height: 175px;
-
-    padding: 20px 14px;
+  .vlt-technology-card {
+    padding: 10px;
   }
 
 
-  /* Logo Image */
+  /* Image Panel */
 
-  .vlt-logo-card img {
-    max-width: 200px;
-
-    height: 110px;
+  .vlt-technology-image {
+    border-radius: 10px;
   }
 
 
-  /* Support Button */
+  /* Card Number */
+
+  .vlt-card-number {
+    top: 9px;
+    right: 9px;
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+  }
+
+
+  /* Technology Card Content */
+
+  .vlt-technology-content {
+    padding: 20px 10px 12px;
+
+    h3 {
+      font-size: 20px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+
+  /* Luxury Silk Support Section */
+
+  .vlt-support-section {
+    padding: 15px 12px 35px;
+  }
+
+
+  /* Luxury Silk Card */
+
+  .vlt-silk-card {
+    padding: 40px 16px;
+
+    border-radius: 15px;
+  }
+
+
+  /* Support Content */
+
+  .vlt-support-content {
+
+    h2 {
+      font-size: 25px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+
+  }
+
+
+  /* Get Support Button */
 
   .vlt-support-button {
+    min-width: 150px;
     min-height: 44px;
 
-    padding: 12px 22px;
+    padding: 12px 20px;
 
     font-size: 13px;
   }
+
+
+  /* Reduce Silk Wave Intensity */
+
+  .vlt-silk-background {
+    opacity: .6;
+  }
+
 }
 
 
 /* ==========================================
-   20. VERY SMALL MOBILE SCREENS
+   25. VERY SMALL MOBILE SCREENS
 ========================================== */
 
 @media (max-width: 380px) {
+
 
   /* Information Card */
 
   .vlt-info-card {
     padding: 18px 14px;
-
 
     h2 {
       font-size: 24px;
@@ -1122,30 +1774,54 @@
   }
 
 
-  /* Logo Grid */
+  /* Technology Cards Grid */
 
-  .vlt-logo-grid {
-    gap: 14px;
+  .vlt-technology-grid {
+    gap: 15px;
   }
 
 
-  /* Logo Card */
+  /* Technology Card */
 
-  .vlt-logo-card {
-    min-height: 165px;
+  .vlt-technology-card {
+    padding: 8px;
+  }
+
+
+  /* Technology Card Content */
+
+  .vlt-technology-content {
+    padding: 18px 8px 10px;
+
+    h3 {
+      font-size: 18px;
+    }
+  }
+
+
+  /* Luxury Silk Card */
+
+  .vlt-silk-card {
+    padding: 35px 14px;
   }
 
 
   /* Support Heading */
 
   .vlt-support-content h2 {
-    font-size: 26px;
+    font-size: 23px;
   }
+
 }
 
 
+/* ======================================================
+   ACCESSIBILITY
+====================================================== */
+
+
 /* ==========================================
-   21. REDUCED MOTION ACCESSIBILITY
+   26. REDUCED MOTION ACCESSIBILITY
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1155,10 +1831,10 @@
   }
 
 
-  /* Disable Logo Reveal Animation */
+  /* Disable Card Reveal Animation */
 
-  .vlt-logo-card.will-reveal,
-  .vlt-logo-card.will-reveal.is-visible {
+  .vlt-technology-card.will-reveal,
+  .vlt-technology-card.will-reveal.is-visible {
     opacity: 1 !important;
 
     transform: none !important;
@@ -1168,10 +1844,19 @@
   }
 
 
-  /* Disable Hover Animations */
+  /* Disable Decorative Animations */
 
-  .vlt-logo-card,
-  .vlt-logo-card img,
+  .vlt-technology-card,
+  .vlt-technology-card::before,
+  .vlt-technology-card::after,
+  .vlt-technology-image,
+  .vlt-technology-image img,
+  .vlt-technology-image::after,
+  .vlt-card-number,
+  .vlt-card-line,
+  .vlt-silk-card,
+  .vlt-silk-background,
+  .vlt-silk-background svg,
   .vlt-support-button,
   .vlt-back-home-btn,
   .vlt-back-arrow {
@@ -1181,14 +1866,196 @@
   }
 
 
-  .vlt-logo-card:hover,
-  .vlt-logo-card:hover img,
+  /* Disable Hover Movement */
+
+  .vlt-technology-card:hover,
+  .vlt-technology-card:hover .vlt-technology-image img,
   .vlt-support-button:hover,
+  .vlt-support-button:active,
   .vlt-back-home-btn:hover,
   .vlt-back-home-btn:active,
   .vlt-back-home-btn:hover .vlt-back-arrow {
     transform: none !important;
   }
+
+
+  /* Preserve Static Prism Reflection */
+
+  .vlt-technology-card:hover::before {
+    transform: skewX(-35deg) !important;
+  }
+
+
+  /* Disable Image Reflection Movement */
+
+  .vlt-technology-card:hover .vlt-technology-image::after {
+    left: -100%;
+  }
+
+
+  /* Preserve Static Accent Line */
+
+  .vlt-technology-card:hover .vlt-card-line {
+    width: 42px;
+  }
+
+}
+
+
+/* ==========================================
+   27. HIGH CONTRAST ACCESSIBILITY
+========================================== */
+
+@media (forced-colors: active) {
+
+
+  /* Main Information Card */
+
+  .vlt-info-card {
+    background: Canvas;
+
+    color: CanvasText;
+
+    border: 1px solid CanvasText;
+
+    box-shadow: none;
+  }
+
+
+  /* Information Text */
+
+  .vlt-info-card h2,
+  .vlt-description {
+    color: CanvasText;
+  }
+
+
+  /* Technology Cards */
+
+  .vlt-technology-card {
+    background: Canvas;
+
+    color: CanvasText;
+
+    border: 1px solid CanvasText;
+
+    box-shadow: none;
+
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+  }
+
+
+  /* Technology Image */
+
+  .vlt-technology-image {
+    border: 1px solid CanvasText;
+
+    forced-color-adjust: none;
+
+
+    &::after {
+      display: none;
+    }
+
+  }
+
+
+  /* Card Content */
+
+  .vlt-technology-content {
+
+    h3,
+    p {
+      color: CanvasText !important;
+    }
+
+  }
+
+
+  /* Card Number */
+
+  .vlt-card-number {
+    background: Canvas;
+
+    color: CanvasText;
+
+    border: 1px solid CanvasText;
+  }
+
+
+  /* Accent Line */
+
+  .vlt-card-line {
+    background: Highlight;
+
+    forced-color-adjust: none;
+  }
+
+
+  /* Luxury Silk Card */
+
+  .vlt-silk-card {
+    background: Canvas;
+
+    color: CanvasText;
+
+    border: 1px solid CanvasText;
+
+    box-shadow: none;
+  }
+
+
+  /* Hide Decorative Background */
+
+  .vlt-silk-background {
+    display: none;
+  }
+
+
+  /* Support Text */
+
+  .vlt-support-content {
+
+    h2,
+    p,
+    .vlt-support-eyebrow {
+      color: CanvasText !important;
+    }
+
+    .vlt-support-eyebrow {
+      background: Canvas;
+
+      border-color: CanvasText;
+
+      box-shadow: none;
+    }
+
+  }
+
+
+  /* Get Support Button */
+
+  .vlt-support-button {
+    background: ButtonFace;
+
+    color: ButtonText !important;
+
+    border: 1px solid ButtonText;
+
+    box-shadow: none;
+
+
+    span {
+      color: ButtonText !important;
+    }
+
+  }
+
 }
 
 
