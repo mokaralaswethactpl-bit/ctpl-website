@@ -942,11 +942,13 @@
 
   left: 50%;
 
-  bottom: calc(
-    var(--kraft-floor) +
-    var(--kraft-box-height) -
-    5%
-  );
+ 
+bottom: calc(
+  var(--kraft-floor) +
+  var(--kraft-box-height) -
+  2%
+);
+
 
   width: calc(
     var(--kraft-box-width) + 6px
@@ -1172,67 +1174,70 @@
    Step 06 : Final Resting Position
 ====================================================== */
 
+
+/* ==========================================
+   CTPL eSIM — CORRECTED BOX LID ANIMATION
+========================================== */
+
 @keyframes esimKraftLidFall {
 
-
-  /* CLOSED BOX */
+  /* LID CLOSED AND ALIGNED WITH BOX */
 
   0%,
   12% {
     transform:
       translate(-50%, 0)
-      rotate(0deg);
+      rotate(0deg)
+      scale(1);
   }
 
+  /* LID STARTS LIFTING */
 
-  /* LID LIFTS UPWARD */
-
-  35% {
+  30% {
     transform:
-      translate(-50%, -340%)
-      rotate(5deg);
+      translate(-50%, -160%)
+      rotate(-5deg)
+      scale(1);
   }
 
+  /* LID DETACHES */
 
-  /* LID DETACHES AND ROTATES */
-
-  60% {
+  50% {
     transform:
-      translate(-115%, -100%)
-      rotate(-45deg)
-      scale(.85);
+      translate(-90%, -230%)
+      rotate(-20deg)
+      scale(1);
   }
-
 
   /* LID FALLS TO THE LEFT */
 
-  82% {
+  78% {
     transform:
-      translate(-115%, 350%)
-      rotate(-23deg)
-      scale(.75);
+      translate(-145%, 220%)
+      rotate(-55deg)
+      scale(0.9);
   }
 
-
-  /* LANDING BOUNCE */
+  /* SOFT LANDING */
 
   92% {
     transform:
-      translate(-115%, 315%)
-      rotate(-12deg)
-      scale(.75);
+      translate(-145%, 270%)
+      rotate(-48deg)
+      scale(0.9);
   }
-
 
   /* FINAL RESTING POSITION */
 
   100% {
     transform:
-      translate(-115%, 340%)
-      rotate(-17deg)
-      scale(.75);
+      translate(-145%, 255%)
+      rotate(-50deg)
+      scale(0.9);
   }
+
 }
+
 
 
 /* ======================================================
@@ -3247,14 +3252,16 @@
       translateX(-50%) !important;
   }
 
-  .esim-kraft-lid {
-    animation: none !important;
+  
+.esim-kraft-lid {
+  animation: none !important;
 
-    transform:
-      translate(-115%, 340%)
-      rotate(-17deg)
-      scale(.75) !important;
-  }
+  transform:
+    translate(-145%, 255%)
+    rotate(-50deg)
+    scale(0.9) !important;
+}
+
 
 
   /* DISABLE OTHER MOTION EFFECTS */

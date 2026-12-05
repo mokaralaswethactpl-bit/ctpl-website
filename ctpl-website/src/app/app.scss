@@ -2207,3 +2207,54 @@ max-height: calc(100dvh - 98px) !important;
     transition: none;
   }
 }
+
+
+
+/* ==========================================
+   CLEAR WHATSAPP ICON
+========================================== */
+
+.ctpl-whatsapp-float {
+  width: 64px !important;
+  height: 64px !important;
+  padding: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  background: #25D366 !important;
+  color: #FFFFFF !important;
+
+  border: 2px solid #FFFFFF !important;
+  border-radius: 50% !important;
+
+  box-shadow:
+    0 5px 18px rgba(37, 211, 102, 0.35) !important;
+}
+
+.ctpl-whatsapp-float svg {
+  display: block !important;
+
+  width: 39px !important;
+  height: 39px !important;
+
+  fill: none !important;
+  stroke: #FFFFFF !important;
+  stroke-width: 1.9px !important;
+
+  opacity: 1 !important;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .ctpl-whatsapp-float {
+    width: 58px !important;
+    height: 58px !important;
+  }
+
+  .ctpl-whatsapp-float svg {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}
