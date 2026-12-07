@@ -1,3 +1,18 @@
+/* ======================================================
+   CTPL HOME PAGE
+
+   Product Navigation
+   Service Navigation
+   Experience Counter
+   Product Slideshow
+   Advertisement Popup
+   Stakeholder Navigation
+====================================================== */
+
+
+// ======================================================
+// 01. ANGULAR IMPORTS
+// ======================================================
 
 import {
   Component,
@@ -8,41 +23,70 @@ import {
 
 import { RouterLink } from '@angular/router';
 
+
+// ======================================================
+// 02. DATA AND DIRECTIVE IMPORTS
+// ======================================================
+
 import { products, services } from '../../content';
+
 import { RevealDirective } from '../../reveal.directive';
+
+
+// ======================================================
+// 03. COMPONENT IMPORTS
+// ======================================================
 
 import {
   ProductSlideshowComponent
 } from './product-slideshow/product-slideshow';
 
+import {
+  AdvertisementPopupComponent
+} from './advertisement-popup/advertisement-popup';
+
+
+// ======================================================
+// 04. HOME COMPONENT CONFIGURATION
+// ======================================================
 
 @Component({
+
   selector: 'app-home',
+
   standalone: true,
 
   imports: [
     RouterLink,
     RevealDirective,
-    ProductSlideshowComponent
+    ProductSlideshowComponent,
+    AdvertisementPopupComponent
   ],
 
   templateUrl: './home.html',
+
   styleUrl: './home.scss'
+
 })
 
-export class HomeComponent implements AfterViewInit, OnDestroy {
+export class HomeComponent
+  implements AfterViewInit, OnDestroy {
 
 
-  // =====================================
-  // PRODUCT PAGE NAVIGATION
-  // =====================================
+  // ====================================================
+  // 05. PRODUCT PAGE NAVIGATION
+  // ====================================================
 
   readonly productRoutes: Record<string, string> = {
 
     'motoreye-efrt': '/products/motoreye',
+
     'limits-epi': '/products/limits',
+
     'ais-140-is16833': '/products/ais',
+
     'embedded-esim': '/products/e-sim',
+
     'tranogo-4g': '/products/TRANOGO-4G'
 
   };
@@ -55,28 +99,41 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   }
 
 
-  // =====================================
-  // SERVICE PAGE NAVIGATION
-  // =====================================
+  // ====================================================
+  // 06. SERVICE PAGE NAVIGATION
+  // ====================================================
 
   readonly serviceRoutes: Record<string, string> = {
 
     'trano': '/services/trano',
+
     'tranopro': '/services/trano-pro',
+
     'ctpl-erp': '/services/erp',
+
     'mis-convertz': '/services/mis',
+
     'unified-management-system': '/services/ums',
+
     'ctpl-dialer': '/services/dialer',
+
     'vltd': '/services/vltd',
+
     'sld-services': '/services/sld',
+
 
     // Alternative slug names
 
     'trano-pro': '/services/trano-pro',
+
     'erp': '/services/erp',
+
     'mis': '/services/mis',
+
     'ums': '/services/ums',
+
     'dialer': '/services/dialer',
+
     'sld': '/services/sld'
 
   };
@@ -89,18 +146,18 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   }
 
 
-  // =====================================
-  // PRODUCT AND SERVICE DATA
-  // =====================================
+  // ====================================================
+  // 07. PRODUCT AND SERVICE DATA
+  // ====================================================
 
   readonly products = products;
 
   readonly services = services;
 
 
-  // =====================================
-  // INTERACTIVE GRID BACKGROUND
-  // =====================================
+  // ====================================================
+  // 08. INTERACTIVE GRID BACKGROUND
+  // ====================================================
 
   readonly gridCells = Array.from(
     { length: 600 },
@@ -108,9 +165,9 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   );
 
 
-  // =====================================
-  // EXPERIENCE COUNTER CONFIGURATION
-  // =====================================
+  // ====================================================
+  // 09. EXPERIENCE COUNTER CONFIGURATION
+  // ====================================================
 
   readonly experience = signal(1);
 
@@ -125,12 +182,15 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   private experienceAnimated = false;
 
 
-  // =====================================
-  // EXPLORE CTPL
+  // ====================================================
+  // 10. EXPLORE CTPL
   // LUXURY AMETHYST GLASS CARDS
-  // =====================================
+  // ====================================================
 
   readonly pathways = [
+
+
+    // INVESTOR RELATIONS
 
     {
       no: '01',
@@ -143,6 +203,9 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
         'Corporate information, governance, reports and disclosures.'
     },
 
+
+    // DEALER CENTRE
+
     {
       no: '02',
 
@@ -153,6 +216,9 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       desc:
         'Enquiries, VLTD validity, service centres and approvals.'
     },
+
+
+    // CUSTOMER CENTRE
 
     {
       no: '03',
@@ -168,12 +234,14 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   ];
 
 
-  // =====================================
-  // EXPERIENCE COUNTER ANIMATION
+  // ====================================================
+  // 11. EXPERIENCE COUNTER ANIMATION
   // COUNT FROM 1 TO 18
-  // =====================================
+  // ====================================================
 
   startExperienceCounter(): void {
+
+    // Prevent duplicate counter animations.
 
     if (this.experienceAnimated) {
       return;
@@ -183,11 +251,19 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
     this.experience.set(1);
 
+
+    // Increase the experience value gradually.
+
     this.experienceTimer = setInterval(() => {
 
       this.experience.update(value =>
+
         Math.min(value + 1, this.totalExperience)
+
       );
+
+
+      // Stop when the counter reaches 18.
 
       if (this.experience() >= this.totalExperience) {
 
@@ -200,9 +276,9 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   }
 
 
-  // =====================================
-  // STOP EXPERIENCE COUNTER
-  // =====================================
+  // ====================================================
+  // 12. STOP EXPERIENCE COUNTER
+  // ====================================================
 
   private stopExperienceCounter(): void {
 
@@ -217,11 +293,13 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   }
 
 
-  // =====================================
-  // INITIALIZE HOMEPAGE ANIMATIONS
-  // =====================================
+  // ====================================================
+  // 13. INITIALIZE HOMEPAGE ANIMATIONS
+  // ====================================================
 
   ngAfterViewInit(): void {
+
+    // Prevent browser APIs from running on the server.
 
     if (typeof window === 'undefined') {
       return;
@@ -232,15 +310,21 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   }
 
 
-  // =====================================
-  // START COUNTER WHEN SECTION IS VISIBLE
-  // =====================================
+  // ====================================================
+  // 14. START COUNTER WHEN SECTION IS VISIBLE
+  // ====================================================
 
   private initializeExperienceAnimation(): void {
+
+
+    // Find the experience section.
 
     const experienceCard = document.querySelector(
       '.experience-glass-card'
     );
+
+
+    // Fallback if the experience card is unavailable.
 
     if (!experienceCard) {
 
@@ -251,7 +335,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
 
 
-    // Respect reduced-motion accessibility
+    // Respect reduced-motion accessibility.
 
     const reducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
@@ -266,7 +350,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
 
 
-    // Fallback for unsupported browsers
+    // Fallback for unsupported browsers.
 
     if (!('IntersectionObserver' in window)) {
 
@@ -277,7 +361,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
 
 
-    // Start animation when the card enters the viewport
+    // Start the counter when the card enters the viewport.
 
     this.experienceObserver = new IntersectionObserver(
 
@@ -304,21 +388,34 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     );
 
 
+    // Observe the experience section.
+
     this.experienceObserver.observe(experienceCard);
 
   }
 
 
-  // =====================================
-  // CLEAN UP WHEN LEAVING HOMEPAGE
-  // =====================================
+  // ====================================================
+  // 15. COMPONENT CLEANUP
+  // ====================================================
 
   ngOnDestroy(): void {
 
+
+    // Disconnect the experience observer.
+
     this.experienceObserver?.disconnect();
+
+
+    // Stop any running counter timer.
 
     this.stopExperienceCounter();
 
   }
 
 }
+
+
+/* ======================================================
+   END — CTPL HOME PAGE
+====================================================== */

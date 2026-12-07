@@ -931,7 +931,8 @@
 
     white-space: normal;
 
-    -webkit-line-clamp: unset;
+   -webkit-line-clamp: unset;
+line-clamp: unset;
 
     opacity: 1;
   }
@@ -941,14 +942,26 @@
 /* ======================================================
    11. VIEW DOCUMENT BUTTON
 
+   Design : Titanium Purple
    Full Width
-   Royal Violet
    High Contrast Text
 ====================================================== */
 
 .ctpl-rights-section .ipo-download.ipo-download-btn {
-  position: relative;
 
+  /* CENTRALIZED BUTTON COLOURS */
+
+  --button-dark: #30263E;
+  --button-middle: #493854;
+  --button-light: #67517F;
+
+  --button-hover-dark: #241C30;
+  --button-hover-light: #59436F;
+
+
+  /* BUTTON LAYOUT */
+
+  position: relative;
   z-index: 1;
 
   display: flex;
@@ -963,25 +976,35 @@
   min-height: 46px;
 
   margin: auto 0 0;
-
   padding: 12px 18px;
 
-  background: var(--rights-primary) !important;
+
+  /* TITANIUM PURPLE GRADIENT */
+
+  background: linear-gradient(
+    110deg,
+    var(--button-dark) 0%,
+    var(--button-middle) 50%,
+    var(--button-light) 100%
+  ) !important;
 
   color: #FFFFFF !important;
 
-  border:
-    1px solid var(--rights-primary);
+  border: 1px solid var(--button-light);
 
   border-radius: 7px;
 
   box-shadow:
-    0 5px 12px rgba(124, 58, 237, .10);
+    0 5px 15px rgba(48, 38, 62, .15),
+    inset 0 1px 1px rgba(255, 255, 255, .12);
+
+
+  /* BUTTON TYPOGRAPHY */
 
   font-size: 12px;
   font-weight: 700;
-  line-height: 1.5;
 
+  line-height: 1.5;
   letter-spacing: .3px;
 
   text-align: left;
@@ -996,48 +1019,63 @@
     box-shadow .3s ease;
 
 
-  /* Remove Old Button Decorations */
+  /* REMOVE OLD BUTTON DECORATIONS */
 
   &::before,
   &::after {
+
     content: none !important;
     display: none !important;
+
   }
 
 
-  /* Button Text */
+  /* BUTTON TEXT */
 
   span {
+
     color: #FFFFFF !important;
+
   }
 
 
-  /* Button Hover */
+  /* TITANIUM PURPLE HOVER */
 
   &:hover {
-    background: var(--rights-primary-hover) !important;
 
-    border-color: var(--rights-primary-hover);
+    background: linear-gradient(
+      110deg,
+      var(--button-hover-dark),
+      var(--button-hover-light)
+    ) !important;
+
+    color: #FFFFFF !important;
+
+    border-color: var(--button-hover-light);
 
     box-shadow:
-      0 8px 18px rgba(91, 33, 182, .18);
-
+      0 8px 18px rgba(48, 38, 62, .22);
 
     .rights-document-arrow {
+
       transform: translate(3px, -3px);
+
     }
+
   }
 
 
-  /* Keyboard Accessibility */
+  /* KEYBOARD ACCESSIBILITY */
 
   &:focus-visible {
+
     outline: 2px solid var(--rights-primary-hover);
 
     outline-offset: 4px;
-  }
-}
 
+  }
+
+}
 
 /* ======================================================
    12. VIEW DOCUMENT ARROW

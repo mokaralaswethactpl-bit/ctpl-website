@@ -1,10 +1,11 @@
 <section class="ais-page">
 
-  <!-- ==========================================
+  <!-- ==================================================
        01. PAGE HEADER
-  ========================================== -->
+  =================================================== -->
 
   <section class="ais-page-header">
+
     <div class="ais-container">
 
       <span class="ais-page-header-label">
@@ -19,12 +20,13 @@
       </a>
 
     </div>
+
   </section>
 
 
-  <!-- ==========================================
+  <!-- ==================================================
        02. PRODUCT HERO SECTION
-  ========================================== -->
+  =================================================== -->
 
   <section class="ais-hero">
 
@@ -33,7 +35,7 @@
       <div class="ais-hero-grid">
 
 
-        <!-- ORIGINAL PRODUCT CONTENT -->
+        <!-- ORIGINAL PRODUCT INFORMATION -->
 
         <div class="ais-content">
 
@@ -91,81 +93,474 @@
         </div>
 
 
-        <!-- ======================================
-             BROWN CARDBOARD BOX OPENING ANIMATION
+        <!-- ==================================================
+             UNIFIED SVG CARDBOARD PACKAGING
 
-             Original product image
-             Detachable falling lid
-             Transparent background
-             No surrounding card
-        ====================================== -->
+             Complete Box Geometry
+             Original TRPRO 140 Image
+             Automatic Falling Lid
+             Viewport Animation
+        =================================================== -->
 
         <div class="ais-visual">
 
-          <div
-            class="ais-image-frame ais-kraft-scene"
-            #packagingFrame
-          >
+          <div class="ais-package-scene">
 
-
-            <!-- FLOOR SHADOW -->
-
-            <div
-              class="ais-kraft-shadow"
-              aria-hidden="true"
-            ></div>
-
-
-            <!-- OPEN BOX INTERIOR -->
-
-            <div
-              class="ais-kraft-opening"
-              aria-hidden="true"
-            ></div>
-
-
-            <!-- ORIGINAL PRODUCT IMAGE -->
-
-            <div class="ais-kraft-product">
-
-              <img
-                [src]="image"
-                alt="TRPRO 140 AIS-140 Vehicle Location Tracking Device"
-              >
-
-            </div>
-
-
-            <!-- BROWN CARDBOARD BOX -->
-
-            <div
-              class="ais-kraft-box"
-              aria-hidden="true"
+            <svg
+              #packagingFrame
+              class="ais-package-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 640 400"
+              width="640"
+              height="400"
+              role="img"
+              aria-label="TRPRO 140 vehicle tracking device emerging from CTPL packaging"
             >
 
-              <div class="ais-kraft-front">
 
-                <strong>CTPL</strong>
+              <!-- ==========================================
+                   CARDBOARD MATERIAL DEFINITIONS
+              =========================================== -->
 
-                <span>
-                  AUTOMOTIVE ELECTRONICS
-                </span>
-
-                <small>TRPRO 140</small>
-
-                <div class="ais-kraft-barcode"></div>
-
-              </div>
-
-            </div>
+              <defs>
 
 
-            <!-- DETACHABLE FALLING LID -->
+                <!-- FRONT PANEL MATERIAL -->
 
-            <div
-              class="ais-kraft-lid"
-              aria-hidden="true"
-            ></div>
+                <linearGradient
+                  id="aisPackageFront"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop
+                    offset="0%"
+                    stop-color="#D4B58E"
+                  />
+
+                  <stop
+                    offset="100%"
+                    stop-color="#B9976B"
+                  />
+                </linearGradient>
+
+
+                <!-- RIGHT SIDE MATERIAL -->
+
+                <linearGradient
+                  id="aisPackageSide"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="0%"
+                >
+                  <stop
+                    offset="0%"
+                    stop-color="#84613D"
+                  />
+
+                  <stop
+                    offset="100%"
+                    stop-color="#AA865B"
+                  />
+                </linearGradient>
+
+
+                <!-- CARDBOARD LID MATERIAL -->
+
+                <linearGradient
+                  id="aisPackageLid"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop
+                    offset="0%"
+                    stop-color="#E1C6A3"
+                  />
+
+                  <stop
+                    offset="100%"
+                    stop-color="#C4A27A"
+                  />
+                </linearGradient>
+
+
+                <!-- FLOOR SHADOW -->
+
+                <radialGradient id="aisPackageShadow">
+
+                  <stop
+                    offset="0%"
+                    stop-color="#493722"
+                    stop-opacity=".18"
+                  />
+
+                  <stop
+                    offset="100%"
+                    stop-color="#493722"
+                    stop-opacity="0"
+                  />
+
+                </radialGradient>
+
+
+                <!-- NATURAL CARDBOARD TEXTURE -->
+
+                <pattern
+                  id="aisCardboardTexture"
+                  width="4"
+                  height="4"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M0 0 V4"
+                    stroke="#FFFFFF"
+                    stroke-width=".6"
+                    opacity=".06"
+                  />
+                </pattern>
+
+
+                <!-- ======================================
+                     COMPLETE DETACHABLE LID GEOMETRY
+                ======================================= -->
+
+                <g id="ctplAisLidShape">
+
+
+                  <!-- LID TOP PANEL -->
+
+                  <polygon
+                    points="220,210 250,180 550,180 520,210"
+                    fill="url(#aisPackageLid)"
+                    stroke="#987044"
+                  />
+
+
+                  <!-- LID CARDBOARD TEXTURE -->
+
+                  <polygon
+                    points="220,210 250,180 550,180 520,210"
+                    fill="url(#aisCardboardTexture)"
+                  />
+
+
+                  <!-- LID FRONT PANEL -->
+
+                  <polygon
+                    points="220,210 520,210 520,230 220,230"
+                    fill="#BE9B70"
+                    stroke="#987044"
+                  />
+
+
+                  <!-- LID RIGHT-SIDE PANEL -->
+
+                  <polygon
+                    points="520,210 550,180 550,200 520,230"
+                    fill="url(#aisPackageSide)"
+                    stroke="#987044"
+                  />
+
+
+                  <!-- LID BRANDING -->
+
+                  <text
+                    x="385"
+                    y="201"
+                    text-anchor="middle"
+                    font-size="17"
+                    font-style="italic"
+                    font-weight="900"
+                    fill="#493722"
+                  >
+                    CTPL
+                  </text>
+
+                </g>
+
+              </defs>
+
+
+              <!-- ==========================================
+                   FLOOR SHADOW
+              =========================================== -->
+
+              <ellipse
+                cx="330"
+                cy="350"
+                rx="290"
+                ry="25"
+                fill="url(#aisPackageShadow)"
+              />
+
+
+              <!-- ==========================================
+                   OPEN CARDBOARD BOX
+              =========================================== -->
+
+              <polygon
+                points="220,230 250,200 550,200 520,230"
+                fill="#CDB18A"
+                stroke="#987044"
+              />
+
+
+              <!-- DARK BOX INTERIOR -->
+
+              <polygon
+                points="233,224 253,206 537,206 517,224"
+                fill="#493622"
+              />
+
+
+              <!-- ==========================================
+                   ORIGINAL PRODUCT IMAGE
+                   AUTOMATIC RISING ANIMATION
+              =========================================== -->
+
+              <g
+                class="ais-package-product"
+                opacity="0"
+                transform="translate(0 100)"
+              >
+
+                <image
+                  [attr.href]="image"
+                  x="260"
+                  y="12"
+                  width="250"
+                  height="192"
+                  preserveAspectRatio="xMidYMax meet"
+                />
+
+
+                <!-- PRODUCT VISIBILITY -->
+
+                <animate
+                  attributeName="opacity"
+                  values="0;0;1;1"
+                  keyTimes="0;.30;.48;1"
+                  begin="0.4s"
+                  dur="3.2s"
+                  fill="freeze"
+                />
+
+
+                <!-- PRODUCT RISING MOVEMENT -->
+
+                <animateTransform
+                  attributeName="transform"
+                  type="translate"
+                  values="0 100;0 100;0 55;0 -6;0 0"
+                  keyTimes="0;.30;.48;.82;1"
+                  begin="0.4s"
+                  dur="3.2s"
+                  fill="freeze"
+                />
+
+              </g>
+
+
+              <!-- ==========================================
+                   COMPLETE RIGHT-SIDE PANEL
+              =========================================== -->
+
+              <polygon
+                points="520,230 550,200 550,310 520,340"
+                fill="url(#aisPackageSide)"
+                stroke="#987044"
+              />
+
+
+              <!-- RIGHT-SIDE TEXTURE -->
+
+              <polygon
+                points="520,230 550,200 550,310 520,340"
+                fill="url(#aisCardboardTexture)"
+              />
+
+
+              <!-- ==========================================
+                   COMPLETE FRONT PANEL
+              =========================================== -->
+
+              <rect
+                x="220"
+                y="230"
+                width="300"
+                height="110"
+                fill="url(#aisPackageFront)"
+                stroke="#987044"
+              />
+
+
+              <!-- FRONT PANEL TEXTURE -->
+
+              <rect
+                x="220"
+                y="230"
+                width="300"
+                height="110"
+                fill="url(#aisCardboardTexture)"
+              />
+
+
+              <!-- BOX EDGE HIGHLIGHTS -->
+
+              <path
+                d="M220 230 H520 L550 200"
+                fill="none"
+                stroke="#E8CCA4"
+                stroke-width="1.5"
+              />
+
+
+              <!-- ==========================================
+                   CTPL BOX BRANDING
+              =========================================== -->
+
+              <text
+                x="238"
+                y="270"
+                font-size="30"
+                font-weight="900"
+                font-style="italic"
+                letter-spacing="1.5"
+                fill="#493722"
+              >
+                CTPL
+              </text>
+
+
+              <!-- PRODUCT CATEGORY -->
+
+              <text
+                x="238"
+                y="290"
+                font-size="11"
+                font-weight="600"
+                fill="#493722"
+              >
+                AUTOMOTIVE ELECTRONICS
+              </text>
+
+
+              <!-- PRODUCT MODEL -->
+
+              <text
+                x="238"
+                y="307"
+                font-size="13"
+                font-weight="600"
+                fill="#493722"
+              >
+                TRPRO 140
+              </text>
+
+
+              <!-- DECORATIVE BARCODE -->
+
+              <path
+                d="
+                  M480 318 V331
+                  M483 318 V331
+                  M487 318 V331
+                  M490 318 V331
+                  M495 318 V331
+                  M499 318 V331
+                  M502 318 V331
+                  M506 318 V331
+                "
+                stroke="#493722"
+                stroke-width="1.4"
+              />
+
+
+              <!-- ==========================================
+                   AUTOMATIC DETACHABLE FALLING LID
+
+                   Stage 01 : Closed Box
+                   Stage 02 : Lid Lifts
+                   Stage 03 : Lid Detaches
+                   Stage 04 : Lid Falls Left
+                   Stage 05 : Landing Bounce
+              =========================================== -->
+
+              <g
+                class="ais-package-lid"
+                transform="translate(385 205)"
+              >
+
+
+                <!-- LID MOVEMENT -->
+
+                <animateTransform
+                  attributeName="transform"
+                  type="translate"
+                  values="
+                    385 205;
+                    385 205;
+                    385 130;
+                    265 180;
+                    135 338;
+                    135 330;
+                    135 338
+                  "
+                  keyTimes="0;.10;.35;.65;.84;.93;1"
+                  begin="0.4s"
+                  dur="2.6s"
+                  fill="freeze"
+                />
+
+
+                <!-- LID ROTATION -->
+
+                <g>
+
+                  <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    values="0;0;0;-28;-18;-9;-12"
+                    keyTimes="0;.10;.35;.65;.84;.93;1"
+                    begin="0.4s"
+                    dur="2.6s"
+                    fill="freeze"
+                  />
+
+
+                  <!-- LID SCALE -->
+
+                  <g>
+
+                    <animateTransform
+                      attributeName="transform"
+                      type="scale"
+                      values="1;1;1;.85;.60;.60;.60"
+                      keyTimes="0;.10;.35;.65;.84;.93;1"
+                      begin="0.4s"
+                      dur="2.6s"
+                      fill="freeze"
+                    />
+
+
+                    <!-- COMPLETE DETACHABLE LID -->
+
+                    <use
+                      href="#ctplAisLidShape"
+                      transform="translate(-385 -205)"
+                    />
+
+                  </g>
+
+                </g>
+
+              </g>
+
+            </svg>
 
           </div>
 
@@ -189,9 +584,9 @@
   </section>
 
 
-  <!-- ==========================================
+  <!-- ==================================================
        03. PRODUCT OVERVIEW
-  ========================================== -->
+  =================================================== -->
 
   <section class="ais-overview">
 
@@ -227,7 +622,7 @@
       </div>
 
 
-      <!-- VEHICLE LOCATION TRACKING -->
+      <!-- VEHICLE LOCATION TRACKING OVERVIEW CARD -->
 
       <div class="ais-overview-card">
 
@@ -241,7 +636,9 @@
 
         <div>
 
-          <h3>Real-Time Vehicle Location Tracking</h3>
+          <h3>
+            Real-Time Vehicle Location Tracking
+          </h3>
 
           <p>
             Monitor live vehicle locations, review journey
@@ -261,9 +658,11 @@
   </section>
 
 
-  <!-- ==========================================
+  <!-- ==================================================
        04. KEY FEATURES AND CAPABILITIES
-  ========================================== -->
+
+       Eight Prism Cut Glass Cards
+  =================================================== -->
 
   <section class="ais-applications">
 
@@ -289,7 +688,7 @@
       </div>
 
 
-      <!-- PRISM CUT GLASS FEATURE CARDS -->
+      <!-- TECHNOLOGY CARDS GRID -->
 
       <div class="ais-card-grid">
 
@@ -522,9 +921,11 @@
   </section>
 
 
-  <!-- ==========================================
+  <!-- ==================================================
        05. INDUSTRY APPLICATIONS
-  ========================================== -->
+
+       Seven Prism Cut Glass Cards
+  =================================================== -->
 
   <section class="ais-applications">
 
@@ -550,6 +951,8 @@
 
       </div>
 
+
+      <!-- INDUSTRY APPLICATION CARDS GRID -->
 
       <div class="ais-card-grid">
 
@@ -751,9 +1154,9 @@
   </section>
 
 
-  <!-- ==========================================
-       06. CONNECTED ECOSYSTEM
-  ========================================== -->
+  <!-- ==================================================
+       06. CONNECTED VEHICLE ECOSYSTEM
+  =================================================== -->
 
   <section class="ais-ecosystem">
 
@@ -762,7 +1165,7 @@
       <div class="ais-ecosystem-grid">
 
 
-        <!-- CONNECTED MOBILITY CONTENT -->
+        <!-- ORIGINAL CONNECTED MOBILITY CONTENT -->
 
         <div class="ais-ecosystem-content">
 
@@ -793,19 +1196,30 @@
         </div>
 
 
-        <!-- EXISTING NETWORK DIAGRAM -->
+        <!-- ==========================================
+             ORIGINAL ANIMATED NETWORK DIAGRAM
+        =========================================== -->
 
         <div class="ais-ecosystem-visual">
 
           <div class="ais-network">
 
+
+            <!-- OUTER NETWORK RING -->
+
             <div
               class="ais-network-ring ais-network-ring-one"
             ></div>
 
+
+            <!-- INNER NETWORK RING -->
+
             <div
               class="ais-network-ring ais-network-ring-two"
             ></div>
+
+
+            <!-- CENTRAL VEHICLE NODE -->
 
             <div class="ais-network-center">
 
@@ -815,17 +1229,26 @@
 
             </div>
 
+
+            <!-- LOCATION NETWORK NODE -->
+
             <div class="ais-network-node ais-node-one">
 
               <span>⌖</span>
 
             </div>
 
+
+            <!-- CONNECTIVITY NETWORK NODE -->
+
             <div class="ais-network-node ais-node-two">
 
               <span>◎</span>
 
             </div>
+
+
+            <!-- DIGITAL PLATFORM NETWORK NODE -->
 
             <div class="ais-network-node ais-node-three">
 
@@ -835,8 +1258,13 @@
 
           </div>
 
+
+          <!-- NETWORK DIAGRAM CAPTION -->
+
           <div class="ais-network-caption">
+
             CONNECTED VEHICLE ECOSYSTEM
+
           </div>
 
         </div>
@@ -848,15 +1276,18 @@
   </section>
 
 
-  <!-- ==========================================
+  <!-- ==================================================
        07. CONTACT SECTION
-  ========================================== -->
+  =================================================== -->
 
   <section class="ais-contact">
 
     <div class="ais-container">
 
       <div class="ais-contact-inner">
+
+
+        <!-- CONTACT SECTION CONTENT -->
 
         <div>
 
@@ -876,6 +1307,9 @@
 
         </div>
 
+
+        <!-- EXPLORE PRODUCTS BUTTON -->
+
         <a
           class="btn btn-primary"
           routerLink="/products"
@@ -894,3 +1328,16 @@
   </section>
 
 </section>
+
+
+<!-- ======================================================
+     END — CTPL AIS-140 / IS 16833 PRODUCT PAGE
+
+     Complete Product Information
+     Unified SVG Cardboard Packaging
+     Automatic Falling Lid Animation
+     Technology And Capability Cards
+     Industry Application Cards
+     Connected Vehicle Ecosystem
+     Contact Section
+====================================================== -->

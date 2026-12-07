@@ -1,0 +1,539 @@
+<!-- ==================================================
+     CTPL PREMIUM PRODUCT ADVERTISEMENT
+================================================== -->
+
+@if (visible() && currentOffer()) {
+
+  <div class="advertisement-layer">
+
+    <aside
+      class="advertisement-popup"
+      [class.popup-closing]="closing()"
+      aria-label="CTPL exclusive product offers"
+    >
+
+
+      <!-- ============================================
+           01. GOLD METALLIC CORNER RIBBON
+      ============================================= -->
+
+      <div class="offer-ribbon" aria-hidden="true">
+
+        <div class="ribbon-fold ribbon-fold-top"></div>
+
+        <div class="ribbon-fold ribbon-fold-side"></div>
+
+        <div class="ribbon-band">
+
+          <span class="ribbon-shine"></span>
+
+          <span class="ribbon-text">
+            EXCLUSIVE
+            <strong>OFFER</strong>
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- ============================================
+           02. HEADER AND ORIGINAL CTPL LOGO
+      ============================================= -->
+
+      <header class="advertisement-header">
+
+        <div class="advertisement-brand">
+
+          <img
+            class="brand-logo"
+            [src]="settings.logo"
+            alt="Containe Technologies Limited"
+          />
+
+          <span class="brand-divider"></span>
+
+          <span class="brand-title">
+            Product Offer
+          </span>
+
+        </div>
+
+      </header>
+
+
+      <!-- ============================================
+           03. PRODUCT ADVERTISEMENT CONTENT
+      ============================================= -->
+
+      <div class="advertisement-content">
+
+
+        <!-- PRODUCT IMAGE SECTION -->
+
+        <div class="product-visual">
+
+          <div class="product-background"></div>
+
+          <div class="product-glow"></div>
+
+
+          <!-- PREVIOUS PRODUCT -->
+
+          @if (offers.length > 1) {
+
+            <button
+              type="button"
+              class="slide-arrow slide-arrow-left"
+              aria-label="Previous product"
+              title="Previous product"
+              [disabled]="closing()"
+              (click)="goToPreviousSlide()"
+            >
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+
+                <path
+                  d="M15 5L8 12L15 19"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+              </svg>
+
+            </button>
+
+          }
+
+
+          <!-- ORIGINAL PRODUCT IMAGE -->
+
+          @for (offer of offers; track offer.id; let i = $index) {
+
+            @if (activeIndex() === i) {
+
+              <div class="product-image-wrapper">
+
+                <img
+                  class="product-image"
+                  [src]="offer.image"
+                  [alt]="offer.name"
+                  draggable="false"
+                />
+
+              </div>
+
+            }
+
+          }
+
+
+          <!-- NEXT PRODUCT -->
+
+          @if (offers.length > 1) {
+
+            <button
+              type="button"
+              class="slide-arrow slide-arrow-right"
+              aria-label="Next product"
+              title="Next product"
+              [disabled]="closing()"
+              (click)="goToNextSlide()"
+            >
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+
+                <path
+                  d="M9 5L16 12L9 19"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+              </svg>
+
+            </button>
+
+          }
+
+
+          <span class="product-image-label">
+            CTPL PRODUCT PORTFOLIO
+          </span>
+
+        </div>
+
+
+        <!-- ========================================
+             PRODUCT INFORMATION
+        ========================================= -->
+
+        @for (offer of offers; track offer.id; let i = $index) {
+
+          @if (activeIndex() === i) {
+
+            <div class="product-information">
+
+
+              <span class="product-eyebrow">
+                CTPL · SPECIAL PROMOTION
+              </span>
+
+
+              <!-- PRODUCT NAME -->
+
+              <h2 class="product-title">
+                {{ offer.name }}
+              </h2>
+
+
+              <!-- PRODUCT SUBTITLE -->
+
+              <h3 class="product-subtitle">
+                {{ offer.subtitle }}
+              </h3>
+
+
+              <!-- PRODUCT DESCRIPTION -->
+
+              <p class="product-description">
+                {{ offer.description }}
+              </p>
+
+
+              <!-- OFFER VALIDITY DATE -->
+
+              <div class="offer-validity">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+
+                  <rect
+                    x="3"
+                    y="5"
+                    width="18"
+                    height="16"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  />
+
+                  <path
+                    d="M7 2V8M17 2V8M3 11H21"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+
+                  <path
+                    d="M8 15H10M14 15H16"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+
+                </svg>
+
+                <span>
+                  {{ settings.validityText }}
+                </span>
+
+              </div>
+
+
+              <!-- SPECIAL PROMOTIONAL OFFER -->
+
+              <div class="promotional-price">
+                {{ offer.offer }}
+              </div>
+
+
+              <!-- BULK PURCHASE OFFER -->
+
+              <div class="bulk-offer">
+
+                <div class="bulk-icon">
+
+                  <svg
+                    viewBox="0 0 48 48"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+
+                    <g
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    >
+
+                      <path
+                        d="M24 4L35 10V22L24 28L13 22V10Z"
+                      />
+
+                      <path
+                        d="M13 10L24 16L35 10M24 16V28"
+                      />
+
+                      <path
+                        d="M13 22L24 28V40L13 46L2 40V28Z"
+                      />
+
+                      <path
+                        d="M2 28L13 34L24 28M13 34V46"
+                      />
+
+                      <path
+                        d="M35 22L46 28V40L35 46L24 40V28Z"
+                      />
+
+                      <path
+                        d="M24 28L35 34L46 28M35 34V46"
+                      />
+
+                    </g>
+
+                  </svg>
+
+                </div>
+
+
+                <div class="bulk-information">
+
+                  <strong>
+                    Bulk Purchase Offer
+                  </strong>
+
+                  <p>
+                    {{ offer.bulkOffer }}
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <!-- ACTION BUTTONS -->
+
+              <div class="advertisement-actions">
+
+
+                <!-- REQUEST A QUOTE -->
+
+                <a
+                  class="quote-button"
+                  [routerLink]="settings.enquiryRoute"
+                  [queryParams]="{
+                    product: offer.name,
+                    enquiry: 'bulk-purchase'
+                  }"
+                  (click)="onAdvertisementNavigation()"
+                >
+
+                  Request a Quote
+
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+
+                    <path
+                      d="M6 18L18 6M6 6H18V18"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+
+                  </svg>
+
+                </a>
+
+
+                <!-- VIEW PRODUCT -->
+
+                <a
+                  class="view-product"
+                  [routerLink]="offer.productRoute"
+                  (click)="onAdvertisementNavigation()"
+                >
+
+                  View Product
+
+                  <span aria-hidden="true">→</span>
+
+                </a>
+
+              </div>
+
+            </div>
+
+          }
+
+        }
+
+      </div>
+
+
+      <!-- ============================================
+           04. POPUP FOOTER
+      ============================================= -->
+
+      <footer class="advertisement-footer">
+
+
+        <!-- SLIDE COUNTER AND PROGRESS -->
+
+        <div class="advertisement-pagination">
+
+          <span class="slide-count">
+
+            {{ formatSlideNumber(activeIndex() + 1) }}
+
+            /
+
+            {{ formatSlideNumber(offers.length) }}
+
+          </span>
+
+
+          <div
+            class="progress-container"
+            aria-hidden="true"
+          >
+
+            @for (offer of offers; track offer.id; let i = $index) {
+
+              <div class="progress-track">
+
+                <span
+                  class="progress-fill"
+                  [style.width.%]="getSlideProgress(i)"
+                ></span>
+
+              </div>
+
+            }
+
+          </div>
+
+        </div>
+
+
+        <!-- DON'T SHOW ME AGAIN -->
+
+        <label class="dismiss-option">
+
+          <input
+            #dismissCheckbox
+            type="checkbox"
+            [checked]="dontShowAgain()"
+            [disabled]="closing()"
+            (change)="setDontShowAgain(dismissCheckbox.checked)"
+          />
+
+          <span>Don't show me again</span>
+
+        </label>
+
+
+        <!-- COUNTDOWN AND CLOSE BUTTON -->
+
+        <div class="close-controls">
+
+
+          @if (!canClose()) {
+
+            <div class="close-countdown">
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="9"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                />
+
+                <path
+                  d="M12 7V12L15 14"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+
+              </svg>
+
+              <span>
+                Close in
+                <strong>{{ remainingSeconds() }}s</strong>
+              </span>
+
+            </div>
+
+          }
+
+
+          <!-- CLOSE BUTTON -->
+
+          <button
+            class="close-button"
+            [class.close-unlocked]="canClose()"
+            type="button"
+            [disabled]="!canClose() || closing()"
+            (click)="closePopup()"
+            aria-label="Close product advertisement"
+            [attr.title]="
+              canClose()
+                ? 'Close advertisement'
+                : 'Close available in ' +
+                  remainingSeconds() +
+                  ' seconds'
+            "
+          >
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+
+              <path
+                d="M6 6L18 18M18 6L6 18"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+
+            </svg>
+
+          </button>
+
+        </div>
+
+      </footer>
+
+    </aside>
+
+  </div>
+
+}

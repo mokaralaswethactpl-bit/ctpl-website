@@ -5,6 +5,8 @@
    Dynamic Services Menu
    Mobile Navigation
    Search Integration
+   Special Offers Advertisement
+   WhatsApp Contact Popup
    Footer Functionality
 ====================================================== */
 
@@ -46,6 +48,7 @@ import { services } from './content';
 // ======================================================
 
 @Component({
+
   selector: 'app-root',
 
   imports: [
@@ -59,19 +62,21 @@ import { services } from './content';
   templateUrl: './app.html',
 
   styleUrl: './app.scss'
-})
 
+})
 
 export class App {
 
 
   // ====================================================
-  // 05. NAVIGATION PROPERTIES
+  // 05. APPLICATION STATE
   // ====================================================
 
   activeMenu: string = '';
 
   mobileMenu: boolean = false;
+
+  whatsappPopupOpen: boolean = false;
 
   currentYear = new Date().getFullYear();
 
@@ -139,7 +144,6 @@ export class App {
           path: '/products/e-sim'
         },
 
-
         {
           name: 'LIMITS',
           path: '/products/limits'
@@ -164,8 +168,6 @@ export class App {
     //
     // Service names and slugs are retrieved
     // directly from content.ts.
-    //
-    // No duplicate service data required.
     // ==========================================
 
     {
@@ -314,23 +316,58 @@ export class App {
   ];
 
 
-// ==========================================
-// CTPL FLOATING WHATSAPP POPUP
-// ==========================================
+  // ====================================================
+  // 07. SPECIAL OFFERS ADVERTISEMENT POPUP
+  // ====================================================
 
-whatsappPopupOpen = false;
+  openSpecialOffers(): void {
 
-toggleWhatsappPopup(): void {
-  this.whatsappPopupOpen = !this.whatsappPopupOpen;
-}
+    // Prevent browser APIs from running on the server.
 
-closeWhatsappPopup(): void {
-  this.whatsappPopupOpen = false;
-}
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+
+    // Close any active navigation menu.
+
+    this.closeNavigation();
+
+
+    // Notify the advertisement popup component.
+    //
+    // This event allows visitors to reopen the popup
+    // by clicking the Special Offers navbar button.
+
+    window.dispatchEvent(
+
+      new Event('ctpl-open-special-offers')
+
+    );
+
+  }
 
 
   // ====================================================
-  // 07. TOGGLE MEGA DROPDOWN MENU
+  // 08. FLOATING WHATSAPP CONTACT POPUP
+  // ====================================================
+
+  toggleWhatsappPopup(): void {
+
+    this.whatsappPopupOpen = !this.whatsappPopupOpen;
+
+  }
+
+
+  closeWhatsappPopup(): void {
+
+    this.whatsappPopupOpen = false;
+
+  }
+
+
+  // ====================================================
+  // 09. TOGGLE MEGA DROPDOWN MENU
   // ====================================================
 
   toggleMenu(path: string, event: MouseEvent): void {
@@ -353,7 +390,7 @@ closeWhatsappPopup(): void {
 
 
   // ====================================================
-  // 08. OPEN MEGA MENU
+  // 10. OPEN MEGA MENU
   // ====================================================
 
   openMenu(path: string): void {
@@ -364,7 +401,7 @@ closeWhatsappPopup(): void {
 
 
   // ====================================================
-  // 09. CLOSE MEGA MENU
+  // 11. CLOSE MEGA MENU
   // ====================================================
 
   closeMenu(): void {
@@ -375,7 +412,7 @@ closeWhatsappPopup(): void {
 
 
   // ====================================================
-  // 10. TOGGLE MOBILE MENU
+  // 12. TOGGLE MOBILE MENU
   // ====================================================
 
   toggleMobileMenu(): void {
@@ -392,7 +429,7 @@ closeWhatsappPopup(): void {
 
 
   // ====================================================
-  // 11. CLOSE COMPLETE NAVIGATION
+  // 13. CLOSE COMPLETE NAVIGATION
   // ====================================================
 
   closeNavigation(): void {
@@ -405,7 +442,7 @@ closeWhatsappPopup(): void {
 
 
   // ====================================================
-  // 12. CLOSE MENU WHEN CLICKING OUTSIDE HEADER
+  // 14. CLOSE MENU WHEN CLICKING OUTSIDE HEADER
   // ====================================================
 
   @HostListener('document:click', ['$event'])
@@ -427,7 +464,7 @@ closeWhatsappPopup(): void {
 
 
   // ====================================================
-  // 13. CLOSE MENU ON ESCAPE KEY
+  // 15. CLOSE MENU ON ESCAPE KEY
   // ====================================================
 
   @HostListener('document:keydown.escape')
@@ -440,7 +477,7 @@ closeWhatsappPopup(): void {
 
 
   // ====================================================
-  // 14. FOOTER — BACK TO TOP FUNCTIONALITY
+  // 16. FOOTER — BACK TO TOP FUNCTIONALITY
   // ====================================================
 
   scrollToTop(): void {

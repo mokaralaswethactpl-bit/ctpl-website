@@ -2207,3 +2207,513 @@ max-height: calc(100dvh - 98px) !important;
     transition: none;
   }
 }
+
+/* ======================================================
+   CTPL SPECIAL OFFERS BUTTON
+
+   Luxury Gold Metallic Design
+   Smooth Light Reflection
+   Responsive Styling
+   Reduced Motion Accessibility
+====================================================== */
+
+
+// ======================================================
+// 01. BUTTON CONFIGURATION
+// ======================================================
+
+.special-offers-button {
+
+  --offer-gold-light: #FFF7E3;
+  --offer-gold-medium: #EBD19A;
+  --offer-gold-dark: #E4C387;
+  --offer-border: #D8B979;
+  --offer-text: #76531B;
+  --offer-primary: #7C3AED;
+
+
+  // ====================================================
+  // BUTTON LAYOUT
+  // ====================================================
+
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 7px;
+
+  min-height: 40px;
+
+  padding: 10px 16px;
+
+  box-sizing: border-box;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+
+  // ====================================================
+  // LUXURY GOLD METALLIC BACKGROUND
+  // ====================================================
+
+  background: linear-gradient(
+
+    115deg,
+
+    var(--offer-gold-medium) 0%,
+
+    var(--offer-gold-light) 48%,
+
+    var(--offer-gold-dark) 100%
+
+  );
+
+  border: 1px solid var(--offer-border);
+
+  border-radius: 8px;
+
+
+  // ====================================================
+  // BUTTON TEXT
+  // ====================================================
+
+  color: var(--offer-text);
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  line-height: 1.3;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+
+  // ====================================================
+  // METALLIC SHADOW
+  // ====================================================
+
+  box-shadow:
+
+    0 3px 12px rgba(145, 105, 38, 0.12),
+
+    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+
+
+  transition:
+
+    background 250ms ease,
+
+    border-color 250ms ease,
+
+    box-shadow 250ms ease;
+
+
+  // ====================================================
+  // GIFT ICON
+  // ====================================================
+
+  svg {
+
+    position: relative;
+
+    display: block;
+
+    width: 17px;
+
+    height: 17px;
+
+    flex-shrink: 0;
+
+    stroke: currentColor;
+
+    z-index: 1;
+
+  }
+
+
+  // ====================================================
+  // BUTTON LABEL
+  // ====================================================
+
+  span {
+
+    position: relative;
+
+    z-index: 1;
+
+  }
+
+
+  // ====================================================
+  // METALLIC LIGHT REFLECTION
+  // ====================================================
+
+  &::before {
+
+    content: '';
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+
+      110deg,
+
+      transparent 20%,
+
+      rgba(255, 255, 255, 0.65) 50%,
+
+      transparent 80%
+
+    );
+
+    transform: translateX(-130%);
+
+    animation:
+
+      specialOfferShine 5s ease-in-out infinite;
+
+  }
+
+
+  // ====================================================
+  // HOVER EFFECT
+  // ====================================================
+
+  &:hover {
+
+    background: linear-gradient(
+
+      115deg,
+
+      #E8C887 0%,
+
+      #FFF1CC 48%,
+
+      #D8B475 100%
+
+    );
+
+    border-color: #BD9650;
+
+    color: var(--offer-text);
+
+    box-shadow:
+
+      0 5px 16px rgba(145, 105, 38, 0.20),
+
+      inset 0 1px 1px rgba(255, 255, 255, 0.85);
+
+  }
+
+
+  // ====================================================
+  // BUTTON PRESS EFFECT
+  // ====================================================
+
+  &:active {
+
+    box-shadow:
+
+      inset 0 2px 5px rgba(145, 105, 38, 0.20);
+
+  }
+
+
+  // ====================================================
+  // KEYBOARD ACCESSIBILITY
+  // ====================================================
+
+  &:focus-visible {
+
+    outline: 3px solid var(--offer-primary);
+
+    outline-offset: 3px;
+
+  }
+
+}
+
+
+// ======================================================
+// 02. METALLIC SHINE ANIMATION
+// ======================================================
+
+@keyframes specialOfferShine {
+
+  0%,
+  35% {
+
+    transform: translateX(-130%);
+
+  }
+
+  75%,
+  100% {
+
+    transform: translateX(130%);
+
+  }
+
+}
+
+
+// ======================================================
+// 03. SMALL DESKTOP RESPONSIVE
+// ======================================================
+
+@media (max-width: 1400px) {
+
+  .special-offers-button {
+
+    min-height: 36px;
+
+    padding: 8px 12px;
+
+    font-size: 11px;
+
+    gap: 5px;
+
+    svg {
+
+      width: 15px;
+
+      height: 15px;
+
+    }
+
+  }
+
+}
+
+
+// ======================================================
+// 04. MOBILE RESPONSIVE
+// ======================================================
+
+@media (max-width: 768px) {
+
+  .special-offers-button {
+
+    min-height: 34px;
+
+    padding: 7px 10px;
+
+    font-size: 11px;
+
+    gap: 5px;
+
+    svg {
+
+      width: 14px;
+
+      height: 14px;
+
+    }
+
+  }
+
+}
+
+
+// ======================================================
+// 05. REDUCED MOTION ACCESSIBILITY
+// ======================================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  .special-offers-button {
+
+    transition: none;
+
+    &::before {
+
+      animation: none;
+
+    }
+
+  }
+
+}
+
+/* ======================================================
+   CTPL WHATSAPP — PREMIUM LOGO DESIGN
+====================================================== */
+
+.ctpl-whatsapp-container {
+
+  --whatsapp-green: #25D366;
+  --whatsapp-hover: #1EBE5D;
+  --whatsapp-white: #FFFFFF;
+
+}
+
+.ctpl-whatsapp-float {
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  padding: 0;
+  margin-left: auto;
+
+  box-sizing: border-box;
+
+  background: var(--whatsapp-green);
+
+  color: var(--whatsapp-white);
+
+  border: none;
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 6px 20px rgba(37, 211, 102, 0.30);
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+
+  /* WhatsApp Logo */
+
+  .whatsapp-brand-icon {
+
+    display: block;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    fill: currentColor;
+
+  }
+
+
+  /* Close Icon */
+
+  .whatsapp-close-icon {
+
+    display: block;
+
+    width: 27px;
+    height: 27px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+  }
+
+
+  /* Hover */
+
+  &:hover {
+
+    background: var(--whatsapp-hover);
+
+    transform: scale(1.08);
+
+    box-shadow:
+      0 8px 25px rgba(37, 211, 102, 0.40);
+
+  }
+
+
+  /* Click */
+
+  &:active {
+
+    transform: scale(0.95);
+
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+
+    outline: 3px solid #7C3AED;
+
+    outline-offset: 4px;
+
+  }
+
+}
+
+
+/* ======================================================
+   MOBILE RESPONSIVE
+====================================================== */
+
+@media (max-width: 600px) {
+
+  .ctpl-whatsapp-float {
+
+    width: 54px;
+    height: 54px;
+
+    .whatsapp-brand-icon {
+
+      width: 32px;
+      height: 32px;
+
+    }
+
+    .whatsapp-close-icon {
+
+      width: 24px;
+      height: 24px;
+
+    }
+
+  }
+
+}
+
+
+/* ======================================================
+   REDUCED MOTION
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ctpl-whatsapp-float {
+
+    transition: none;
+
+    &:hover,
+    &:active {
+
+      transform: none;
+
+    }
+
+  }
+
+}
+
+
+/* ======================================================
+   END — CTPL SPECIAL OFFERS BUTTON
+====================================================== */

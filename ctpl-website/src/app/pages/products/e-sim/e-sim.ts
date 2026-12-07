@@ -1,62 +1,41 @@
 /* ======================================================
-   CTPL EMBEDDED e-SIM PRODUCT COMPONENT
-
-   Product Information
-   Original Product Image
-   Automatic CSS Packaging Animation
+   CTPL — EMBEDDED e-SIM PRODUCT COMPONENT
 ====================================================== */
 
-
-// ======================================================
-// 01. ANGULAR IMPORTS
-// ======================================================
-
 import { Component } from '@angular/core';
-
 import { RouterLink } from '@angular/router';
 
 
-// ======================================================
-// 02. COMPONENT CONFIGURATION
-// ======================================================
+/* ======================================================
+   01. COMPONENT CONFIGURATION
+====================================================== */
 
 @Component({
   selector: 'app-embedded-esim',
-
   standalone: true,
-
-  imports: [
-    RouterLink
-  ],
-
+  imports: [RouterLink],
   templateUrl: './e-sim.html',
-
   styleUrl: './e-sim.scss'
 })
 
 export class EmbeddedEsimComponent {
 
+  /* ====================================================
+     02. PRODUCT INFORMATION
+  ==================================================== */
 
-  // ====================================================
-  // 03. PRODUCT INFORMATION
-  // ====================================================
+  readonly title = 'Embedded e-SIM';
 
-  title = 'Embedded e-SIM';
+  readonly eyebrow = 'IOT CONNECTIVITY';
 
-  eyebrow = 'IOT CONNECTIVITY';
+  readonly summary = `Embedded e-SIM technology supports connectivity for compatible connected devices. It provides a digital SIM-based approach to device connectivity, helping support communication between devices and relevant digital platforms. It forms part of CTPL's connected mobility and IoT technology portfolio.`;
 
-  summary = `Embedded e-SIM technology supports connectivity for compatible connected devices. It provides a digital SIM-based approach to device connectivity, helping support communication between devices and relevant digital platforms. It forms part of CTPL's connected mobility and IoT technology portfolio.`;
+  /* ====================================================
+     03. ORIGINAL PRODUCT IMAGE
+  ==================================================== */
 
-
-  // ====================================================
-  // 04. ORIGINAL PRODUCT IMAGE
-  // ====================================================
-
-  image = 'assets/images/esim.png';
+  readonly image = 'assets/images/esim.png';
 
 }
 
-
-/* ======================================================
-   END — CTPL EMBEDDED e-SIM PRODUCT COMPONENT
-====================================================== */
+/* END — EMBEDDED e-SIM COMPONENT */

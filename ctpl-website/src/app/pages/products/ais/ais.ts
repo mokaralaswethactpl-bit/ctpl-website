@@ -1,17 +1,11 @@
 /* ======================================================
-   CTPL AIS-140 PRODUCT COMPONENT
+   CTPL — AIS-140 / IS 16833 PRODUCT COMPONENT
 
    Original Product Information
-   Brown Cardboard Packaging
-   Automatic Box Opening
-   Detachable Falling Lid
+   Unified SVG Cardboard Packaging
+   Automatic Falling Lid
    Viewport Animation
 ====================================================== */
-
-
-// ======================================================
-// 01. ANGULAR IMPORTS
-// ======================================================
 
 import {
   Component,
@@ -24,13 +18,12 @@ import {
 } from '@angular/core';
 
 import { isPlatformBrowser } from '@angular/common';
-
 import { RouterLink } from '@angular/router';
 
 
-// ======================================================
-// 02. COMPONENT CONFIGURATION
-// ======================================================
+/* ======================================================
+   01. COMPONENT CONFIGURATION
+====================================================== */
 
 @Component({
   selector: 'app-ais-140-is-16833',
@@ -51,85 +44,96 @@ export class Ais140Is16833Component
   implements AfterViewInit, OnDestroy {
 
 
-  // ====================================================
-  // 03. ORIGINAL PRODUCT INFORMATION
-  // ====================================================
+  /* ====================================================
+     02. ORIGINAL PRODUCT INFORMATION
+  ==================================================== */
 
-  title = 'AIS-140 / IS 16833';
+  readonly title = 'AIS-140 / IS 16833';
 
-  eyebrow = 'VEHICLE LOCATION TRACKING';
+  readonly eyebrow = 'VEHICLE LOCATION TRACKING';
 
-  summary = `AIS-140 and IS 16833 are standards associated with vehicle location tracking and related automotive applications in India. CTPL's solutions in this area support vehicle tracking requirements through connected device technology and integration with relevant backend systems. These solutions form part of the company's connected mobility and vehicle monitoring portfolio.`;
-
-
-  // ====================================================
-  // 04. ORIGINAL PRODUCT IMAGE
-  // ====================================================
-
-  image = 'assets/images/tranopro.png';
+  readonly summary = `AIS-140 and IS 16833 are standards associated with vehicle location tracking and related automotive applications in India. CTPL's solutions in this area support vehicle tracking requirements through connected device technology and integration with relevant backend systems. These solutions form part of the company's connected mobility and vehicle monitoring portfolio.`;
 
 
-  // ====================================================
-  // 05. PACKAGING ELEMENT REFERENCE
-  // ====================================================
+  /* ====================================================
+     03. ORIGINAL PRODUCT IMAGE
+  ==================================================== */
+
+  readonly image = 'assets/images/tranopro.png';
+
+
+  /* ====================================================
+     04. SVG PACKAGING REFERENCE
+  ==================================================== */
 
   @ViewChild('packagingFrame')
-  private packagingFrame?: ElementRef<HTMLElement>;
+  private packagingFrame?: ElementRef<SVGSVGElement>;
 
 
-  // ====================================================
-  // 06. PRIVATE PROPERTIES
-  // ====================================================
+  /* ====================================================
+     05. PRIVATE PROPERTIES
+  ==================================================== */
 
   private readonly platformId = inject(PLATFORM_ID);
 
   private observer?: IntersectionObserver;
 
+  private animationStarted = false;
 
-  // ====================================================
-  // 07. INITIALIZE AUTOMATIC BOX OPENING
-  // ====================================================
+
+  /* ====================================================
+     06. INITIALIZE VIEWPORT ANIMATION
+  ==================================================== */
 
   ngAfterViewInit(): void {
 
-
-    // Execute only in the browser.
-
     if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const svg = this.packagingFrame?.nativeElement;
+
+    if (!svg) {
+      return;
+    }
+
+
+    /* REDUCED MOTION ACCESSIBILITY */
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (reducedMotion) {
+
+      svg.setCurrentTime(4);
+
+      svg.pauseAnimations();
 
       return;
 
     }
 
 
-    // Get the packaging animation element.
+    /* RESET AND PAUSE SVG ANIMATION */
 
-    const frame = this.packagingFrame?.nativeElement;
+    svg.setCurrentTime(0);
+
+    svg.pauseAnimations();
 
 
-    // Accessibility and browser support.
+    /* FALLBACK FOR UNSUPPORTED BROWSERS */
 
-    if (
-      !frame ||
-      typeof IntersectionObserver === 'undefined' ||
-      window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches
-    ) {
+    if (typeof IntersectionObserver === 'undefined') {
+
+      this.startPackagingAnimation(svg);
 
       return;
 
     }
 
 
-    // Initially display the closed cardboard box.
-
-    frame.classList.add(
-      'is-packaging-ready'
-    );
-
-
-    // Observe the product image section.
+    /* OBSERVE PACKAGING VISIBILITY */
 
     this.observer = new IntersectionObserver(
 
@@ -143,18 +147,9 @@ export class Ais140Is16833Component
 
         );
 
-
-        // Start animation when the section is visible.
-
         if (isVisible) {
 
-          frame.classList.add(
-            'is-packaging-active'
-          );
-
-
-          // Stop observing after animation starts.
-          // This prevents continuous repetition.
+          this.startPackagingAnimation(svg);
 
           this.observer?.disconnect();
 
@@ -168,17 +163,35 @@ export class Ais140Is16833Component
 
     );
 
-
-    // Begin viewport observation.
-
-    this.observer.observe(frame);
+    this.observer.observe(svg);
 
   }
 
 
-  // ====================================================
-  // 08. COMPONENT CLEANUP
-  // ====================================================
+  /* ====================================================
+     07. START AUTOMATIC PACKAGING ANIMATION
+  ==================================================== */
+
+  private startPackagingAnimation(
+    svg: SVGSVGElement
+  ): void {
+
+    if (this.animationStarted) {
+      return;
+    }
+
+    this.animationStarted = true;
+
+    svg.setCurrentTime(0);
+
+    svg.unpauseAnimations();
+
+  }
+
+
+  /* ====================================================
+     08. COMPONENT CLEANUP
+  ==================================================== */
 
   ngOnDestroy(): void {
 

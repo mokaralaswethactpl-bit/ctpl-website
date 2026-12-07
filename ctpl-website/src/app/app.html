@@ -1,12 +1,13 @@
-<!-- CTPL INTRO ANIMATION -->
+<!-- ==================================================
+     01. CTPL INTRO ANIMATION
+=================================================== -->
 
 <app-ctpl-intro></app-ctpl-intro>
 
-<!-- ======================================
-     CTPL HEADER
-====================================== -->
 
-
+<!-- ==================================================
+     02. CTPL HEADER
+=================================================== -->
 
 <header
   class="main-header"
@@ -14,6 +15,7 @@
 >
 
   <div class="navigation-container">
+
 
     <!-- COMPANY LOGO -->
 
@@ -32,9 +34,62 @@
     </a>
 
 
-    <!-- MAIN NAVIGATION -->
+    <!-- ==========================================
+         SPECIAL OFFERS BUTTON
+    =========================================== -->
+
+    <button
+      type="button"
+      class="special-offers-button"
+      (click)="openSpecialOffers()"
+      title="View exclusive product offers"
+    >
+
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+
+        <rect
+          x="3"
+          y="8"
+          width="18"
+          height="4"
+          rx="1"
+        />
+
+        <path d="M5 12v9h14v-9"/>
+
+        <path d="M12 8v13"/>
+
+        <path
+          d="M12 8H7.5a2.5 2.5 0 1 1 2.5-2.5L12 8Z"
+        />
+
+        <path
+          d="M12 8h4.5A2.5 2.5 0 1 0 14 5.5L12 8Z"
+        />
+
+      </svg>
+
+      <span>Special Offers</span>
+
+    </button>
+
+
+    <!-- ==========================================
+         MAIN NAVIGATION
+    =========================================== -->
 
     <nav [class.mobile-open]="mobileMenu">
+
 
       <!-- HOME -->
 
@@ -44,7 +99,9 @@
         [routerLinkActiveOptions]="{ exact: true }"
         (click)="closeNavigation()"
       >
+
         Home
+
       </a>
 
 
@@ -56,15 +113,19 @@
 
           <div class="nav-dropdown">
 
-            
-<a
-  [routerLink]="menu.path"
-  routerLinkActive="active"
-  [routerLinkActiveOptions]="{ exact: false }"
-  (click)="closeNavigation()"
->
-  {{ menu.name }}
-</a>
+
+            <!-- MAIN MENU LINK -->
+
+            <a
+              [routerLink]="menu.path"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: false }"
+              (click)="closeNavigation()"
+            >
+
+              {{ menu.name }}
+
+            </a>
 
 
             <!-- SEPARATE DROPDOWN BUTTON -->
@@ -89,7 +150,9 @@
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
+
                 <path d="m6 9 6 6 6-6"></path>
+
               </svg>
 
             </button>
@@ -98,6 +161,7 @@
 
         } @else {
 
+
           <!-- LINKS WITHOUT DROPDOWN -->
 
           <a
@@ -105,7 +169,9 @@
             routerLinkActive="active"
             (click)="closeNavigation()"
           >
+
             {{ menu.name }}
+
           </a>
 
         }
@@ -113,9 +179,10 @@
       }
 
 
-           <!-- SEARCH COMPONENT -->
+      <!-- SEARCH COMPONENT -->
 
       <app-search></app-search>
+
 
       <!-- INTRA LOGIN BUTTON -->
 
@@ -124,7 +191,9 @@
         class="intra-button"
         (click)="closeNavigation()"
       >
+
         LOGIN
+
       </a>
 
     </nav>
@@ -132,9 +201,9 @@
   </div>
 
 
-  <!-- ======================================
-       MEGA DROPDOWN MENU
-  ====================================== -->
+  <!-- ============================================
+       03. MEGA DROPDOWN MENU
+  ============================================= -->
 
   @for (menu of menus; track menu.path) {
 
@@ -142,18 +211,27 @@
 
       <section class="mega-menu">
 
+
         <!-- MEGA MENU HEADING -->
 
         <div class="mega-heading">
 
           <span class="eyebrow">
+
             CTPL / EXPLORE
+
           </span>
 
-          <h2>{{ menu.name }}</h2>
+          <h2>
+
+            {{ menu.name }}
+
+          </h2>
 
           <p>
+
             Explore our {{ menu.name.toLowerCase() }}.
+
           </p>
 
         </div>
@@ -171,22 +249,41 @@
               (click)="closeNavigation()"
             >
 
+
+              <!-- MENU ICON -->
+
               <div class="menu-icon">
+
                 ◈
+
               </div>
+
+
+              <!-- MENU CONTENT -->
 
               <div class="menu-content">
 
-                <h3>{{ child.name }}</h3>
+                <h3>
+
+                  {{ child.name }}
+
+                </h3>
 
                 <p>
+
                   Explore {{ child.name }} and learn more.
+
                 </p>
 
               </div>
 
+
+              <!-- MENU ARROW -->
+
               <span class="menu-arrow">
+
                 ↗
+
               </span>
 
             </a>
@@ -204,9 +301,9 @@
 </header>
 
 
-<!-- ======================================
-     DYNAMIC PAGE CONTENT
-====================================== -->
+<!-- ==================================================
+     04. DYNAMIC PAGE CONTENT
+=================================================== -->
 
 <main class="main-content">
 
@@ -215,9 +312,9 @@
 </main>
 
 
-<!-- ======================================
-     CTPL FOOTER
-====================================== -->
+<!-- ==================================================
+     05. CTPL FOOTER
+=================================================== -->
 
 <footer class="main-footer">
 
@@ -225,11 +322,17 @@
 
     <div class="footer-grid">
 
-      <!-- COMPANY BRAND -->
+
+      <!-- ========================================
+           05.1 COMPANY BRAND
+      ========================================= -->
 
       <div class="footer-brand">
 
-        <a routerLink="/" class="footer-logo-link">
+        <a
+          routerLink="/"
+          class="footer-logo-link"
+        >
 
           <img
             src="assets/images/ctpl-logo(1).png"
@@ -239,21 +342,31 @@
 
         </a>
 
-        <h3>Containe Technologies Limited</h3>
+        <h3>
+
+          Containe Technologies Limited
+
+        </h3>
 
         <p>
+
           Technology for connected mobility and
           intelligent transportation.
+
         </p>
 
         <p class="footer-tagline">
+
           Building a safer, smarter future.
+
         </p>
 
       </div>
 
 
-      <!-- QUICK LINKS -->
+      <!-- ========================================
+           05.2 QUICK LINKS
+      ========================================= -->
 
       <div class="footer-column">
 
@@ -262,33 +375,53 @@
         <ul>
 
           <li>
+
             <a routerLink="/page/about">
+
               About Us
+
             </a>
+
           </li>
 
           <li>
+
             <a routerLink="/products">
+
               Products
+
             </a>
+
           </li>
 
           <li>
+
             <a routerLink="/services">
+
               Services
+
             </a>
+
           </li>
 
           <li>
+
             <a routerLink="/careers">
+
               Careers
+
             </a>
+
           </li>
 
           <li>
+
             <a routerLink="/blogs">
+
               Blogs
+
             </a>
+
           </li>
 
         </ul>
@@ -296,7 +429,9 @@
       </div>
 
 
-      <!-- RESOURCES -->
+      <!-- ========================================
+           05.3 RESOURCES
+      ========================================= -->
 
       <div class="footer-column">
 
@@ -305,27 +440,43 @@
         <ul>
 
           <li>
+
             <a routerLink="/page/corporate-information">
+
               Investors
+
             </a>
+
           </li>
 
           <li>
+
             <a routerLink="/page/dealer-enquiry">
+
               Dealer Centre
+
             </a>
+
           </li>
 
           <li>
+
             <a routerLink="/page/customer-centre">
+
               Customer Centre
+
             </a>
+
           </li>
 
           <li>
+
             <a routerLink="/page/approvals-sop">
+
               Approvals &amp; SOP
+
             </a>
+
           </li>
 
         </ul>
@@ -333,58 +484,90 @@
       </div>
 
 
-      <!-- CONTACT DETAILS -->
+      <!-- ========================================
+           05.4 CONTACT DETAILS
+      ========================================= -->
 
       <div class="footer-column footer-contact">
 
         <h4>Contact Us</h4>
 
-        
-<!-- CLICKABLE CTPL OFFICE LOCATION -->
 
-<address>
-  <a
-    class="ctpl-footer-location"
-    href="https://www.google.com/maps/search/?api=1&query=Containe%20Technologies%20Ltd%20Mallapur%20Secunderabad"
-    target="_self"
-    rel="noopener noreferrer"
-    title="View CTPL office location on Google Maps"
-    aria-label="Open CTPL office address in Google Maps"
-  >
-    #3-13-142 / 341P &amp; 342,
-    <br>
-    Gokul Nagar, Marriguda, Mallapur,
-    <br>
-    Secunderabad, Hyderabad,
-    <br>
-    Telangana - 500076, India.
+        <!-- CLICKABLE CTPL OFFICE LOCATION -->
 
-    <span class="ctpl-footer-map-link">
-      <svg
-        viewBox="0 0 24 24"
-        width="15"
-        height="15"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 0 1 16 0Z"/>
-        <circle cx="12" cy="10" r="2.5"/>
-      </svg>
-      View on Google Maps ↗
-    </span>
-  </a>
-</address>
+        <address>
+
+          <a
+            class="ctpl-footer-location"
+            href="https://www.google.com/maps/search/?api=1&query=Containe%20Technologies%20Ltd%20Mallapur%20Secunderabad"
+            target="_self"
+            rel="noopener noreferrer"
+            title="View CTPL office location on Google Maps"
+            aria-label="Open CTPL office address in Google Maps"
+          >
+
+            #3-13-142 / 341P &amp; 342,
+
+            <br>
+
+            Gokul Nagar, Marriguda, Mallapur,
+
+            <br>
+
+            Secunderabad, Hyderabad,
+
+            <br>
+
+            Telangana - 500076, India.
+
+
+            <!-- GOOGLE MAPS LINK -->
+
+            <span class="ctpl-footer-map-link">
+
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+
+                <path
+                  d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 0 1 16 0Z"
+                />
+
+                <circle
+                  cx="12"
+                  cy="10"
+                  r="2.5"
+                />
+
+              </svg>
+
+              View on Google Maps ↗
+
+            </span>
+
+          </a>
+
+        </address>
+
+
+        <!-- CONTACT BUTTON -->
 
         <a
           routerLink="/page/customer-centre"
           class="footer-contact-btn"
         >
 
-          Contact CTPL <span>↗</span>
+          Contact CTPL
+
+          <span>↗</span>
 
         </a>
 
@@ -393,13 +576,17 @@
     </div>
 
 
-    <!-- COPYRIGHT -->
+    <!-- ==========================================
+         05.5 COPYRIGHT AND BACK TO TOP
+    =========================================== -->
 
     <div class="footer-bottom">
 
       <p>
+
         © {{ currentYear }} Containe Technologies Limited.
         All Rights Reserved.
+
       </p>
 
       <button
@@ -421,18 +608,21 @@
 </footer>
 
 
-
-<!-- ==========================================
-     CTPL FLOATING WHATSAPP
-========================================== -->
+<!-- ==================================================
+     06. CTPL FLOATING WHATSAPP
+=================================================== -->
 
 <div class="ctpl-whatsapp-container">
 
-  <!-- WHATSAPP CONTACT POPUP -->
+
+  <!-- ============================================
+       06.1 WHATSAPP CONTACT POPUP
+  ============================================= -->
 
   @if (whatsappPopupOpen) {
 
     <div class="ctpl-whatsapp-popup">
+
 
       <!-- POPUP HEADER -->
 
@@ -441,15 +631,23 @@
         <div class="ctpl-whatsapp-heading">
 
           <span class="ctpl-whatsapp-heading-icon">
+
             ☎
+
           </span>
 
           <div>
+
             <h3>Chat with CTPL</h3>
+
             <p>Select a department to start chatting</p>
+
           </div>
 
         </div>
+
+
+        <!-- CLOSE WHATSAPP POPUP -->
 
         <button
           type="button"
@@ -457,12 +655,17 @@
           (click)="closeWhatsappPopup()"
           aria-label="Close WhatsApp contacts"
         >
+
           ×
+
         </button>
 
       </div>
 
-      <!-- SALES AND GENERAL ENQUIRIES -->
+
+      <!-- ========================================
+           06.2 SALES AND GENERAL ENQUIRIES
+      ========================================= -->
 
       <a
         class="ctpl-whatsapp-contact"
@@ -472,18 +675,40 @@
         (click)="closeWhatsappPopup()"
       >
 
-        <span class="ctpl-whatsapp-contact-icon">💬</span>
+        <span class="ctpl-whatsapp-contact-icon">
 
-        <span class="ctpl-whatsapp-contact-info">
-          <strong>Sales &amp; General Enquiries</strong>
-          <small>+91 9701841216</small>
+          💬
+
         </span>
 
-        <span class="ctpl-whatsapp-contact-arrow">↗</span>
+        <span class="ctpl-whatsapp-contact-info">
+
+          <strong>
+
+            Sales &amp; General Enquiries
+
+          </strong>
+
+          <small>
+
+            +91 9701841216
+
+          </small>
+
+        </span>
+
+        <span class="ctpl-whatsapp-contact-arrow">
+
+          ↗
+
+        </span>
 
       </a>
 
-      <!-- ACTIVATION AND RENEWAL -->
+
+      <!-- ========================================
+           06.3 ACTIVATION AND RENEWAL
+      ========================================= -->
 
       <a
         class="ctpl-whatsapp-contact"
@@ -493,18 +718,40 @@
         (click)="closeWhatsappPopup()"
       >
 
-        <span class="ctpl-whatsapp-contact-icon">💬</span>
+        <span class="ctpl-whatsapp-contact-icon">
 
-        <span class="ctpl-whatsapp-contact-info">
-          <strong>Activation &amp; Renewal Enquiries</strong>
-          <small>+91 9100777440</small>
+          💬
+
         </span>
 
-        <span class="ctpl-whatsapp-contact-arrow">↗</span>
+        <span class="ctpl-whatsapp-contact-info">
+
+          <strong>
+
+            Activation &amp; Renewal Enquiries
+
+          </strong>
+
+          <small>
+
+            +91 9100777440
+
+          </small>
+
+        </span>
+
+        <span class="ctpl-whatsapp-contact-arrow">
+
+          ↗
+
+        </span>
 
       </a>
 
-      <!-- CUSTOMER SUPPORT -->
+
+      <!-- ========================================
+           06.4 CUSTOMER SUPPORT
+      ========================================= -->
 
       <a
         class="ctpl-whatsapp-contact"
@@ -514,14 +761,33 @@
         (click)="closeWhatsappPopup()"
       >
 
-        <span class="ctpl-whatsapp-contact-icon">💬</span>
+        <span class="ctpl-whatsapp-contact-icon">
 
-        <span class="ctpl-whatsapp-contact-info">
-          <strong>Customer Support / Device Issues</strong>
-          <small>+91 9100830636</small>
+          💬
+
         </span>
 
-        <span class="ctpl-whatsapp-contact-arrow">↗</span>
+        <span class="ctpl-whatsapp-contact-info">
+
+          <strong>
+
+            Customer Support / Device Issues
+
+          </strong>
+
+          <small>
+
+            +91 9100830636
+
+          </small>
+
+        </span>
+
+        <span class="ctpl-whatsapp-contact-arrow">
+
+          ↗
+
+        </span>
 
       </a>
 
@@ -530,35 +796,81 @@
   }
 
 
-  <!-- FLOATING WHATSAPP BUTTON -->
+  <!-- ============================================
+       06.5 FLOATING WHATSAPP BUTTON
+  ============================================= -->
 
-  <button
-    type="button"
-    class="ctpl-whatsapp-float"
-    (click)="toggleWhatsappPopup()"
-    [attr.aria-expanded]="whatsappPopupOpen"
-    aria-label="Open CTPL WhatsApp contacts"
-  >
+  <!-- ============================================
+     06.5 FLOATING WHATSAPP BUTTON
+============================================= -->
 
-    @if (whatsappPopupOpen) {
+<button
+  type="button"
+  class="ctpl-whatsapp-float"
+  (click)="toggleWhatsappPopup()"
+  [attr.aria-expanded]="whatsappPopupOpen"
+  [attr.aria-label]="whatsappPopupOpen
+    ? 'Close WhatsApp contacts'
+    : 'Open CTPL WhatsApp contacts'"
+>
 
-      <span class="ctpl-whatsapp-button-close">×</span>
+  @if (whatsappPopupOpen) {
 
-    } @else {
+    <!-- CLOSE ICON -->
 
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 32 32"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path
-          d="M16 .8A15.1 15.1 0 0 0 3 23.5L.9 31l7.7-2A15.2 15.2 0 1 0 16 .8Zm0 27.5a12.2 12.2 0 0 1-6.2-1.7l-.4-.3-4.5 1.2 1.2-4.4-.3-.5A12.3 12.3 0 1 1 16 28.3Zm6.8-9.2c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7.4-.6c.1-.2 0-.5 0-.7l-1.2-2.8c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.3 1.6 3.5 3.9 5.5c2.3 2 4.5 2.8 5.9 3.2 1 .3 1.9.3 2.6.2.8-.1 2.2-.9 2.5-1.8.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.5Z"
-        />
-      </svg>
+    <svg
+      class="whatsapp-close-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M6 6L18 18M18 6L6 18"/>
+    </svg>
 
-    }
+  } @else {
 
-  </button>
+    <!-- WHATSAPP LOGO -->
 
-</div>
+    <svg
+      class="whatsapp-brand-icon"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+
+      <!-- SPEECH BUBBLE -->
+
+      <path
+        d="M12 0a11.9 11.9 0 0 0-10.3 18L0 24l6.2-1.6
+           A12 12 0 1 0 12 0zm0 21.5a9.5 9.5 0 0 1-4.8-1.3
+           l-.5-.3-3.1.8.8-3.1-.3-.5
+           A9.5 9.5 0 1 1 12 21.5z"
+      />
+
+      <!-- TELEPHONE HANDSET -->
+
+      <path
+        d="M7.1 5.9c.7-.6 1.6-.4 2 .4l1 2.3
+           c.2.5-.1.9-.5 1.3l-.7.8
+           c1 2.2 2.8 3.9 5 4.7l1.1-1.4
+           c.3-.4.7-.5 1.2-.3l2.5 1.2
+           c.6.3.6 1 .3 1.7
+           c-.6 1.6-2 2.1-3.6 1.8
+           C10.4 17.5 5.5 12.6 5.5 8.6
+           c0-1.1.6-2.1 1.6-2.7z"
+      />
+
+    </svg>
+
+  }
+
+</button>
+
+
+<!-- ==================================================
+     END — CTPL MAIN APPLICATION
+=================================================== -->

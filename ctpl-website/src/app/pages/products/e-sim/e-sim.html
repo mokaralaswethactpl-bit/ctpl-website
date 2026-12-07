@@ -5,7 +5,6 @@
   ========================================== -->
 
   <section class="esim-page-header">
-
     <div class="esim-container">
 
       <span class="esim-page-header-label">
@@ -15,15 +14,11 @@
       <h1>Embedded e-SIM</h1>
 
       <a routerLink="/" class="back-home-btn">
-
         <span class="back-arrow">←</span>
-
         Back to Home
-
       </a>
 
     </div>
-
   </section>
 
 
@@ -32,13 +27,10 @@
   ========================================== -->
 
   <section class="esim-hero">
-
     <div class="esim-container">
-
       <div class="esim-hero-grid">
 
-
-        <!-- ORIGINAL PRODUCT CONTENT -->
+        <!-- ORIGINAL PRODUCT INFORMATION -->
 
         <div class="esim-content">
 
@@ -63,86 +55,541 @@
 
 
         <!-- ======================================
-             BROWN CARDBOARD BOX OPENING
+             UNIFIED SVG PACKAGING SYSTEM
 
-             Transparent Background
              Original Product Image
-             Detachable Falling Lid
+             Complete Cardboard Box
+             Automatic Falling Lid
+             Responsive Scaling
         ====================================== -->
 
         <div class="esim-visual">
 
-          <div class="esim-image-frame esim-kraft-scene">
+          <div class="esim-package-scene">
+
+            <svg
+              class="esim-package-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 640 400"
+              width="640"
+              height="400"
+              role="img"
+              aria-label="Embedded e-SIM product emerging from CTPL packaging"
+            >
+
+              <!-- ==================================
+                   CARDBOARD MATERIALS
+              ================================== -->
+
+              <defs>
+
+                <!-- FRONT PANEL -->
+
+                <linearGradient
+                  id="esimFront"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop
+                    offset="0%"
+                    stop-color="#D4B58E"
+                  />
+
+                  <stop
+                    offset="100%"
+                    stop-color="#B9976B"
+                  />
+                </linearGradient>
 
 
-            <!-- FLOOR SHADOW -->
+                <!-- RIGHT-SIDE PANEL -->
 
-            <div
-              class="esim-kraft-shadow"
-              aria-hidden="true"
-            ></div>
+                <linearGradient
+                  id="esimSide"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="0%"
+                >
+                  <stop
+                    offset="0%"
+                    stop-color="#84613D"
+                  />
+
+                  <stop
+                    offset="100%"
+                    stop-color="#AA865B"
+                  />
+                </linearGradient>
 
 
-            <!-- OPEN BOX INTERIOR -->
+                <!-- LID MATERIAL -->
 
-            <div
-              class="esim-kraft-opening"
-              aria-hidden="true"
-            ></div>
+                <linearGradient
+                  id="esimLid"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop
+                    offset="0%"
+                    stop-color="#E1C6A3"
+                  />
+
+                  <stop
+                    offset="100%"
+                    stop-color="#C4A27A"
+                  />
+                </linearGradient>
 
 
-            <!-- ORIGINAL PRODUCT IMAGE -->
+                <!-- BOX INTERIOR -->
 
-            <div class="esim-kraft-product">
+                <linearGradient
+                  id="esimInterior"
+                  x1="0%"
+                  y1="0%"
+                  x2="0%"
+                  y2="100%"
+                >
+                  <stop
+                    offset="0%"
+                    stop-color="#39291C"
+                  />
 
-              <img
-                [src]="image"
-                alt="Embedded e-SIM product"
+                  <stop
+                    offset="100%"
+                    stop-color="#58412C"
+                  />
+                </linearGradient>
+
+
+                <!-- FLOOR SHADOW -->
+
+                <radialGradient id="esimShadow">
+
+                  <stop
+                    offset="0%"
+                    stop-color="#493722"
+                    stop-opacity=".18"
+                  />
+
+                  <stop
+                    offset="100%"
+                    stop-color="#493722"
+                    stop-opacity="0"
+                  />
+
+                </radialGradient>
+
+
+                <!-- NATURAL CARDBOARD TEXTURE -->
+
+                <pattern
+                  id="esimCardboardTexture"
+                  width="4"
+                  height="4"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M0 0 V4"
+                    stroke="#FFFFFF"
+                    stroke-width=".6"
+                    opacity=".06"
+                  />
+                </pattern>
+
+
+                <!-- ==================================
+                     REUSABLE COMPLETE LID GEOMETRY
+                ================================== -->
+
+                <g id="ctplEsimLidShape">
+
+                  <!-- LID TOP -->
+
+                  <polygon
+                    points="220,210 250,180 550,180 520,210"
+                    fill="url(#esimLid)"
+                    stroke="#987044"
+                    stroke-width=".8"
+                  />
+
+                  <!-- LID TEXTURE -->
+
+                  <polygon
+                    points="220,210 250,180 550,180 520,210"
+                    fill="url(#esimCardboardTexture)"
+                  />
+
+                  <!-- LID FRONT -->
+
+                  <polygon
+                    points="220,210 520,210 520,230 220,230"
+                    fill="#BE9B70"
+                    stroke="#987044"
+                    stroke-width=".8"
+                  />
+
+                  <!-- LID SIDE -->
+
+                  <polygon
+                    points="520,210 550,180 550,200 520,230"
+                    fill="url(#esimSide)"
+                    stroke="#987044"
+                    stroke-width=".8"
+                  />
+
+                  <!-- LID EDGE HIGHLIGHTS -->
+
+                  <path
+                    d="M220 210 H520"
+                    fill="none"
+                    stroke="#E8CCA4"
+                    stroke-width="1.5"
+                  />
+
+                  <path
+                    d="M520 210 L550 180"
+                    fill="none"
+                    stroke="#DCC098"
+                    stroke-width="1.5"
+                  />
+
+                  <!-- CTPL LID BRANDING -->
+
+                  <text
+                    x="385"
+                    y="201"
+                    text-anchor="middle"
+                    font-size="17"
+                    font-style="italic"
+                    font-weight="900"
+                    letter-spacing="1.5"
+                    fill="#493722"
+                  >
+                    CTPL
+                  </text>
+
+                </g>
+
+              </defs>
+
+
+              <!-- ==================================
+                   FLOOR SHADOW
+              ================================== -->
+
+              <ellipse
+                cx="330"
+                cy="350"
+                rx="290"
+                ry="25"
+                fill="url(#esimShadow)"
+              />
+
+
+              <!-- ==================================
+                   OPEN BOX INTERIOR
+              ================================== -->
+
+              <polygon
+                points="220,230 250,200 550,200 520,230"
+                fill="#CDB18A"
+                stroke="#987044"
+                stroke-width=".8"
+              />
+
+              <polygon
+                points="233,224 253,206 537,206 517,224"
+                fill="url(#esimInterior)"
+              />
+
+              <path
+                d="M250 200 H550"
+                stroke="#E8CCA4"
+                stroke-width="2"
+                fill="none"
+              />
+
+
+              <!-- ==================================
+                   ORIGINAL PRODUCT IMAGE
+
+                   Native SVG Rising Animation
+              ================================== -->
+
+              <g
+                class="esim-package-motion"
+                opacity="0"
+                transform="translate(0 100)"
               >
 
-            </div>
+                <image
+                  [attr.href]="image"
+                  x="223"
+                  y="28"
+                  width="324"
+                  height="174"
+                  preserveAspectRatio="xMidYMax meet"
+                />
+
+                <!-- PRODUCT VISIBILITY -->
+
+                <animate
+                  attributeName="opacity"
+                  values="0;0;1;1"
+                  keyTimes="0;.30;.45;1"
+                  begin="0.4s"
+                  dur="3.4s"
+                  fill="freeze"
+                />
+
+                <!-- PRODUCT RISING MOVEMENT -->
+
+                <animateTransform
+                  attributeName="transform"
+                  type="translate"
+                  values="0 100;0 100;0 55;0 -6;0 0"
+                  keyTimes="0;.30;.45;.80;1"
+                  begin="0.4s"
+                  dur="3.4s"
+                  fill="freeze"
+                />
+
+              </g>
 
 
-            <!-- BROWN CARDBOARD BOX -->
+              <!-- STATIC PRODUCT ACCESSIBILITY -->
 
-            <div
-              class="esim-kraft-box"
-              aria-hidden="true"
-            >
+              <g
+                class="esim-package-static"
+                display="none"
+              >
 
-              <div class="esim-kraft-front">
+                <image
+                  [attr.href]="image"
+                  x="223"
+                  y="28"
+                  width="324"
+                  height="174"
+                  preserveAspectRatio="xMidYMax meet"
+                />
 
-                <strong>CTPL</strong>
-
-                <span>IoT CONNECTIVITY SOLUTIONS</span>
-
-                <small>EMBEDDED e-SIM</small>
-
-                <div class="esim-kraft-barcode"></div>
-
-              </div>
-
-              <div class="esim-kraft-side"></div>
-
-            </div>
+              </g>
 
 
-            <!-- DETACHABLE FALLING LID -->
+              <!-- ==================================
+                   COMPLETE RIGHT-SIDE PANEL
+              ================================== -->
 
-            <div
-              class="esim-kraft-lid"
-              aria-hidden="true"
-            >
+              <polygon
+                points="520,230 550,200 550,310 520,340"
+                fill="url(#esimSide)"
+                stroke="#987044"
+                stroke-width=".8"
+              />
 
-              <div class="esim-kraft-lid-top">
+              <polygon
+                points="520,230 550,200 550,310 520,340"
+                fill="url(#esimCardboardTexture)"
+              />
+
+              <path
+                d="M520 230 L550 200"
+                fill="none"
+                stroke="#DCC098"
+                stroke-width="1.5"
+              />
+
+
+              <!-- ==================================
+                   COMPLETE FRONT PANEL
+              ================================== -->
+
+              <rect
+                x="220"
+                y="230"
+                width="300"
+                height="110"
+                fill="url(#esimFront)"
+                stroke="#987044"
+                stroke-width=".8"
+              />
+
+              <rect
+                x="220"
+                y="230"
+                width="300"
+                height="110"
+                fill="url(#esimCardboardTexture)"
+              />
+
+              <path
+                d="M220 230 H520"
+                stroke="#E8CCA4"
+                stroke-width="1.5"
+                fill="none"
+              />
+
+
+              <!-- ==================================
+                   CTPL BOX BRANDING
+              ================================== -->
+
+              <text
+                x="238"
+                y="270"
+                fill="#493722"
+                font-size="30"
+                font-weight="900"
+                font-style="italic"
+                letter-spacing="1.5"
+              >
                 CTPL
-              </div>
+              </text>
 
-              <div class="esim-kraft-lid-front"></div>
+              <text
+                x="238"
+                y="290"
+                fill="#493722"
+                font-size="10"
+                font-weight="600"
+                letter-spacing=".4"
+              >
+                IoT CONNECTIVITY SOLUTIONS
+              </text>
 
-              <div class="esim-kraft-lid-side"></div>
+              <text
+                x="238"
+                y="307"
+                fill="#493722"
+                font-size="12"
+                font-weight="600"
+                letter-spacing=".4"
+              >
+                EMBEDDED e-SIM
+              </text>
 
-            </div>
+
+              <!-- DECORATIVE BARCODE -->
+
+              <g
+                stroke="#493722"
+                stroke-width="1.4"
+                opacity=".8"
+              >
+                <path
+                  d="
+                    M480 318 V331
+                    M483 318 V331
+                    M487 318 V331
+                    M490 318 V331
+                    M495 318 V331
+                    M499 318 V331
+                    M502 318 V331
+                    M506 318 V331
+                  "
+                />
+              </g>
+
+
+              <!-- ==================================
+                   AUTOMATIC DETACHABLE LID ANIMATION
+
+                   Stage 01 — Closed
+                   Stage 02 — Lift
+                   Stage 03 — Detach
+                   Stage 04 — Fall Left
+                   Stage 05 — Landing Bounce
+              ================================== -->
+
+              <g
+                class="esim-package-motion"
+                transform="translate(385 205)"
+              >
+
+                <!-- LID MOVEMENT -->
+
+                <animateTransform
+                  attributeName="transform"
+                  type="translate"
+                  values="
+                    385 205;
+                    385 205;
+                    385 130;
+                    280 180;
+                    185 326;
+                    185 317;
+                    185 326
+                  "
+                  keyTimes="0;.12;.35;.60;.82;.92;1"
+                  begin="0.4s"
+                  dur="2.8s"
+                  fill="freeze"
+                />
+
+                <!-- LID ROTATION -->
+
+                <g>
+
+                  <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    values="0;0;0;-28;-18;-9;-12"
+                    keyTimes="0;.12;.35;.60;.82;.92;1"
+                    begin="0.4s"
+                    dur="2.8s"
+                    fill="freeze"
+                  />
+
+                  <!-- LID PERSPECTIVE SCALE -->
+
+                  <g>
+
+                    <animateTransform
+                      attributeName="transform"
+                      type="scale"
+                      values="1;1;1;.85;.70;.70;.70"
+                      keyTimes="0;.12;.35;.60;.82;.92;1"
+                      begin="0.4s"
+                      dur="2.8s"
+                      fill="freeze"
+                    />
+
+                    <use
+                      href="#ctplEsimLidShape"
+                      transform="translate(-385 -205)"
+                    />
+
+                  </g>
+
+                </g>
+
+              </g>
+
+
+              <!-- STATIC OPEN LID ACCESSIBILITY -->
+
+              <g
+                class="esim-package-static"
+                display="none"
+                transform="
+                  translate(185 326)
+                  rotate(-12)
+                  scale(.70)
+                  translate(-385 -205)
+                "
+              >
+
+                <use href="#ctplEsimLidShape"/>
+
+              </g>
+
+            </svg>
 
           </div>
 
@@ -160,9 +607,7 @@
         </div>
 
       </div>
-
     </div>
-
   </section>
 
 
@@ -171,7 +616,6 @@
   ========================================== -->
 
   <section class="esim-overview">
-
     <div class="esim-container">
 
       <div class="esim-heading">
@@ -195,6 +639,9 @@
 
       </div>
 
+
+      <!-- PRODUCT OVERVIEW CARD -->
+
       <div class="esim-overview-card">
 
         <div class="esim-icon">◉</div>
@@ -210,7 +657,6 @@
       </div>
 
     </div>
-
   </section>
 
 
@@ -221,7 +667,6 @@
   ========================================== -->
 
   <section class="esim-applications">
-
     <div class="esim-container">
 
       <div class="esim-heading">
@@ -247,7 +692,6 @@
       <!-- APPLICATION CARDS -->
 
       <div class="esim-card-grid">
-
 
         <!-- 01. DEVICE CONNECTIVITY -->
 
@@ -311,7 +755,6 @@
       </div>
 
     </div>
-
   </section>
 
 
@@ -320,11 +763,8 @@
   ========================================== -->
 
   <section class="esim-connectivity">
-
     <div class="esim-container">
-
       <div class="esim-connectivity-grid">
-
 
         <!-- ORIGINAL CONNECTIVITY CONTENT -->
 
@@ -359,6 +799,8 @@
 
         <div class="esim-diagram">
 
+          <!-- CONNECTED DEVICE -->
+
           <div class="esim-device-node">
 
             <span>▣</span>
@@ -367,6 +809,9 @@
 
           </div>
 
+
+          <!-- CONNECTION INDICATORS -->
+
           <div class="esim-connection">
 
             <span></span>
@@ -374,6 +819,9 @@
             <span></span>
 
           </div>
+
+
+          <!-- EMBEDDED SIM -->
 
           <div class="esim-sim-node">
 
@@ -383,6 +831,9 @@
 
           </div>
 
+
+          <!-- CONNECTION INDICATORS -->
+
           <div class="esim-connection">
 
             <span></span>
@@ -391,6 +842,9 @@
 
           </div>
 
+
+          <!-- DIGITAL PLATFORM -->
+
           <div class="esim-platform-node">
 
             <span>▦</span>
@@ -398,6 +852,9 @@
             <small>DIGITAL PLATFORM</small>
 
           </div>
+
+
+          <!-- DIAGRAM CAPTION -->
 
           <div class="esim-diagram-caption">
 
@@ -408,9 +865,7 @@
         </div>
 
       </div>
-
     </div>
-
   </section>
 
 
@@ -419,7 +874,6 @@
   ========================================== -->
 
   <section class="esim-contact">
-
     <div class="esim-container">
 
       <div class="esim-contact-inner">
@@ -442,6 +896,9 @@
 
         </div>
 
+
+        <!-- EXPLORE PRODUCTS BUTTON -->
+
         <a
           href="https://containe.in/"
           target="_blank"
@@ -457,7 +914,8 @@
       </div>
 
     </div>
-
   </section>
 
 </section>
+
+<!-- END — CTPL EMBEDDED e-SIM PRODUCT PAGE -->
