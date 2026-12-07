@@ -1,194 +1,474 @@
+/* ======================================================
+   CTPL GLOBAL APPLICATION STYLES
+
+   01. Global Configuration
+   02. Liquid Glass Header
+   03. Navigation
+   04. Login Button
+   05. Mega Dropdown Menu
+   06. Special Offers Button
+   07. Main Content
+   08. Professional Footer
+   09. Google Maps Location
+   10. WhatsApp Contact Popup
+   11. Animations
+   12. Responsive Design
+   13. Accessibility
+====================================================== */
+
+
+/* ======================================================
+   01. GLOBAL CONFIGURATION
+====================================================== */
 
 :host {
   display: block;
+
+  --ctpl-primary: #7C3AED;
+  --ctpl-primary-dark: #6D28D9;
+  --ctpl-primary-light: #A78BFA;
+
+  --ctpl-text: #24183F;
+  --ctpl-text-secondary: #625B78;
+
+  --ctpl-white: #FFFFFF;
+  --ctpl-border: #E9DDFB;
+  --ctpl-light-purple: #F3E8FF;
+
+  --ctpl-transition: 0.25s ease;
+
+  --whatsapp-green: #25D366;
+  --whatsapp-hover: #1EBE5D;
 }
 
-/* =========================================
-   MAIN HEADER
-   ========================================= */
+
+/* ======================================================
+   02. CTPL PREMIUM LIQUID GLASS HEADER
+====================================================== */
 
 .main-header {
   position: sticky;
+
   top: 0;
-  z-index: 1000;
-  background: #140B24;
-  border-bottom: 1px solid #493568;
+  z-index: 9999;
+
+  width: 100%;
+
+  background: rgba(255, 255, 255, 0.83);
+
+  border-bottom: 1px solid rgba(167, 139, 250, 0.35);
+
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+
+  box-shadow:
+    0 8px 30px rgba(68, 32, 113, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  isolation: isolate;
+  overflow: visible;
 }
 
-.navigation-container {
-  max-width: 1600px;
-  min-height: 80px;
-  margin: auto;
-  padding: 12px 5%;
 
+/* ======================================================
+   02.1 HEADER SHINING LIGHT
+====================================================== */
+
+.main-header::after {
+  content: '';
+
+  position: absolute;
+
+  left: 10%;
+  right: 10%;
+  bottom: 0;
+
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(167, 139, 250, 0.4) 25%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(124, 58, 237, 0.45) 75%,
+    transparent 100%
+  );
+
+  background-size: 200% 100%;
+
+  animation: ctplNavShine 9s ease-in-out infinite alternate;
+
+  pointer-events: none;
+}
+
+
+/* ======================================================
+   02.2 NAVIGATION CONTAINER
+====================================================== */
+
+.navigation-container {
   display: flex;
+
   align-items: center;
   justify-content: space-between;
 
-  gap: 25px;
+  max-width: 1600px;
+  min-height: 82px;
+
+  margin: 0 auto;
+  padding: 8px 3%;
+
+  gap: 18px;
+
+  box-sizing: border-box;
 }
 
 
-
-/* =========================================
-   CTPL COMPANY LOGO — BIGGER SIZE
-========================================= */
+/* ======================================================
+   02.3 CTPL COMPANY LOGO
+====================================================== */
 
 .brand {
   display: flex;
+
   align-items: center;
+
   flex-shrink: 0;
+
   text-decoration: none;
 }
 
 .main-header .company-logo {
   display: block;
 
-  width: 260px !important;
-  height: 85px !important;
+  width: 260px;
+  height: 85px;
 
-  max-width: none !important;
+  max-width: none;
+
   object-fit: contain;
 
-  filter: none !important;
-  opacity: 1 !important;
+  filter: none;
+  opacity: 1;
 }
 
-/* Mobile */
 
-@media (max-width: 768px) {
-  .main-header .company-logo {
-    width: 180px !important;
-    height: 60px !important;
-  }
-}
+/* ======================================================
+   03. MAIN NAVIGATION
+====================================================== */
 
-/* =========================================
-   NAVIGATION
-   ========================================= */
-
-nav {
+.main-header nav {
   display: flex;
+
   align-items: center;
-  gap: 22px;
+
+  gap: clamp(8px, 1vw, 17px);
 
   a {
     position: relative;
 
-    font-size: 13px;
-    font-weight: 500;
-    color: #E7DEF4;
+    display: inline-flex;
+
+    align-items: center;
+
+    color: var(--ctpl-text);
+
+    font-size: 12px;
+    font-weight: 650;
 
     white-space: nowrap;
     text-decoration: none;
 
-    transition: color 0.25s ease;
+    transition: color var(--ctpl-transition);
 
     &:hover,
     &.active {
-      color: #A78BFA;
+      color: var(--ctpl-primary);
     }
   }
 }
 
-.dropdown-arrow {
-  margin-left: 4px;
-  font-size: 16px;
-}
 
-.search-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+/* ======================================================
+   03.1 NAVIGATION DROPDOWN ALIGNMENT
+====================================================== */
 
-
-
-/* =========================================
-   INTRA BUTTON — MATCH SEARCH BUTTON
-========================================= */
-
-.main-header .intra-button {
+.nav-dropdown {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
-  padding: 10px 18px;
+  gap: 4px;
 
-  background: #FFFFFF !important;
-  background-image: none !important;
+  flex-shrink: 0;
+}
 
-  color: #7C3AED !important;
 
-  border: 1px solid #DDD0FF !important;
-  border-radius: 12px !important;
+/* ======================================================
+   03.2 DROPDOWN ARROW — NO BUTTON BOX
+====================================================== */
 
-  font-size: 13px;
-  font-weight: 700 !important;
+.nav-dropdown > button.dropdown-arrow {
+  display: inline-flex;
 
-  box-shadow: none !important;
+  align-items: center;
+  justify-content: center;
 
-  text-decoration: none;
+  width: 16px;
+  height: 24px;
 
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
+  padding: 0;
+  margin: 0;
 
-  &:hover {
-    background: #F3E8FF !important;
-    border-color: #7C3AED !important;
-    color: #7C3AED !important;
+  appearance: none;
+  -webkit-appearance: none;
 
-    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.12) !important;
-    transform: translateY(-2px);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+
+  color: var(--ctpl-primary);
+
+  opacity: 1;
+
+  cursor: pointer;
+
+  transition: color var(--ctpl-transition);
+
+  svg {
+    display: block;
+
+    width: 13px;
+    height: 13px;
+
+    stroke: currentColor;
+    stroke-width: 2.5;
+
+    transition: transform var(--ctpl-transition);
+  }
+
+  &:hover,
+  &.dropdown-open {
+    background: transparent;
+
+    color: #5B21B6;
+  }
+
+  &.dropdown-open svg {
+    transform: rotate(180deg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ctpl-primary-light);
+    outline-offset: 2px;
   }
 }
 
 
-/* =========================================
-   CENTERED FLOATING MEGA MENU
-   ========================================= */
+/* ======================================================
+   03.3 ANIMATED NAVIGATION UNDERLINE
+====================================================== */
 
-.mega-menu {
+.main-header nav > a:not(.intra-button):not(.login-button),
+.main-header .nav-dropdown > a {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  padding-bottom: 10px;
+
+  text-decoration: none;
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    width: 100%;
+    height: 3px;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+      90deg,
+      #D946EF,
+      #7C3AED
+    );
+
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+
+    opacity: 0;
+
+    transition:
+      transform 0.35s ease,
+      opacity 0.35s ease;
+  }
+
+  &:hover::after,
+  &.active::after {
+    transform: translateX(-50%) scaleX(1);
+
+    opacity: 1;
+  }
+
+  &.active {
+    color: var(--ctpl-primary);
+
+    font-weight: 700;
+  }
+}
+
+
+/* ======================================================
+   03.4 SEARCH COMPONENT
+====================================================== */
+
+.search-button {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: #2B1D44;
+}
+
+
+/* ======================================================
+   03.5 MOBILE NAVIGATION TOGGLE
+====================================================== */
+
+.mobile-toggle {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px;
+
+  background: transparent;
+
+  border: none;
+
+  color: var(--ctpl-primary);
+
+  cursor: pointer;
+}
+
+
+/* ======================================================
+   04. INTRA LOGIN BUTTON
+====================================================== */
+
+.main-header nav .intra-button,
+.main-header nav .login-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  padding: 10px 18px;
+
+  background: #FFFFFF;
+
+  color: var(--ctpl-primary);
+
+  border: 1px solid #DDD0FF;
+  border-radius: 12px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  white-space: nowrap;
+  text-decoration: none;
+
+  box-shadow: none;
+
+  transition:
+    background var(--ctpl-transition),
+    border-color var(--ctpl-transition),
+    box-shadow var(--ctpl-transition),
+    transform var(--ctpl-transition);
+
+  &::before,
+  &::after {
+    content: none;
+
+    display: none;
+  }
+
+  &:hover {
+    background: #F3E8FF;
+
+    border-color: var(--ctpl-primary);
+
+    color: var(--ctpl-primary);
+
+    box-shadow:
+      0 4px 14px rgba(124, 58, 237, 0.12);
+
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+
+/* ======================================================
+   05. FULL-WIDTH MEGA DROPDOWN MENU
+====================================================== */
+
+.main-header > .mega-menu {
   position: absolute;
 
   top: 100%;
-  left: 50%;
-  right: auto;
+  left: 0;
+  right: 0;
+  bottom: auto;
 
-  transform: translateX(-50%);
+  width: 100%;
+  max-width: none;
 
-  /* DROPDOWN WIDTH */
-  width: calc(100% - 40px);
-  max-width: 1000px;
-
-  /* DROPDOWN HEIGHT */
-  height: 420px;
+  height: 450px;
   min-height: 0;
-  max-height: calc(100dvh - 90px);
 
-  padding: 22px 24px 25px;
+  max-height: calc(100dvh - 98px);
+
+  margin: 0;
+  padding: 35px 5%;
 
   box-sizing: border-box;
 
-  background: #1E1035;
+  background: #FFFFFF;
 
-  border: 1px solid #493568;
-  border-radius: 0 0 14px 14px;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  border-radius: 0;
 
   box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.35);
+    0 22px 55px rgba(60, 28, 109, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 
-  overflow-y: auto;
   overflow-x: hidden;
+  overflow-y: auto;
 
-  animation: menuReveal 0.25s ease;
+  overscroll-behavior: contain;
 
-  z-index: 1000;
+  transform: none;
 
-  /* DROPDOWN SCROLLBAR */
+  animation: ctplFullscreenReveal 0.25s ease-out both;
+
+  z-index: 10000;
 
   &::-webkit-scrollbar {
     width: 5px;
@@ -199,44 +479,57 @@ nav {
   }
 
   &::-webkit-scrollbar-thumb {
-    background: #584672;
+    background: #D2BDF5;
+
     border-radius: 10px;
   }
 }
 
 
-/* =========================================
-   MEGA MENU HEADING
-   ========================================= */
+/* ======================================================
+   05.1 MEGA MENU HEADING
+====================================================== */
 
 .mega-heading {
   margin-bottom: 20px;
 
+  .eyebrow {
+    color: var(--ctpl-primary);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+  }
+
   h2 {
+    margin: 8px 0;
+
+    color: var(--ctpl-text);
+
     font-size: 28px;
     font-weight: 700;
-    color: #F5F0FF;
-    margin: 8px 0;
   }
 
   p {
-    color: #B6A5CF;
+    margin: 0;
+
+    color: var(--ctpl-text-secondary);
+
     font-size: 13px;
     line-height: 1.5;
-    margin: 0;
   }
 }
 
 
-/* =========================================
-   MEGA MENU CARD GRID
-   ========================================= */
+/* ======================================================
+   05.2 MEGA MENU CARD GRID
+====================================================== */
 
 .mega-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   grid-auto-rows: 85px;
 
@@ -249,14 +542,15 @@ nav {
 }
 
 
-/* =========================================
-   MEGA MENU CARDS
-   ========================================= */
+/* ======================================================
+   05.3 MEGA MENU CARDS
+====================================================== */
 
 .mega-card {
   position: relative;
 
   display: flex;
+
   align-items: center;
 
   width: 100%;
@@ -271,38 +565,45 @@ nav {
 
   box-sizing: border-box;
 
-  border-radius: 8px;
-  border: 1px solid #493568;
+  background: rgba(255, 255, 255, 0.96);
 
-  background: #27183E;
+  border: 1px solid #EDE9FE;
+  border-radius: 13px;
+
+  box-shadow:
+    0 6px 18px rgba(61, 33, 113, 0.055);
 
   text-decoration: none;
-  cursor: pointer;
 
   overflow: hidden;
 
+  cursor: pointer;
+
   transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    background var(--ctpl-transition),
+    transform var(--ctpl-transition),
+    border-color var(--ctpl-transition),
+    box-shadow var(--ctpl-transition);
 
   &:hover {
-    border-color: #A78BFA;
-    background: #1a3448;
+    background: #FFFFFF;
+
+    border-color: var(--ctpl-primary-light);
 
     transform: translateY(-3px);
 
     box-shadow:
-      0 6px 18px rgba(0, 0, 0, 0.15);
+      0 10px 26px rgba(124, 58, 237, 0.12);
 
     .menu-icon {
-      background: #7C3AED;
-      color: #ffffff;
+      color: var(--ctpl-primary);
+
+      background: #F3E8FF;
     }
 
     .menu-arrow {
-      color: #A78BFA;
+      color: var(--ctpl-primary);
+
       transform: translate(3px, -3px);
     }
   }
@@ -312,89 +613,259 @@ nav {
   }
 
   &:focus-visible {
-    outline: 2px solid #A78BFA;
+    outline: 2px solid var(--ctpl-primary-light);
+
     outline-offset: -3px;
   }
 }
 
 
-/* =========================================
-   MEGA MENU ICON
-   ========================================= */
+/* ======================================================
+   05.4 MEGA MENU ICON
+====================================================== */
 
 .menu-icon {
+  display: grid;
+
+  place-items: center;
+
   width: 38px;
   height: 38px;
 
   flex-shrink: 0;
 
-  display: grid;
-  place-items: center;
+  background: #F3E8FF;
+
+  color: var(--ctpl-primary);
 
   border-radius: 8px;
 
-  background: rgba(167, 139, 250, 0.1);
-  color: #C4B5FD;
-
   font-size: 20px;
 
-  transition: 0.3s ease;
+  transition:
+    background var(--ctpl-transition),
+    color var(--ctpl-transition);
 }
 
 
-/* =========================================
-   MEGA MENU CARD CONTENT
-   ========================================= */
+/* ======================================================
+   05.5 MEGA MENU CARD CONTENT
+====================================================== */
 
 .menu-content {
   flex: 1;
+
   min-width: 0;
 
   h3 {
     margin: 0 0 5px;
 
-    color: #F5F0FF;
+    color: var(--ctpl-text);
 
     font-size: 14px;
     font-weight: 600;
+
     line-height: 1.4;
 
     overflow-wrap: break-word;
   }
 
   p {
-    font-size: 11px;
-    color: #B6A5CF;
+    display: -webkit-box;
 
     margin: 0;
+
+    color: var(--ctpl-text-secondary);
+
+    font-size: 11px;
     line-height: 1.4;
 
-   display: -webkit-box;
--webkit-box-orient: vertical;
--webkit-line-clamp: 2;
-line-clamp: 2;
-overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    line-clamp: 2;
+
+    overflow: hidden;
   }
 }
 
 
-/* =========================================
-   MEGA MENU ARROW
-   ========================================= */
+/* ======================================================
+   05.6 MEGA MENU ARROW
+====================================================== */
 
 .menu-arrow {
   flex-shrink: 0;
 
-  color: #7b95a9;
+  color: var(--ctpl-primary);
+
   font-size: 14px;
 
-  transition: 0.3s ease;
+  transition:
+    color var(--ctpl-transition),
+    transform var(--ctpl-transition);
 }
 
 
-/* =========================================
-   MAIN PAGE CONTENT
-   ========================================= */
+/* ======================================================
+   06. SPECIAL OFFERS BUTTON
+
+   Luxury Gold Metallic Design
+====================================================== */
+
+.special-offers-button {
+  --offer-gold-light: #FFF7E3;
+  --offer-gold-medium: #EBD19A;
+  --offer-gold-dark: #E4C387;
+  --offer-border: #D8B979;
+  --offer-text: #76531B;
+
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 7px;
+
+  min-height: 40px;
+
+  padding: 10px 16px;
+
+  box-sizing: border-box;
+
+  white-space: nowrap;
+  overflow: hidden;
+
+  background: linear-gradient(
+    115deg,
+    var(--offer-gold-medium) 0%,
+    var(--offer-gold-light) 48%,
+    var(--offer-gold-dark) 100%
+  );
+
+  border: 1px solid var(--offer-border);
+  border-radius: 8px;
+
+  color: var(--offer-text);
+
+  font-family: inherit;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  line-height: 1.3;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 3px 12px rgba(145, 105, 38, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+
+
+  /* Gift Icon */
+
+  svg {
+    position: relative;
+
+    display: block;
+
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    stroke: currentColor;
+
+    z-index: 1;
+  }
+
+
+  /* Button Text */
+
+  span {
+    position: relative;
+
+    z-index: 1;
+  }
+
+
+  /* Metallic Light Reflection */
+
+  &::before {
+    content: '';
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.65) 50%,
+      transparent 80%
+    );
+
+    transform: translateX(-130%);
+
+    animation:
+      specialOfferShine 5s ease-in-out infinite;
+  }
+
+
+  /* Hover */
+
+  &:hover {
+    background: linear-gradient(
+      115deg,
+      #E8C887 0%,
+      #FFF1CC 48%,
+      #D8B475 100%
+    );
+
+    border-color: #BD9650;
+
+    color: var(--offer-text);
+
+    box-shadow:
+      0 5px 16px rgba(145, 105, 38, 0.20),
+      inset 0 1px 1px rgba(255, 255, 255, 0.85);
+  }
+
+
+  /* Click */
+
+  &:active {
+    box-shadow:
+      inset 0 2px 5px rgba(145, 105, 38, 0.20);
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 3px solid var(--ctpl-primary);
+
+    outline-offset: 3px;
+  }
+}
+
+
+/* ======================================================
+   07. MAIN PAGE CONTENT
+====================================================== */
 
 .main-content {
   width: 100%;
@@ -403,34 +874,40 @@ overflow: hidden;
 }
 
 
+/* ======================================================
+   08. CTPL PROFESSIONAL FOOTER
 
-/* =========================================
-   CTPL PROFESSIONAL FOOTER
-========================================= */
+   Purple to Blue Gradient
+====================================================== */
 
 .main-footer {
   position: relative;
 
   display: block;
+
   width: 100%;
 
   padding: 45px 0 0;
 
+  box-sizing: border-box;
+
   background: linear-gradient(
-    120deg,
-    #140B24,
-    #10354a
+    110deg,
+    #301452 0%,
+    #392078 35%,
+    #303F91 70%,
+    #174B83 100%
   );
 
-  color: #ffffff;
+  color: #FFFFFF;
 
-  border-top: 1px solid #493568;
-
-  box-sizing: border-box;
+  border-top: 2px solid var(--ctpl-primary);
 }
 
 
-/* FOOTER TOP ACCENT */
+/* ======================================================
+   08.1 FOOTER TOP ACCENT
+====================================================== */
 
 .main-footer::before {
   content: '';
@@ -452,19 +929,24 @@ overflow: hidden;
 }
 
 
-/* FOOTER CONTAINER */
+/* ======================================================
+   08.2 FOOTER CONTAINER
+====================================================== */
 
 .footer-container {
   width: 90%;
   max-width: 1440px;
 
   margin: 0 auto;
+  padding: 0;
 
   box-sizing: border-box;
 }
 
 
-/* FOOTER GRID */
+/* ======================================================
+   08.3 FOOTER GRID
+====================================================== */
 
 .footer-grid {
   display: grid;
@@ -483,13 +965,47 @@ overflow: hidden;
 }
 
 
-/* =========================================
-   COMPANY BRAND
-========================================= */
+/* ======================================================
+   08.4 FOOTER COMPANY BRAND
+====================================================== */
 
 .footer-brand {
   min-width: 0;
+
+  h3 {
+    margin: 0 0 12px;
+
+    color: #FFFFFF;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    line-height: 1.4;
+  }
+
+  p {
+    max-width: 280px;
+
+    margin: 0 0 10px;
+
+    color: #E9DFF7;
+
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .footer-tagline {
+    color: #E9DFF7;
+
+    font-size: 12px;
+    font-weight: 500;
+  }
 }
+
+
+/* ======================================================
+   08.5 FOOTER LOGO
+====================================================== */
 
 .footer-logo-link {
   display: inline-block;
@@ -500,148 +1016,128 @@ overflow: hidden;
 .footer-logo {
   display: block;
 
-  width: 165px;
-  height: 55px;
+  width: 180px;
+  height: 65px;
 
   object-fit: contain;
   object-position: left center;
-}
 
-.footer-brand h3 {
-  margin: 0 0 12px;
+  opacity: 1;
+  visibility: visible;
 
-  color: #F5F0FF;
-
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.footer-brand p {
-  max-width: 280px;
-
-  margin: 0 0 10px;
-
-  color: #B8A8D0;
-
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.footer-brand .footer-tagline {
-  color: #A78BFA;
-
-  font-size: 12px;
-  font-weight: 500;
+  filter: none;
 }
 
 
-/* =========================================
-   FOOTER NAVIGATION COLUMNS
-========================================= */
+/* ======================================================
+   08.6 FOOTER NAVIGATION COLUMNS
+====================================================== */
 
 .footer-column {
   min-width: 0;
-}
 
-.footer-column h4 {
-  position: relative;
+  h4 {
+    position: relative;
 
-  margin: 0 0 25px;
-  padding-bottom: 12px;
+    margin: 0 0 25px;
 
-  color: #F5F0FF;
+    padding-bottom: 12px;
 
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0;
-}
+    color: #FFFFFF;
 
+    font-size: 16px;
+    font-weight: 700;
 
-/* HEADING UNDERLINE */
+    letter-spacing: 0;
 
-.footer-column h4::after {
-  content: '';
+    &::after {
+      content: '';
 
-  position: absolute;
+      position: absolute;
 
-  left: 0;
-  bottom: 0;
+      left: 0;
+      bottom: 0;
 
-  width: 28px;
-  height: 2px;
+      width: 28px;
+      height: 2px;
 
-  border-radius: 4px;
+      border-radius: 4px;
 
-  background: #7C3AED;
-}
+      background: var(--ctpl-primary);
+    }
+  }
 
+  ul {
+    display: flex;
 
-/* FOOTER LINKS */
+    flex-direction: column;
 
-.footer-column ul {
-  display: flex;
-  flex-direction: column;
+    gap: 13px;
 
-  gap: 13px;
+    margin: 0;
+    padding: 0;
 
-  margin: 0;
-  padding: 0;
+    list-style: none;
+  }
 
-  list-style: none;
-}
+  li {
+    margin: 0;
+    padding: 0;
+  }
 
-.footer-column li {
-  margin: 0;
-  padding: 0;
-}
+  li a {
+    display: inline-flex;
 
-.footer-column li a {
-  display: inline-flex;
-  align-items: center;
+    align-items: center;
 
-  gap: 6px;
+    gap: 6px;
 
-  color: #C5B5DA;
+    color: #E9DFF7;
 
-  font-size: 13px;
-  line-height: 1.5;
+    font-size: 13px;
 
-  text-decoration: none;
+    line-height: 1.5;
 
-  transition:
-    color 0.25s ease,
-    transform 0.25s ease;
+    text-decoration: none;
 
-  &:hover {
-    color: #A78BFA;
+    transition:
+      color var(--ctpl-transition),
+      transform var(--ctpl-transition);
 
-    transform: translateX(4px);
+    &:hover {
+      color: #FFFFFF;
+
+      transform: translateX(4px);
+    }
   }
 }
 
 
-/* =========================================
-   CONTACT INFORMATION
-========================================= */
+/* ======================================================
+   08.7 FOOTER CONTACT INFORMATION
+====================================================== */
 
 .footer-contact address {
   margin: 0 0 20px;
 
-  color: #C5B5DA;
+  color: #E9DFF7;
 
   font-size: 13px;
   font-style: normal;
+
   line-height: 1.9;
 
   overflow-wrap: break-word;
 }
 
 
-/* CONTACT BUTTON */
+/* ======================================================
+   08.8 FOOTER CONTACT BUTTON
+====================================================== */
 
 .footer-contact-btn {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
@@ -655,7 +1151,7 @@ overflow: hidden;
     #7C3AED
   );
 
-  color: #ffffff;
+  color: #FFFFFF;
 
   border-radius: 6px;
 
@@ -665,17 +1161,17 @@ overflow: hidden;
   text-decoration: none;
 
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    transform var(--ctpl-transition),
+    box-shadow var(--ctpl-transition);
 
   span {
     display: inline-block;
 
-    transition: transform 0.25s ease;
+    transition: transform var(--ctpl-transition);
   }
 
   &:hover {
-    color: #ffffff;
+    color: #FFFFFF;
 
     transform: translateY(-3px);
 
@@ -689,12 +1185,13 @@ overflow: hidden;
 }
 
 
-/* =========================================
-   COPYRIGHT SECTION
-========================================= */
+/* ======================================================
+   08.9 COPYRIGHT SECTION
+====================================================== */
 
 .footer-bottom {
   display: flex;
+
   align-items: center;
   justify-content: space-between;
 
@@ -702,31 +1199,33 @@ overflow: hidden;
 
   padding: 18px 0;
 
-  border-top: 1px solid #493568;
+  border-top: 1px solid #584672;
+
+  p {
+    margin: 0;
+
+    color: #E9DFF7;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+  }
 }
 
-.footer-bottom p {
-  margin: 0;
 
-  color: #B6A5CF;
-
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-
-/* =========================================
-   BACK TO TOP BUTTON
-========================================= */
+/* ======================================================
+   08.10 BACK TO TOP BUTTON
+====================================================== */
 
 .back-top-btn {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
-  gap: 8px;
-
   flex-shrink: 0;
+
+  gap: 8px;
 
   padding: 9px 15px;
 
@@ -742,7 +1241,10 @@ overflow: hidden;
 
   cursor: pointer;
 
-  transition: all 0.25s ease;
+  transition:
+    background var(--ctpl-transition),
+    border-color var(--ctpl-transition),
+    color var(--ctpl-transition);
 
   span {
     display: inline-block;
@@ -751,14 +1253,15 @@ overflow: hidden;
 
     font-size: 17px;
 
-    transition: transform 0.25s ease;
+    transition: transform var(--ctpl-transition);
   }
 
   &:hover {
     background: rgba(124, 58, 237, 0.1);
 
     border-color: #A78BFA;
-    color: #ffffff;
+
+    color: #FFFFFF;
 
     span {
       transform: translateY(-3px);
@@ -767,14 +1270,682 @@ overflow: hidden;
 }
 
 
-/* =========================================
-   TABLET RESPONSIVE
-========================================= */
+/* ======================================================
+   09. CTPL FOOTER GOOGLE MAPS LOCATION
+====================================================== */
+
+.ctpl-footer-location {
+  display: inline-block;
+
+  color: #E9DFF7;
+
+  text-decoration: none;
+
+  font-size: 13px;
+
+  line-height: 1.9;
+
+  transition: color var(--ctpl-transition);
+
+  &:hover {
+    color: #FFFFFF;
+
+    .ctpl-footer-map-link {
+      color: #FFFFFF;
+
+      text-decoration: underline;
+    }
+  }
+}
+
+
+/* Google Maps Link */
+
+.ctpl-footer-map-link {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  width: fit-content;
+
+  margin-top: 12px;
+
+  color: #C4B5FD;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  transition: color var(--ctpl-transition);
+
+  svg {
+    color: #A78BFA;
+
+    flex-shrink: 0;
+  }
+}
+
+
+/* ======================================================
+   10. CTPL FLOATING WHATSAPP POPUP
+====================================================== */
+
+.ctpl-whatsapp-container {
+  position: fixed;
+
+  bottom: 24px;
+  right: 24px;
+
+  z-index: 99999;
+
+  font-family: inherit;
+}
+
+
+/* ======================================================
+   10.1 PREMIUM WHATSAPP FLOATING BUTTON
+====================================================== */
+
+.ctpl-whatsapp-float {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  padding: 0;
+  margin-left: auto;
+
+  box-sizing: border-box;
+
+  background: var(--whatsapp-green);
+
+  color: #FFFFFF;
+
+  border: none;
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 6px 20px rgba(37, 211, 102, 0.30);
+
+  transition:
+    background var(--ctpl-transition),
+    transform var(--ctpl-transition),
+    box-shadow var(--ctpl-transition);
+
+
+  /* WhatsApp Logo */
+
+  .whatsapp-brand-icon {
+    display: block;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    fill: currentColor;
+  }
+
+
+  /* Close Icon */
+
+  .whatsapp-close-icon {
+    display: block;
+
+    width: 27px;
+    height: 27px;
+
+    fill: none;
+
+    stroke: currentColor;
+  }
+
+
+  /* Hover */
+
+  &:hover {
+    background: var(--whatsapp-hover);
+
+    transform: scale(1.08);
+
+    box-shadow:
+      0 8px 25px rgba(37, 211, 102, 0.40);
+  }
+
+
+  /* Click */
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+
+  /* Keyboard Accessibility */
+
+  &:focus-visible {
+    outline: 3px solid var(--ctpl-primary);
+
+    outline-offset: 4px;
+  }
+}
+
+
+/* ======================================================
+   10.2 WHATSAPP CONTACT POPUP
+====================================================== */
+
+.ctpl-whatsapp-popup {
+  width: 355px;
+
+  max-width: calc(100vw - 48px);
+
+  margin-bottom: 14px;
+  padding: 16px;
+
+  box-sizing: border-box;
+
+  background: #FFFFFF;
+
+  border: 1px solid #E9DDFB;
+  border-radius: 20px;
+
+  box-shadow:
+    0 15px 50px rgba(42, 24, 75, 0.18);
+
+  animation: ctplWhatsappOpen 0.25s ease both;
+
+  max-height: calc(100dvh - 110px);
+
+  overflow-y: auto;
+}
+
+
+/* ======================================================
+   10.3 WHATSAPP POPUP HEADER
+====================================================== */
+
+.ctpl-whatsapp-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 16px;
+}
+
+
+/* ======================================================
+   10.4 WHATSAPP POPUP HEADING
+====================================================== */
+
+.ctpl-whatsapp-heading {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  h3 {
+    margin: 0;
+
+    color: var(--ctpl-text);
+
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 4px 0 0;
+
+    color: #80758D;
+
+    font-size: 11px;
+  }
+}
+
+
+/* ======================================================
+   10.5 WHATSAPP HEADING ICON
+====================================================== */
+
+.ctpl-whatsapp-heading-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  background: #E9F9EF;
+
+  color: #168A45;
+
+  border-radius: 12px;
+
+  font-size: 21px;
+}
+
+
+/* ======================================================
+   10.6 WHATSAPP POPUP CLOSE BUTTON
+====================================================== */
+
+.ctpl-whatsapp-close {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  background: #F3E8FF;
+
+  color: var(--ctpl-primary);
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+  transition:
+    background var(--ctpl-transition),
+    color var(--ctpl-transition);
+
+  &:hover {
+    background: var(--ctpl-primary);
+
+    color: #FFFFFF;
+  }
+}
+
+
+/* ======================================================
+   10.7 WHATSAPP CONTACT OPTIONS
+====================================================== */
+
+.ctpl-whatsapp-contact {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 13px 10px;
+
+  margin-bottom: 9px;
+
+  background: #FFFFFF;
+
+  border: 1px solid #E9DDFB;
+  border-radius: 12px;
+
+  text-decoration: none;
+
+  transition:
+    background var(--ctpl-transition),
+    border-color var(--ctpl-transition),
+    transform var(--ctpl-transition);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &:hover {
+    background: #F8F3FF;
+
+    border-color: #B69AF2;
+
+    transform: translateX(3px);
+  }
+}
+
+
+/* ======================================================
+   10.8 WHATSAPP CONTACT ICON
+====================================================== */
+
+.ctpl-whatsapp-contact-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  background: #F3E8FF;
+
+  border-radius: 10px;
+
+  font-size: 18px;
+}
+
+
+/* ======================================================
+   10.9 WHATSAPP CONTACT INFORMATION
+====================================================== */
+
+.ctpl-whatsapp-contact-info {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+
+  flex: 1;
+
+  min-width: 0;
+
+  strong {
+    color: var(--ctpl-text);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    line-height: 1.4;
+  }
+
+  small {
+    color: #746884;
+
+    font-size: 12px;
+  }
+}
+
+
+/* ======================================================
+   10.10 WHATSAPP CONTACT ARROW
+====================================================== */
+
+.ctpl-whatsapp-contact-arrow {
+  flex-shrink: 0;
+
+  color: var(--ctpl-primary);
+
+  font-size: 18px;
+  font-weight: 700;
+}
+
+
+/* ======================================================
+   10.11 LEGACY FLOATING CONTACT BUTTON
+====================================================== */
+
+.floating-contact {
+  position: fixed;
+
+  right: 25px;
+  bottom: 25px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 55px;
+  height: 55px;
+
+  background: var(--whatsapp-green);
+
+  color: #FFFFFF;
+
+  border-radius: 50%;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  z-index: 999;
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.25);
+
+  transition:
+    background var(--ctpl-transition),
+    transform var(--ctpl-transition),
+    box-shadow var(--ctpl-transition);
+
+  svg {
+    width: 30px;
+    height: 30px;
+
+    fill: currentColor;
+  }
+
+  &:hover {
+    background: #20BA59;
+
+    color: #FFFFFF;
+
+    transform: scale(1.1);
+
+    box-shadow:
+      0 8px 25px rgba(37, 211, 102, 0.35);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+
+/* ======================================================
+   11. ANIMATIONS
+====================================================== */
+
+
+/* Navbar Light Reflection */
+
+@keyframes ctplNavShine {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+
+/* Full Width Dropdown Opening */
+
+@keyframes ctplFullscreenReveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* Original Dropdown Opening */
+
+@keyframes menuReveal {
+  from {
+    opacity: 0;
+
+    transform: translate(-50%, -8px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+  }
+}
+
+
+/* Glass Dropdown Opening */
+
+@keyframes ctplDropdownAppear {
+  from {
+    opacity: 0;
+
+    transform: translate(-50%, -8px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+  }
+}
+
+
+/* Special Offers Metallic Shine */
+
+@keyframes specialOfferShine {
+  0%,
+  35% {
+    transform: translateX(-130%);
+  }
+
+  75%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+
+/* WhatsApp Popup Opening */
+
+@keyframes ctplWhatsappOpen {
+  from {
+    opacity: 0;
+
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* ======================================================
+   12. RESPONSIVE DESIGN
+====================================================== */
+
+
+/* ======================================================
+   12.1 SMALL DESKTOPS — 1400PX
+====================================================== */
+
+@media (max-width: 1400px) {
+
+  .navigation-container {
+    gap: 14px;
+  }
+
+  .main-header nav {
+    gap: 12px;
+  }
+
+  .main-header .company-logo {
+    width: 220px;
+    height: 75px;
+  }
+
+  .special-offers-button {
+    min-height: 36px;
+
+    padding: 8px 12px;
+
+    font-size: 11px;
+
+    gap: 5px;
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+}
+
+
+/* ======================================================
+   12.2 SMALL LAPTOPS — 1200PX
+====================================================== */
+
+@media (max-width: 1200px) {
+
+  .navigation-container {
+    gap: 12px;
+  }
+
+  .main-header .company-logo {
+    width: 175px;
+    height: 65px;
+  }
+
+  .main-header nav {
+    gap: 8px;
+
+    a:not(.intra-button):not(.login-button) {
+      font-size: 11px;
+    }
+  }
+
+  .mega-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+
+/* ======================================================
+   12.3 TABLETS — 1024PX
+====================================================== */
 
 @media (max-width: 1024px) {
 
+  .navigation-container {
+    flex-wrap: wrap;
+
+    justify-content: space-between;
+  }
+
+  .main-header nav {
+    width: 100%;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    padding: 8px 0;
+  }
+
   .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
 
     gap: 30px;
   }
@@ -782,18 +1953,164 @@ overflow: hidden;
 }
 
 
-/* =========================================
-   MOBILE RESPONSIVE
-========================================= */
+/* ======================================================
+   12.4 TABLET NAVIGATION — 900PX
+====================================================== */
+
+@media (max-width: 900px) {
+
+  .navigation-container {
+    min-height: 72px;
+  }
+
+  .main-header .company-logo {
+    width: 160px;
+    height: 55px;
+  }
+
+  .main-header nav {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    &.mobile-open {
+      display: flex;
+    }
+  }
+
+  .main-header > .mega-menu {
+    padding: 25px 4%;
+
+    height: 450px;
+
+    max-height: 70dvh;
+  }
+
+  .mega-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* ======================================================
+   12.5 MOBILE DEVICES — 768PX
+====================================================== */
 
 @media (max-width: 768px) {
+
+  /* Header */
+
+  .navigation-container {
+    min-height: 70px;
+
+    padding: 10px 4%;
+
+    gap: 10px;
+  }
+
+
+  /* Company Logo */
+
+  .main-header .company-logo {
+    width: 180px;
+    height: 60px;
+  }
+
+
+  /* Navigation */
+
+  .main-header nav {
+    justify-content: flex-start;
+
+    flex-wrap: nowrap;
+
+    overflow-x: auto;
+
+    width: 100%;
+
+    padding: 8px 0;
+
+    gap: 14px;
+
+    scrollbar-width: thin;
+
+    a {
+      flex-shrink: 0;
+    }
+  }
+
+
+  /* Dropdown Menu */
+
+  .main-header > .mega-menu {
+    padding: 22px 15px;
+
+    height: 420px;
+
+    max-height: 65dvh;
+  }
+
+  .mega-heading {
+    h2 {
+      font-size: 23px;
+    }
+  }
+
+  .mega-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .mega-card {
+    padding: 10px;
+  }
+
+
+  /* Login Button */
+
+  .main-header nav .intra-button,
+  .main-header nav .login-button {
+    padding: 9px 15px;
+
+    font-size: 12px;
+  }
+
+
+  /* Special Offers */
+
+  .special-offers-button {
+    min-height: 34px;
+
+    padding: 7px 10px;
+
+    font-size: 11px;
+
+    gap: 5px;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+
+  /* Footer */
 
   .main-footer {
     padding-top: 35px;
   }
 
   .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
 
     gap: 25px;
 
@@ -819,82 +2136,14 @@ overflow: hidden;
     align-items: flex-start;
 
     gap: 15px;
+
+    p {
+      font-size: 11px;
+    }
   }
 
-  .footer-bottom p {
-    font-size: 11px;
-  }
 
-}
-
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .footer-column li a,
-  .footer-contact-btn,
-  .footer-contact-btn span,
-  .back-top-btn,
-  .back-top-btn span {
-    transition: none;
-  }
-
-}
-
-/* FLOATING WHATSAPP BUTTON */
-
-.floating-contact {
-  position: fixed;
-
-  right: 25px;
-  bottom: 25px;
-
-  width: 55px;
-  height: 55px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: #25D366;
-  color: #ffffff;
-
-  border-radius: 50%;
-
-  text-decoration: none;
-  cursor: pointer;
-
-  z-index: 999;
-
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-
-  transition: all 0.3s ease;
-
-  svg {
-    width: 30px;
-    height: 30px;
-    fill: currentColor;
-  }
-
-  &:hover {
-    background: #20ba59;
-    color: #ffffff;
-    transform: scale(1.1);
-
-    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
-  }
-
-  &:active {
-    transform: scale(0.95);
-  }
-}
-
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 768px) {
+  /* Legacy WhatsApp Button */
 
   .floating-contact {
     width: 48px;
@@ -911,1271 +2160,10 @@ overflow: hidden;
 
 }
 
-/* =========================================
-   DROPDOWN OPENING ANIMATION
-   ========================================= */
 
-@keyframes menuReveal {
-
-  from {
-    opacity: 0;
-
-    transform: translate(-50%, -8px);
-  }
-
-  to {
-    opacity: 1;
-
-    transform: translate(-50%, 0);
-  }
-
-}
-
-
-/* =========================================
-   DESKTOP RESPONSIVE
-   ========================================= */
-
-@media (min-width: 1201px) and (max-width: 1400px) {
-
-  nav {
-    gap: 16px;
-  }
-
-  .navigation-container {
-    gap: 18px;
-  }
-
-  .mega-menu {
-    max-width: 1000px;
-  }
-
-}
-
-
-/* =========================================
-   TABLET RESPONSIVE
-   ========================================= */
-
-@media (max-width: 1200px) {
-
-  .mobile-toggle {
-    display: block;
-  }
-
-  nav {
-    display: none;
-
-    &.mobile-open {
-      display: flex;
-
-      position: absolute;
-
-      top: 100%;
-      left: 0;
-      right: 0;
-
-      align-items: stretch;
-      flex-direction: column;
-
-      background: #1E1035;
-
-      padding: 25px;
-
-      max-height: 80vh;
-
-      overflow-y: auto;
-    }
-  }
-
-  .mega-menu {
-    display: none;
-  }
-
-}
-
-
-/* =========================================
-   MOBILE RESPONSIVE
-   ========================================= */
-
-@media (max-width: 768px) {
-
-  .navigation-container {
-    min-height: 70px;
-    padding: 10px 5%;
-  }
-
-  .company-logo {
-    width: 140px;
-    height: 48px;
-  }
-
-  .main-footer {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-links {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .floating-contact {
-    width: 48px;
-    height: 48px;
-
-    right: 18px;
-    bottom: 18px;
-
-    font-size: 22px;
-  }
-
-}
-
-
-/* =========================================
-   REDUCED MOTION ACCESSIBILITY
-   ========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .mega-menu {
-    animation: none;
-  }
-
-  .mega-card,
-  .menu-icon,
-  .menu-arrow,
-  .intra-button,
-  .floating-contact {
-    transition: none;
-  }
-
-}
-
-/* FOOTER ALIGNMENT CORRECTION */
-
-.main-footer {
-  display: block;
-  width: 100%;
-  padding: 45px 0 0;
-  box-sizing: border-box;
-}
-
-.main-footer .footer-container {
-  width: 90%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0;
-}
-
-.main-footer .footer-grid {
-  display: grid;
-
-  grid-template-columns:
-    minmax(0, 1.5fr)
-    minmax(0, 0.8fr)
-    minmax(0, 1fr)
-    minmax(0, 1.2fr);
-
-  gap: 35px;
-  align-items: start;
-  padding-bottom: 35px;
-}
-
-.main-footer .footer-column ul {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.main-footer .footer-column li a {
-  display: inline-flex;
-  color: #C5B5DA;
-  font-size: 13px;
-}
-
-.main-footer .footer-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 0;
-  gap: 20px;
-  border-top: 1px solid #493568;
-}
-
-@media (max-width: 1024px) {
-  .main-footer .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px;
-  }
-}
-
-@media (max-width: 768px) {
-
-  .main-footer .footer-brand,
-  .main-footer .footer-contact {
-    grid-column: 1 / -1;
-  }
-
-  .main-footer .footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-}
- .mobile-toggle {
-  display: none !important;
-}
- 
-/* NAVIGATION DROPDOWN ALIGNMENT */
-
-.nav-dropdown {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-/* REMOVE DROPDOWN BUTTON BOX */
-
-.nav-dropdown > button.dropdown-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 16px;
-  height: 24px;
-
-  padding: 0;
-  margin: 0;
-
-  appearance: none;
-  -webkit-appearance: none;
-
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  border-radius: 0;
-
-  color: #E7DEF4;
-  cursor: pointer;
-
-  transition: color 0.25s ease;
-
-  svg {
-    display: block;
-    width: 12px;
-    height: 12px;
-    stroke: currentColor;
-    transition: transform 0.25s ease;
-  }
-
-  &:hover,
-  &.dropdown-open {
-    background: transparent !important;
-    color: #A78BFA;
-  }
-
-  &:focus-visible {
-    outline: 2px solid #A78BFA;
-    outline-offset: 2px;
-  }
-
-  &.dropdown-open svg {
-    transform: rotate(180deg);
-  }
-}
-
-/* NAVIGATION SPACING */
-
-nav {
-  gap: 16px;
-}
-
-
-/* CTPL premium purple theme — page-specific refinements */
-
-.main-header {
-  background: rgba(255,253,255,.93);
-  border-bottom: 1px solid rgba(124,58,237,.14);
-  box-shadow: 0 5px 25px rgba(35,17,60,.055);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
-}
-.company-logo { filter: brightness(0) saturate(100%) invert(15%) sepia(44%) saturate(1772%) hue-rotate(243deg) brightness(86%) contrast(95%); }
-nav a, .nav-dropdown > a, .dropdown-arrow { color: #281743; }
-nav a:hover, nav a.active, .nav-dropdown > a:hover, .dropdown-arrow:hover { color: #7C3AED; }
-nav a.active { font-weight: 700; }
-.intra-button { background: #7C3AED; color: #FFF !important; border-radius: 10px; box-shadow: 0 8px 24px rgba(124,58,237,.19); }
-.mega-menu {
-  background: rgba(255,253,255,.96);
-  border: 1px solid #E8DBFA;
-  border-radius: 0 0 20px 20px;
-  box-shadow: 0 26px 65px rgba(46,20,74,.17);
-  -webkit-backdrop-filter: blur(22px);
-  backdrop-filter: blur(22px);
-}
-.mega-heading h2 { color: #2A1846; }
-.mega-heading p { color: #71617F; }
-.mega-card {
-  background: #F7F0FF;
-  border: 1px solid #E9DDF9;
-  border-radius: 12px;
-  box-shadow: none;
-}
-.mega-card:hover { background: #EFE2FF; border-color: #B38BF1; box-shadow: 0 10px 24px rgba(109,40,217,.12); }
-.mega-card .menu-icon { color: #7C3AED; background: #E9D8FD; }
-.mega-card:hover .menu-icon { background: #7C3AED; color: white; }
-.mega-card .menu-arrow { color: #7C3AED; }
-.menu-content, .menu-content h3, .mega-card strong, .mega-card h3 { color: #2C1949; }
-.mega-card p, .menu-content p { color: #655374; }
-.search-button { color: #3E265F; }
-@media (prefers-reduced-motion: reduce) {
-  .mega-menu, .mega-card, .intra-button { animation: none !important; transition: none !important; }
-}
-
-
-
-/* INTRA reference palette — crisp white glass header, blue actions, lavender details */
-.main-header { background:rgba(255,255,255,.94); border-bottom:1px solid #DCE7F2; box-shadow:0 6px 22px rgba(18,52,99,.07); -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px); }
-nav a, .nav-dropdown > a, .dropdown-arrow { color:#0F1830; }
-nav a:hover, nav a.active, .nav-dropdown > a:hover, .dropdown-arrow:hover {color:#0877E8;}
-.intra-button { background:linear-gradient(105deg,#06B6D4,#0877E8);color:#FFF!important;box-shadow:0 7px 20px rgba(8,119,232,.18); }
-.mega-menu { background:rgba(255,255,255,.97); border-color:#DCE7F2; box-shadow:0 24px 55px rgba(18,52,99,.14); }
-.mega-card { background:#FFFFFF; border:1px solid #DCE7F2; box-shadow:0 4px 16px rgba(19,58,108,.055); }
-.mega-card:hover { background:#F1F7FF; border-color:#A78BFA; }
-.mega-card .menu-icon,.mega-card:hover .menu-icon {color:#885CF6;background:#EDE9FE;}
-.mega-card .menu-arrow {color:#0877E8;}
-.mega-heading h2,.menu-content,.menu-content h3,.mega-card strong,.mega-card h3 {color:#0F1830;}
-.mega-heading p,.mega-card p,.menu-content p {color:#475569;}
-.search-button {color:#0F1830;}
-
-
-/* CTPL approved glass navigation + purple dropdown icons */
-.main-header {
-  background: rgba(255,255,255,.87) !important;
-  border-bottom: 1px solid rgba(124,58,237,.14) !important;
-  box-shadow: 0 8px 28px rgba(45,22,90,.07) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-}
-nav a, .nav-dropdown > a, .dropdown-arrow {color:#22163E;}
-nav a:hover, nav a.active, .nav-dropdown > a:hover, .dropdown-arrow:hover {color:#7C3AED!important;}
-.intra-button {background:linear-gradient(115deg,#7C3AED,#6D28D9)!important;color:#fff!important;border-radius:12px;box-shadow:0 8px 20px rgba(124,58,237,.16);}
-.mega-menu {
-  background:rgba(255,255,255,.95)!important;
-  border:1px solid rgba(124,58,237,.13)!important;
-  border-radius:18px;
-  -webkit-backdrop-filter:blur(22px) saturate(150%);
-  backdrop-filter:blur(22px) saturate(150%);
-  box-shadow:0 24px 52px rgba(45,22,90,.12)!important;
-}
-.mega-card {background:rgba(255,255,255,.90)!important;border:1px solid #E9E0FA!important;border-radius:14px;box-shadow:0 6px 18px rgba(61,33,113,.055);transition:transform .23s ease,box-shadow .23s ease,border-color .23s ease;}
-.mega-card:hover {transform:translateY(-3px);background:#fff!important;border-color:#B39AF5!important;box-shadow:0 14px 34px rgba(83,49,145,.12);}
-.mega-card .menu-icon, .mega-card:hover .menu-icon {color:#7C3AED!important;background:#F1EAFE!important;}
-.mega-card .menu-arrow {color:#7C3AED!important;}
-.mega-heading h2, .menu-content, .menu-content h3,.mega-card strong,.mega-card h3 {color:#22163E!important;}
-.mega-heading p,.mega-card p,.menu-content p {color:#625B78!important;}
-.search-button {color:#2B1D44!important;}
-@media(prefers-reduced-motion:reduce){.mega-card:hover{transform:none;}}
-
-
-
-/* ==========================================
-   CTPL PREMIUM LIQUID GLASS NAVBAR
-========================================== */
-
-/* MAIN GLASS HEADER */
-
-.main-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-
-  background: rgba(255, 255, 255, 0.83) !important;
-
-  border-bottom:
-    1px solid rgba(167, 139, 250, 0.35) !important;
-
-  backdrop-filter: blur(22px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
-
-  box-shadow:
-    0 8px 30px rgba(68, 32, 113, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-
-  isolation: isolate;
-}
-
-/* SHINING LIGHT ALONG NAVBAR */
-
-.main-header::after {
-  content: '';
-
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: 0;
-
-  height: 2px;
-
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(167, 139, 250, 0.4) 25%,
-    rgba(255, 255, 255, 0.95) 50%,
-    rgba(124, 58, 237, 0.45) 75%,
-    transparent 100%
-  );
-
-  background-size: 200% 100%;
-
-  animation: ctplNavShine 9s ease-in-out infinite alternate;
-
-  pointer-events: none;
-}
-
-/* HEADER SIZE */
-
-.navigation-container {
-  min-height: 82px !important;
-  max-width: 1600px;
-
-  gap: 18px;
-
-  padding: 8px 3% !important;
-}
-
-/* BIGGER COMPANY LOGO */
-
-.company-logo {
-  display: block;
-
-  width: clamp(185px, 15vw, 230px) !important;
-  height: 66px !important;
-
-  object-fit: contain;
-
-  filter: none !important;
-  opacity: 1 !important;
-}
-
-/* NAVIGATION LINKS */
-
-.main-header nav {
-  display: flex;
-  align-items: center;
-
-  gap: clamp(8px, 1vw, 17px);
-}
-
-.main-header nav a:not(.intra-button) {
-  color: #24183F !important;
-
-  font-size: 12px;
-  font-weight: 650;
-
-  transition: color 0.2s ease;
-}
-
-.main-header nav a:hover,
-.main-header nav a.active {
-  color: #7C3AED !important;
-}
-
-/* DROPDOWN ARROWS */
-
-.nav-dropdown > button.dropdown-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  color: #7C3AED !important;
-
-  opacity: 1 !important;
-  background: transparent !important;
-
-  cursor: pointer;
-}
-
-.nav-dropdown > button.dropdown-arrow svg {
-  stroke: #7C3AED !important;
-  stroke-width: 2.5;
-
-  width: 13px;
-  height: 13px;
-}
-
-.nav-dropdown > button.dropdown-arrow:hover,
-.nav-dropdown > button.dropdown-arrow.dropdown-open {
-  color: #5B21B6 !important;
-}
-
-/* LIQUID GLASS DROPDOWN PANEL */
-
-.main-header .mega-menu {
-  background: rgba(255, 255, 255, 0.94) !important;
-
-  border:
-    1px solid rgba(167, 139, 250, 0.4) !important;
-
-  border-radius: 18px !important;
-
-  backdrop-filter: blur(24px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
-
-  box-shadow:
-    0 22px 55px rgba(60, 28, 109, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-
-  animation: ctplDropdownAppear 0.25s ease-out both;
-}
-
-/* WHITE DROPDOWN CARDS */
-
-.mega-card {
-  background: rgba(255, 255, 255, 0.96) !important;
-
-  border: 1px solid #EDE9FE !important;
-  border-radius: 13px !important;
-
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.mega-card:hover {
-  background: #FFFFFF !important;
-  border-color: #A78BFA !important;
-
-  transform: translateY(-3px);
-
-  box-shadow:
-    0 10px 26px rgba(124, 58, 237, 0.12);
-}
-
-/* PURPLE MENU ICONS */
-
-.mega-card .menu-icon,
-.mega-card:hover .menu-icon {
-  color: #7C3AED !important;
-  background: #F3E8FF !important;
-}
-
-/* DROPDOWN TEXT */
-
-.mega-heading h2,
-.mega-card h3,
-.menu-content h3 {
-  color: #24183F !important;
-}
-
-.mega-heading p,
-.menu-content p {
-  color: #5F5770 !important;
-}
-
-.menu-arrow {
-  color: #7C3AED !important;
-}
-
-/* INTRA BUTTON */
-
-.intra-button {
-  background: linear-gradient(
-    115deg,
-    #7C3AED,
-    #6D28D9
-  ) !important;
-
-  color: #FFFFFF !important;
-
-  border-radius: 11px !important;
-
-  box-shadow:
-    0 8px 22px rgba(124, 58, 237, 0.2);
-
-  transition:
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
-}
-
-.intra-button:hover {
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 12px 26px rgba(124, 58, 237, 0.3);
-}
-
-/* ANIMATIONS */
-
-@keyframes ctplNavShine {
-  from {
-    background-position: 100% 0;
-  }
-
-  to {
-    background-position: 0 0;
-  }
-}
-
-@keyframes ctplDropdownAppear {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
-
-/* SMALL DESKTOPS */
-
-@media (max-width: 1200px) {
-  .company-logo {
-    width: 175px !important;
-  }
-
-  .main-header nav {
-    gap: 8px;
-  }
-
-  .main-header nav a:not(.intra-button) {
-    font-size: 11px;
-  }
-}
-
-/* MOBILE: DO NOT FORCE DESKTOP MENU OPEN */
-
-@media (max-width: 900px) {
-  .navigation-container {
-    min-height: 72px !important;
-  }
-
-  .company-logo {
-    width: 160px !important;
-    height: 55px !important;
-  }
-
-  .main-header nav:not(.mobile-open) {
-    display: none;
-  }
-
-  .main-header nav.mobile-open {
-    display: flex;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .main-header::after,
-  .mega-menu {
-    animation: none !important;
-  }
-
-  .mega-card,
-  .intra-button {
-    transition: none !important;
-  }
-}
-
-
-/* ==========================================
-   CTPL FULL-SCREEN DROPDOWN — FINAL FIX
-   KEEP ALL EXISTING CONTENT AND ICONS
-========================================== */
-
-/* HEADER IS THE DROPDOWN POSITIONING PARENT */
-
-.main-header {
-  position: sticky !important;
-  top: 0 !important;
-  z-index: 9999 !important;
-
-  overflow: visible !important;
-}
-
-/* FULL WIDTH + FULL HEIGHT BELOW HEADER */
-
-.main-header > .mega-menu {
-  position: absolute !important;
-
-  /* Immediately below actual navbar */
-  top: 100% !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: auto !important;
-
-  /* Entire browser width */
-  width: 100% !important;
-  max-width: none !important;
-
-  /* Entire remaining viewport height */
- height: 450px !important;
-min-height: 0 !important;
-max-height: calc(100dvh - 98px) !important;
-
-  margin: 0 !important;
-  padding: 35px 5% !important;
-
-  box-sizing: border-box !important;
-
-  /* Opaque white hides content behind menu */
-  background: #FFFFFF !important;
-  background-image: none !important;
-
-  /* Full-screen panel edges */
-  border-radius: 0 !important;
-
-  /* Scroll internally when needed */
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  overscroll-behavior: contain;
-
-  /* Prevent old centering */
-  transform: none !important;
-  translate: none !important;
-
-  /* Simple fade-in */
-  animation: ctplFullscreenReveal 0.25s ease-out both !important;
-
-  z-index: 10000 !important;
-}
-
-/* KEEP EXISTING 3-COLUMN CARD GRID */
-
-.main-header > .mega-menu .mega-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-/* OPENING ANIMATION */
-
-@keyframes ctplFullscreenReveal {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-  .main-header > .mega-menu {
-    animation: none !important;
-  }
-}
-
-
-
-/* ==========================================
-   CTPL ANIMATED ACTIVE NAVIGATION UNDERLINE
-========================================== */
-
-/* Navigation links */
-
-.main-header nav > a:not(.intra-button),
-.main-header .nav-dropdown > a {
-  position: relative;
-
-  display: inline-flex;
-  align-items: center;
-
-  padding-bottom: 10px;
-
-  text-decoration: none;
-}
-
-/* Purple underline — hidden initially */
-
-.main-header nav > a:not(.intra-button)::after,
-.main-header .nav-dropdown > a::after {
-  content: "";
-
-  position: absolute;
-
-  bottom: 0;
-  left: 50%;
-
-  width: 100%;
-  height: 3px;
-
-  border-radius: 20px;
-
-  background: linear-gradient(
-    90deg,
-    #D946EF,
-    #7C3AED
-  );
-
-  transform: translateX(-50%) scaleX(0);
-  transform-origin: center;
-
-  opacity: 0;
-
-  transition:
-    transform 0.35s ease,
-    opacity 0.35s ease;
-}
-
-/* Show underline on active page */
-
-.main-header nav > a.active:not(.intra-button)::after,
-.main-header .nav-dropdown > a.active::after {
-  transform: translateX(-50%) scaleX(1);
-  opacity: 1;
-}
-
-/* Show underline on hover */
-
-.main-header nav > a:not(.intra-button):hover::after,
-.main-header .nav-dropdown > a:hover::after {
-  transform: translateX(-50%) scaleX(1);
-  opacity: 1;
-}
-
-/* Active link text color */
-
-.main-header nav > a.active:not(.intra-button),
-.main-header .nav-dropdown > a.active {
-  color: #7C3AED !important;
-  font-weight: 700 !important;
-}
-
-/* Reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-  .main-header nav > a::after,
-  .main-header .nav-dropdown > a::after {
-    transition: none !important;
-  }
-}
-
-
-/* ==========================================
-   CTPL FOOTER — PURPLE TO BLUE BACKGROUND
-========================================== */
-
-.main-footer {
-  background: linear-gradient(
-    110deg,
-    #301452 0%,
-    #392078 35%,
-    #303F91 70%,
-    #174B83 100%
-  ) !important;
-
-  border-top: 2px solid #7C3AED !important;
-}
-
-/* Keep all existing footer information */
-
-.main-footer .footer-column h4,
-.main-footer .footer-brand h3 {
-  color: #FFFFFF !important;
-}
-
-.main-footer .footer-column a,
-.main-footer .footer-brand p,
-.main-footer .footer-contact address,
-.main-footer .footer-bottom p {
-  color: #E9DFF7 !important;
-}
-
-
-/* CTPL FOOTER LOGO */
-
-.main-footer .footer-logo {
-  display: block;
-  width: 180px;
-  height: 65px;
-
-  object-fit: contain;
-  object-position: left center;
-
-  opacity: 1;
-  visibility: visible;
-  filter: none;
-}
-
-
-/* ==========================================
-   CTPL FOOTER — GOOGLE MAPS LOCATION LINK
-========================================== */
-
-.main-footer .ctpl-footer-location {
-  display: inline-block;
-
-  color: #E9DFF7 !important;
-  text-decoration: none;
-
-  font-size: 13px;
-  line-height: 1.9;
-
-  transition: color 0.25s ease;
-}
-
-/* Hover effect */
-
-.main-footer .ctpl-footer-location:hover {
-  color: #FFFFFF !important;
-}
-
-/* View on Google Maps link */
-
-.main-footer .ctpl-footer-map-link {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-
-  width: fit-content;
-  margin-top: 12px;
-
-  color: #C4B5FD;
-  font-size: 12px;
-  font-weight: 700;
-
-  transition: color 0.25s ease;
-}
-
-.main-footer .ctpl-footer-location:hover
-.ctpl-footer-map-link {
-  color: #FFFFFF;
-  text-decoration: underline;
-}
-
-/* Purple location icon */
-
-.main-footer .ctpl-footer-map-link svg {
-  color: #A78BFA;
-  flex-shrink: 0;
-}
-
-
-/* ==========================================
-   CTPL LOGIN BUTTON — WHITE & PURPLE
-========================================== */
-
-.main-header .login-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 10px 18px;
-
-  background: #FFFFFF !important;
-  background-image: none !important;
-
-  color: #7C3AED !important;
-
-  border: 1px solid #DDD0FF;
-  border-radius: 12px;
-
-  font-size: 13px;
-  font-weight: 700;
-
-  text-decoration: none;
-
-  box-shadow: none;
-
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-/* Hover */
-
-.main-header .login-button:hover {
-  background: #F3E8FF !important;
-  border-color: #7C3AED;
-
-  color: #7C3AED !important;
-
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 4px 14px rgba(124, 58, 237, 0.12);
-}
-
-/* Mobile */
-
-@media (max-width: 768px) {
-  .main-header .login-button {
-    padding: 9px 15px;
-    font-size: 12px;
-  }
-}
-
-
-/* ==========================================
-   REMOVE UNDERLINE — LOGIN BUTTON ONLY
-========================================== */
-
-.main-header nav a.login-button::after,
-.main-header nav a.login-button::before {
-  content: none !important;
-  display: none !important;
-}
-
-/* Remove text underline */
-
-.main-header nav a.login-button,
-.main-header nav a.login-button:hover,
-.main-header nav a.login-button.active {
-  text-decoration: none !important;
-  border-bottom: 1px solid #DDD0FF !important;
-  box-shadow: none !important;
-
-  color: #7C3AED !important;
-}
-
-/* Keep purple border on hover */
-
-.main-header nav a.login-button:hover {
-  background: #F3E8FF !important;
-  border-color: #7C3AED !important;
-}
-
-
-/* ==========================================
-   CTPL FLOATING WHATSAPP POPUP
-========================================== */
-
-.ctpl-whatsapp-container {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-
-  z-index: 99999;
-
-  font-family: inherit;
-}
-
-/* FLOATING BUTTON */
-
-.ctpl-whatsapp-float {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 58px;
-  height: 58px;
-  margin-left: auto;
-
-  border: 2px solid #FFFFFF;
-  border-radius: 50%;
-
-  background: #25D366;
-  color: #FFFFFF;
-
-  box-shadow:
-    0 5px 20px rgba(37, 211, 102, 0.3);
-
-  cursor: pointer;
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.ctpl-whatsapp-float:hover {
-  transform: scale(1.08);
-  box-shadow:
-    0 8px 25px rgba(37, 211, 102, 0.42);
-}
-
-.ctpl-whatsapp-float svg {
-  width: 30px;
-  height: 30px;
-}
-
-.ctpl-whatsapp-button-close {
-  font-size: 35px;
-  font-weight: 300;
-  line-height: 1;
-}
-
-/* POPUP */
-
-.ctpl-whatsapp-popup {
-  width: 355px;
-  max-width: calc(100vw - 32px);
-
-  margin-bottom: 14px;
-  padding: 16px;
-
-  box-sizing: border-box;
-
-  background: #FFFFFF;
-
-  border: 1px solid #E9DDFB;
-  border-radius: 20px;
-
-  box-shadow:
-    0 15px 50px rgba(42, 24, 75, 0.18);
-
-  animation: ctplWhatsappOpen 0.25s ease both;
-}
-
-/* HEADER */
-
-.ctpl-whatsapp-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.ctpl-whatsapp-heading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.ctpl-whatsapp-heading-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 42px;
-  height: 42px;
-
-  background: #E9F9EF;
-  color: #168A45;
-
-  border-radius: 12px;
-  font-size: 21px;
-}
-
-.ctpl-whatsapp-heading h3 {
-  margin: 0;
-  color: #24183F;
-  font-size: 16px;
-  font-weight: 800;
-}
-
-.ctpl-whatsapp-heading p {
-  margin: 4px 0 0;
-  color: #80758D;
-  font-size: 11px;
-}
-
-.ctpl-whatsapp-close {
-  width: 30px;
-  height: 30px;
-
-  background: #F3E8FF;
-  border: none;
-  border-radius: 8px;
-
-  color: #7C3AED;
-  font-size: 22px;
-
-  cursor: pointer;
-}
-
-/* CONTACT OPTIONS */
-
-.ctpl-whatsapp-contact {
-  display: flex;
-  align-items: center;
-
-  gap: 12px;
-  padding: 13px 10px;
-
-  border: 1px solid #E9DDFB;
-  border-radius: 12px;
-
-  margin-bottom: 9px;
-
-  background: #FFFFFF;
-  text-decoration: none !important;
-
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s ease;
-}
-
-.ctpl-whatsapp-contact:last-child {
-  margin-bottom: 0;
-}
-
-.ctpl-whatsapp-contact:hover {
-  background: #F8F3FF;
-  border-color: #B69AF2;
-  transform: translateX(3px);
-}
-
-.ctpl-whatsapp-contact-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
-
-  background: #F3E8FF;
-  border-radius: 10px;
-
-  font-size: 18px;
-}
-
-.ctpl-whatsapp-contact-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-
-  flex: 1;
-  min-width: 0;
-}
-
-.ctpl-whatsapp-contact-info strong {
-  color: #24183F;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.ctpl-whatsapp-contact-info small {
-  color: #746884;
-  font-size: 12px;
-}
-
-.ctpl-whatsapp-contact-arrow {
-  color: #7C3AED;
-  font-size: 18px;
-  font-weight: 700;
-}
-
-/* OPEN ANIMATION */
-
-@keyframes ctplWhatsappOpen {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.97);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* MOBILE */
+/* ======================================================
+   12.6 SMALL MOBILE DEVICES — 600PX
+====================================================== */
 
 @media (max-width: 600px) {
 
@@ -2186,534 +2174,154 @@ max-height: calc(100dvh - 98px) !important;
 
   .ctpl-whatsapp-popup {
     width: calc(100vw - 30px);
+
     max-width: 355px;
+
     padding: 14px;
   }
 
   .ctpl-whatsapp-float {
     width: 54px;
     height: 54px;
-  }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ctpl-whatsapp-popup {
-    animation: none;
-  }
-
-  .ctpl-whatsapp-float,
-  .ctpl-whatsapp-contact {
-    transition: none;
-  }
-}
-
-/* ======================================================
-   CTPL SPECIAL OFFERS BUTTON
-
-   Luxury Gold Metallic Design
-   Smooth Light Reflection
-   Responsive Styling
-   Reduced Motion Accessibility
-====================================================== */
-
-
-// ======================================================
-// 01. BUTTON CONFIGURATION
-// ======================================================
-
-.special-offers-button {
-
-  --offer-gold-light: #FFF7E3;
-  --offer-gold-medium: #EBD19A;
-  --offer-gold-dark: #E4C387;
-  --offer-border: #D8B979;
-  --offer-text: #76531B;
-  --offer-primary: #7C3AED;
-
-
-  // ====================================================
-  // BUTTON LAYOUT
-  // ====================================================
-
-  position: relative;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  flex-shrink: 0;
-
-  gap: 7px;
-
-  min-height: 40px;
-
-  padding: 10px 16px;
-
-  box-sizing: border-box;
-
-  white-space: nowrap;
-
-  overflow: hidden;
-
-
-  // ====================================================
-  // LUXURY GOLD METALLIC BACKGROUND
-  // ====================================================
-
-  background: linear-gradient(
-
-    115deg,
-
-    var(--offer-gold-medium) 0%,
-
-    var(--offer-gold-light) 48%,
-
-    var(--offer-gold-dark) 100%
-
-  );
-
-  border: 1px solid var(--offer-border);
-
-  border-radius: 8px;
-
-
-  // ====================================================
-  // BUTTON TEXT
-  // ====================================================
-
-  color: var(--offer-text);
-
-  font-family: inherit;
-
-  font-size: 12px;
-
-  font-weight: 700;
-
-  line-height: 1.3;
-
-  text-decoration: none;
-
-  cursor: pointer;
-
-
-  // ====================================================
-  // METALLIC SHADOW
-  // ====================================================
-
-  box-shadow:
-
-    0 3px 12px rgba(145, 105, 38, 0.12),
-
-    inset 0 1px 1px rgba(255, 255, 255, 0.85);
-
-
-  transition:
-
-    background 250ms ease,
-
-    border-color 250ms ease,
-
-    box-shadow 250ms ease;
-
-
-  // ====================================================
-  // GIFT ICON
-  // ====================================================
-
-  svg {
-
-    position: relative;
-
-    display: block;
-
-    width: 17px;
-
-    height: 17px;
-
-    flex-shrink: 0;
-
-    stroke: currentColor;
-
-    z-index: 1;
-
-  }
-
-
-  // ====================================================
-  // BUTTON LABEL
-  // ====================================================
-
-  span {
-
-    position: relative;
-
-    z-index: 1;
-
-  }
-
-
-  // ====================================================
-  // METALLIC LIGHT REFLECTION
-  // ====================================================
-
-  &::before {
-
-    content: '';
-
-    position: absolute;
-
-    inset: 0;
-
-    pointer-events: none;
-
-    background: linear-gradient(
-
-      110deg,
-
-      transparent 20%,
-
-      rgba(255, 255, 255, 0.65) 50%,
-
-      transparent 80%
-
-    );
-
-    transform: translateX(-130%);
-
-    animation:
-
-      specialOfferShine 5s ease-in-out infinite;
-
-  }
-
-
-  // ====================================================
-  // HOVER EFFECT
-  // ====================================================
-
-  &:hover {
-
-    background: linear-gradient(
-
-      115deg,
-
-      #E8C887 0%,
-
-      #FFF1CC 48%,
-
-      #D8B475 100%
-
-    );
-
-    border-color: #BD9650;
-
-    color: var(--offer-text);
-
-    box-shadow:
-
-      0 5px 16px rgba(145, 105, 38, 0.20),
-
-      inset 0 1px 1px rgba(255, 255, 255, 0.85);
-
-  }
-
-
-  // ====================================================
-  // BUTTON PRESS EFFECT
-  // ====================================================
-
-  &:active {
-
-    box-shadow:
-
-      inset 0 2px 5px rgba(145, 105, 38, 0.20);
-
-  }
-
-
-  // ====================================================
-  // KEYBOARD ACCESSIBILITY
-  // ====================================================
-
-  &:focus-visible {
-
-    outline: 3px solid var(--offer-primary);
-
-    outline-offset: 3px;
-
-  }
-
-}
-
-
-// ======================================================
-// 02. METALLIC SHINE ANIMATION
-// ======================================================
-
-@keyframes specialOfferShine {
-
-  0%,
-  35% {
-
-    transform: translateX(-130%);
-
-  }
-
-  75%,
-  100% {
-
-    transform: translateX(130%);
-
-  }
-
-}
-
-
-// ======================================================
-// 03. SMALL DESKTOP RESPONSIVE
-// ======================================================
-
-@media (max-width: 1400px) {
-
-  .special-offers-button {
-
-    min-height: 36px;
-
-    padding: 8px 12px;
-
-    font-size: 11px;
-
-    gap: 5px;
-
-    svg {
-
-      width: 15px;
-
-      height: 15px;
-
-    }
-
-  }
-
-}
-
-
-// ======================================================
-// 04. MOBILE RESPONSIVE
-// ======================================================
-
-@media (max-width: 768px) {
-
-  .special-offers-button {
-
-    min-height: 34px;
-
-    padding: 7px 10px;
-
-    font-size: 11px;
-
-    gap: 5px;
-
-    svg {
-
-      width: 14px;
-
-      height: 14px;
-
-    }
-
-  }
-
-}
-
-
-// ======================================================
-// 05. REDUCED MOTION ACCESSIBILITY
-// ======================================================
-
-@media (prefers-reduced-motion: reduce) {
-
-  .special-offers-button {
-
-    transition: none;
-
-    &::before {
-
-      animation: none;
-
-    }
-
-  }
-
-}
-
-/* ======================================================
-   CTPL WHATSAPP — PREMIUM LOGO DESIGN
-====================================================== */
-
-.ctpl-whatsapp-container {
-
-  --whatsapp-green: #25D366;
-  --whatsapp-hover: #1EBE5D;
-  --whatsapp-white: #FFFFFF;
-
-}
-
-.ctpl-whatsapp-float {
-
-  position: relative;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 60px;
-  height: 60px;
-
-  padding: 0;
-  margin-left: auto;
-
-  box-sizing: border-box;
-
-  background: var(--whatsapp-green);
-
-  color: var(--whatsapp-white);
-
-  border: none;
-  border-radius: 50%;
-
-  cursor: pointer;
-
-  box-shadow:
-    0 6px 20px rgba(37, 211, 102, 0.30);
-
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-
-
-  /* WhatsApp Logo */
-
-  .whatsapp-brand-icon {
-
-    display: block;
-
-    width: 36px;
-    height: 36px;
-
-    flex-shrink: 0;
-
-    fill: currentColor;
-
-  }
-
-
-  /* Close Icon */
-
-  .whatsapp-close-icon {
-
-    display: block;
-
-    width: 27px;
-    height: 27px;
-
-    fill: none;
-
-    stroke: currentColor;
-
-  }
-
-
-  /* Hover */
-
-  &:hover {
-
-    background: var(--whatsapp-hover);
-
-    transform: scale(1.08);
-
-    box-shadow:
-      0 8px 25px rgba(37, 211, 102, 0.40);
-
-  }
-
-
-  /* Click */
-
-  &:active {
-
-    transform: scale(0.95);
-
-  }
-
-
-  /* Keyboard Accessibility */
-
-  &:focus-visible {
-
-    outline: 3px solid #7C3AED;
-
-    outline-offset: 4px;
-
-  }
-
-}
-
-
-/* ======================================================
-   MOBILE RESPONSIVE
-====================================================== */
-
-@media (max-width: 600px) {
-
-  .ctpl-whatsapp-float {
-
-    width: 54px;
-    height: 54px;
 
     .whatsapp-brand-icon {
-
       width: 32px;
       height: 32px;
-
     }
 
     .whatsapp-close-icon {
-
       width: 24px;
       height: 24px;
-
     }
-
   }
 
 }
 
 
 /* ======================================================
-   REDUCED MOTION
+   12.7 EXTRA SMALL DEVICES — 480PX
+====================================================== */
+
+@media (max-width: 480px) {
+
+  .main-header .company-logo {
+    width: 150px;
+    height: 52px;
+  }
+
+  .navigation-container {
+    gap: 8px;
+  }
+
+  .mega-grid {
+    grid-template-columns: 1fr;
+
+    grid-auto-rows: auto;
+  }
+
+  .mega-card {
+    height: auto;
+
+    min-height: 85px;
+  }
+
+  .mega-heading h2 {
+    font-size: 21px;
+  }
+
+  .special-offers-button {
+    padding: 7px 9px;
+
+    font-size: 10px;
+  }
+
+  .footer-grid {
+    gap: 22px;
+  }
+
+  .ctpl-whatsapp-heading h3 {
+    font-size: 14px;
+  }
+
+  .ctpl-whatsapp-contact-info strong {
+    font-size: 11px;
+  }
+
+}
+
+
+/* ======================================================
+   13. ACCESSIBILITY
+====================================================== */
+
+
+/* Keyboard Navigation */
+
+.main-header a:focus-visible,
+.main-footer a:focus-visible,
+.back-top-btn:focus-visible,
+.ctpl-whatsapp-contact:focus-visible,
+.ctpl-whatsapp-close:focus-visible {
+  outline: 2px solid var(--ctpl-primary-light);
+
+  outline-offset: 4px;
+}
+
+
+/* ======================================================
+   13.1 REDUCED MOTION ACCESSIBILITY
 ====================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .ctpl-whatsapp-float {
+  .main-header::after,
+  .main-header > .mega-menu,
+  .ctpl-whatsapp-popup,
+  .special-offers-button::before {
+    animation: none;
+  }
 
+  .main-header nav a,
+  .main-header nav a::after,
+  .nav-dropdown > button.dropdown-arrow,
+  .nav-dropdown > button.dropdown-arrow svg,
+  .mega-card,
+  .menu-icon,
+  .menu-arrow,
+  .intra-button,
+  .login-button,
+  .special-offers-button,
+  .footer-column li a,
+  .footer-contact-btn,
+  .footer-contact-btn span,
+  .back-top-btn,
+  .back-top-btn span,
+  .ctpl-footer-location,
+  .ctpl-footer-map-link,
+  .ctpl-whatsapp-float,
+  .ctpl-whatsapp-contact,
+  .ctpl-whatsapp-close,
+  .floating-contact {
     transition: none;
+  }
 
-    &:hover,
-    &:active {
-
-      transform: none;
-
-    }
-
+  .mega-card:hover,
+  .mega-card:active,
+  .intra-button:hover,
+  .login-button:hover,
+  .footer-contact-btn:hover,
+  .footer-column li a:hover,
+  .ctpl-whatsapp-float:hover,
+  .ctpl-whatsapp-float:active,
+  .ctpl-whatsapp-contact:hover,
+  .floating-contact:hover,
+  .floating-contact:active {
+    transform: none;
   }
 
 }
 
 
 /* ======================================================
-   END — CTPL SPECIAL OFFERS BUTTON
+   END — CTPL GLOBAL APPLICATION STYLES
 ====================================================== */

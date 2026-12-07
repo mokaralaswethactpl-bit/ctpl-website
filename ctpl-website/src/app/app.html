@@ -17,7 +17,9 @@
   <div class="navigation-container">
 
 
-    <!-- COMPANY LOGO -->
+    <!-- ==========================================
+         02.1 COMPANY LOGO
+    =========================================== -->
 
     <a
       class="brand"
@@ -29,13 +31,13 @@
         src="assets/images/ctpl-logo.png"
         alt="Containe Technologies Limited"
         class="company-logo"
-      >
+      />
 
     </a>
 
 
     <!-- ==========================================
-         SPECIAL OFFERS BUTTON
+         02.2 SPECIAL OFFERS BUTTON
     =========================================== -->
 
     <button
@@ -85,7 +87,7 @@
 
 
     <!-- ==========================================
-         MAIN NAVIGATION
+         02.3 MAIN NAVIGATION
     =========================================== -->
 
     <nav [class.mobile-open]="mobileMenu">
@@ -187,7 +189,7 @@
       <!-- INTRA LOGIN BUTTON -->
 
       <a
-        href="intra.containe.in"
+        href="https://intra.containe.in"
         class="intra-button"
         (click)="closeNavigation()"
       >
@@ -212,7 +214,9 @@
       <section class="mega-menu">
 
 
-        <!-- MEGA MENU HEADING -->
+        <!-- ======================================
+             03.1 MEGA MENU HEADING
+        ======================================= -->
 
         <div class="mega-heading">
 
@@ -237,7 +241,9 @@
         </div>
 
 
-        <!-- MEGA MENU CARDS -->
+        <!-- ======================================
+             03.2 MEGA MENU CARDS
+        ======================================= -->
 
         <div class="mega-grid">
 
@@ -499,7 +505,7 @@
 
           <a
             class="ctpl-footer-location"
-            href="https://www.google.com/maps/search/?api=1&query=Containe%20Technologies%20Ltd%20Mallapur%20Secunderabad"
+            href="https://www.google.com/maps/search/?api=1&amp;query=Containe%20Technologies%20Ltd%20Mallapur%20Secunderabad"
             target="_self"
             rel="noopener noreferrer"
             title="View CTPL office location on Google Maps"
@@ -800,75 +806,83 @@
        06.5 FLOATING WHATSAPP BUTTON
   ============================================= -->
 
-  <!-- ============================================
-     06.5 FLOATING WHATSAPP BUTTON
-============================================= -->
+  <button
+    type="button"
+    class="ctpl-whatsapp-float"
+    (click)="toggleWhatsappPopup()"
+    [attr.aria-expanded]="whatsappPopupOpen"
+    [attr.aria-label]="whatsappPopupOpen
+      ? 'Close WhatsApp contacts'
+      : 'Open CTPL WhatsApp contacts'"
+  >
 
-<button
-  type="button"
-  class="ctpl-whatsapp-float"
-  (click)="toggleWhatsappPopup()"
-  [attr.aria-expanded]="whatsappPopupOpen"
-  [attr.aria-label]="whatsappPopupOpen
-    ? 'Close WhatsApp contacts'
-    : 'Open CTPL WhatsApp contacts'"
->
+    @if (whatsappPopupOpen) {
 
-  @if (whatsappPopupOpen) {
 
-    <!-- CLOSE ICON -->
+      <!-- ======================================
+           CLOSE ICON — WHEN POPUP IS OPEN
+      ======================================= -->
 
-    <svg
-      class="whatsapp-close-icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      aria-hidden="true"
-    >
-      <path d="M6 6L18 18M18 6L6 18"/>
-    </svg>
+      <svg
+        class="whatsapp-close-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
 
-  } @else {
+        <path d="M6 6L18 18M18 6L6 18"/>
 
-    <!-- WHATSAPP LOGO -->
+      </svg>
 
-    <svg
-      class="whatsapp-brand-icon"
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
+    } @else {
 
-      <!-- SPEECH BUBBLE -->
 
-      <path
-        d="M12 0a11.9 11.9 0 0 0-10.3 18L0 24l6.2-1.6
-           A12 12 0 1 0 12 0zm0 21.5a9.5 9.5 0 0 1-4.8-1.3
-           l-.5-.3-3.1.8.8-3.1-.3-.5
-           A9.5 9.5 0 1 1 12 21.5z"
-      />
+      <!-- ======================================
+           WHATSAPP LOGO — WHEN POPUP IS CLOSED
+      ======================================= -->
 
-      <!-- TELEPHONE HANDSET -->
+      <svg
+        class="whatsapp-brand-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
 
-      <path
-        d="M7.1 5.9c.7-.6 1.6-.4 2 .4l1 2.3
-           c.2.5-.1.9-.5 1.3l-.7.8
-           c1 2.2 2.8 3.9 5 4.7l1.1-1.4
-           c.3-.4.7-.5 1.2-.3l2.5 1.2
-           c.6.3.6 1 .3 1.7
-           c-.6 1.6-2 2.1-3.6 1.8
-           C10.4 17.5 5.5 12.6 5.5 8.6
-           c0-1.1.6-2.1 1.6-2.7z"
-      />
 
-    </svg>
+        <!-- SPEECH BUBBLE -->
 
-  }
+        <path
+          d="M12 0a11.9 11.9 0 0 0-10.3 18L0 24l6.2-1.6
+             A12 12 0 1 0 12 0zm0 21.5a9.5 9.5 0 0 1-4.8-1.3
+             l-.5-.3-3.1.8.8-3.1-.3-.5
+             A9.5 9.5 0 1 1 12 21.5z"
+        />
 
-</button>
+
+        <!-- TELEPHONE HANDSET -->
+
+        <path
+          d="M7.1 5.9c.7-.6 1.6-.4 2 .4l1 2.3
+             c.2.5-.1.9-.5 1.3l-.7.8
+             c1 2.2 2.8 3.9 5 4.7l1.1-1.4
+             c.3-.4.7-.5 1.2-.3l2.5 1.2
+             c.6.3.6 1 .3 1.7
+             c-.6 1.6-2 2.1-3.6 1.8
+             C10.4 17.5 5.5 12.6 5.5 8.6
+             c0-1.1.6-2.1 1.6-2.7z"
+        />
+
+      </svg>
+
+    }
+
+  </button>
+
+</div>
 
 
 <!-- ==================================================
