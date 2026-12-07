@@ -2626,6 +2626,327 @@
 
 }
 
+/* ======================================================
+   39. TRANOGO-4G — MOBILE PRODUCT ALIGNMENT
+====================================================== */
+
+@media (max-width: 900px) {
+
+  :host {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .trfid-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-x: clip;
+  }
+
+
+  /* RESPONSIVE PRODUCT CONTAINER */
+
+  .trfid-overview .trfid-container {
+    width: 90%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 0;
+
+    box-sizing: border-box;
+  }
+
+
+  /* SINGLE COLUMN PRODUCT LAYOUT */
+
+  .trfid-overview-grid {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: center;
+    justify-items: center;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    gap: 24px;
+  }
+
+
+  /* ORIGINAL PRODUCT INFORMATION */
+
+  .trfid-overview-grid .trfid-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    text-align: left;
+  }
+
+  .trfid-content h2 {
+    max-width: 100%;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .trfid-content p,
+  .trfid-content .trfid-lead {
+    max-width: 100%;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+
+    line-height: 1.8;
+  }
+
+
+  /* CENTER COMPLETE PACKAGING SCENE */
+
+  .trfid-overview-grid .trfid-kraft-scene {
+
+    --scene-height: 300px;
+
+    --box-width: 38%;
+    --box-height: 84px;
+    --box-depth: 21px;
+
+    --floor: 27px;
+    --lid-height: 21px;
+    --lid-lift: -75px;
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    max-width: 620px;
+    min-width: 0;
+
+    height: var(--scene-height);
+    min-height: 0;
+
+    margin: 0 auto;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+  }
+
+
+  /* CORRECT ORIGINAL 55% POSITIONING */
+
+  .trfid-kraft-opening,
+  .trfid-kraft-product,
+  .trfid-kraft-box,
+  .trfid-kraft-lid {
+    left: 50%;
+  }
+
+
+  /* ORIGINAL PRODUCT IMAGE */
+
+  .trfid-kraft-product {
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: center;
+
+    width: 60%;
+
+    img {
+      display: block;
+
+      width: 100%;
+      height: 100%;
+
+      max-width: 100%;
+      max-height: 100%;
+
+      margin: 0 auto;
+
+      object-fit: contain;
+      object-position: center bottom;
+    }
+  }
+
+
+  /* CENTER FLOOR SHADOW */
+
+  .trfid-kraft-shadow {
+    left: 5%;
+    right: 5%;
+
+    width: 90%;
+  }
+
+}
+
+
+/* ======================================================
+   39.1 MOBILE DEVICES — BELOW 600PX
+====================================================== */
+
+@media (max-width: 600px) {
+
+  .trfid-overview {
+    padding: 28px 0;
+  }
+
+  .trfid-overview .trfid-container {
+    width: calc(100% - 28px);
+
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .trfid-overview-grid {
+    gap: 18px;
+  }
+
+
+  /* PRODUCT TYPOGRAPHY */
+
+  .trfid-content h2 {
+    font-size: 28px;
+
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+  }
+
+  .trfid-content p,
+  .trfid-content .trfid-lead {
+    font-size: 13px;
+
+    line-height: 1.8;
+  }
+
+
+  /* RESPONSIVE PACKAGING DIMENSIONS */
+
+  .trfid-overview-grid .trfid-kraft-scene {
+
+    --scene-height: 270px;
+
+    --box-width: 38%;
+    --box-height: 75px;
+    --box-depth: 18px;
+
+    --floor: 25px;
+    --lid-height: 18px;
+    --lid-lift: -65px;
+
+    width: 100%;
+    max-width: 420px;
+  }
+
+
+  /* ORIGINAL PRODUCT SIZE */
+
+  .trfid-kraft-product {
+    width: 65%;
+  }
+
+
+  /* CARDBOARD BOX BRANDING */
+
+  .trfid-kraft-front {
+    padding: 8px;
+
+    strong {
+      font-size: 18px;
+    }
+
+    span,
+    small {
+      font-size: 7px;
+      letter-spacing: 0;
+    }
+  }
+
+  .trfid-kraft-lid-top {
+    font-size: 12px;
+  }
+
+
+  /* TECHNOLOGY HIGHLIGHT */
+
+  .trfid-highlight-inner {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 20px;
+    padding: 22px;
+  }
+
+}
+
+
+/* ======================================================
+   39.2 EXTRA SMALL MOBILE SCREENS — BELOW 380PX
+====================================================== */
+
+@media (max-width: 380px) {
+
+  .trfid-overview-grid {
+    gap: 15px;
+  }
+
+  .trfid-content h2 {
+    font-size: 25px;
+  }
+
+
+  /* COMPACT PACKAGING SCENE */
+
+  .trfid-overview-grid .trfid-kraft-scene {
+
+    --scene-height: 240px;
+
+    --box-width: 36%;
+    --box-height: 66px;
+    --box-depth: 16px;
+
+    --floor: 22px;
+    --lid-height: 16px;
+    --lid-lift: -55px;
+  }
+
+
+  /* PRODUCT IMAGE */
+
+  .trfid-kraft-product {
+    width: 65%;
+  }
+
+
+  /* COMPACT PRINTED BRANDING */
+
+  .trfid-kraft-front {
+    padding: 6px;
+
+    strong {
+      font-size: 16px;
+    }
+
+    span,
+    small {
+      font-size: 6px;
+    }
+  }
+
+}
 
 /* ======================================================
    END — CTPL TRANOGO-4G PRODUCT PAGE

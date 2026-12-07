@@ -973,14 +973,30 @@
   min-width: 0;
 
   h3 {
-    margin: 0 0 12px;
+    display: block;
+
+    margin: 0 0 16px;
 
     color: #FFFFFF;
 
+    font-family: inherit;
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 600;
+    font-stretch: normal;
 
-    line-height: 1.4;
+    letter-spacing: 0.6px;
+    word-spacing: 2px;
+
+    line-height: 1.5;
+
+    text-align: left;
+    text-transform: none;
+
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+
+    text-shadow: none;
   }
 
   p {
@@ -991,6 +1007,11 @@
     color: #E9DFF7;
 
     font-size: 13px;
+    font-weight: 400;
+
+    letter-spacing: 0.15px;
+    word-spacing: normal;
+
     line-height: 1.8;
   }
 
@@ -999,9 +1020,12 @@
 
     font-size: 12px;
     font-weight: 500;
+
+    letter-spacing: 0.2px;
+
+    line-height: 1.7;
   }
 }
-
 
 /* ======================================================
    08.5 FOOTER LOGO

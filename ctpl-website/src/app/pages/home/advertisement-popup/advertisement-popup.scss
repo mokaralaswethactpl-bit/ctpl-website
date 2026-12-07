@@ -2047,6 +2047,290 @@
 
 }
 
+/* ======================================================
+   27. MOBILE CLOSE BUTTON & POPUP VISIBILITY FIX
+====================================================== */
+
+@media (max-width: 600px) {
+
+  /* Keep advertisement above floating WhatsApp */
+
+  .advertisement-layer {
+    z-index: 100000;
+
+    padding: 10px;
+
+    align-items: center;
+    justify-content: center;
+  }
+
+
+  /* Responsive popup container */
+
+  .advertisement-popup {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 420px;
+
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+
+    overflow: hidden;
+
+    border-radius: 16px;
+  }
+
+
+  /* Reserve space for the close button */
+
+  .advertisement-header {
+    flex-shrink: 0;
+
+    padding: 62px 108px 14px 16px;
+
+    position: relative;
+  }
+
+
+  /* Scroll only the product content */
+
+  .advertisement-content {
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: thin;
+    scrollbar-color: #C4B5FD transparent;
+  }
+
+
+  /* Keep footer visible */
+
+  .advertisement-footer {
+    position: static;
+
+    flex-shrink: 0;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 10px;
+
+    padding: 12px 16px;
+
+    background: #FAF7FF;
+
+    border-top: 1px solid var(--ad-border);
+  }
+
+
+  /* Move close controls to the top-left corner */
+
+  .close-controls {
+    position: absolute;
+
+    top: 10px;
+    left: 12px;
+    right: auto;
+    bottom: auto;
+
+    z-index: 30;
+
+    display: flex;
+    flex-direction: row-reverse;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 8px;
+
+    width: auto;
+
+    pointer-events: auto;
+  }
+
+
+  /* Larger and clearly visible close button */
+
+  .close-button {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 11px;
+
+    background: #FFFFFF;
+
+    color: #5B21B6;
+
+    border: 1px solid #CDB9E9;
+
+    border-radius: 50%;
+
+    box-shadow:
+      0 4px 12px rgba(40, 24, 62, 0.12);
+
+    cursor: pointer;
+  }
+
+
+  /* Close icon dimensions */
+
+  .close-button svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+  }
+
+
+  /* Maintain countdown restrictions */
+
+  .close-button:disabled {
+    opacity: 0.8;
+
+    background: #F3E8FF;
+
+    color: #635B70;
+
+    cursor: not-allowed;
+  }
+
+
+  /* Countdown beside the close button */
+
+  .close-countdown {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+    padding: 7px 9px;
+
+    background: #F3E8FF;
+
+    border: 1px solid #E9DDFB;
+
+    border-radius: 20px;
+
+    color: #5B21B6;
+
+    font-size: 10px;
+
+    white-space: nowrap;
+  }
+
+  .close-countdown strong {
+    font-size: 12px;
+
+    font-weight: 800;
+  }
+
+
+  /* Progress indicators */
+
+  .advertisement-pagination {
+    grid-column: 1 / -1;
+
+    width: 100%;
+    max-width: none;
+
+    min-width: 0;
+  }
+
+
+  /* Checkbox alignment */
+
+  .dismiss-option {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 24px;
+
+    font-size: 11px;
+  }
+
+
+  /* Preserve closing behaviour */
+
+  .advertisement-popup.popup-closing .close-controls {
+    pointer-events: none;
+  }
+
+}
+
+
+/* ======================================================
+   27.1 EXTRA SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 380px) {
+
+  .advertisement-layer {
+    padding: 8px;
+  }
+
+  .advertisement-popup {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .advertisement-header {
+    padding: 62px 95px 12px 14px;
+  }
+
+  .close-controls {
+    top: 9px;
+    left: 10px;
+
+    gap: 6px;
+  }
+
+  .close-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .close-countdown {
+    padding: 6px 8px;
+
+    font-size: 10px;
+  }
+
+  .advertisement-footer {
+    padding: 10px 12px;
+  }
+
+  .dismiss-option {
+    font-size: 10px;
+  }
+
+}
+
 
 /* ======================================================
    END — CTPL PREMIUM ADVERTISEMENT
