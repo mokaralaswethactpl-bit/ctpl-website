@@ -2346,6 +2346,305 @@
 }
 
 
+/* ==========================================
+   CTPL RESPONSIVE HAMBURGER NAVIGATION
+   DESKTOP UNCHANGED
+========================================== */
+
+/* HIDE MOBILE CONTROLS ON DESKTOP */
+
+.main-header .ctpl-mobile-menu-btn,
+.main-header .ctpl-mobile-panel {
+  display: none !important;
+}
+
+/* ==========================================
+   MOBILE AND TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+  /* HEADER */
+
+  .main-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    overflow: visible !important;
+  }
+
+  .main-header .navigation-container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 15px !important;
+
+    min-height: 70px !important;
+    padding: 10px 18px !important;
+  }
+
+  /* HIDE OLD HORIZONTAL DESKTOP MENU */
+
+  .main-header .navigation-container > nav {
+    display: none !important;
+  }
+
+  /* HAMBURGER BUTTON */
+
+  .main-header .ctpl-mobile-menu-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+
+    width: 44px;
+    height: 44px;
+    padding: 9px;
+
+    border: 1px solid #E9DDFB;
+    border-radius: 10px;
+
+    background: #F8F3FF;
+    color: #7C3AED;
+
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .ctpl-mobile-menu-btn svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  /* COMPANY LOGO */
+
+  .main-header .navigation-container .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .main-header .navigation-container .company-logo {
+    width: 150px !important;
+    height: auto !important;
+    max-height: 58px;
+    object-fit: contain;
+  }
+
+  /* HIDE OLD DESKTOP MEGA MENU */
+
+  .main-header > .mega-menu {
+    display: none !important;
+  }
+
+  /* MOBILE DROPDOWN PANEL */
+
+  .main-header .ctpl-mobile-panel {
+    display: none !important;
+
+    position: absolute !important;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    width: 100% !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 75px);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 12px 18px 24px;
+    box-sizing: border-box;
+
+    background: #FFFFFF !important;
+    border-top: 1px solid #E9DDFB;
+    border-bottom: 1px solid #E9DDFB;
+
+    box-shadow:
+      0 18px 35px rgba(41, 20, 75, 0.15);
+
+    z-index: 10000;
+  }
+
+  .main-header .ctpl-mobile-panel.ctpl-mobile-panel-open {
+    display: block !important;
+  }
+
+  /* MAIN NAV LINKS */
+
+  .ctpl-mobile-panel .ctpl-mobile-nav-link {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+    min-height: 47px;
+
+    padding: 10px 13px;
+    box-sizing: border-box;
+
+    color: #24183F !important;
+    font-size: 15px !important;
+    font-weight: 650;
+
+    text-decoration: none !important;
+  }
+
+  .ctpl-mobile-panel .ctpl-mobile-nav-link.active {
+    color: #7C3AED !important;
+  }
+
+  /* NAV GROUPS */
+
+  .ctpl-mobile-nav-group {
+    border-top: 1px solid #F1EBF8;
+  }
+
+  .ctpl-mobile-nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* DROPDOWN ARROW */
+
+  .ctpl-mobile-dropdown-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #F3E8FF;
+    color: #7C3AED;
+
+    cursor: pointer;
+  }
+
+  .ctpl-mobile-dropdown-btn svg {
+    width: 18px;
+    height: 18px;
+
+    transition: transform 0.25s ease;
+  }
+
+  .ctpl-mobile-dropdown-btn.open svg {
+    transform: rotate(180deg);
+  }
+
+  /* EXPANDED SUBMENU */
+
+  .ctpl-mobile-submenu {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+    margin: 0 0 10px 12px;
+    padding: 5px 0 5px 12px;
+
+    border-left: 2px solid #E9D5FF;
+    background: #FCFAFF;
+    border-radius: 0 10px 10px 0;
+  }
+
+  .ctpl-mobile-panel .ctpl-mobile-submenu-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 12px 10px;
+
+    color: #514365 !important;
+    font-size: 13px !important;
+    font-weight: 500;
+
+    text-decoration: none !important;
+    border-radius: 8px;
+  }
+
+  .ctpl-mobile-panel .ctpl-mobile-submenu-link:hover,
+  .ctpl-mobile-panel .ctpl-mobile-submenu-link.active {
+    background: #F3E8FF;
+    color: #7C3AED !important;
+  }
+
+  .ctpl-mobile-submenu-dot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+
+    background: #A78BFA;
+    border-radius: 50%;
+  }
+
+  /* LOGIN BUTTON */
+
+  .ctpl-mobile-panel .ctpl-mobile-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 18px;
+    padding: 13px 16px;
+
+    border-radius: 10px;
+    background: #7C3AED;
+
+    color: #FFFFFF !important;
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none !important;
+  }
+
+  .ctpl-mobile-panel .ctpl-mobile-login span {
+    color: #FFFFFF;
+  }
+
+}
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 480px) {
+
+  .main-header .navigation-container {
+    padding: 8px 12px !important;
+  }
+
+  .main-header .navigation-container .company-logo {
+    width: 125px !important;
+    max-height: 50px;
+  }
+
+  .main-header .ctpl-mobile-panel {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ctpl-mobile-dropdown-btn svg {
+    transition: none;
+  }
+
+}
+
+
 /* ======================================================
    END — CTPL GLOBAL APPLICATION STYLES
 ====================================================== */
