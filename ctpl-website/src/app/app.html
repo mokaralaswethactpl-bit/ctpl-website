@@ -17,6 +17,51 @@
   <div class="navigation-container">
 
 
+<!-- ==========================================
+     MOBILE HAMBURGER MENU BUTTON
+========================================== -->
+
+<button
+  type="button"
+  class="ctpl-mobile-menu-btn"
+  (click)="toggleMobileMenu()"
+  [attr.aria-expanded]="mobileMenu"
+  aria-controls="ctpl-mobile-navigation"
+  [attr.aria-label]="
+    mobileMenu ? 'Close navigation menu' : 'Open navigation menu'
+  "
+>
+
+  @if (mobileMenu) {
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M5 5L19 19M19 5L5 19"/>
+    </svg>
+
+  } @else {
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M4 6H20M4 12H20M4 18H20"/>
+    </svg>
+
+  }
+
+</button>
+
     <!-- ==========================================
          02.1 COMPANY LOGO
     =========================================== -->
@@ -227,6 +272,128 @@
 
   </div>
 
+
+
+<!-- ==========================================
+     CTPL MOBILE NAVIGATION PANEL
+========================================== -->
+
+<nav
+  id="ctpl-mobile-navigation"
+  class="ctpl-mobile-panel"
+  [class.ctpl-mobile-panel-open]="mobileMenu"
+  [attr.aria-hidden]="!mobileMenu"
+  aria-label="Mobile navigation"
+  [attr.inert]="mobileMenu ? null : ''"
+>
+
+  <!-- HOME -->
+
+  <a
+    routerLink="/"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    (click)="closeNavigation()"
+    class="ctpl-mobile-nav-link"
+  >
+    Home
+  </a>
+
+
+  <!-- DYNAMIC MENUS -->
+
+  @for (menu of menus; track menu.path) {
+
+    <div class="ctpl-mobile-nav-group">
+
+      <div class="ctpl-mobile-nav-row">
+
+        <!-- MAIN PAGE LINK -->
+
+        <a
+          [routerLink]="menu.path"
+          routerLinkActive="active"
+          (click)="closeNavigation()"
+          class="ctpl-mobile-nav-link"
+        >
+          {{ menu.name }}
+        </a>
+
+        <!-- EXPAND / COLLAPSE DROPDOWN -->
+
+        @if (menu.children.length > 0) {
+
+          <button
+            type="button"
+            class="ctpl-mobile-dropdown-btn"
+            [class.open]="activeMenu === menu.path"
+            [attr.aria-expanded]="activeMenu === menu.path"
+            [attr.aria-label]="
+              'Toggle ' + menu.name + ' submenu'
+            "
+            (click)="toggleMenu(menu.path, $event)"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 9L12 15L18 9"/>
+            </svg>
+          </button>
+
+        }
+
+      </div>
+
+      <!-- CHILD PAGES -->
+
+      @if (
+        menu.children.length > 0 &&
+        activeMenu === menu.path
+      ) {
+
+        <div class="ctpl-mobile-submenu">
+
+          @for (child of menu.children; track child.path) {
+
+            <a
+              [routerLink]="child.path"
+              routerLinkActive="active"
+              (click)="closeNavigation()"
+              class="ctpl-mobile-submenu-link"
+            >
+              <span class="ctpl-mobile-submenu-dot"></span>
+              {{ child.name }}
+            </a>
+
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+
+  <!-- LOGIN -->
+
+  <a
+    href="https://intra.containe.in"
+    class="ctpl-mobile-login"
+    (click)="closeNavigation()"
+  >
+    LOGIN
+    <span aria-hidden="true">↗</span>
+  </a>
+
+</nav>
 
   <!-- ============================================
        03. MEGA DROPDOWN MENU
