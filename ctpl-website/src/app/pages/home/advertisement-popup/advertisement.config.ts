@@ -1,3 +1,4 @@
+
 /* ======================================================
    CTPL ADVERTISEMENT CONFIGURATION
 ====================================================== */
@@ -36,21 +37,32 @@ export interface ProductOffer {
 
 export const ADVERTISEMENT_SETTINGS = {
 
-  // Enable or disable the advertisement.
+  // Enable or disable advertisement.
 
   enabled: true,
+
 
   // Unique campaign identifier.
 
   campaignId: 'ctpl-december-2026-v1',
 
-  // Display popup 2 seconds after homepage loading.
+
+  // Initial popup appearance delay after homepage loading.
+  // 4000 = 4 seconds.
 
   popupDelay: 4000,
 
-  // Enable close button after 12 seconds.
 
-  closeDelay: 12000,
+  // Automatic popup visibility duration.
+  // After 3 seconds, popup spins and flies to Special Offers.
+
+  autoPopupDuration: 3000,
+
+
+  // Animation duration for popup flying away.
+
+  flyAnimationDuration: 900,
+
 
   // Campaign validity in Indian Standard Time.
 
@@ -58,13 +70,16 @@ export const ADVERTISEMENT_SETTINGS = {
 
   validityText: 'Valid till 10 December 2026',
 
+
   // Original company logo.
 
   logo: 'assets/images/ctpl-logo.png',
 
+
   // Quotation enquiry page.
 
   enquiryRoute: '/page/dealer-enquiry'
+
 
 };
 

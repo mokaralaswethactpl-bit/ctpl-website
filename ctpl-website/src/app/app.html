@@ -38,6 +38,13 @@
 
     <!-- ==========================================
          02.2 SPECIAL OFFERS BUTTON
+
+         Original Metallic Gold Button
+         Automatic Border Glow Every 5 Seconds
+         No NEW Badge
+         No Ribbon
+         No Bow
+         Available on Every Page
     =========================================== -->
 
     <button
@@ -45,7 +52,10 @@
       class="special-offers-button"
       (click)="openSpecialOffers()"
       title="View exclusive product offers"
+      aria-label="View special offers"
     >
+
+      <!-- GIFT ICON -->
 
       <svg
         width="17"
@@ -81,7 +91,14 @@
 
       </svg>
 
-      <span>Special Offers</span>
+
+      <!-- BUTTON TEXT -->
+
+      <span>
+
+        Special Offers
+
+      </span>
 
     </button>
 
@@ -93,7 +110,9 @@
     <nav [class.mobile-open]="mobileMenu">
 
 
-      <!-- HOME -->
+      <!-- ========================================
+           HOME
+      ========================================= -->
 
       <a
         routerLink="/"
@@ -107,7 +126,9 @@
       </a>
 
 
-      <!-- DYNAMIC NAVIGATION -->
+      <!-- ========================================
+           DYNAMIC NAVIGATION
+      ========================================= -->
 
       @for (menu of menus; track menu.path) {
 
@@ -181,12 +202,16 @@
       }
 
 
-      <!-- SEARCH COMPONENT -->
+      <!-- ========================================
+           02.4 SEARCH COMPONENT
+      ========================================= -->
 
       <app-search></app-search>
 
 
-      <!-- INTRA LOGIN BUTTON -->
+      <!-- ========================================
+           02.5 INTRA LOGIN BUTTON
+      ========================================= -->
 
       <a
         href="https://intra.containe.in"
@@ -319,6 +344,25 @@
 
 
 <!-- ==================================================
+     GLOBAL SPECIAL OFFERS ADVERTISEMENT
+
+     Automatic Popup:
+     Homepage Only
+
+     Manual Popup:
+     Available on All Website Pages
+
+     Closing Animation:
+     Golden Particle Dissolve
+
+     This component must remain outside router-outlet
+     to support global advertisement functionality.
+=================================================== -->
+
+<app-advertisement-popup></app-advertisement-popup>
+
+
+<!-- ==================================================
      05. CTPL FOOTER
 =================================================== -->
 
@@ -348,11 +392,17 @@
 
         </a>
 
+
+        <!-- COMPANY NAME -->
+
         <h3>
 
           Containe Technologies Limited
 
         </h3>
+
+
+        <!-- COMPANY DESCRIPTION -->
 
         <p>
 
@@ -360,6 +410,9 @@
           intelligent transportation.
 
         </p>
+
+
+        <!-- COMPANY TAGLINE -->
 
         <p class="footer-tagline">
 
@@ -376,7 +429,11 @@
 
       <div class="footer-column">
 
-        <h4>Quick Links</h4>
+        <h4>
+
+          Quick Links
+
+        </h4>
 
         <ul>
 
@@ -390,6 +447,7 @@
 
           </li>
 
+
           <li>
 
             <a routerLink="/products">
@@ -399,6 +457,7 @@
             </a>
 
           </li>
+
 
           <li>
 
@@ -410,6 +469,7 @@
 
           </li>
 
+
           <li>
 
             <a routerLink="/careers">
@@ -419,6 +479,7 @@
             </a>
 
           </li>
+
 
           <li>
 
@@ -441,7 +502,11 @@
 
       <div class="footer-column">
 
-        <h4>Resources</h4>
+        <h4>
+
+          Resources
+
+        </h4>
 
         <ul>
 
@@ -455,6 +520,7 @@
 
           </li>
 
+
           <li>
 
             <a routerLink="/page/dealer-enquiry">
@@ -465,6 +531,7 @@
 
           </li>
 
+
           <li>
 
             <a routerLink="/page/customer-centre">
@@ -474,6 +541,7 @@
             </a>
 
           </li>
+
 
           <li>
 
@@ -496,10 +564,16 @@
 
       <div class="footer-column footer-contact">
 
-        <h4>Contact Us</h4>
+        <h4>
+
+          Contact Us
+
+        </h4>
 
 
-        <!-- CLICKABLE CTPL OFFICE LOCATION -->
+        <!-- ======================================
+             CLICKABLE CTPL OFFICE LOCATION
+        ======================================= -->
 
         <address>
 
@@ -527,7 +601,9 @@
             Telangana - 500076, India.
 
 
-            <!-- GOOGLE MAPS LINK -->
+            <!-- ==================================
+                 GOOGLE MAPS LINK
+            =================================== -->
 
             <span class="ctpl-footer-map-link">
 
@@ -564,7 +640,9 @@
         </address>
 
 
-        <!-- CONTACT BUTTON -->
+        <!-- ======================================
+             CONTACT BUTTON
+        ======================================= -->
 
         <a
           routerLink="/page/customer-centre"
@@ -573,7 +651,11 @@
 
           Contact CTPL
 
-          <span>↗</span>
+          <span>
+
+            ↗
+
+          </span>
 
         </a>
 
@@ -588,6 +670,9 @@
 
     <div class="footer-bottom">
 
+
+      <!-- COPYRIGHT INFORMATION -->
+
       <p>
 
         © {{ currentYear }} Containe Technologies Limited.
@@ -595,13 +680,20 @@
 
       </p>
 
+
+      <!-- BACK TO TOP BUTTON -->
+
       <button
         type="button"
         class="back-top-btn"
         (click)="scrollToTop()"
       >
 
-        <span>↑</span>
+        <span>
+
+          ↑
+
+        </span>
 
         Back to Top
 
@@ -630,11 +722,16 @@
     <div class="ctpl-whatsapp-popup">
 
 
-      <!-- POPUP HEADER -->
+      <!-- ========================================
+           WHATSAPP POPUP HEADER
+      ========================================= -->
 
       <div class="ctpl-whatsapp-header">
 
         <div class="ctpl-whatsapp-heading">
+
+
+          <!-- CONTACT HEADER ICON -->
 
           <span class="ctpl-whatsapp-heading-icon">
 
@@ -642,18 +739,31 @@
 
           </span>
 
+
+          <!-- CONTACT HEADER TEXT -->
+
           <div>
 
-            <h3>Chat with CTPL</h3>
+            <h3>
 
-            <p>Select a department to start chatting</p>
+              Chat with CTPL
+
+            </h3>
+
+            <p>
+
+              Select a department to start chatting
+
+            </p>
 
           </div>
 
         </div>
 
 
-        <!-- CLOSE WHATSAPP POPUP -->
+        <!-- ======================================
+             CLOSE WHATSAPP POPUP
+        ======================================= -->
 
         <button
           type="button"
@@ -681,11 +791,17 @@
         (click)="closeWhatsappPopup()"
       >
 
+
+        <!-- CONTACT ICON -->
+
         <span class="ctpl-whatsapp-contact-icon">
 
           💬
 
         </span>
+
+
+        <!-- CONTACT INFORMATION -->
 
         <span class="ctpl-whatsapp-contact-info">
 
@@ -702,6 +818,9 @@
           </small>
 
         </span>
+
+
+        <!-- CONTACT ARROW -->
 
         <span class="ctpl-whatsapp-contact-arrow">
 
@@ -724,11 +843,17 @@
         (click)="closeWhatsappPopup()"
       >
 
+
+        <!-- CONTACT ICON -->
+
         <span class="ctpl-whatsapp-contact-icon">
 
           💬
 
         </span>
+
+
+        <!-- CONTACT INFORMATION -->
 
         <span class="ctpl-whatsapp-contact-info">
 
@@ -745,6 +870,9 @@
           </small>
 
         </span>
+
+
+        <!-- CONTACT ARROW -->
 
         <span class="ctpl-whatsapp-contact-arrow">
 
@@ -767,11 +895,17 @@
         (click)="closeWhatsappPopup()"
       >
 
+
+        <!-- CONTACT ICON -->
+
         <span class="ctpl-whatsapp-contact-icon">
 
           💬
 
         </span>
+
+
+        <!-- CONTACT INFORMATION -->
 
         <span class="ctpl-whatsapp-contact-info">
 
@@ -788,6 +922,9 @@
           </small>
 
         </span>
+
+
+        <!-- CONTACT ARROW -->
 
         <span class="ctpl-whatsapp-contact-arrow">
 

@@ -1,7 +1,17 @@
+<!-- ==================================================
+     CTPL PREMIUM CIRCULAR INTRO
 
-<!-- ==========================================
-     CTPL ORIGINAL LOGO INTRO
-========================================== -->
+     Single Circular Progress Ring
+     Borderless Fullscreen Background
+     Adaptive Resource Loading
+     Original Logo-to-Navbar Animation
+
+     No Secondary Circles
+     No Elliptical Lines
+     No Satellite Dots
+     No Loading Dots
+     No Square Container
+=================================================== -->
 
 @if (visible()) {
 
@@ -13,39 +23,163 @@
     aria-label="Loading CTPL website"
   >
 
+    <!-- ==========================================
+         01. SEAMLESS BACKGROUND
+    =========================================== -->
+
+    <div
+      class="ctpl-intro-background"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- ==========================================
+         02. CENTERED INTRO CONTENT
+    =========================================== -->
+
     <div class="ctpl-intro-content">
 
-      <!-- ORIGINAL COMPANY LOGO -->
+
+      <!-- ========================================
+           02.1 SINGLE CIRCULAR PROGRESS RING
+      ========================================= -->
+
+      <div
+        class="ctpl-quantum-orbit"
+        aria-hidden="true"
+      >
+
+        <svg
+          class="ctpl-orbit-svg"
+          viewBox="0 0 300 300"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+        >
+
+          <!-- ROYAL VIOLET GRADIENT -->
+
+          <defs>
+
+            <linearGradient
+              id="ctplQuantumProgress"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+
+              <stop
+                offset="0%"
+                stop-color="#7C3AED"
+              />
+
+              <stop
+                offset="50%"
+                stop-color="#8B5CF6"
+              />
+
+              <stop
+                offset="100%"
+                stop-color="#A78BFA"
+              />
+
+            </linearGradient>
+
+          </defs>
+
+
+          <!-- ====================================
+               EMPTY PROGRESS TRACK
+
+               Transparent interior.
+               No glass panel or background box.
+          ===================================== -->
+
+          <circle
+            class="quantum-progress-track"
+            cx="150"
+            cy="150"
+            r="132"
+            fill="none"
+            stroke="#DED0F4"
+            stroke-width="2.5"
+          />
+
+
+          <!-- ====================================
+               DYNAMIC CIRCULAR PROGRESS
+
+               Controlled by actual resource loading.
+          ===================================== -->
+
+          <circle
+            class="quantum-progress-indicator"
+            cx="150"
+            cy="150"
+            r="132"
+            pathLength="100"
+            fill="none"
+            stroke="url(#ctplQuantumProgress)"
+            stroke-width="4.5"
+            stroke-linecap="round"
+            stroke-dasharray="100 100"
+            [attr.stroke-dashoffset]="100 - progress()"
+            transform="rotate(-90 150 150)"
+          />
+
+        </svg>
+
+      </div>
+
+
+      <!-- ========================================
+           03. ORIGINAL CTPL COMPANY LOGO
+
+           Preserve #introLogo for the existing
+           TypeScript logo-to-navbar flight.
+      ========================================= -->
 
       <img
         #introLogo
         src="assets/images/ctpl-logo.png"
         alt="Containe Technologies Limited"
         class="ctpl-intro-logo"
+        fetchpriority="high"
+        decoding="async"
+        draggable="false"
       />
 
-      <!-- PROGRESS BAR -->
 
-      <div class="ctpl-intro-track">
-
-        <div
-          class="ctpl-intro-progress"
-          [style.width.%]="progress()"
-        ></div>
-
-      </div>
-
-      <!-- LOADING INFORMATION -->
+      <!-- ========================================
+           04. LIVE LOADING INFORMATION
+      ========================================= -->
 
       <div class="ctpl-intro-status">
 
-        <span>
-          Loading your experience
-        </span>
 
-        <span>
-          {{ progress() }}%
-        </span>
+        <!-- LOADING PERCENTAGE -->
+
+        <div
+          class="ctpl-intro-percentage"
+          role="progressbar"
+          aria-label="Website loading progress"
+          [attr.aria-valuenow]="progress()"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+
+          {{ progress() }}<span>%</span>
+
+        </div>
+
+
+        <!-- DYNAMIC RESOURCE LOADING MESSAGE -->
+
+        <div class="ctpl-intro-loading-label">
+
+          {{ loadingMessage() }}
+
+        </div>
 
       </div>
 
@@ -54,3 +188,7 @@
   </div>
 
 }
+
+<!-- ==================================================
+     END — CTPL PREMIUM CIRCULAR INTRO
+=================================================== -->

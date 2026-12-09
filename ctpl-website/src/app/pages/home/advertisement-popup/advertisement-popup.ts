@@ -1,22 +1,12 @@
 /* ======================================================
-   CTPL PRODUCT ADVERTISEMENT POPUP
+   CTPL GLOBAL PRODUCT ADVERTISEMENT POPUP
 
+   Quantum Orbit Intro Synchronization
    Automatic Homepage Advertisement
-   Manual Navbar Advertisement
-   Smooth Zoom Animation
-   Automatic Product Slideshow
-   Manual Product Navigation
-   Close Countdown
-   Campaign Validity
-   Temporary In-Memory Dismissal Preference
-
-   Dismissal resets on website reload.
+   Manual Advertisement on Every Page
+   Golden Particle Dissolve
+   Golden Border Landing Effect
 ====================================================== */
-
-
-// ======================================================
-// 01. ANGULAR IMPORTS
-// ======================================================
 
 import {
   Component,
@@ -33,12 +23,13 @@ import {
   isPlatformBrowser
 } from '@angular/common';
 
-import { RouterLink } from '@angular/router';
+import {
+  Router,
+  RouterLink,
+  NavigationEnd
+} from '@angular/router';
 
-
-// ======================================================
-// 02. ADVERTISEMENT CONFIGURATION
-// ======================================================
+import { Subscription } from 'rxjs';
 
 import {
   PRODUCT_OFFERS,
@@ -46,50 +37,30 @@ import {
 } from './advertisement.config';
 
 
-// ======================================================
-// 03. TEMPORARY DISMISSAL PREFERENCE
-//
-// Shared across Angular component instances.
-//
-// Angular page navigation : Preference retained
-// Website refresh         : Preference reset
-// New browser tab         : Preference reset
-//
-// No localStorage.
-// No sessionStorage.
-// No cookies.
-// ======================================================
-
-const dismissedCampaigns = new Set<string>();
-
-
-// ======================================================
-// 04. COMPONENT CONFIGURATION
-// ======================================================
-
 @Component({
   selector: 'app-advertisement-popup',
-
   standalone: true,
-
   imports: [RouterLink],
-
   templateUrl: './advertisement-popup.html',
-
   styleUrl: './advertisement-popup.scss'
 })
 
 export class AdvertisementPopupComponent
   implements OnInit, OnDestroy {
 
-
-  // ====================================================
-  // 05. PLATFORM AND CONFIGURATION
-  // ====================================================
+  /* ====================================================
+     01. PLATFORM AND CONFIGURATION
+  ==================================================== */
 
   private readonly platformId = inject(PLATFORM_ID);
 
   private readonly document = inject(DOCUMENT);
+
+  private readonly router = inject(Router);
+
+  private routeSubscription?: Subscription;
+
+  private pageReady = false;
 
   readonly settings = ADVERTISEMENT_SETTINGS;
 
@@ -97,194 +68,391 @@ export class AdvertisementPopupComponent
     offer => offer.enabled
   );
 
-  readonly slideDuration = Math.max(
-    1,
-    this.settings.closeDelay /
-    Math.max(1, this.offers.length)
-  );
+  readonly campaignId = this.settings.campaignId;
 
-  private readonly campaignId =
-    this.settings.campaignId;
+  readonly autoCloseUnlockDuration = 6000;
+
+  readonly autoSlideInterval = 2000;
 
 
-  // ====================================================
-  // 06. POPUP STATE
-  // ====================================================
+  /* ====================================================
+     02. POPUP STATES
+  ==================================================== */
 
   readonly visible = signal(false);
 
   readonly closing = signal(false);
 
+  readonly autoFlyAway = signal(false);
+
   readonly activeIndex = signal(0);
 
   readonly elapsed = signal(0);
-
-  readonly slideElapsed = signal(0);
 
   readonly dontShowAgain = signal(false);
 
   readonly manuallyOpened = signal(false);
 
 
-  // ====================================================
-  // 07. CURRENT PRODUCT OFFER
-  // ====================================================
+  /* GOLDEN PARTICLE STATE */
+
+  readonly goldenParticles = signal<{
+    id: number;
+    x: number;
+    y: number;
+    dx: string;
+    dy: string;
+    scatterX: string;
+    scatterY: string;
+    size: number;
+    colour: string;
+    delay: number;
+    duration: number;
+  }[]>([]);
+
+
+  /* ====================================================
+     03. CURRENT PRODUCT
+  ==================================================== */
 
   readonly currentOffer = computed(() =>
     this.offers[this.activeIndex()]
   );
 
 
-  // ====================================================
-  // 08. CLOSE BUTTON COUNTDOWN
-  // ====================================================
+  /* ====================================================
+     04. CLOSE BUTTON COUNTDOWN
+  ==================================================== */
+
+  readonly autoCloseEnabled = computed(() =>
+
+    this.manuallyOpened() ||
+
+    this.elapsed() >= this.autoCloseUnlockDuration
+
+  );
+
 
   readonly remainingSeconds = computed(() => {
 
-    // Manual advertisements can be closed immediately.
-
     if (this.manuallyOpened()) {
-
       return 0;
-
     }
 
     return Math.max(
       0,
       Math.ceil(
-        (this.settings.closeDelay - this.elapsed()) / 1000
+        (
+          this.autoCloseUnlockDuration -
+          this.elapsed()
+        ) / 1000
       )
     );
 
   });
 
 
-  readonly canClose = computed(() =>
-
-    this.manuallyOpened() ||
-    this.elapsed() >= this.settings.closeDelay
-
-  );
-
-
-  // ====================================================
-  // 09. TIMER REFERENCES
-  // ====================================================
+  /* ====================================================
+     05. TIMER REFERENCES
+  ==================================================== */
 
   private popupTimer?: ReturnType<typeof setTimeout>;
 
   private clockTimer?: ReturnType<typeof setInterval>;
 
-  private closeTimer?: ReturnType<typeof setTimeout>;
+  private autoSlideTimer?: ReturnType<typeof setInterval>;
+
+  private flyAwayTimer?: ReturnType<typeof setTimeout>;
 
   private renderFrame?: number;
 
   private popupStartedAt = 0;
-
-  private slideStartedAt = 0;
 
   private popupScheduled = false;
 
   private destroyed = false;
 
 
-  // ====================================================
-  // 10. INITIALIZE ADVERTISEMENT
-  // ====================================================
+  /* ====================================================
+     06. DISMISSAL STORAGE
+  ==================================================== */
+
+  private get dismissalStorageKey(): string {
+
+    return `ctpl-advertisement-dismissed-${this.campaignId}`;
+
+  }
+
+
+  /* ====================================================
+     07. INITIALIZE GLOBAL ADVERTISEMENT
+  ==================================================== */
 
   ngOnInit(): void {
 
-    // Prevent browser APIs from running on the server.
-
     if (!isPlatformBrowser(this.platformId)) {
-
       return;
-
     }
-
-
-    // Check whether advertisement is enabled.
 
     if (
       !this.settings.enabled ||
       !this.offers.length ||
       this.isCampaignExpired()
     ) {
-
       return;
+    }
 
+    const win = this.document.defaultView;
+
+    if (!win) {
+      return;
     }
 
 
-    // Register the Special Offers navbar button.
-    // Manual opening remains available even if the
-    // automatic advertisement has been dismissed.
+    /* ================================================
+       MANUAL ADVERTISEMENT ON ALL PAGES
+    ================================================ */
 
-    this.document.defaultView?.addEventListener(
+    win.addEventListener(
       'ctpl-open-special-offers',
       this.handleManualOpen
     );
 
 
-    // Check temporary dismissal preference.
+    /* ================================================
+       QUANTUM ORBIT INTRO COMPLETION LISTENER
 
-    if (this.hasDismissedCampaign()) {
+       This event is dispatched by ctpl-intro.ts
+       after the logo lands in the actual navbar.
+    ================================================ */
 
-      return;
-
-    }
-
-
-    // Check whether the homepage has already loaded.
-
-    if (this.document.readyState === 'complete') {
-
-      this.handlePageLoad();
-
-      return;
-
-    }
+    win.addEventListener(
+      'ctpl-intro-completed',
+      this.handleIntroCompleted
+    );
 
 
-    // Otherwise wait for browser loading to complete.
+    /* ================================================
+       LOAD SAVED DISMISSAL PREFERENCE
+    ================================================ */
 
-    this.document.defaultView?.addEventListener(
-      'load',
-      this.handlePageLoad,
-      { once: true }
+    this.dontShowAgain.set(
+      this.hasDismissedCampaign()
+    );
+
+
+    /* ================================================
+       MONITOR WEBSITE NAVIGATION
+    ================================================ */
+
+    this.routeSubscription =
+      this.router.events.subscribe(event => {
+
+        if (!(event instanceof NavigationEnd)) {
+          return;
+        }
+
+
+        /* USER NAVIGATED TO AN INTERNAL PAGE */
+
+        if (!this.isHomePage()) {
+
+          if (this.popupTimer !== undefined) {
+
+            clearTimeout(this.popupTimer);
+
+            this.popupTimer = undefined;
+
+            this.popupScheduled = false;
+
+          }
+
+
+          /* CLOSE AUTOMATIC HOMEPAGE POPUP */
+
+          if (
+            this.visible() &&
+            !this.manuallyOpened()
+          ) {
+
+            this.onAdvertisementNavigation();
+
+          }
+
+          return;
+
+        }
+
+
+        /* AUTOMATIC POPUP ON HOMEPAGE */
+
+        this.schedulePopup();
+
+      });
+
+
+    /* ================================================
+       CHECK QUANTUM ORBIT INTRO STATUS
+    ================================================ */
+
+    this.initializePageReadiness();
+
+  }
+
+
+  /* ====================================================
+     08. QUANTUM ORBIT INTRO SYNCHRONIZATION
+
+     The introduction controls website readiness.
+
+     If the intro is still loading, the advertisement
+     must wait until its completion event.
+
+     No advertisement countdown runs behind the intro.
+  ==================================================== */
+
+  private getIntroStatus(): string | null {
+
+    return this.document.documentElement.getAttribute(
+      'data-ctpl-intro'
     );
 
   }
 
 
-  // ====================================================
-  // 11. HOMEPAGE LOAD COMPLETION
-  // ====================================================
+  private isIntroActive(): boolean {
+
+    return this.getIntroStatus() === 'loading';
+
+  }
+
+
+  /* ====================================================
+     08.1 INITIAL WEBSITE READINESS CHECK
+  ==================================================== */
+
+  private initializePageReadiness(): void {
+
+    if (this.destroyed) {
+      return;
+    }
+
+    const win = this.document.defaultView;
+
+    if (!win) {
+      return;
+    }
+
+    const introStatus = this.getIntroStatus();
+
+
+    /* INTRO HAS ALREADY COMPLETED */
+
+    if (introStatus === 'complete') {
+
+      this.handleIntroCompleted();
+
+      return;
+
+    }
+
+
+    /* INTRO IS STILL ACTIVE
+
+       Wait for ctpl-intro-completed.
+       Do not schedule the advertisement yet.
+    */
+
+    if (introStatus === 'loading') {
+
+      return;
+
+    }
+
+
+    /* ================================================
+       FALLBACK WHEN INTRO COMPONENT IS UNAVAILABLE
+    ================================================ */
+
+    if (this.document.readyState === 'complete') {
+
+      this.handlePageLoad();
+
+    } else {
+
+      win.addEventListener(
+        'load',
+        this.handlePageLoad,
+        { once: true }
+      );
+
+    }
+
+  }
+
+
+  /* ====================================================
+     08.2 INTRO COMPLETION EVENT
+
+     Triggered after:
+
+     1. Website resources settle.
+     2. Loading progress reaches 100%.
+     3. Quantum Orbit rings dissolve.
+     4. CTPL logo flies into navbar.
+     5. Loading screen disappears.
+  ==================================================== */
+
+  private readonly handleIntroCompleted = (): void => {
+
+    if (
+      this.destroyed ||
+      this.isIntroActive()
+    ) {
+      return;
+    }
+
+
+    /* REMOVE UNNECESSARY DOCUMENT LOAD LISTENER */
+
+    this.document.defaultView?.removeEventListener(
+      'load',
+      this.handlePageLoad
+    );
+
+
+    /* START WEBSITE READINESS CHECK */
+
+    this.handlePageLoad();
+
+  };
+
+
+  /* ====================================================
+     08.3 WEBSITE LOAD COMPLETION
+
+     Wait for two rendered frames after the intro.
+
+     This ensures the actual website and navbar
+     have been rendered before showing the popup.
+  ==================================================== */
 
   private readonly handlePageLoad = (): void => {
 
     if (
       this.destroyed ||
-      this.popupScheduled ||
-      this.visible()
+      this.pageReady ||
+      this.isIntroActive() ||
+      this.renderFrame !== undefined
     ) {
-
       return;
-
     }
-
 
     const win = this.document.defaultView;
 
     if (!win) {
-
       return;
-
     }
-
-
-    // Allow homepage rendering before starting
-    // the configured advertisement delay.
 
     this.renderFrame = win.requestAnimationFrame(() => {
 
@@ -292,11 +460,22 @@ export class AdvertisementPopupComponent
 
         this.renderFrame = undefined;
 
-        if (!this.destroyed) {
-
-          this.schedulePopup();
-
+        if (
+          this.destroyed ||
+          this.isIntroActive()
+        ) {
+          return;
         }
+
+
+        /* WEBSITE IS NOW READY */
+
+        this.pageReady = true;
+
+
+        /* SCHEDULE AUTOMATIC ADVERTISEMENT */
+
+        this.schedulePopup();
 
       });
 
@@ -305,33 +484,69 @@ export class AdvertisementPopupComponent
   };
 
 
-  // ====================================================
-  // 12. AUTOMATIC POPUP DELAY
-  // ====================================================
+  /* ====================================================
+     09. AUTOMATIC HOMEPAGE POPUP
+  ==================================================== */
+
+  private isHomePage(): boolean {
+
+    const path = this.router.url
+      .split(/[?#]/)[0]
+      .replace(/\/+$/, '');
+
+    return path === '' || path === '/home';
+
+  }
+
 
   private schedulePopup(): void {
 
     if (
       this.destroyed ||
+      !this.pageReady ||
+      this.isIntroActive() ||
+      !this.router.navigated ||
       this.popupScheduled ||
       this.visible() ||
+      !this.isHomePage() ||
+      !this.settings.enabled ||
+      !this.offers.length ||
       this.isCampaignExpired() ||
       this.hasDismissedCampaign()
     ) {
-
       return;
-
     }
 
+
+    /* PREVENT DUPLICATE AUTOMATIC ADVERTISEMENTS */
 
     this.popupScheduled = true;
 
 
-    // Use delay configured in advertisement.config.ts.
+    /* ================================================
+       START POPUP DELAY ONLY AFTER INTRO COMPLETION
+    ================================================ */
 
     this.popupTimer = setTimeout(() => {
 
       this.popupTimer = undefined;
+
+
+      /* RECHECK CURRENT ROUTE AND INTRO STATUS */
+
+      if (
+        !this.isHomePage() ||
+        this.isIntroActive()
+      ) {
+
+        this.popupScheduled = false;
+
+        return;
+
+      }
+
+
+      /* OPEN AUTOMATIC ADVERTISEMENT */
 
       this.openPopup(false);
 
@@ -340,9 +555,13 @@ export class AdvertisementPopupComponent
   }
 
 
-  // ====================================================
-  // 13. MANUAL POPUP FROM NAVBAR
-  // ====================================================
+  /* ====================================================
+     10. GLOBAL SPECIAL OFFERS BUTTON
+
+     Opens the advertisement on the current page.
+
+     Does not redirect the visitor to the homepage.
+  ==================================================== */
 
   private readonly handleManualOpen = (): void => {
 
@@ -350,32 +569,69 @@ export class AdvertisementPopupComponent
       this.destroyed ||
       this.visible() ||
       this.closing() ||
+      this.isIntroActive() ||
       !this.settings.enabled ||
       !this.offers.length ||
       this.isCampaignExpired()
     ) {
-
       return;
+    }
+
+    this.popupScheduled = true;
+
+    if (this.popupTimer !== undefined) {
+
+      clearTimeout(this.popupTimer);
+
+      this.popupTimer = undefined;
 
     }
 
 
-    // Prevent a duplicate automatic popup.
-
-    this.popupScheduled = true;
-
-
-    // Open immediately when Special Offers is clicked.
-    // Temporary dismissal does not block manual opening.
+    /* OPEN MANUALLY */
 
     this.openPopup(true);
 
   };
 
 
-  // ====================================================
-  // 14. CHECK CAMPAIGN EXPIRY
-  // ====================================================
+  /* ====================================================
+     11. FIND SPECIAL OFFERS BUTTON
+  ==================================================== */
+
+  private findSpecialOfferButton(): HTMLElement | null {
+
+    const navbarButton =
+      this.document.querySelector<HTMLElement>(
+        'button.special-offers-button'
+      );
+
+    if (navbarButton) {
+      return navbarButton;
+    }
+
+    const elements = Array.from(
+      this.document.querySelectorAll<HTMLElement>(
+        'button, a, [role="button"]'
+      )
+    );
+
+    return elements.find(element => {
+
+      const text = element.textContent
+        ?.trim()
+        .toLowerCase();
+
+      return text?.startsWith('special offers') ?? false;
+
+    }) ?? null;
+
+  }
+
+
+  /* ====================================================
+     12. CAMPAIGN EXPIRY
+  ==================================================== */
 
   private isCampaignExpired(): boolean {
 
@@ -391,363 +647,575 @@ export class AdvertisementPopupComponent
   }
 
 
-  // ====================================================
-  // 15. CHECK TEMPORARY DISMISSAL PREFERENCE
-  //
-  // The preference is stored only in JavaScript memory.
-  // It survives Angular navigation but not page reload.
-  // ====================================================
+  /* ====================================================
+     13. CHECK SAVED DISMISSAL PREFERENCE
+  ==================================================== */
 
   private hasDismissedCampaign(): boolean {
 
     if (!isPlatformBrowser(this.platformId)) {
+      return false;
+    }
+
+    try {
+
+      return (
+        localStorage.getItem(
+          this.dismissalStorageKey
+        ) === 'true'
+      );
+
+    } catch {
 
       return false;
 
     }
 
-    return dismissedCampaigns.has(
-      this.campaignId
-    );
-
   }
 
 
-  // ====================================================
-  // 16. SAVE TEMPORARY DISMISSAL PREFERENCE
-  // ====================================================
+  /* ====================================================
+     14. DON'T SHOW AGAIN CHECKBOX
 
-  private saveDismissPreference(): void {
+     Saved dismissal applies only to automatic popup.
 
-    if (!isPlatformBrowser(this.platformId)) {
-
-      return;
-
-    }
-
-
-    if (this.dontShowAgain()) {
-
-      // Suppress automatic advertisements until
-      // the website is refreshed or reloaded.
-
-      dismissedCampaigns.add(
-        this.campaignId
-      );
-
-    } else {
-
-      // Allow advertisements on future homepage visits.
-
-      dismissedCampaigns.delete(
-        this.campaignId
-      );
-
-    }
-
-  }
-
-
-  // ====================================================
-  // 17. DON'T SHOW ME AGAIN CHECKBOX
-  // ====================================================
+     Manual Special Offers remains available.
+  ==================================================== */
 
   setDontShowAgain(checked: boolean): void {
 
-    // Update checkbox state.
-
     this.dontShowAgain.set(checked);
 
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
 
-    // Save preference immediately.
-    // This also works if the user navigates away
-    // without pressing the popup close button.
+    try {
 
-    this.saveDismissPreference();
+      if (checked) {
+
+        localStorage.setItem(
+          this.dismissalStorageKey,
+          'true'
+        );
+
+      } else {
+
+        localStorage.removeItem(
+          this.dismissalStorageKey
+        );
+
+      }
+
+    } catch {
+
+      // Continue if browser storage is unavailable.
+
+    }
 
   }
 
 
-  // ====================================================
-  // 18. OPEN POPUP WITH SMOOTH ZOOM
-  // ====================================================
+  /* ====================================================
+     15. AUTOMATIC PRODUCT ROTATION
+  ==================================================== */
+
+  private startAutoProductRotation(): void {
+
+    if (
+      this.manuallyOpened() ||
+      this.offers.length <= 1
+    ) {
+      return;
+    }
+
+    if (this.autoSlideTimer !== undefined) {
+
+      clearInterval(this.autoSlideTimer);
+
+      this.autoSlideTimer = undefined;
+
+    }
+
+    this.autoSlideTimer = setInterval(() => {
+
+      if (
+        !this.visible() ||
+        this.closing() ||
+        this.autoFlyAway() ||
+        this.manuallyOpened()
+      ) {
+        return;
+      }
+
+      const nextIndex =
+        (this.activeIndex() + 1) % this.offers.length;
+
+      this.activeIndex.set(nextIndex);
+
+    }, this.autoSlideInterval);
+
+  }
+
+
+  /* ====================================================
+     16. OPEN ADVERTISEMENT POPUP
+  ==================================================== */
 
   private openPopup(manual: boolean = false): void {
 
     if (
       this.destroyed ||
       this.visible() ||
+      this.isIntroActive() ||
       !this.settings.enabled ||
       !this.offers.length ||
       this.isCampaignExpired()
     ) {
-
       return;
-
     }
 
 
-    // Temporary dismissal only affects automatic opening.
-    // Special Offers can reopen an active campaign.
+    /* AUTOMATIC POPUP MUST OPEN ONLY ON HOMEPAGE */
+
+    if (!manual && !this.isHomePage()) {
+      return;
+    }
+
+
+    /* DISMISSAL APPLIES ONLY TO AUTOMATIC POPUP */
 
     if (!manual && this.hasDismissedCampaign()) {
-
       return;
-
     }
 
 
-    // Clear previously scheduled timers.
+    /* CLEAR PREVIOUS TIMERS */
 
     this.clearTimers();
 
 
-    // Reset advertisement states.
+    /* RESET ADVERTISEMENT STATES */
 
     this.activeIndex.set(0);
 
     this.elapsed.set(0);
 
-    this.slideElapsed.set(0);
-
     this.closing.set(false);
+
+    this.autoFlyAway.set(false);
 
     this.manuallyOpened.set(manual);
 
 
-    // Restore checkbox state for the current website visit.
+    if (!manual) {
 
-    this.dontShowAgain.set(
-      this.hasDismissedCampaign()
-    );
+      this.dontShowAgain.set(
+        this.hasDismissedCampaign()
+      );
 
-
-    // Initialize independent countdown timers.
-
-    const now = performance.now();
-
-    this.popupStartedAt = now;
-
-    this.slideStartedAt = now;
+    }
 
 
-    // Display the popup.
-    // Existing SCSS plays the Smooth Zoom animation.
+    /* ================================================
+       START ADVERTISEMENT
+
+       The countdown begins only when the
+       advertisement is actually opened.
+    ================================================ */
+
+    this.popupStartedAt = performance.now();
 
     this.visible.set(true);
 
 
-    // Start automatic product slideshow.
+    /* AUTOMATIC SLIDESHOW */
+
+    if (!manual) {
+
+      this.startAutoProductRotation();
+
+    }
+
+
+    /* CLOSE BUTTON COUNTDOWN */
 
     this.clockTimer = setInterval(() => {
 
-      this.updatePopup();
+      if (!this.visible() || this.closing()) {
+        return;
+      }
 
-    }, 50);
+      this.elapsed.set(
+        performance.now() - this.popupStartedAt
+      );
+
+      if (this.isCampaignExpired()) {
+
+        this.visible.set(false);
+
+        this.clearTimers();
+
+      }
+
+    }, 100);
 
   }
 
 
-  // ====================================================
-  // 19. AUTOMATIC PRODUCT SLIDESHOW
-  // ====================================================
+  /* ====================================================
+     17. GOLDEN PARTICLE DISSOLVE ANIMATION
 
-  private updatePopup(): void {
+     Desktop: 40 Particles
+     Mobile : 24 Particles
 
-    if (!this.visible() || this.closing()) {
+     Destination:
+     Original golden Special Offers navbar button.
+  ==================================================== */
 
+  private startPopupFlyAway(): void {
+
+    if (
+      !this.visible() ||
+      this.autoFlyAway() ||
+      this.destroyed
+    ) {
       return;
-
     }
 
-
-    // Hide advertisements when the campaign expires.
-
-    if (this.isCampaignExpired()) {
-
-      this.visible.set(false);
-
-      this.clearTimers();
-
-      return;
-
-    }
+    const win = this.document.defaultView;
 
 
-    const now = performance.now();
+    /* FIND POPUP ELEMENT */
 
-
-    // Update the main close countdown.
-
-    this.elapsed.set(
-      now - this.popupStartedAt
-    );
-
-
-    // Calculate current product slide duration.
-
-    const currentSlideElapsed =
-      now - this.slideStartedAt;
-
-
-    // Automatically move to the next product.
-
-    if (currentSlideElapsed >= this.slideDuration) {
-
-      const completedSlides = Math.floor(
-        currentSlideElapsed / this.slideDuration
+    const popup =
+      this.document.querySelector<HTMLElement>(
+        '.advertisement-popup'
       );
 
 
-      const nextIndex = (
-        this.activeIndex() + completedSlides
-      ) % this.offers.length;
+    /* FIND ANIMATION LAYER */
+
+    const layer =
+      popup?.closest<HTMLElement>(
+        '.advertisement-layer'
+      );
 
 
-      this.activeIndex.set(nextIndex);
+    /* FIND DESTINATION BUTTON */
+
+    const target = this.findSpecialOfferButton();
 
 
-      this.slideStartedAt +=
-        completedSlides * this.slideDuration;
+    /* REDUCED MOTION ACCESSIBILITY */
+
+    const reducedMotion = win?.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches ?? false;
+
+
+    /* FALLBACK DURATION */
+
+    let duration = reducedMotion ? 0 : 350;
+
+    let hasParticles = false;
+
+
+    /* ================================================
+       CALCULATE PARTICLE POSITIONS
+    ================================================ */
+
+    if (
+      win &&
+      popup &&
+      layer &&
+      target &&
+      !reducedMotion
+    ) {
+
+      const source =
+        popup.getBoundingClientRect();
+
+      const destination =
+        target.getBoundingClientRect();
+
+      const bounds =
+        layer.getBoundingClientRect();
+
+      const targetX =
+        destination.left + destination.width / 2;
+
+      const targetY =
+        destination.top + destination.height / 2;
+
+      const targetStyle =
+        win.getComputedStyle(target);
+
+
+      /* VALIDATE TARGET BUTTON */
+
+      if (
+        source.width > 0 &&
+        source.height > 0 &&
+        destination.width > 0 &&
+        destination.height > 0 &&
+        targetX >= 0 &&
+        targetX <= win.innerWidth &&
+        targetY >= 0 &&
+        targetY <= win.innerHeight &&
+        targetStyle.visibility === 'visible' &&
+        targetStyle.opacity !== '0'
+      ) {
+
+
+        /* RESPONSIVE PARTICLE COUNT */
+
+        const mobile = win.innerWidth <= 600;
+
+        const columns = mobile ? 4 : 8;
+
+        const rows = mobile ? 6 : 5;
+
+
+        /* METALLIC GOLD COLOUR PALETTE */
+
+        const palette = [
+          '#D4AF37',
+          '#F5DEAB',
+          '#E5C76B',
+          '#FFF2C5',
+          '#C9A44C',
+          '#7C3AED'
+        ];
+
+
+        /* ============================================
+           GENERATE GOLDEN PARTICLES
+        ============================================ */
+
+        this.goldenParticles.set(
+
+          Array.from(
+
+            { length: columns * rows },
+
+            (_, id) => {
+
+              const x =
+                source.left +
+                (
+                  (
+                    id % columns +
+                    .2 +
+                    Math.random() * .6
+                  ) / columns
+                ) * source.width;
+
+
+              const y =
+                source.top +
+                (
+                  (
+                    Math.floor(id / columns) +
+                    .2 +
+                    Math.random() * .6
+                  ) / rows
+                ) * source.height;
+
+
+              const size =
+                3 + Math.random() * 5;
+
+
+              const delay =
+                Math.round(Math.random() * 160);
+
+
+              return {
+
+                id,
+
+                x: x - bounds.left - size / 2,
+
+                y: y - bounds.top - size / 2,
+
+                dx: `${targetX - x}px`,
+
+                dy: `${targetY - y}px`,
+
+                scatterX:
+                  `${(Math.random() - .5) * 60}px`,
+
+                scatterY:
+                  `${(Math.random() - .5) * 60}px`,
+
+                size,
+
+                colour:
+                  palette[id % palette.length],
+
+                delay,
+
+                duration: 950 - delay
+
+              };
+
+            }
+
+          )
+
+        );
+
+        hasParticles = true;
+
+        duration = 1000;
+
+      }
 
     }
 
 
-    // Update the current slideshow progress.
+    /* START GOLDEN DISSOLVE */
 
-    this.slideElapsed.set(
+    this.autoFlyAway.set(true);
 
-      Math.max(
-        0,
-        now - this.slideStartedAt
-      )
 
-    );
+    /* ================================================
+       REMOVE POPUP AFTER PARTICLE ARRIVAL
+    ================================================ */
+
+    this.flyAwayTimer = setTimeout(() => {
+
+      this.visible.set(false);
+
+      this.goldenParticles.set([]);
+
+      this.autoFlyAway.set(false);
+
+      this.closing.set(false);
+
+      this.manuallyOpened.set(false);
+
+      this.flyAwayTimer = undefined;
+
+
+      /* ==============================================
+         GOLDEN BORDER LANDING EFFECT
+
+         No Ribbon
+         No NEW Badge
+         No Button Movement
+         No Background Brightness
+      ============================================== */
+
+      if (
+        hasParticles &&
+        target?.isConnected &&
+        typeof target.animate === 'function'
+      ) {
+
+        const originalShadow =
+          win?.getComputedStyle(target).boxShadow ?? 'none';
+
+        target.animate(
+
+          [
+
+            {
+              boxShadow: originalShadow
+            },
+
+            {
+              boxShadow:
+                '0 0 5px #FFDA65, ' +
+                '0 0 12px rgba(212,175,55,.55), ' +
+                '0 0 18px rgba(212,175,55,.20)'
+            },
+
+            {
+              boxShadow: originalShadow
+            }
+
+          ],
+
+          {
+            duration: 450,
+            easing: 'ease-in-out'
+          }
+
+        );
+
+      }
+
+    }, duration);
 
   }
 
 
-  // ====================================================
-  // 20. PREVIOUS PRODUCT ARROW
-  // ====================================================
+  /* ====================================================
+     18. PREVIOUS PRODUCT
+  ==================================================== */
 
   goToPreviousSlide(): void {
 
     if (
       !this.visible() ||
+      !this.manuallyOpened() ||
       this.closing() ||
+      this.autoFlyAway() ||
       this.offers.length <= 1
     ) {
-
       return;
-
     }
 
-
     const previousIndex = (
-
-      this.activeIndex() - 1 +
-      this.offers.length
-
+      this.activeIndex() - 1 + this.offers.length
     ) % this.offers.length;
 
-
-    this.changeSlide(previousIndex);
+    this.activeIndex.set(previousIndex);
 
   }
 
 
-  // ====================================================
-  // 21. NEXT PRODUCT ARROW
-  // ====================================================
+  /* ====================================================
+     19. NEXT PRODUCT
+  ==================================================== */
 
   goToNextSlide(): void {
 
     if (
       !this.visible() ||
+      !this.manuallyOpened() ||
       this.closing() ||
+      this.autoFlyAway() ||
       this.offers.length <= 1
     ) {
-
       return;
-
     }
 
-
     const nextIndex = (
-
       this.activeIndex() + 1
-
     ) % this.offers.length;
 
-
-    this.changeSlide(nextIndex);
-
-  }
-
-
-  // ====================================================
-  // 22. MANUAL PRODUCT SLIDE CHANGE
-  // ====================================================
-
-  private changeSlide(index: number): void {
-
-    this.activeIndex.set(index);
-
-    this.slideStartedAt = performance.now();
-
-    this.slideElapsed.set(0);
-
-
-    // Manual navigation does not restart
-    // the main close countdown.
+    this.activeIndex.set(nextIndex);
 
   }
 
 
-  // ====================================================
-  // 23. SLIDESHOW PROGRESS INDICATORS
-  // ====================================================
+  /* ====================================================
+     20. SLIDE PROGRESS
+  ==================================================== */
 
   getSlideProgress(index: number): number {
 
-    // Completed product slides.
-
-    if (index < this.activeIndex()) {
-
-      return 100;
-
-    }
-
-
-    // Upcoming product slides.
-
-    if (index > this.activeIndex()) {
-
-      return 0;
-
-    }
-
-
-    // Current product slide progress.
-
-    return Math.max(
-
-      0,
-
-      Math.min(
-        100,
-        (this.slideElapsed() / this.slideDuration) * 100
-      )
-
-    );
+    return index === this.activeIndex() ? 100 : 0;
 
   }
 
 
-  // ====================================================
-  // 24. FORMAT PRODUCT SLIDE NUMBER
-  // ====================================================
+  /* ====================================================
+     21. FORMAT SLIDE NUMBER
+  ==================================================== */
 
   formatSlideNumber(value: number): string {
 
@@ -756,89 +1224,65 @@ export class AdvertisementPopupComponent
   }
 
 
-  // ====================================================
-  // 25. CLOSE POPUP WITH SMOOTH ZOOM-OUT
-  // ====================================================
+  /* ====================================================
+     22. CLOSE POPUP
+  ==================================================== */
 
   closePopup(): void {
 
     if (
       !this.visible() ||
-      !this.canClose() ||
-      this.closing()
+      this.closing() ||
+      this.autoFlyAway()
     ) {
-
       return;
-
     }
 
-
-    // Save temporary dismissal preference.
-
-    this.saveDismissPreference();
-
-
-    // Start the closing animation.
+    if (
+      !this.manuallyOpened() &&
+      !this.autoCloseEnabled()
+    ) {
+      return;
+    }
 
     this.closing.set(true);
 
-
-    // Stop automatic slideshow and countdown.
-
     this.clearTimers();
 
-
-    // Respect reduced-motion accessibility.
-
-    const reducedMotion =
-      this.document.defaultView?.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches ?? false;
-
-
-    const animationDuration =
-      reducedMotion ? 0 : 350;
-
-
-    // Remove popup after closing animation completes.
-
-    this.closeTimer = setTimeout(() => {
-
-      this.visible.set(false);
-
-      this.closing.set(false);
-
-      this.manuallyOpened.set(false);
-
-      this.closeTimer = undefined;
-
-    }, animationDuration);
+    this.startPopupFlyAway();
 
   }
 
 
-  // ====================================================
-  // 26. PRODUCT AND QUOTATION NAVIGATION
-  // ====================================================
+  /* ====================================================
+     23. PRODUCT NAVIGATION
+  ==================================================== */
 
   onAdvertisementNavigation(): void {
 
-    // Preserve temporary dismissal when navigating
-    // to the product or quotation page.
+    this.clearTimers();
 
-    this.saveDismissPreference();
+    this.visible.set(false);
+
+    this.closing.set(false);
+
+    this.autoFlyAway.set(false);
+
+    this.manuallyOpened.set(false);
 
   }
 
 
-  // ====================================================
-  // 27. CLEAR ALL TIMERS
-  // ====================================================
+  /* ====================================================
+     24. CLEAR ALL TIMERS AND PARTICLES
+  ==================================================== */
 
   private clearTimers(): void {
 
+    this.goldenParticles.set([]);
 
-    // Clear automatic popup delay.
+
+    /* AUTOMATIC POPUP TIMER */
 
     if (this.popupTimer !== undefined) {
 
@@ -849,7 +1293,7 @@ export class AdvertisementPopupComponent
     }
 
 
-    // Clear slideshow and countdown.
+    /* COUNTDOWN TIMER */
 
     if (this.clockTimer !== undefined) {
 
@@ -860,18 +1304,29 @@ export class AdvertisementPopupComponent
     }
 
 
-    // Clear closing animation timer.
+    /* PRODUCT ROTATION TIMER */
 
-    if (this.closeTimer !== undefined) {
+    if (this.autoSlideTimer !== undefined) {
 
-      clearTimeout(this.closeTimer);
+      clearInterval(this.autoSlideTimer);
 
-      this.closeTimer = undefined;
+      this.autoSlideTimer = undefined;
 
     }
 
 
-    // Cancel pending render synchronization.
+    /* PARTICLE ANIMATION TIMER */
+
+    if (this.flyAwayTimer !== undefined) {
+
+      clearTimeout(this.flyAwayTimer);
+
+      this.flyAwayTimer = undefined;
+
+    }
+
+
+    /* RENDER FRAME */
 
     if (this.renderFrame !== undefined) {
 
@@ -886,27 +1341,46 @@ export class AdvertisementPopupComponent
   }
 
 
-  // ====================================================
-  // 28. COMPONENT CLEANUP
-  // ====================================================
+  /* ====================================================
+     25. COMPONENT CLEANUP
+  ==================================================== */
 
   ngOnDestroy(): void {
 
     this.destroyed = true;
 
 
-    // Remove registered browser event listeners.
+    /* REMOVE ROUTER SUBSCRIPTION */
+
+    this.routeSubscription?.unsubscribe();
+
+    this.routeSubscription = undefined;
+
+
+    /* REMOVE GLOBAL EVENT LISTENERS */
 
     if (isPlatformBrowser(this.platformId)) {
 
       const win = this.document.defaultView;
 
 
+      /* DOCUMENT LOAD LISTENER */
+
       win?.removeEventListener(
         'load',
         this.handlePageLoad
       );
 
+
+      /* QUANTUM ORBIT COMPLETION LISTENER */
+
+      win?.removeEventListener(
+        'ctpl-intro-completed',
+        this.handleIntroCompleted
+      );
+
+
+      /* GLOBAL SPECIAL OFFERS LISTENER */
 
       win?.removeEventListener(
         'ctpl-open-special-offers',
@@ -916,23 +1390,9 @@ export class AdvertisementPopupComponent
     }
 
 
-    // Clear all active timers.
+    /* CLEAR ACTIVE TIMERS */
 
     this.clearTimers();
-
-
-    // IMPORTANT:
-    //
-    // Do not clear dismissedCampaigns here.
-    //
-    // Angular destroys this component when a user
-    // navigates away from the homepage.
-    //
-    // The dismissal preference must remain available
-    // when the user returns to the homepage.
-    //
-    // JavaScript memory automatically resets when
-    // the complete website is refreshed.
 
   }
 
@@ -940,11 +1400,5 @@ export class AdvertisementPopupComponent
 
 
 /* ======================================================
-   END — CTPL PRODUCT ADVERTISEMENT POPUP
-
-   Temporary In-Memory Dismissal
-
-   Internal Page Navigation : Preference Retained
-   Website Reload           : Preference Reset
-   Special Offers Button    : Manual Opening Available
+   END — CTPL GLOBAL PRODUCT ADVERTISEMENT POPUP
 ====================================================== */

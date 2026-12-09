@@ -1,26 +1,84 @@
+/* ======================================================
+   CTPL PREMIUM CIRCULAR INTRO
 
-/* ==========================================
-   CTPL INTRO — SMOOTH LOGO TO NAVBAR
-========================================== */
+   01. Centralized Design Variables
+   02. Fullscreen Loading Overlay
+   03. Seamless Background
+   04. Centered Content
+   05. Single Circular Progress Ring
+   06. Original Company Logo
+   07. Live Loading Information
+   08. Circular Ring Dispersion
+   09. Logo-to-Navbar Flight
+   10. Background Fade
+   11. Responsive Design
+   12. Accessibility
+====================================================== */
+
+
+/* ======================================================
+   01. CENTRALIZED DESIGN VARIABLES
+====================================================== */
 
 :host {
+
   display: contents;
+
+  /* CTPL BRAND COLOURS */
+
+  --intro-primary: #7C3AED;
+  --intro-primary-light: #A78BFA;
+
+  --intro-text: #79698F;
+  --intro-track: #DED0F4;
+
+  /* BACKGROUND COLOURS */
+
+  --intro-background-center: #F0E6FF;
+  --intro-background-middle: #F8F4FD;
+  --intro-background-edge: #FAF7FD;
+
+  /* CIRCULAR RING DIMENSIONS */
+
+  --intro-ring-size: 340px;
+
+  /* COMPANY LOGO DIMENSIONS */
+
+  --intro-logo-width: 190px;
+  --intro-logo-height: 75px;
+
+  /* ANIMATION SETTINGS */
+
+  --intro-flight-duration: 900ms;
+  --intro-ring-exit-duration: 250ms;
+
+  --intro-easing:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
 }
 
-/* ==========================================
-   FULL SCREEN WHITE LOADING OVERLAY
-========================================== */
+
+/* ======================================================
+   02. FULLSCREEN LOADING OVERLAY
+
+   No square box.
+   No card container.
+   No visible border.
+====================================================== */
 
 .ctpl-intro-overlay {
+
   position: fixed !important;
 
   inset: 0 !important;
 
-  width: 100vw !important;
+  width: 100% !important;
+
   height: 100vh !important;
   height: 100dvh !important;
 
   display: flex !important;
+
   align-items: center !important;
   justify-content: center !important;
 
@@ -29,188 +87,855 @@
 
   box-sizing: border-box;
 
-  background: #FFFFFF !important;
+  isolation: isolate;
+
+  overflow: hidden;
+
+  background: var(--intro-background-edge);
+
+  border: none !important;
+
+  border-radius: 0 !important;
+
+  box-shadow: none !important;
 
   opacity: 1;
+
   visibility: visible;
+
+  pointer-events: auto;
 
   z-index: 999999 !important;
 
-  /* Matches TypeScript flightDuration */
-  transition: opacity 900ms
-    cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition:
+
+    opacity
+
+    var(--intro-flight-duration)
+
+    var(--intro-easing) !important;
+
 }
 
-/* ==========================================
-   CENTERED LOADING CONTENT
-========================================== */
+
+/* ======================================================
+   03. SEAMLESS FULLSCREEN BACKGROUND
+====================================================== */
+
+.ctpl-intro-background {
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -1;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+
+    ellipse at center,
+
+    var(--intro-background-center) 0%,
+
+    var(--intro-background-middle) 55%,
+
+    var(--intro-background-edge) 100%
+
+  );
+
+  border: none;
+
+  border-radius: 0;
+
+  box-shadow: none;
+
+}
+
+
+/* ======================================================
+   04. CENTERED INTRO CONTENT
+
+   This is only a positioning container.
+
+   It must remain completely transparent.
+====================================================== */
 
 .ctpl-intro-content {
+
   position: relative;
 
-  width: min(360px, 80vw);
-
-  margin: 0 auto;
-  padding: 0;
+  isolation: isolate;
 
   display: flex;
-  flex-direction: column;
+
   align-items: center;
   justify-content: center;
+
+  flex-direction: column;
+
+  flex-shrink: 0;
+
+  width: var(--intro-ring-size);
+
+  height: var(--intro-ring-size);
+
+  margin: 0 !important;
+
+  padding: 0 !important;
+
+  box-sizing: border-box;
+
+  background: transparent !important;
+
+  border: none !important;
+
+  border-radius: 0 !important;
+
+  outline: none !important;
+
+  box-shadow: none !important;
+
+  backdrop-filter: none !important;
+
+  -webkit-backdrop-filter: none !important;
 
   text-align: center;
 
   transform: none !important;
+
 }
 
-/* ==========================================
-   ACTUAL CTPL COMPANY LOGO
-========================================== */
 
-.ctpl-intro-logo {
+/* ======================================================
+   05. SINGLE CIRCULAR PROGRESS RING
+
+   Existing class name retained for compatibility
+   with ctpl-intro.ts.
+====================================================== */
+
+.ctpl-quantum-orbit {
+
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: transparent !important;
+
+  border: none !important;
+
+  outline: none !important;
+
+  box-shadow: none !important;
+
+  pointer-events: none;
+
+  z-index: 1;
+
+  opacity: 1;
+
+  transform: scale(1);
+
+  transform-origin: center;
+
+  transition:
+
+    opacity
+
+    var(--intro-ring-exit-duration)
+
+    ease-out,
+
+    transform
+
+    var(--intro-ring-exit-duration)
+
+    var(--intro-easing);
+
+}
+
+
+/* ======================================================
+   05.1 CIRCULAR PROGRESS SVG
+====================================================== */
+
+.ctpl-orbit-svg {
+
   display: block;
 
-  width: 100% !important;
-  height: 140px !important;
+  width: 100%;
+
+  height: 100%;
+
+  max-width: none;
+
+  overflow: visible;
+
+  background: transparent !important;
+
+  border: none !important;
+
+  outline: none !important;
+
+  box-shadow: none !important;
+
+  shape-rendering: geometricPrecision;
+
+  filter: none;
+
+}
+
+
+/* ======================================================
+   05.2 EMPTY CIRCULAR PROGRESS TRACK
+====================================================== */
+
+.quantum-progress-track {
+
+  fill: none !important;
+
+  stroke: var(--intro-track);
+
+  stroke-width: 2.5;
+
+  opacity: 1;
+
+}
+
+
+/* ======================================================
+   05.3 DYNAMIC ROYAL VIOLET PROGRESS
+
+   Loading percentage comes directly from TypeScript.
+
+   No fixed-duration loading animation.
+====================================================== */
+
+.quantum-progress-indicator {
+
+  fill: none !important;
+
+  stroke-width: 4.5;
+
+  stroke-linecap: round;
+
+  stroke-dasharray: 100 100;
+
+  transition:
+
+    stroke-dashoffset
+
+    100ms
+
+    linear;
+
+  filter: none;
+
+}
+
+
+/* ======================================================
+   06. ORIGINAL CTPL COMPANY LOGO
+
+   Do not change the positioning during logo flight.
+
+   TypeScript measures the actual logo rectangle
+   and moves a temporary clone into the navbar.
+====================================================== */
+
+.ctpl-intro-logo {
+
+  position: absolute;
+
+  top: 47%;
+
+  left: 50%;
+
+  display: block;
+
+  width: var(--intro-logo-width) !important;
+
+  height: var(--intro-logo-height) !important;
 
   max-width: none !important;
 
-  margin: 0 0 20px !important;
+  max-height: none !important;
+
+  margin: 0 !important;
+
   padding: 0 !important;
 
+  box-sizing: border-box;
+
+  background: transparent !important;
+
+  border: none !important;
+
+  outline: none !important;
+
+  box-shadow: none !important;
+
   object-fit: contain;
+
   object-position: center;
 
+  transform: translate(-50%, -50%) !important;
+
   opacity: 1 !important;
+
   visibility: visible;
 
   filter: none !important;
-  transform: none !important;
+
+  user-select: none;
+
+  -webkit-user-drag: none;
+
+  pointer-events: none;
+
+  z-index: 5;
+
 }
 
-/* ==========================================
-   LOADING PROGRESS TRACK
-========================================== */
 
-.ctpl-intro-track {
-  width: 100%;
-  height: 4px;
+/* ======================================================
+   07. LIVE LOADING INFORMATION
+====================================================== */
+
+.ctpl-intro-status {
+
+  position: absolute;
+
+  top: calc(47% + 48px);
+
+  left: 50%;
+
+  width: 240px;
+
+  max-width: 85%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
 
   margin: 0;
 
-  overflow: hidden;
+  padding: 0;
 
-  background: #EDE9FE;
+  background: transparent !important;
 
-  border-radius: 20px;
+  border: none !important;
+
+  box-shadow: none !important;
+
+  color: var(--intro-text);
+
+  text-align: center;
+
+  transform: translateX(-50%);
+
+  opacity: 1;
+
+  z-index: 6;
+
+  transition:
+
+    opacity
+
+    200ms
+
+    ease-out;
+
 }
 
-/* ==========================================
-   PURPLE PROGRESS BAR
-========================================== */
 
-.ctpl-intro-progress {
-  width: 0;
-  height: 100%;
+/* ======================================================
+   07.1 LIVE LOADING PERCENTAGE
+====================================================== */
 
-  background: linear-gradient(
-    90deg,
-    #A855F7 0%,
-    #7C3AED 100%
-  );
-
-  border-radius: 20px;
-
-  transition: width 20ms linear;
-}
-
-/* ==========================================
-   LOADING TEXT + PERCENTAGE
-========================================== */
-
-.ctpl-intro-status {
-  width: 100%;
+.ctpl-intro-percentage {
 
   display: flex;
-  align-items: center;
-  justify-content: space-between;
 
-  gap: 12px;
+  align-items: baseline;
 
-  margin-top: 10px;
+  justify-content: center;
 
-  color: #8B819B;
+  gap: 1px;
 
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.5;
-}
+  margin: 0;
 
-.ctpl-intro-status span:last-child {
-  color: #7C3AED;
-  font-weight: 700;
-}
+  padding: 0;
 
-/* ==========================================
-   AT 100% — LOGO STARTS FLYING
-========================================== */
+  color: var(--intro-primary);
 
-/* Original intro image is replaced by
-   a moving copy attached to document.body */
+  font-family: inherit;
 
-.ctpl-intro-flying .ctpl-intro-logo {
-  visibility: hidden !important;
-}
+  font-size: 32px;
 
-/* Progress bar and percentage disappear */
+  font-weight: 600;
 
-.ctpl-intro-flying .ctpl-intro-track,
-.ctpl-intro-flying .ctpl-intro-status {
-  opacity: 0 !important;
-}
+  line-height: 1.2;
 
-/* ==========================================
-   BACKGROUND FADES DURING LOGO MOVEMENT
-========================================== */
+  letter-spacing: -0.8px;
 
-.ctpl-intro-overlay.ctpl-intro-hide {
-  opacity: 0 !important;
+  font-variant-numeric: tabular-nums;
 
-  pointer-events: none !important;
-}
+  span {
 
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
+    color: var(--intro-primary);
 
-@media (max-width: 600px) {
+    font-size: 18px;
 
-  .ctpl-intro-content {
-    width: min(280px, 82vw);
+    font-weight: 500;
+
+    line-height: 1;
+
+    letter-spacing: 0;
+
   }
 
-  .ctpl-intro-logo {
-    height: 110px !important;
-    margin-bottom: 18px !important;
+}
+
+
+/* ======================================================
+   07.2 DYNAMIC RESOURCE LOADING MESSAGE
+====================================================== */
+
+.ctpl-intro-loading-label {
+
+  display: block;
+
+  width: 100%;
+
+  min-height: 18px;
+
+  margin: 0;
+
+  padding: 0;
+
+  color: var(--intro-text);
+
+  font-family: inherit;
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  letter-spacing: 0.9px;
+
+  text-align: center;
+
+  text-transform: uppercase;
+
+  overflow-wrap: break-word;
+
+}
+
+
+/* ======================================================
+   08. CIRCULAR RING DISPERSION
+
+   Actual resource loading completes.
+
+   Additional hold : 300ms
+   Ring dispersion : 250ms
+
+   The company logo remains stationary until
+   the ring has disappeared.
+====================================================== */
+
+.ctpl-intro-overlay.ctpl-orbit-exiting {
+
+  .ctpl-quantum-orbit {
+
+    opacity: 0;
+
+    transform: scale(1.35);
+
+    pointer-events: none;
+
   }
 
   .ctpl-intro-status {
-    font-size: 10px;
+
+    opacity: 0;
+
+    pointer-events: none;
+
   }
 
 }
 
-/* ==========================================
-   REDUCED MOTION
-========================================== */
+
+/* ======================================================
+   09. ORIGINAL LOGO-TO-NAVBAR FLIGHT
+
+   Hide the original introduction logo because
+   TypeScript creates an independent moving clone.
+====================================================== */
+
+.ctpl-intro-flying .ctpl-intro-logo {
+
+  visibility: hidden !important;
+
+  pointer-events: none !important;
+
+}
+
+
+/* HIDE REMAINING LOADING CONTENT DURING FLIGHT */
+
+.ctpl-intro-flying .ctpl-quantum-orbit,
+
+.ctpl-intro-flying .ctpl-intro-status {
+
+  opacity: 0 !important;
+
+  pointer-events: none !important;
+
+}
+
+
+/* ======================================================
+   10. BACKGROUND FADE DURING LOGO MOVEMENT
+
+   Matches TypeScript flightDuration = 900ms.
+====================================================== */
+
+.ctpl-intro-overlay.ctpl-intro-hide {
+
+  opacity: 0 !important;
+
+  pointer-events: none !important;
+
+}
+
+
+/* ======================================================
+   11. RESPONSIVE DESIGN
+====================================================== */
+
+
+/* ======================================================
+   11.1 LARGE DESKTOP SCREENS
+====================================================== */
+
+@media (min-width: 1600px) {
+
+  :host {
+
+    --intro-ring-size: 390px;
+
+    --intro-logo-width: 220px;
+
+    --intro-logo-height: 85px;
+
+  }
+
+  .ctpl-intro-status {
+
+    top: calc(47% + 56px);
+
+  }
+
+  .ctpl-intro-percentage {
+
+    font-size: 35px;
+
+    span {
+
+      font-size: 20px;
+
+    }
+
+  }
+
+  .ctpl-intro-loading-label {
+
+    font-size: 11px;
+
+  }
+
+}
+
+
+/* ======================================================
+   11.2 TABLET SCREENS
+====================================================== */
+
+@media (max-width: 1024px) {
+
+  :host {
+
+    --intro-ring-size: 320px;
+
+    --intro-logo-width: 180px;
+
+    --intro-logo-height: 70px;
+
+  }
+
+  .ctpl-intro-status {
+
+    top: calc(47% + 45px);
+
+  }
+
+  .ctpl-intro-percentage {
+
+    font-size: 29px;
+
+  }
+
+}
+
+
+/* ======================================================
+   11.3 MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 600px) {
+
+  :host {
+
+    --intro-ring-size: min(290px, 82vw);
+
+    --intro-logo-width: min(165px, 46vw);
+
+    --intro-logo-height: 60px;
+
+  }
+
+  .ctpl-intro-overlay {
+
+    width: 100% !important;
+
+    height: 100vh !important;
+
+    height: 100dvh !important;
+
+  }
+
+  .ctpl-intro-status {
+
+    top: calc(47% + 39px);
+
+    width: 205px;
+
+    gap: 7px;
+
+  }
+
+  .ctpl-intro-percentage {
+
+    font-size: 27px;
+
+    span {
+
+      font-size: 15px;
+
+    }
+
+  }
+
+  .ctpl-intro-loading-label {
+
+    font-size: 9px;
+
+    letter-spacing: 0.5px;
+
+  }
+
+  .quantum-progress-indicator {
+
+    stroke-width: 4;
+
+  }
+
+  .quantum-progress-track {
+
+    stroke-width: 2.5;
+
+  }
+
+}
+
+
+/* ======================================================
+   11.4 EXTRA SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 380px) {
+
+  :host {
+
+    --intro-ring-size: min(260px, 82vw);
+
+    --intro-logo-width: min(145px, 44vw);
+
+    --intro-logo-height: 53px;
+
+  }
+
+  .ctpl-intro-status {
+
+    top: calc(47% + 34px);
+
+    width: 190px;
+
+    gap: 6px;
+
+  }
+
+  .ctpl-intro-percentage {
+
+    font-size: 24px;
+
+    span {
+
+      font-size: 14px;
+
+    }
+
+  }
+
+  .ctpl-intro-loading-label {
+
+    font-size: 8px;
+
+  }
+
+}
+
+
+/* ======================================================
+   11.5 LANDSCAPE AND SHORT SCREENS
+====================================================== */
+
+@media (max-height: 500px) {
+
+  :host {
+
+    --intro-ring-size: min(260px, 75dvh);
+
+    --intro-logo-width: min(150px, 42dvh);
+
+    --intro-logo-height: min(60px, 16dvh);
+
+  }
+
+  .ctpl-intro-status {
+
+    top: calc(47% + 30px);
+
+    width: 190px;
+
+    gap: 5px;
+
+  }
+
+  .ctpl-intro-percentage {
+
+    font-size: 22px;
+
+    span {
+
+      font-size: 13px;
+
+    }
+
+  }
+
+  .ctpl-intro-loading-label {
+
+    font-size: 8px;
+
+  }
+
+}
+
+
+/* ======================================================
+   12. REDUCED MOTION ACCESSIBILITY
+====================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
   .ctpl-intro-overlay,
-  .ctpl-intro-progress,
-  .ctpl-intro-track,
+
+  .ctpl-quantum-orbit,
+
+  .quantum-progress-indicator,
+
   .ctpl-intro-status {
+
+    animation: none !important;
+
     transition: none !important;
+
   }
 
 }
+
+
+/* ======================================================
+   12.1 HIGH CONTRAST ACCESSIBILITY
+====================================================== */
+
+@media (forced-colors: active) {
+
+  .ctpl-intro-overlay,
+
+  .ctpl-intro-background {
+
+    background: Canvas;
+
+  }
+
+  .ctpl-intro-percentage,
+
+  .ctpl-intro-percentage span,
+
+  .ctpl-intro-loading-label {
+
+    color: CanvasText;
+
+  }
+
+  .quantum-progress-track {
+
+    stroke: GrayText;
+
+  }
+
+  .quantum-progress-indicator {
+
+    stroke: Highlight;
+
+  }
+
+}
+
+
+/* ======================================================
+   END — CTPL PREMIUM CIRCULAR INTRO
+====================================================== */

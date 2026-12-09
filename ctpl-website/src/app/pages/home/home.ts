@@ -5,8 +5,10 @@
    Service Navigation
    Experience Counter
    Product Slideshow
-   Advertisement Popup
    Stakeholder Navigation
+
+   Advertisement Popup:
+   Managed globally through app.ts and app.html
 ====================================================== */
 
 
@@ -41,10 +43,6 @@ import {
   ProductSlideshowComponent
 } from './product-slideshow/product-slideshow';
 
-import {
-  AdvertisementPopupComponent
-} from './advertisement-popup/advertisement-popup';
-
 
 // ======================================================
 // 04. HOME COMPONENT CONFIGURATION
@@ -57,10 +55,13 @@ import {
   standalone: true,
 
   imports: [
+
     RouterLink,
+
     RevealDirective,
-    ProductSlideshowComponent,
-    AdvertisementPopupComponent
+
+    ProductSlideshowComponent
+
   ],
 
   templateUrl: './home.html',
@@ -160,8 +161,11 @@ export class HomeComponent
   // ====================================================
 
   readonly gridCells = Array.from(
+
     { length: 600 },
+
     (_, i) => i
+
   );
 
 
@@ -190,9 +194,12 @@ export class HomeComponent
   readonly pathways = [
 
 
+    // ==========================================
     // INVESTOR RELATIONS
+    // ==========================================
 
     {
+
       no: '01',
 
       slug: 'corporate-information',
@@ -201,12 +208,16 @@ export class HomeComponent
 
       desc:
         'Corporate information, governance, reports and disclosures.'
+
     },
 
 
+    // ==========================================
     // DEALER CENTRE
+    // ==========================================
 
     {
+
       no: '02',
 
       slug: 'dealer-enquiry',
@@ -215,12 +226,16 @@ export class HomeComponent
 
       desc:
         'Enquiries, VLTD validity, service centres and approvals.'
+
     },
 
 
+    // ==========================================
     // CUSTOMER CENTRE
+    // ==========================================
 
     {
+
       no: '03',
 
       slug: 'customer-centre',
@@ -229,6 +244,7 @@ export class HomeComponent
 
       desc:
         'Support resources and assistance for CTPL customers.'
+
     }
 
   ];
@@ -241,11 +257,15 @@ export class HomeComponent
 
   startExperienceCounter(): void {
 
+
     // Prevent duplicate counter animations.
 
     if (this.experienceAnimated) {
+
       return;
+
     }
+
 
     this.experienceAnimated = true;
 
@@ -299,11 +319,17 @@ export class HomeComponent
 
   ngAfterViewInit(): void {
 
+
     // Prevent browser APIs from running on the server.
 
     if (typeof window === 'undefined') {
+
       return;
+
     }
+
+
+    // Initialize the experience counter animation.
 
     this.initializeExperienceAnimation();
 
@@ -320,7 +346,9 @@ export class HomeComponent
     // Find the experience section.
 
     const experienceCard = document.querySelector(
+
       '.experience-glass-card'
+
     );
 
 
@@ -338,8 +366,11 @@ export class HomeComponent
     // Respect reduced-motion accessibility.
 
     const reducedMotion = window.matchMedia(
+
       '(prefers-reduced-motion: reduce)'
+
     ).matches;
+
 
     if (reducedMotion) {
 
@@ -368,8 +399,11 @@ export class HomeComponent
       (entries) => {
 
         const isVisible = entries.some(
+
           entry => entry.isIntersecting
+
         );
+
 
         if (isVisible) {
 
@@ -382,7 +416,9 @@ export class HomeComponent
       },
 
       {
+
         threshold: 0.1
+
       }
 
     );

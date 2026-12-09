@@ -1,14 +1,21 @@
 <!-- ==================================================
      CTPL PREMIUM PRODUCT ADVERTISEMENT
-================================================== -->
+     GLOBAL SPECIAL OFFERS POPUP
+     GOLDEN PARTICLE DISSOLVE
+=================================================== -->
 
 @if (visible() && currentOffer()) {
 
-  <div class="advertisement-layer">
+  <div
+    class="advertisement-layer"
+    [class.golden-dissolve-layer]="goldenParticles().length > 0"
+  >
 
     <aside
       class="advertisement-popup"
       [class.popup-closing]="closing()"
+      [class.golden-dissolve]="goldenParticles().length > 0"
+      [attr.inert]="closing() ? '' : null"
       aria-label="CTPL exclusive product offers"
     >
 
@@ -28,8 +35,11 @@
           <span class="ribbon-shine"></span>
 
           <span class="ribbon-text">
+
             EXCLUSIVE
+
             <strong>OFFER</strong>
+
           </span>
 
         </div>
@@ -38,7 +48,7 @@
 
 
       <!-- ============================================
-           02. HEADER AND ORIGINAL CTPL LOGO
+           02. HEADER AND CTPL LOGO
       ============================================= -->
 
       <header class="advertisement-header">
@@ -54,7 +64,9 @@
           <span class="brand-divider"></span>
 
           <span class="brand-title">
+
             Product Offer
+
           </span>
 
         </div>
@@ -63,13 +75,15 @@
 
 
       <!-- ============================================
-           03. PRODUCT ADVERTISEMENT CONTENT
+           03. PRODUCT CONTENT
       ============================================= -->
 
       <div class="advertisement-content">
 
 
-        <!-- PRODUCT IMAGE SECTION -->
+        <!-- ==========================================
+             03.1 PRODUCT VISUAL
+        =========================================== -->
 
         <div class="product-visual">
 
@@ -78,16 +92,21 @@
           <div class="product-glow"></div>
 
 
-          <!-- PREVIOUS PRODUCT -->
+          <!-- ========================================
+               PREVIOUS PRODUCT BUTTON
 
-          @if (offers.length > 1) {
+               Visible only when the popup is opened
+               manually through Special Offers.
+          ========================================= -->
+
+          @if (manuallyOpened() && offers.length > 1) {
 
             <button
               type="button"
               class="slide-arrow slide-arrow-left"
               aria-label="Previous product"
               title="Previous product"
-              [disabled]="closing()"
+              [disabled]="closing() || autoFlyAway()"
               (click)="goToPreviousSlide()"
             >
 
@@ -112,7 +131,9 @@
           }
 
 
-          <!-- ORIGINAL PRODUCT IMAGE -->
+          <!-- ========================================
+               PRODUCT IMAGE
+          ========================================= -->
 
           @for (offer of offers; track offer.id; let i = $index) {
 
@@ -134,16 +155,21 @@
           }
 
 
-          <!-- NEXT PRODUCT -->
+          <!-- ========================================
+               NEXT PRODUCT BUTTON
 
-          @if (offers.length > 1) {
+               Visible only when the popup is opened
+               manually through Special Offers.
+          ========================================= -->
+
+          @if (manuallyOpened() && offers.length > 1) {
 
             <button
               type="button"
               class="slide-arrow slide-arrow-right"
               aria-label="Next product"
               title="Next product"
-              [disabled]="closing()"
+              [disabled]="closing() || autoFlyAway()"
               (click)="goToNextSlide()"
             >
 
@@ -168,16 +194,20 @@
           }
 
 
+          <!-- PRODUCT IMAGE LABEL -->
+
           <span class="product-image-label">
+
             CTPL PRODUCT PORTFOLIO
+
           </span>
 
         </div>
 
 
-        <!-- ========================================
-             PRODUCT INFORMATION
-        ========================================= -->
+        <!-- ==========================================
+             03.2 PRODUCT INFORMATION
+        =========================================== -->
 
         @for (offer of offers; track offer.id; let i = $index) {
 
@@ -186,33 +216,51 @@
             <div class="product-information">
 
 
+              <!-- PRODUCT CATEGORY -->
+
               <span class="product-eyebrow">
+
                 CTPL · SPECIAL PROMOTION
+
               </span>
 
 
-              <!-- PRODUCT NAME -->
+              <!-- ====================================
+                   PRODUCT NAME
+              ===================================== -->
 
               <h2 class="product-title">
+
                 {{ offer.name }}
+
               </h2>
 
 
-              <!-- PRODUCT SUBTITLE -->
+              <!-- ====================================
+                   PRODUCT SUBTITLE
+              ===================================== -->
 
               <h3 class="product-subtitle">
+
                 {{ offer.subtitle }}
+
               </h3>
 
 
-              <!-- PRODUCT DESCRIPTION -->
+              <!-- ====================================
+                   PRODUCT DESCRIPTION
+              ===================================== -->
 
               <p class="product-description">
+
                 {{ offer.description }}
+
               </p>
 
 
-              <!-- OFFER VALIDITY DATE -->
+              <!-- ====================================
+                   OFFER VALIDITY
+              ===================================== -->
 
               <div class="offer-validity">
 
@@ -249,22 +297,33 @@
                 </svg>
 
                 <span>
+
                   {{ settings.validityText }}
+
                 </span>
 
               </div>
 
 
-              <!-- SPECIAL PROMOTIONAL OFFER -->
+              <!-- ====================================
+                   PROMOTIONAL PRICING
+              ===================================== -->
 
               <div class="promotional-price">
+
                 {{ offer.offer }}
+
               </div>
 
 
-              <!-- BULK PURCHASE OFFER -->
+              <!-- ====================================
+                   BULK PURCHASE OFFER
+              ===================================== -->
 
               <div class="bulk-offer">
+
+
+                <!-- BULK PURCHASE ICON -->
 
                 <div class="bulk-icon">
 
@@ -280,6 +339,8 @@
                       stroke-linejoin="round"
                     >
 
+                      <!-- TOP PACKAGE -->
+
                       <path
                         d="M24 4L35 10V22L24 28L13 22V10Z"
                       />
@@ -288,6 +349,9 @@
                         d="M13 10L24 16L35 10M24 16V28"
                       />
 
+
+                      <!-- LEFT PACKAGE -->
+
                       <path
                         d="M13 22L24 28V40L13 46L2 40V28Z"
                       />
@@ -295,6 +359,9 @@
                       <path
                         d="M2 28L13 34L24 28M13 34V46"
                       />
+
+
+                      <!-- RIGHT PACKAGE -->
 
                       <path
                         d="M35 22L46 28V40L35 46L24 40V28Z"
@@ -311,14 +378,20 @@
                 </div>
 
 
+                <!-- BULK PURCHASE INFORMATION -->
+
                 <div class="bulk-information">
 
                   <strong>
+
                     Bulk Purchase Offer
+
                   </strong>
 
                   <p>
+
                     {{ offer.bulkOffer }}
+
                   </p>
 
                 </div>
@@ -326,12 +399,16 @@
               </div>
 
 
-              <!-- ACTION BUTTONS -->
+              <!-- ====================================
+                   PRODUCT ACTION BUTTONS
+              ===================================== -->
 
               <div class="advertisement-actions">
 
 
-                <!-- REQUEST A QUOTE -->
+                <!-- ==================================
+                     REQUEST A QUOTE BUTTON
+                =================================== -->
 
                 <a
                   class="quote-button"
@@ -364,7 +441,9 @@
                 </a>
 
 
-                <!-- VIEW PRODUCT -->
+                <!-- ==================================
+                     VIEW PRODUCT BUTTON
+                =================================== -->
 
                 <a
                   class="view-product"
@@ -374,7 +453,11 @@
 
                   View Product
 
-                  <span aria-hidden="true">→</span>
+                  <span aria-hidden="true">
+
+                    →
+
+                  </span>
 
                 </a>
 
@@ -390,15 +473,20 @@
 
 
       <!-- ============================================
-           04. POPUP FOOTER
+           04. ADVERTISEMENT FOOTER
       ============================================= -->
 
       <footer class="advertisement-footer">
 
 
-        <!-- SLIDE COUNTER AND PROGRESS -->
+        <!-- ==========================================
+             04.1 PRODUCT SLIDE COUNTER AND PROGRESS
+        =========================================== -->
 
         <div class="advertisement-pagination">
+
+
+          <!-- CURRENT PRODUCT NUMBER -->
 
           <span class="slide-count">
 
@@ -410,6 +498,8 @@
 
           </span>
 
+
+          <!-- PRODUCT PROGRESS INDICATORS -->
 
           <div
             class="progress-container"
@@ -434,31 +524,58 @@
         </div>
 
 
-        <!-- DON'T SHOW ME AGAIN -->
+        <!-- ==========================================
+             04.2 DON'T SHOW ME AGAIN
 
-        <label class="dismiss-option">
+             Available only for automatic advertisement.
+             Manual Special Offers remains accessible
+             regardless of the saved preference.
+        =========================================== -->
 
-          <input
-            #dismissCheckbox
-            type="checkbox"
-            [checked]="dontShowAgain()"
-            [disabled]="closing()"
-            (change)="setDontShowAgain(dismissCheckbox.checked)"
-          />
+        @if (!manuallyOpened()) {
 
-          <span>Don't show me again</span>
+          <label class="dismiss-option">
 
-        </label>
+            <input
+              type="checkbox"
+              [checked]="dontShowAgain()"
+              [disabled]="closing() || autoFlyAway()"
+              (change)="setDontShowAgain(
+                $any($event.target).checked
+              )"
+            />
+
+            <span>
+
+              Don't show me again
+
+            </span>
+
+          </label>
+
+        }
 
 
-        <!-- COUNTDOWN AND CLOSE BUTTON -->
+        <!-- ==========================================
+             04.3 CLOSE BUTTON AND COUNTDOWN
+        =========================================== -->
 
         <div class="close-controls">
 
 
-          @if (!canClose()) {
+          <!-- ========================================
+               AUTOMATIC POPUP CLOSE COUNTDOWN
+
+               Automatic Popup : 6 Seconds
+               Manual Popup    : Immediate Closing
+          ========================================= -->
+
+          @if (!manuallyOpened() && !autoCloseEnabled()) {
 
             <div class="close-countdown">
+
+
+              <!-- COUNTDOWN CLOCK ICON -->
 
               <svg
                 viewBox="0 0 24 24"
@@ -471,44 +588,61 @@
                   cy="12"
                   r="9"
                   stroke="currentColor"
-                  stroke-width="1.7"
+                  stroke-width="1.8"
                 />
 
                 <path
                   d="M12 7V12L15 14"
                   stroke="currentColor"
-                  stroke-width="1.7"
+                  stroke-width="1.8"
                   stroke-linecap="round"
                 />
 
               </svg>
 
+
+              <!-- COUNTDOWN LABEL -->
+
               <span>
-                Close in
-                <strong>{{ remainingSeconds() }}s</strong>
+
+                Close available in
+
               </span>
+
+
+              <!-- REMAINING SECONDS -->
+
+              <strong>
+
+                {{ remainingSeconds() }}s
+
+              </strong>
 
             </div>
 
           }
 
 
-          <!-- CLOSE BUTTON -->
+          <!-- ========================================
+               CLOSE ADVERTISEMENT BUTTON
+
+               Starts Golden Particle Dissolve.
+               Particles travel to the Special Offers
+               button in the global navigation bar.
+          ========================================= -->
 
           <button
             class="close-button"
-            [class.close-unlocked]="canClose()"
+            [class.close-unlocked]="autoCloseEnabled()"
             type="button"
-            [disabled]="!canClose() || closing()"
+            [disabled]="
+              !autoCloseEnabled() ||
+              closing() ||
+              autoFlyAway()
+            "
             (click)="closePopup()"
             aria-label="Close product advertisement"
-            [attr.title]="
-              canClose()
-                ? 'Close advertisement'
-                : 'Close available in ' +
-                  remainingSeconds() +
-                  ' seconds'
-            "
+            title="Close advertisement"
           >
 
             <svg
@@ -534,6 +668,67 @@
 
     </aside>
 
+
+    <!-- ==============================================
+         05. GOLDEN PARTICLE DISSOLVE ANIMATION
+
+         Desktop : 40 Golden Particles
+         Mobile  : 24 Golden Particles
+
+         Particles converge on the original golden
+         Special Offers button.
+
+         No NEW badge.
+         No navbar ribbon.
+         No bow.
+    =============================================== -->
+
+    @if (goldenParticles().length > 0) {
+
+      <div
+        class="golden-particle-layer"
+        aria-hidden="true"
+      >
+
+        @for (particle of goldenParticles(); track particle.id) {
+
+          <span
+            class="golden-particle"
+
+            [style.left.px]="particle.x"
+
+            [style.top.px]="particle.y"
+
+            [style.width.px]="particle.size"
+
+            [style.height.px]="particle.size"
+
+            [style.--particle-colour]="particle.colour"
+
+            [style.--particle-dx]="particle.dx"
+
+            [style.--particle-dy]="particle.dy"
+
+            [style.--particle-scatter-x]="particle.scatterX"
+
+            [style.--particle-scatter-y]="particle.scatterY"
+
+            [style.animation-delay.ms]="particle.delay"
+
+            [style.animation-duration.ms]="particle.duration"
+
+          ></span>
+
+        }
+
+      </div>
+
+    }
+
   </div>
 
 }
+
+<!-- ==================================================
+     END — CTPL GLOBAL SPECIAL OFFERS ADVERTISEMENT
+=================================================== -->

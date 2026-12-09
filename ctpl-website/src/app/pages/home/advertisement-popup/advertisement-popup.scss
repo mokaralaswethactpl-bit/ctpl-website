@@ -1,10 +1,10 @@
 /* ======================================================
-   CTPL PREMIUM PRODUCT ADVERTISEMENT
+   CTPL GLOBAL PRODUCT ADVERTISEMENT
 
-   Transparent Glass
-   Luxury Gold Ribbon
-   Smooth Zoom Animation
-   Responsive Layout
+   Premium Transparent Glass
+   Metallic Gold Corner Ribbon
+   Responsive Product Layout
+   Golden Particle Dissolve
 ====================================================== */
 
 
@@ -14,49 +14,41 @@
 
 :host {
 
-  // Brand colours
   --ad-primary: #7C3AED;
   --ad-primary-dark: #5B21B6;
   --ad-primary-hover: #6D28D9;
 
-  // Typography
   --ad-heading: #28183E;
   --ad-text: #51465F;
   --ad-muted: #635B70;
 
-  // Surface colours
   --ad-white: #FFFFFF;
   --ad-light: #FAF8FF;
   --ad-lavender: #F0E7FC;
 
-  --ad-border: rgba(124, 58, 237, 0.15);
+  --ad-border: rgba(124, 58, 237, .15);
 
-  // Transparent glass
-  --ad-glass-start: rgba(255, 255, 255, 0.88);
-  --ad-glass-end: rgba(240, 231, 252, 0.78);
+  --ad-glass-start: rgba(255, 255, 255, .88);
+  --ad-glass-end: rgba(240, 231, 252, .78);
 
-  --ad-overlay: rgba(36, 22, 51, 0.15);
+  --ad-overlay: rgba(36, 22, 51, .15);
   --ad-blur: 24px;
 
-  // Metallic gold
   --ad-gold-dark: #8D6427;
   --ad-gold-medium: #C4A060;
   --ad-gold-light: #F7E4AC;
   --ad-gold-highlight: #FFF2CA;
   --ad-gold-text: #604316;
 
-  // Popup dimensions
   --ad-popup-width: 880px;
   --ad-radius: 20px;
 
-  // Premium shadow
   --ad-popup-shadow:
-    0 30px 90px rgba(38, 20, 65, 0.30),
-    0 8px 25px rgba(38, 20, 65, 0.13),
-    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+    0 30px 90px rgba(38, 20, 65, .30),
+    0 8px 25px rgba(38, 20, 65, .13),
+    inset 0 1px 2px rgba(255, 255, 255, .95);
 
-  // Animation settings
-  --ad-easing: cubic-bezier(0.16, 1, 0.3, 1);
+  --ad-easing: cubic-bezier(.16, 1, .3, 1);
   --ad-transition: 220ms ease;
   --ad-zoom-duration: 850ms;
   --ad-close-duration: 350ms;
@@ -65,16 +57,17 @@
 
 }
 
-
 :host *,
 :host *::before,
 :host *::after {
+
   box-sizing: border-box;
+
 }
 
 
 /* ======================================================
-   02. FIXED POPUP LAYER
+   02. GLOBAL FIXED ADVERTISEMENT LAYER
 ====================================================== */
 
 .advertisement-layer {
@@ -82,7 +75,7 @@
   position: fixed;
   inset: 0;
 
-  z-index: 9999;
+  z-index: 100000;
 
   display: flex;
   align-items: center;
@@ -90,24 +83,24 @@
 
   padding: 24px;
 
-  // Allow interaction with the original website.
   pointer-events: none;
 
-  // Subtle background separation.
   background: var(--ad-overlay);
 
-  // No full-page blur.
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 
   animation:
-    advertisementLayerReveal 600ms ease both;
+    advertisementLayerReveal
+    600ms
+    ease
+    both;
 
 }
 
 
 /* ======================================================
-   03. TRANSPARENT GLASS POPUP
+   03. PREMIUM TRANSPARENT GLASS POPUP
 ====================================================== */
 
 .advertisement-popup {
@@ -141,14 +134,12 @@
   -webkit-backdrop-filter:
     blur(var(--ad-blur)) saturate(145%);
 
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border: 1.5px solid rgba(255, 255, 255, .95);
 
   border-radius: var(--ad-radius);
 
   box-shadow: var(--ad-popup-shadow);
 
-
-  // Smooth centre zoom animation.
   transform-origin: center center;
 
   animation:
@@ -160,16 +151,19 @@
 }
 
 
-/* Hide scrollbar without disabling internal scrolling */
+/* Hide scrollbar while retaining scrolling */
 
 .advertisement-popup::-webkit-scrollbar {
+
   display: none;
+
   width: 0;
   height: 0;
+
 }
 
 
-/* Glass reflection */
+/* Premium glass reflection */
 
 .advertisement-popup::before {
 
@@ -184,9 +178,9 @@
 
   background: linear-gradient(
     125deg,
-    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, .28),
     transparent 40%,
-    rgba(255, 255, 255, 0.12) 75%,
+    rgba(255, 255, 255, .12) 75%,
     transparent
   );
 
@@ -201,14 +195,19 @@
 ) {
 
   .advertisement-popup {
+
     background: #FAF7FF;
+
   }
 
 }
 
 
 /* ======================================================
-   04. LUXURY GOLD CORNER RIBBON
+   04. EXCLUSIVE OFFER — METALLIC GOLD CORNER RIBBON
+
+   This ribbon belongs to the advertisement popup.
+   It is not the removed navbar NEW ribbon.
 ====================================================== */
 
 .offer-ribbon {
@@ -267,16 +266,17 @@
   border-bottom: 1px solid #B28C48;
 
   box-shadow:
-    0 6px 15px rgba(112, 74, 18, 0.25);
+    0 6px 15px rgba(112, 74, 18, .25);
 
 }
 
 
-/* Ribbon text */
+/* Ribbon typography */
 
 .ribbon-text {
 
   position: relative;
+
   z-index: 2;
 
   display: flex;
@@ -292,18 +292,21 @@
   letter-spacing: 1.2px;
 
   text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.45);
+    0 1px 0 rgba(255, 255, 255, .45);
 
 }
 
 .ribbon-text strong {
+
   font-size: 22px;
   font-weight: 900;
+
   letter-spacing: 1.5px;
+
 }
 
 
-/* Folded ribbon edges */
+/* Ribbon folded edges */
 
 .ribbon-fold {
 
@@ -342,7 +345,7 @@
 }
 
 
-/* Metallic reflection animation */
+/* Metallic reflection */
 
 .ribbon-shine {
 
@@ -354,16 +357,19 @@
   background: linear-gradient(
     110deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.15) 40%,
-    rgba(255, 255, 255, 0.75) 50%,
-    rgba(255, 255, 255, 0.15) 60%,
+    rgba(255, 255, 255, .15) 40%,
+    rgba(255, 255, 255, .75) 50%,
+    rgba(255, 255, 255, .15) 60%,
     transparent 80%
   );
 
   transform: translateX(-130%);
 
   animation:
-    ribbonShine 4s ease-in-out infinite;
+    ribbonShine
+    4s
+    ease-in-out
+    infinite;
 
 }
 
@@ -376,7 +382,7 @@
 
   padding: 23px 180px 23px 30px;
 
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, .22);
 
   border-bottom: 1px solid var(--ad-border);
 
@@ -414,7 +420,7 @@
 
   flex-shrink: 0;
 
-  background: rgba(124, 58, 237, 0.40);
+  background: rgba(124, 58, 237, .40);
 
 }
 
@@ -439,7 +445,7 @@
   display: grid;
 
   grid-template-columns:
-    minmax(0, 0.95fr)
+    minmax(0, .95fr)
     minmax(0, 1.05fr);
 
   align-items: center;
@@ -460,6 +466,7 @@
 .product-visual {
 
   position: relative;
+
   isolation: isolate;
 
   min-width: 0;
@@ -472,7 +479,7 @@
 }
 
 
-/* Lavender product backdrop */
+/* Product background */
 
 .product-background {
 
@@ -488,23 +495,24 @@
 
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.55),
-    rgba(222, 204, 247, 0.75)
+    rgba(255, 255, 255, .55),
+    rgba(222, 204, 247, .75)
   );
 
-  border: 1px solid rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(255, 255, 255, .90);
 
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.75);
+    inset 0 1px 2px rgba(255, 255, 255, .75);
 
 }
 
 
-/* Product surface glow */
+/* Product surface illumination */
 
 .product-glow {
 
   position: absolute;
+
   inset: 0;
 
   z-index: -1;
@@ -513,14 +521,14 @@
 
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 255, 255, 0.80),
+    rgba(255, 255, 255, .80),
     transparent 72%
   );
 
 }
 
 
-/* Animated product image */
+/* Product image wrapper */
 
 .product-image-wrapper {
 
@@ -533,9 +541,15 @@
   justify-content: center;
 
   animation:
-    productImageReveal 650ms var(--ad-easing) both;
+    productImageReveal
+    650ms
+    var(--ad-easing)
+    both;
 
 }
+
+
+/* Product image */
 
 .product-image {
 
@@ -552,12 +566,14 @@
   user-select: none;
   -webkit-user-drag: none;
 
-  filter:
-    drop-shadow(
-      0 16px 13px rgba(40, 24, 62, 0.18)
-    );
+  filter: drop-shadow(
+    0 16px 13px rgba(40, 24, 62, .18)
+  );
 
 }
+
+
+/* Product image label */
 
 .product-image-label {
 
@@ -603,16 +619,16 @@
 
   padding: 9px;
 
-  border: 1px solid rgba(124, 58, 237, 0.20);
+  border: 1px solid rgba(124, 58, 237, .20);
 
   border-radius: 50%;
 
-  background: rgba(255, 255, 255, 0.93);
+  background: rgba(255, 255, 255, .93);
 
   color: var(--ad-primary);
 
   box-shadow:
-    0 4px 14px rgba(40, 24, 62, 0.10);
+    0 4px 14px rgba(40, 24, 62, .10);
 
   cursor: pointer;
 
@@ -624,17 +640,24 @@
 }
 
 .slide-arrow svg {
+
   display: block;
+
   width: 100%;
   height: 100%;
+
 }
 
 .slide-arrow-left {
+
   left: 0;
+
 }
 
 .slide-arrow-right {
+
   right: 0;
+
 }
 
 .slide-arrow:hover:not(:disabled) {
@@ -646,13 +669,16 @@
   border-color: var(--ad-primary);
 
   box-shadow:
-    0 6px 18px rgba(124, 58, 237, 0.24);
+    0 6px 18px rgba(124, 58, 237, .24);
 
 }
 
 .slide-arrow:disabled {
-  opacity: 0.5;
+
+  opacity: .5;
+
   cursor: not-allowed;
+
 }
 
 
@@ -692,7 +718,6 @@
   color: var(--ad-heading);
 
   font-size: clamp(26px, 3vw, 38px);
-
   font-weight: 800;
 
   line-height: 1.18;
@@ -727,7 +752,7 @@
 
 
 /* ======================================================
-   10. OFFER VALIDITY DATE
+   10. OFFER VALIDITY
 ====================================================== */
 
 .offer-validity {
@@ -769,6 +794,11 @@
 
 }
 
+
+/* ======================================================
+   11. PROMOTIONAL PRICE
+====================================================== */
+
 .promotional-price {
 
   margin-bottom: 15px;
@@ -782,7 +812,7 @@
 
 
 /* ======================================================
-   11. BULK PURCHASE OFFER
+   12. BULK PURCHASE OFFER
 ====================================================== */
 
 .bulk-offer {
@@ -804,8 +834,8 @@
 
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.65),
-    rgba(231, 215, 249, 0.75)
+    rgba(255, 255, 255, .65),
+    rgba(231, 215, 249, .75)
   );
 
   border: 1px solid var(--ad-border);
@@ -815,7 +845,7 @@
 }
 
 
-/* Animated purple accent */
+/* Royal Violet accent */
 
 .bulk-offer::before {
 
@@ -842,6 +872,9 @@
 
 }
 
+
+/* Bulk purchase icon */
+
 .bulk-icon {
 
   flex-shrink: 0;
@@ -865,8 +898,13 @@
 
 }
 
+
+/* Bulk purchase description */
+
 .bulk-information {
+
   min-width: 0;
+
 }
 
 .bulk-information strong {
@@ -898,7 +936,7 @@
 
 
 /* ======================================================
-   12. PRODUCT ACTION BUTTONS
+   13. PRODUCT ACTION BUTTONS
 ====================================================== */
 
 .advertisement-actions {
@@ -910,6 +948,9 @@
   gap: 16px;
 
 }
+
+
+/* Request a Quote */
 
 .quote-button {
 
@@ -939,7 +980,7 @@
   text-decoration: none;
 
   box-shadow:
-    0 5px 14px rgba(124, 58, 237, 0.18);
+    0 5px 14px rgba(124, 58, 237, .18);
 
   transition:
     background var(--ad-transition),
@@ -966,9 +1007,12 @@
   transform: translateY(-2px);
 
   box-shadow:
-    0 8px 20px rgba(124, 58, 237, 0.26);
+    0 8px 20px rgba(124, 58, 237, .26);
 
 }
+
+
+/* View Product */
 
 .view-product {
 
@@ -987,20 +1031,26 @@
 }
 
 .view-product span {
+
   transition: transform var(--ad-transition);
+
 }
 
 .view-product:hover {
+
   text-decoration: underline;
+
 }
 
 .view-product:hover span {
+
   transform: translateX(4px);
+
 }
 
 
 /* ======================================================
-   13. POPUP FOOTER
+   14. ADVERTISEMENT FOOTER
 ====================================================== */
 
 .advertisement-footer {
@@ -1009,25 +1059,29 @@
 
   bottom: 0;
 
-  z-index: 6;
+  z-index: 15;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  gap: 18px;
+  gap: 20px;
 
-  padding: 18px 28px;
+  padding: 18px 30px;
 
-  background: rgba(250, 247, 255, 0.94);
+  background: rgba(250, 247, 255, .95);
 
   border-top: 1px solid var(--ad-border);
+
+  backdrop-filter: blur(16px);
+
+  -webkit-backdrop-filter: blur(16px);
 
 }
 
 
 /* ======================================================
-   14. SLIDESHOW PROGRESS INDICATORS
+   15. PRODUCT PAGINATION AND PROGRESS
 ====================================================== */
 
 .advertisement-pagination {
@@ -1037,35 +1091,42 @@
 
   gap: 12px;
 
-  flex: 1;
-
-  min-width: 100px;
+  width: 100%;
   max-width: 230px;
+
+  min-width: 130px;
 
 }
 
 .slide-count {
 
-  white-space: nowrap;
+  flex-shrink: 0;
 
   color: var(--ad-primary-dark);
 
-  font-size: 11px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
 
 }
 
 .progress-container {
 
   display: flex;
-
-  flex: 1;
+  align-items: center;
 
   gap: 5px;
+
+  width: 100%;
 
 }
 
 .progress-track {
+
+  position: relative;
 
   flex: 1;
 
@@ -1075,7 +1136,7 @@
 
   border-radius: 10px;
 
-  background: rgba(124, 58, 237, 0.15);
+  background: rgba(124, 58, 237, .13);
 
 }
 
@@ -1083,18 +1144,23 @@
 
   display: block;
 
-  width: 0;
   height: 100%;
 
   border-radius: inherit;
 
-  background: var(--ad-primary);
+  background: linear-gradient(
+    90deg,
+    #7C3AED,
+    #A78BFA
+  );
+
+  transition: width 300ms ease;
 
 }
 
 
 /* ======================================================
-   15. DON'T SHOW ME AGAIN CHECKBOX
+   16. DON'T SHOW ME AGAIN CHECKBOX
 ====================================================== */
 
 .dismiss-option {
@@ -1104,16 +1170,16 @@
 
   gap: 8px;
 
-  color: var(--ad-text);
+  color: var(--ad-muted);
 
   font-size: 12px;
   font-weight: 500;
 
-  line-height: 1.5;
-
   cursor: pointer;
 
   user-select: none;
+
+  white-space: nowrap;
 
 }
 
@@ -1134,39 +1200,33 @@
 
   margin: 0;
 
-  border: 1.5px solid #BBA4DE;
+  border: 1px solid rgba(124, 58, 237, .40);
 
   border-radius: 4px;
 
-  background: rgba(255, 255, 255, 0.85);
+  background: #FFFFFF;
 
   cursor: pointer;
 
   transition:
     background var(--ad-transition),
-    border-color var(--ad-transition),
-    box-shadow var(--ad-transition);
+    border-color var(--ad-transition);
 
 }
-
-
-/* Custom checkbox tick */
 
 .dismiss-option input::before {
 
   content: '';
 
-  width: 9px;
-  height: 5px;
+  width: 5px;
+  height: 9px;
 
-  border-left: 2px solid white;
-  border-bottom: 2px solid white;
+  border-right: 2px solid #FFFFFF;
+  border-bottom: 2px solid #FFFFFF;
 
-  transform: rotate(-45deg) scale(0);
+  transform: rotate(45deg) scale(0);
 
-  transform-origin: center;
-
-  transition: transform 160ms ease;
+  transition: transform var(--ad-transition);
 
 }
 
@@ -1179,26 +1239,22 @@
 }
 
 .dismiss-option input:checked::before {
-  transform: rotate(-45deg) scale(1);
-}
 
-.dismiss-option:hover input {
-
-  border-color: var(--ad-primary);
-
-  box-shadow:
-    0 0 0 3px rgba(124, 58, 237, 0.10);
+  transform: rotate(45deg) scale(1);
 
 }
 
 .dismiss-option input:disabled {
-  opacity: 0.5;
+
+  opacity: .6;
+
   cursor: not-allowed;
+
 }
 
 
 /* ======================================================
-   16. CLOSE BUTTON AND COUNTDOWN
+   17. CLOSE BUTTON CONTROLS
 ====================================================== */
 
 .close-controls {
@@ -1207,9 +1263,9 @@
   align-items: center;
   justify-content: flex-end;
 
-  gap: 10px;
+  flex-shrink: 0;
 
-  min-width: 0;
+  gap: 10px;
 
 }
 
@@ -1218,17 +1274,20 @@
   display: inline-flex;
   align-items: center;
 
-  gap: 7px;
+  gap: 5px;
 
   padding: 8px 11px;
 
-  border-radius: 30px;
+  background: #F3E8FF;
 
-  background: rgba(124, 58, 237, 0.08);
+  border: 1px solid #E9DDFB;
 
-  color: var(--ad-muted);
+  border-radius: 20px;
+
+  color: var(--ad-primary-dark);
 
   font-size: 11px;
+  font-weight: 500;
 
   white-space: nowrap;
 
@@ -1236,8 +1295,8 @@
 
 .close-countdown svg {
 
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 
   flex-shrink: 0;
 
@@ -1250,7 +1309,14 @@
   font-size: 13px;
   font-weight: 800;
 
+  font-variant-numeric: tabular-nums;
+
 }
+
+
+/* ======================================================
+   18. ADVERTISEMENT CROSS BUTTON
+====================================================== */
 
 .close-button {
 
@@ -1260,122 +1326,173 @@
 
   flex-shrink: 0;
 
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
 
-  padding: 8px;
+  padding: 9px;
 
-  border: 1px solid #CDB9E9;
+  background: #FFFFFF;
+
+  color: var(--ad-primary-dark);
+
+  border: 1px solid rgba(124, 58, 237, .25);
 
   border-radius: 50%;
 
-  background: rgba(255, 255, 255, 0.85);
-
-  color: var(--ad-primary-dark);
+  box-shadow:
+    0 4px 12px rgba(40, 24, 62, .08);
 
   cursor: pointer;
 
   transition:
-    background var(--ad-transition),
     color var(--ad-transition),
-    opacity var(--ad-transition);
+    background var(--ad-transition),
+    box-shadow var(--ad-transition),
+    border-color var(--ad-transition);
 
 }
 
 .close-button svg {
+
   display: block;
+
   width: 100%;
   height: 100%;
+
 }
 
-.close-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.close-button:not(:disabled):hover {
-
-  color: var(--ad-white);
+.close-button:hover:not(:disabled) {
 
   background: var(--ad-primary);
 
   border-color: var(--ad-primary);
 
+  color: #FFFFFF;
+
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, .25);
+
 }
+
+.close-button:disabled {
+
+  opacity: .45;
+
+  cursor: not-allowed;
+
+}
+
+
+/* Countdown completed */
 
 .close-unlocked {
 
   animation:
-    closeButtonUnlock 650ms ease both;
+    closeButtonUnlock
+    650ms
+    ease-out;
 
 }
 
 
 /* ======================================================
-   17. STAGGERED PRODUCT TEXT REVEAL
+   19. PRODUCT CONTENT ENTRANCE ANIMATION
 ====================================================== */
 
 .product-information > * {
 
   animation:
-    productTextReveal 550ms var(--ad-easing) both;
+    productTextReveal
+    500ms
+    var(--ad-easing)
+    both;
 
 }
 
+.product-information > :nth-child(1) {
+  animation-delay: 30ms;
+}
 
-// Sequential text animations.
+.product-information > :nth-child(2) {
+  animation-delay: 60ms;
+}
 
-@for $i from 1 through 8 {
+.product-information > :nth-child(3) {
+  animation-delay: 90ms;
+}
 
-  .product-information > :nth-child(#{$i}) {
+.product-information > :nth-child(4) {
+  animation-delay: 120ms;
+}
 
-    animation-delay: ($i - 1) * 50ms;
+.product-information > :nth-child(5) {
+  animation-delay: 150ms;
+}
 
-  }
+.product-information > :nth-child(6) {
+  animation-delay: 180ms;
+}
 
+.product-information > :nth-child(7) {
+  animation-delay: 210ms;
+}
+
+.product-information > :nth-child(8) {
+  animation-delay: 240ms;
 }
 
 
 /* ======================================================
-   18. POPUP CLOSING STATE
+   20. STANDARD POPUP CLOSING
+
+   Used when the destination button is unavailable
+   or the particle animation cannot be generated.
 ====================================================== */
 
 .advertisement-popup.popup-closing {
 
+  pointer-events: none;
+
   animation:
     advertisementClose
     var(--ad-close-duration)
-    ease
+    ease-in
     both;
 
-  pointer-events: none;
+}
+
+.advertisement-popup.popup-closing * {
+
+  pointer-events: none !important;
 
 }
 
 
 /* ======================================================
-   19. ANIMATION KEYFRAMES
+   21. POPUP ANIMATION KEYFRAMES
 ====================================================== */
 
 
-/* Background fade-in */
+/* Website overlay */
 
 @keyframes advertisementLayerReveal {
 
   from {
+
     opacity: 0;
+
   }
 
   to {
+
     opacity: 1;
+
   }
 
 }
 
 
-/* ------------------------------------------------------
-   PREMIUM SMOOTH ZOOM ENTRANCE
------------------------------------------------------- */
+/* Popup opening */
 
 @keyframes advertisementOpen {
 
@@ -1383,7 +1500,7 @@
 
     opacity: 0;
 
-    transform: scale(0.65);
+    transform: scale(.75);
 
   }
 
@@ -1398,7 +1515,7 @@
 }
 
 
-/* Product image reveal */
+/* Product image entrance */
 
 @keyframes productImageReveal {
 
@@ -1406,7 +1523,9 @@
 
     opacity: 0;
 
-    transform: translateX(-28px) scale(0.94);
+    transform:
+      translateX(-28px)
+      scale(.94);
 
   }
 
@@ -1414,14 +1533,16 @@
 
     opacity: 1;
 
-    transform: translateX(0) scale(1);
+    transform:
+      translateX(0)
+      scale(1);
 
   }
 
 }
 
 
-/* Product information reveal */
+/* Product description entrance */
 
 @keyframes productTextReveal {
 
@@ -1444,7 +1565,7 @@
 }
 
 
-/* Gold ribbon shine */
+/* Popup Exclusive Offer ribbon reflection */
 
 @keyframes ribbonShine {
 
@@ -1465,7 +1586,7 @@
 }
 
 
-/* Bulk purchase accent line */
+/* Bulk purchase accent */
 
 @keyframes bulkAccentReveal {
 
@@ -1484,7 +1605,7 @@
 }
 
 
-/* Close button activation */
+/* Close button unlock pulse */
 
 @keyframes closeButtonUnlock {
 
@@ -1499,14 +1620,14 @@
   50% {
 
     box-shadow:
-      0 0 0 7px rgba(124, 58, 237, 0.18);
+      0 0 0 7px rgba(124, 58, 237, .18);
 
   }
 
 }
 
 
-/* Smooth Zoom-out */
+/* Standard closing fallback */
 
 @keyframes advertisementClose {
 
@@ -1522,7 +1643,7 @@
 
     opacity: 0;
 
-    transform: scale(0.90);
+    transform: scale(.90);
 
   }
 
@@ -1530,7 +1651,7 @@
 
 
 /* ======================================================
-   20. KEYBOARD ACCESSIBILITY
+   22. KEYBOARD ACCESSIBILITY
 ====================================================== */
 
 .slide-arrow:focus-visible,
@@ -1547,7 +1668,7 @@
 
 
 /* ======================================================
-   21. TABLET RESPONSIVE DESIGN
+   23. TABLET RESPONSIVE LAYOUT
 ====================================================== */
 
 @media (max-width: 850px) {
@@ -1563,23 +1684,33 @@
   }
 
   .product-visual {
+
     min-height: 290px;
+
   }
 
   .product-title {
+
     font-size: 30px;
+
   }
 
   .product-subtitle {
+
     font-size: 14px;
+
   }
 
   .product-description {
+
     font-size: 13px;
+
   }
 
   .bulk-information strong {
+
     font-size: 16px;
+
   }
 
   .advertisement-footer {
@@ -1593,30 +1724,50 @@
   }
 
   .dismiss-option {
+
     font-size: 11px;
+
   }
 
 }
 
 
 /* ======================================================
-   22. MOBILE RESPONSIVE DESIGN
+   24. MOBILE RESPONSIVE LAYOUT
 ====================================================== */
 
 @media (max-width: 600px) {
 
+  /* Global advertisement layer */
+
   .advertisement-layer {
-    padding: 14px;
+
+    z-index: 100000;
+
+    padding: 10px;
+
+    align-items: center;
+    justify-content: center;
+
   }
+
+
+  /* Popup container */
 
   .advertisement-popup {
 
-    width: 100%;
+    position: relative;
 
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
     max-width: 420px;
 
-    max-height: calc(100vh - 28px);
-    max-height: calc(100dvh - 28px);
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+
+    overflow: hidden;
 
     border-radius: 16px;
 
@@ -1626,33 +1777,51 @@
   /* Header and company logo */
 
   .advertisement-header {
-    padding: 18px 108px 16px 18px;
+
+    position: relative;
+
+    flex-shrink: 0;
+
+    padding: 62px 108px 14px 16px;
+
   }
 
   .advertisement-brand {
+
     gap: 10px;
+
     flex-wrap: wrap;
+
   }
 
   .brand-logo {
+
     width: 95px;
+
     max-height: 38px;
+
   }
 
   .brand-divider {
+
     height: 23px;
+
   }
 
   .brand-title {
+
     font-size: 13px;
+
   }
 
 
-  /* Gold corner ribbon */
+  /* Exclusive Offer corner ribbon */
 
   .offer-ribbon {
+
     width: 125px;
     height: 125px;
+
   }
 
   .ribbon-band {
@@ -1661,21 +1830,29 @@
     right: -46px;
 
     width: 175px;
+
     min-height: 46px;
 
   }
 
   .ribbon-text {
+
     font-size: 8px;
+
   }
 
   .ribbon-text strong {
+
     font-size: 15px;
+
   }
 
   .ribbon-fold-top {
+
     right: 95px;
+
     width: 18px;
+
   }
 
   .ribbon-fold-side {
@@ -1688,9 +1865,11 @@
   }
 
 
-  /* Product layout */
+  /* Scrollable product content */
 
   .advertisement-content {
+
+    flex: 1 1 auto;
 
     grid-template-columns: 1fr;
 
@@ -1698,10 +1877,27 @@
 
     padding: 14px 20px 20px;
 
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: thin;
+    scrollbar-color: #C4B5FD transparent;
+
   }
 
+
+  /* Product image */
+
   .product-visual {
+
     min-height: 155px;
+
   }
 
   .product-background {
@@ -1713,7 +1909,9 @@
   }
 
   .product-image-wrapper {
+
     padding: 10px 40px;
+
   }
 
   .product-image {
@@ -1724,11 +1922,13 @@
   }
 
   .product-image-label {
+
     display: none;
+
   }
 
 
-  /* Slide arrows */
+  /* Product navigation */
 
   .slide-arrow {
 
@@ -1740,7 +1940,7 @@
   }
 
 
-  /* Product information */
+  /* Product typography */
 
   .product-eyebrow {
 
@@ -1777,7 +1977,7 @@
   }
 
 
-  /* Validity and pricing */
+  /* Offer validity */
 
   .offer-validity {
 
@@ -1795,6 +1995,9 @@
     height: 15px;
 
   }
+
+
+  /* Promotional price */
 
   .promotional-price {
 
@@ -1833,18 +2036,24 @@
   }
 
   .bulk-information strong {
+
     font-size: 15px;
+
   }
 
   .bulk-information p {
+
     font-size: 11px;
+
   }
 
 
-  /* Product buttons */
+  /* Product action buttons */
 
   .advertisement-actions {
+
     gap: 12px;
+
   }
 
   .quote-button {
@@ -1858,40 +2067,257 @@
   }
 
   .view-product {
+
     font-size: 12px;
+
   }
 
 
-  /* Popup footer */
+  /* Footer remains visible */
 
   .advertisement-footer {
 
+    position: static;
+
+    flex-shrink: 0;
+
     display: grid;
 
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
 
-    gap: 12px 8px;
+    gap: 10px;
 
-    padding: 13px 17px;
+    padding: 12px 16px;
+
+    background: #FAF7FF;
+
+    border-top: 1px solid var(--ad-border);
 
   }
+
+
+  /* Product progress */
 
   .advertisement-pagination {
 
     grid-column: 1 / -1;
 
     width: 100%;
-
     max-width: none;
+
+    min-width: 0;
 
   }
 
+
+  /* Checkbox */
+
   .dismiss-option {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 24px;
+
     font-size: 11px;
+
+  }
+
+
+  /* ====================================================
+     MOBILE CLOSE BUTTON — TOP LEFT
+  ==================================================== */
+
+  .close-controls {
+
+    position: absolute;
+
+    top: 10px;
+    left: 12px;
+
+    right: auto;
+    bottom: auto;
+
+    z-index: 30;
+
+    display: flex;
+    flex-direction: row-reverse;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 8px;
+
+    width: auto;
+
+    pointer-events: auto;
+
+  }
+
+  .close-button {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 11px;
+
+    background: #FFFFFF;
+
+    color: #5B21B6;
+
+    border: 1px solid #CDB9E9;
+
+    border-radius: 50%;
+
+    box-shadow:
+      0 4px 12px rgba(40, 24, 62, .12);
+
+    cursor: pointer;
+
+  }
+
+  .close-button svg {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+  }
+
+  .close-button:disabled {
+
+    opacity: .8;
+
+    background: #F3E8FF;
+
+    color: #635B70;
+
+    cursor: not-allowed;
+
+  }
+
+
+  /* Mobile countdown */
+
+  .close-countdown {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 4px;
+
+    padding: 7px 9px;
+
+    background: #F3E8FF;
+
+    border: 1px solid #E9DDFB;
+
+    border-radius: 20px;
+
+    color: #5B21B6;
+
+    font-size: 10px;
+
+    white-space: nowrap;
+
+  }
+
+  .close-countdown svg {
+
+    display: none;
+
+  }
+
+  .close-countdown strong {
+
+    font-size: 12px;
+    font-weight: 800;
+
+  }
+
+  .advertisement-popup.popup-closing .close-controls {
+
+    pointer-events: none;
+
+  }
+
+}
+
+
+/* ======================================================
+   25. EXTRA SMALL MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 380px) {
+
+  .advertisement-layer {
+
+    padding: 8px;
+
+  }
+
+  .advertisement-popup {
+
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+
+  }
+
+  .advertisement-header {
+
+    padding: 62px 95px 12px 14px;
+
+  }
+
+  .advertisement-content {
+
+    padding: 12px 15px 15px;
+
+  }
+
+  .product-visual {
+
+    min-height: 125px;
+
+  }
+
+  .product-image {
+
+    max-height: 115px;
+
+  }
+
+  .product-title {
+
+    font-size: 22px;
+
   }
 
   .close-controls {
-    gap: 7px;
+
+    top: 9px;
+    left: 10px;
+
+    gap: 6px;
+
+  }
+
+  .close-button {
+
+    width: 44px;
+    height: 44px;
+
   }
 
   .close-countdown {
@@ -1902,68 +2328,23 @@
 
   }
 
-  .close-countdown svg {
-    display: none;
-  }
-
-  .close-button {
-
-    width: 32px;
-    height: 32px;
-
-    padding: 7px;
-
-  }
-
-}
-
-
-/* ======================================================
-   23. SMALL MOBILE SCREENS
-====================================================== */
-
-@media (max-width: 380px) {
-
-  .advertisement-layer {
-    padding: 10px;
-  }
-
-  .advertisement-popup {
-
-    max-height: calc(100vh - 20px);
-    max-height: calc(100dvh - 20px);
-
-  }
-
-  .advertisement-content {
-    padding: 12px 15px 15px;
-  }
-
-  .product-visual {
-    min-height: 125px;
-  }
-
-  .product-image {
-    max-height: 115px;
-  }
-
-  .product-title {
-    font-size: 22px;
-  }
-
   .advertisement-footer {
-    padding: 12px;
+
+    padding: 10px 12px;
+
   }
 
   .dismiss-option {
+
     font-size: 10px;
+
   }
 
 }
 
 
 /* ======================================================
-   24. SHORT DESKTOP SCREENS
+   26. SHORT DESKTOP AND LANDSCAPE SCREENS
 ====================================================== */
 
 @media (max-height: 650px) and (min-width: 601px) {
@@ -1985,43 +2366,440 @@
   }
 
   .product-visual {
+
     min-height: 270px;
+
   }
 
   .product-image {
+
     max-height: 220px;
+
   }
 
 }
 
 
 /* ======================================================
-   25. REDUCED MOTION ACCESSIBILITY
+   27. GOLDEN PARTICLE DISSOLVE ANIMATION
+
+   Desktop : 40 Particles
+   Mobile  : 24 Particles
+   Duration: 1000ms
+
+   Destination:
+   Global Special Offers navbar button.
+====================================================== */
+
+
+/* ======================================================
+   27.1 BACKGROUND OVERLAY FADE
+====================================================== */
+
+.advertisement-layer.golden-dissolve-layer {
+
+  z-index: 100000;
+
+  pointer-events: none;
+
+  animation:
+    goldenOverlayFade
+    550ms
+    ease-out
+    both;
+
+}
+
+
+/* ======================================================
+   27.2 POPUP DISSOLVE STATE
+====================================================== */
+
+.advertisement-popup.popup-closing.golden-dissolve {
+
+  pointer-events: none;
+
+  transform-origin: center;
+
+  animation:
+    goldenPopupDissolve
+    620ms
+    cubic-bezier(.25, .65, .25, 1)
+    both;
+
+}
+
+
+/* ======================================================
+   27.3 GOLDEN PARTICLE CONTAINER
+====================================================== */
+
+.golden-particle-layer {
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1000;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+}
+
+
+/* ======================================================
+   27.4 INDIVIDUAL GOLDEN PARTICLE
+====================================================== */
+
+.golden-particle {
+
+  position: absolute;
+
+  display: block;
+
+  border-radius: 50%;
+
+  background: var(--particle-colour);
+
+  box-shadow:
+
+    0 0 5px var(--particle-colour),
+
+    0 0 10px var(--particle-colour);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  will-change: transform, opacity;
+
+  animation:
+    goldenParticleTravel
+    950ms
+    cubic-bezier(.22, .65, .25, 1)
+    both;
+
+}
+
+
+/* ======================================================
+   27.5 OVERLAY FADE KEYFRAMES
+====================================================== */
+
+@keyframes goldenOverlayFade {
+
+  from {
+
+    opacity: 1;
+
+    background: var(--ad-overlay);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    background: transparent;
+
+  }
+
+}
+
+
+/* ======================================================
+   27.6 DESKTOP POPUP DISSOLVE KEYFRAMES
+====================================================== */
+
+@keyframes goldenPopupDissolve {
+
+  /* Original advertisement */
+
+  0% {
+
+    opacity: 1;
+
+    transform: scale(1);
+
+    filter: brightness(1);
+
+  }
+
+
+  /* Initial energy formation */
+
+  18% {
+
+    opacity: 1;
+
+    transform: scale(1.015);
+
+    filter: brightness(1.1);
+
+  }
+
+
+  /* Dissolve begins */
+
+  40% {
+
+    opacity: .75;
+
+    transform: scale(.96);
+
+    filter:
+      brightness(1.2)
+      blur(1px);
+
+  }
+
+
+  /* Popup completely dissolves */
+
+  100% {
+
+    opacity: 0;
+
+    transform: scale(.76);
+
+    filter:
+      brightness(1.4)
+      blur(7px);
+
+  }
+
+}
+
+
+/* ======================================================
+   27.7 GOLDEN PARTICLE TRAVEL KEYFRAMES
+====================================================== */
+
+@keyframes goldenParticleTravel {
+
+
+  /* Particle formation */
+
+  0% {
+
+    opacity: 0;
+
+    transform:
+      translate3d(0, 0, 0)
+      scale(.3);
+
+  }
+
+
+  /* Natural particle scattering */
+
+  20% {
+
+    opacity: 1;
+
+    transform:
+
+      translate3d(
+
+        var(--particle-scatter-x),
+
+        var(--particle-scatter-y),
+
+        0
+
+      )
+
+      scale(1.15);
+
+  }
+
+
+  /* Magnetic movement */
+
+  55% {
+
+    opacity: .95;
+
+    transform:
+
+      translate3d(
+
+        calc(
+          var(--particle-dx) * .5 +
+          var(--particle-scatter-x)
+        ),
+
+        calc(
+          var(--particle-dy) * .5 +
+          var(--particle-scatter-y)
+        ),
+
+        0
+
+      )
+
+      scale(.85);
+
+  }
+
+
+  /* Converge towards Special Offers */
+
+  85% {
+
+    opacity: .85;
+
+    transform:
+
+      translate3d(
+
+        calc(var(--particle-dx) * .85),
+
+        calc(var(--particle-dy) * .85),
+
+        0
+
+      )
+
+      scale(.55);
+
+  }
+
+
+  /* Absorb particles into Special Offers */
+
+  100% {
+
+    opacity: 0;
+
+    transform:
+
+      translate3d(
+
+        var(--particle-dx),
+
+        var(--particle-dy),
+
+        0
+
+      )
+
+      scale(.05);
+
+  }
+
+}
+
+
+/* ======================================================
+   27.8 MOBILE PARTICLE PERFORMANCE
+====================================================== */
+
+@media (max-width: 600px) {
+
+  .advertisement-popup.popup-closing.golden-dissolve {
+
+    animation-name:
+      goldenPopupDissolveMobile;
+
+  }
+
+  .golden-particle {
+
+    box-shadow:
+      0 0 5px var(--particle-colour);
+
+  }
+
+}
+
+
+/* ======================================================
+   27.9 MOBILE POPUP DISSOLVE KEYFRAMES
+====================================================== */
+
+@keyframes goldenPopupDissolveMobile {
+
+  0% {
+
+    opacity: 1;
+
+    transform: scale(1);
+
+  }
+
+  25% {
+
+    opacity: .9;
+
+    transform: scale(.98);
+
+  }
+
+  100% {
+
+    opacity: 0;
+
+    transform: scale(.76);
+
+  }
+
+}
+
+
+/* ======================================================
+   28. REDUCED MOTION ACCESSIBILITY
 ====================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
   .advertisement-layer,
+
   .advertisement-popup,
+
   .advertisement-popup.popup-closing,
+
   .product-image-wrapper,
+
   .product-information > *,
+
   .ribbon-shine,
+
   .bulk-offer::before,
-  .close-unlocked {
+
+  .close-unlocked,
+
+  .advertisement-layer.golden-dissolve-layer,
+
+  .advertisement-popup.popup-closing.golden-dissolve,
+
+  .golden-particle {
 
     animation: none !important;
 
   }
 
   .slide-arrow,
+
   .quote-button,
+
   .close-button,
+
   .view-product span,
+
   .dismiss-option input,
+
   .dismiss-option input::before {
 
     transition: none !important;
+
+  }
+
+  .golden-particle-layer {
+
+    display: none;
 
   }
 
@@ -2029,7 +2807,7 @@
 
 
 /* ======================================================
-   26. HIGH CONTRAST ACCESSIBILITY
+   29. HIGH CONTRAST ACCESSIBILITY
 ====================================================== */
 
 @media (forced-colors: active) {
@@ -2037,301 +2815,20 @@
   .dismiss-option input {
 
     appearance: auto;
+
     -webkit-appearance: auto;
 
   }
 
   .dismiss-option input::before {
+
     display: none;
-  }
 
-}
-
-/* ======================================================
-   27. MOBILE CLOSE BUTTON & POPUP VISIBILITY FIX
-====================================================== */
-
-@media (max-width: 600px) {
-
-  /* Keep advertisement above floating WhatsApp */
-
-  .advertisement-layer {
-    z-index: 100000;
-
-    padding: 10px;
-
-    align-items: center;
-    justify-content: center;
-  }
-
-
-  /* Responsive popup container */
-
-  .advertisement-popup {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-
-    width: 100%;
-    max-width: 420px;
-
-    max-height: calc(100vh - 20px);
-    max-height: calc(100dvh - 20px);
-
-    overflow: hidden;
-
-    border-radius: 16px;
-  }
-
-
-  /* Reserve space for the close button */
-
-  .advertisement-header {
-    flex-shrink: 0;
-
-    padding: 62px 108px 14px 16px;
-
-    position: relative;
-  }
-
-
-  /* Scroll only the product content */
-
-  .advertisement-content {
-    flex: 1 1 auto;
-
-    min-height: 0;
-
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    overscroll-behavior: contain;
-
-    -webkit-overflow-scrolling: touch;
-
-    scrollbar-width: thin;
-    scrollbar-color: #C4B5FD transparent;
-  }
-
-
-  /* Keep footer visible */
-
-  .advertisement-footer {
-    position: static;
-
-    flex-shrink: 0;
-
-    display: grid;
-
-    grid-template-columns: minmax(0, 1fr);
-
-    gap: 10px;
-
-    padding: 12px 16px;
-
-    background: #FAF7FF;
-
-    border-top: 1px solid var(--ad-border);
-  }
-
-
-  /* Move close controls to the top-left corner */
-
-  .close-controls {
-    position: absolute;
-
-    top: 10px;
-    left: 12px;
-    right: auto;
-    bottom: auto;
-
-    z-index: 30;
-
-    display: flex;
-    flex-direction: row-reverse;
-
-    align-items: center;
-    justify-content: flex-end;
-
-    gap: 8px;
-
-    width: auto;
-
-    pointer-events: auto;
-  }
-
-
-  /* Larger and clearly visible close button */
-
-  .close-button {
-    position: relative;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    width: 44px;
-    height: 44px;
-
-    padding: 11px;
-
-    background: #FFFFFF;
-
-    color: #5B21B6;
-
-    border: 1px solid #CDB9E9;
-
-    border-radius: 50%;
-
-    box-shadow:
-      0 4px 12px rgba(40, 24, 62, 0.12);
-
-    cursor: pointer;
-  }
-
-
-  /* Close icon dimensions */
-
-  .close-button svg {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-  }
-
-
-  /* Maintain countdown restrictions */
-
-  .close-button:disabled {
-    opacity: 0.8;
-
-    background: #F3E8FF;
-
-    color: #635B70;
-
-    cursor: not-allowed;
-  }
-
-
-  /* Countdown beside the close button */
-
-  .close-countdown {
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 4px;
-
-    padding: 7px 9px;
-
-    background: #F3E8FF;
-
-    border: 1px solid #E9DDFB;
-
-    border-radius: 20px;
-
-    color: #5B21B6;
-
-    font-size: 10px;
-
-    white-space: nowrap;
-  }
-
-  .close-countdown strong {
-    font-size: 12px;
-
-    font-weight: 800;
-  }
-
-
-  /* Progress indicators */
-
-  .advertisement-pagination {
-    grid-column: 1 / -1;
-
-    width: 100%;
-    max-width: none;
-
-    min-width: 0;
-  }
-
-
-  /* Checkbox alignment */
-
-  .dismiss-option {
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 8px;
-
-    min-height: 24px;
-
-    font-size: 11px;
-  }
-
-
-  /* Preserve closing behaviour */
-
-  .advertisement-popup.popup-closing .close-controls {
-    pointer-events: none;
   }
 
 }
 
 
 /* ======================================================
-   27.1 EXTRA SMALL MOBILE SCREENS
-====================================================== */
-
-@media (max-width: 380px) {
-
-  .advertisement-layer {
-    padding: 8px;
-  }
-
-  .advertisement-popup {
-    max-height: calc(100vh - 16px);
-    max-height: calc(100dvh - 16px);
-  }
-
-  .advertisement-header {
-    padding: 62px 95px 12px 14px;
-  }
-
-  .close-controls {
-    top: 9px;
-    left: 10px;
-
-    gap: 6px;
-  }
-
-  .close-button {
-    width: 44px;
-    height: 44px;
-  }
-
-  .close-countdown {
-    padding: 6px 8px;
-
-    font-size: 10px;
-  }
-
-  .advertisement-footer {
-    padding: 10px 12px;
-  }
-
-  .dismiss-option {
-    font-size: 10px;
-  }
-
-}
-
-
-/* ======================================================
-   END — CTPL PREMIUM ADVERTISEMENT
+   END — CTPL GLOBAL PRODUCT ADVERTISEMENT STYLES
 ====================================================== */

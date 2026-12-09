@@ -5,7 +5,7 @@
    Dynamic Services Menu
    Mobile Navigation
    Search Integration
-   Special Offers Advertisement
+   Global Special Offers Advertisement
    WhatsApp Contact Popup
    Footer Functionality
 ====================================================== */
@@ -35,6 +35,10 @@ import { CtplIntro } from './pages/components/ctpl-intro/ctpl-intro';
 
 import { SearchComponent } from './pages/search/search';
 
+import {
+  AdvertisementPopupComponent
+} from './pages/home/advertisement-popup/advertisement-popup';
+
 
 // ======================================================
 // 03. CENTRALIZED WEBSITE CONTENT
@@ -52,11 +56,19 @@ import { services } from './content';
   selector: 'app-root',
 
   imports: [
+
     RouterOutlet,
+
     RouterLink,
+
     RouterLinkActive,
+
     SearchComponent,
-    CtplIntro
+
+    CtplIntro,
+
+    AdvertisementPopupComponent
+
   ],
 
   templateUrl: './app.html',
@@ -93,6 +105,7 @@ export class App {
     // ==========================================
 
     {
+
       name: 'About',
 
       path: '/page/about',
@@ -120,6 +133,7 @@ export class App {
         }
 
       ]
+
     },
 
 
@@ -128,6 +142,7 @@ export class App {
     // ==========================================
 
     {
+
       name: 'Products',
 
       path: '/products',
@@ -160,17 +175,16 @@ export class App {
         }
 
       ]
+
     },
 
 
     // ==========================================
     // SERVICES — DYNAMIC MENU
-    //
-    // Service names and slugs are retrieved
-    // directly from content.ts.
     // ==========================================
 
     {
+
       name: 'Services',
 
       path: '/services',
@@ -182,6 +196,7 @@ export class App {
         path: `/services/${service.slug}`
 
       }))
+
     },
 
 
@@ -190,6 +205,7 @@ export class App {
     // ==========================================
 
     {
+
       name: 'Investors',
 
       path: '/page/investors',
@@ -227,6 +243,7 @@ export class App {
         }
 
       ]
+
     },
 
 
@@ -235,6 +252,7 @@ export class App {
     // ==========================================
 
     {
+
       name: 'Dealer Centre',
 
       path: '/page/dealer-centre',
@@ -272,6 +290,7 @@ export class App {
         }
 
       ]
+
     },
 
 
@@ -280,11 +299,13 @@ export class App {
     // ==========================================
 
     {
+
       name: 'Customer Centre',
 
       path: '/page/customer-centre',
 
       children: []
+
     },
 
 
@@ -293,11 +314,13 @@ export class App {
     // ==========================================
 
     {
+
       name: 'Careers',
 
       path: '/careers',
 
       children: []
+
     },
 
 
@@ -306,42 +329,47 @@ export class App {
     // ==========================================
 
     {
+
       name: 'Blogs',
 
       path: '/blogs',
 
       children: []
+
     }
 
   ];
 
 
   // ====================================================
-  // 07. SPECIAL OFFERS ADVERTISEMENT POPUP
+  // 07. GLOBAL SPECIAL OFFERS ADVERTISEMENT
+  //
+  // Available on every website page.
+  // No page redirection.
+  // No NEW badge.
+  // No ribbon or bow.
+  //
+  // Automatic border glow is managed in app.scss.
   // ====================================================
 
   openSpecialOffers(): void {
-
-    // Prevent browser APIs from running on the server.
 
     if (typeof window === 'undefined') {
       return;
     }
 
 
-    // Close any active navigation menu.
+    // Close active navigation menus.
 
     this.closeNavigation();
 
 
-    // Notify the advertisement popup component.
-    //
-    // This event allows visitors to reopen the popup
-    // by clicking the Special Offers navbar button.
+    // Notify the global advertisement component.
+    // The popup opens without changing the current route.
 
     window.dispatchEvent(
 
-      new Event('ctpl-open-special-offers')
+      new CustomEvent('ctpl-open-special-offers')
 
     );
 
@@ -452,8 +480,11 @@ export class App {
     const target = event.target;
 
     if (
+
       target instanceof Element &&
+
       !target.closest('.main-header')
+
     ) {
 
       this.closeNavigation();
