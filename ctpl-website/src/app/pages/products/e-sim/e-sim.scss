@@ -3317,6 +3317,270 @@ bottom: calc(
 
 }
 
+/* ======================================================
+   47. EMBEDDED e-SIM — MOBILE RESPONSIVE FIX
+
+   Centered Packaging Animation
+   Responsive SVG Canvas
+   No Horizontal Overflow
+   Compact Vertical Spacing
+   Desktop Design Unchanged
+====================================================== */
+
+@media (max-width: 900px) {
+
+  .esim-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: clip;
+  }
+
+  .esim-hero {
+    width: 100%;
+    padding: 30px 0 35px;
+  }
+
+  .esim-hero .esim-container {
+    width: calc(100% - 32px);
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .esim-page .esim-hero-grid {
+    display: grid !important;
+
+    grid-template-columns: minmax(0, 1fr) !important;
+
+    align-items: center;
+    justify-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 22px;
+  }
+
+  .esim-page .esim-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    text-align: left;
+  }
+
+  /* CENTER COMPLETE PACKAGING VISUAL */
+
+  .esim-page .esim-visual {
+    position: relative;
+
+    display: flex !important;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    transform: none !important;
+
+    overflow: visible;
+  }
+
+  /* RESPONSIVE PACKAGING CANVAS */
+
+  .esim-page .esim-package-scene {
+    position: relative !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 640px !important;
+    min-width: 0 !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    aspect-ratio: 640 / 400;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+
+    transform: none !important;
+
+    background: transparent;
+
+    overflow: hidden !important;
+  }
+
+  /* SCALE ENTIRE SVG TOGETHER */
+
+  .esim-page
+  .esim-package-scene > svg.esim-package-svg {
+
+    position: static !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    aspect-ratio: 640 / 400;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    transform: none !important;
+
+    overflow: hidden !important;
+  }
+
+  /* CENTER PRODUCT LABEL */
+
+  .esim-page .esim-image-label {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    margin: 12px 0 0 !important;
+    padding: 0;
+
+    text-align: center;
+
+    font-size: 11px;
+    letter-spacing: 1.2px;
+  }
+
+}
+
+
+/* ======================================================
+   47.1 MOBILE PHONES — UP TO 600PX
+====================================================== */
+
+@media (max-width: 600px) {
+
+  .esim-hero {
+    padding: 24px 0 28px;
+  }
+
+  .esim-hero .esim-container {
+    width: calc(100% - 28px);
+  }
+
+  .esim-page .esim-hero-grid {
+    gap: 16px;
+  }
+
+  .esim-page .esim-content {
+
+    h2 {
+      font-size: 26px;
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 1.7;
+    }
+  }
+
+  .esim-page .esim-line {
+    margin: 18px 0 12px;
+  }
+
+  .esim-page .esim-company {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .esim-page .esim-package-scene {
+    width: 100% !important;
+    max-width: 420px !important;
+
+    aspect-ratio: 640 / 400;
+  }
+
+  .esim-page .esim-image-label {
+    margin-top: 10px !important;
+    font-size: 10px;
+  }
+
+}
+
+
+/* ======================================================
+   47.2 IPHONE SE AND COMPACT MOBILE SCREENS
+====================================================== */
+
+@media (max-width: 380px) {
+
+  .esim-hero {
+    padding: 20px 0 25px;
+  }
+
+  .esim-hero .esim-container {
+    width: calc(100% - 28px);
+  }
+
+  .esim-page .esim-hero-grid {
+    gap: 12px;
+  }
+
+  .esim-page .esim-content {
+
+    h2 {
+      font-size: 24px;
+    }
+
+    p {
+      font-size: 12.5px;
+    }
+  }
+
+  .esim-page .esim-package-scene {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    aspect-ratio: 640 / 400;
+  }
+
+  .esim-page .esim-image-label {
+    margin-top: 8px !important;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+}
+
 
 /* ======================================================
    END — CTPL EMBEDDED e-SIM PRODUCT PAGE
