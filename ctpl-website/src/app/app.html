@@ -17,53 +17,56 @@
   <div class="navigation-container">
 
 
-<!-- ==========================================
-     MOBILE HAMBURGER MENU BUTTON
-========================================== -->
+    <!-- ==========================================
+         02.1 MOBILE HAMBURGER MENU BUTTON
+    =========================================== -->
 
-<button
-  type="button"
-  class="ctpl-mobile-menu-btn"
-  (click)="toggleMobileMenu()"
-  [attr.aria-expanded]="mobileMenu"
-  aria-controls="ctpl-mobile-navigation"
-  [attr.aria-label]="
-    mobileMenu ? 'Close navigation menu' : 'Open navigation menu'
-  "
->
-
-  @if (mobileMenu) {
-
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.5"
-      stroke-linecap="round"
-      aria-hidden="true"
+    <button
+      type="button"
+      class="ctpl-mobile-menu-btn"
+      (click)="toggleMobileMenu()"
+      [attr.aria-expanded]="mobileMenu"
+      aria-controls="ctpl-mobile-navigation"
+      [attr.aria-label]="
+        mobileMenu
+          ? 'Close navigation menu'
+          : 'Open navigation menu'
+      "
     >
-      <path d="M5 5L19 19M19 5L5 19"/>
-    </svg>
 
-  } @else {
+      @if (mobileMenu) {
 
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.5"
-      stroke-linecap="round"
-      aria-hidden="true"
-    >
-      <path d="M4 6H20M4 12H20M4 18H20"/>
-    </svg>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M5 5L19 19M19 5L5 19"/>
+        </svg>
 
-  }
+      } @else {
 
-</button>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6H20M4 12H20M4 18H20"/>
+        </svg>
+
+      }
+
+    </button>
+
 
     <!-- ==========================================
-         02.1 COMPANY LOGO
+         02.2 COMPANY LOGO
     =========================================== -->
 
     <a
@@ -82,14 +85,7 @@
 
 
     <!-- ==========================================
-         02.2 SPECIAL OFFERS BUTTON
-
-         Original Metallic Gold Button
-         Automatic Border Glow Every 5 Seconds
-         No NEW Badge
-         No Ribbon
-         No Bow
-         Available on Every Page
+         02.3 SPECIAL OFFERS BUTTON
     =========================================== -->
 
     <button
@@ -99,8 +95,6 @@
       title="View exclusive product offers"
       aria-label="View special offers"
     >
-
-      <!-- GIFT ICON -->
 
       <svg
         width="17"
@@ -136,28 +130,19 @@
 
       </svg>
 
-
-      <!-- BUTTON TEXT -->
-
-      <span>
-
-        Special Offers
-
-      </span>
+      <span>Special Offers</span>
 
     </button>
 
 
     <!-- ==========================================
-         02.3 MAIN NAVIGATION
+         02.4 DESKTOP MAIN NAVIGATION
     =========================================== -->
 
     <nav [class.mobile-open]="mobileMenu">
 
 
-      <!-- ========================================
-           HOME
-      ========================================= -->
+      <!-- HOME -->
 
       <a
         routerLink="/"
@@ -165,14 +150,12 @@
         [routerLinkActiveOptions]="{ exact: true }"
         (click)="closeNavigation()"
       >
-
         Home
-
       </a>
 
 
       <!-- ========================================
-           DYNAMIC NAVIGATION
+           DYNAMIC NAVIGATION MENUS
       ========================================= -->
 
       @for (menu of menus; track menu.path) {
@@ -190,13 +173,11 @@
               [routerLinkActiveOptions]="{ exact: false }"
               (click)="closeNavigation()"
             >
-
               {{ menu.name }}
-
             </a>
 
 
-            <!-- SEPARATE DROPDOWN BUTTON -->
+            <!-- DROPDOWN ARROW -->
 
             <button
               type="button"
@@ -237,9 +218,7 @@
             routerLinkActive="active"
             (click)="closeNavigation()"
           >
-
             {{ menu.name }}
-
           </a>
 
         }
@@ -248,24 +227,26 @@
 
 
       <!-- ========================================
-           02.4 SEARCH COMPONENT
+           02.5 SEARCH COMPONENT
       ========================================= -->
 
       <app-search></app-search>
 
 
       <!-- ========================================
-           02.5 INTRA LOGIN BUTTON
+           02.6 DESKTOP INTRA LOGIN BUTTON
+
+           UPDATED LOGIN URL
       ========================================= -->
 
       <a
-        href="https://intra.containe.in"
+        href="https://dev.intra.containe.in/login"
         class="intra-button"
+        target="_blank"
+        rel="noopener noreferrer"
         (click)="closeNavigation()"
       >
-
         LOGIN
-
       </a>
 
     </nav>
@@ -273,131 +254,157 @@
   </div>
 
 
+  <!-- ==================================================
+       03. CTPL MOBILE NAVIGATION PANEL
+  =================================================== -->
 
-<!-- ==========================================
-     CTPL MOBILE NAVIGATION PANEL
-========================================== -->
-
-<nav
-  id="ctpl-mobile-navigation"
-  class="ctpl-mobile-panel"
-  [class.ctpl-mobile-panel-open]="mobileMenu"
-  [attr.aria-hidden]="!mobileMenu"
-  aria-label="Mobile navigation"
-  [attr.inert]="mobileMenu ? null : ''"
->
-
-  <!-- HOME -->
-
-  <a
-    routerLink="/"
-    routerLinkActive="active"
-    [routerLinkActiveOptions]="{ exact: true }"
-    (click)="closeNavigation()"
-    class="ctpl-mobile-nav-link"
+  <nav
+    id="ctpl-mobile-navigation"
+    class="ctpl-mobile-panel"
+    [class.ctpl-mobile-panel-open]="mobileMenu"
+    [attr.aria-hidden]="!mobileMenu"
+    aria-label="Mobile navigation"
+    [attr.inert]="mobileMenu ? null : ''"
   >
-    Home
-  </a>
 
 
-  <!-- DYNAMIC MENUS -->
+    <!-- ==========================================
+         03.1 MOBILE HOME LINK
+    =========================================== -->
 
-  @for (menu of menus; track menu.path) {
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="closeNavigation()"
+      class="ctpl-mobile-nav-link"
+    >
+      Home
+    </a>
 
-    <div class="ctpl-mobile-nav-group">
 
-      <div class="ctpl-mobile-nav-row">
+    <!-- ==========================================
+         03.2 MOBILE DYNAMIC NAVIGATION
+    =========================================== -->
 
-        <!-- MAIN PAGE LINK -->
+    @for (menu of menus; track menu.path) {
 
-        <a
-          [routerLink]="menu.path"
-          routerLinkActive="active"
-          (click)="closeNavigation()"
-          class="ctpl-mobile-nav-link"
-        >
-          {{ menu.name }}
-        </a>
+      <div class="ctpl-mobile-nav-group">
 
-        <!-- EXPAND / COLLAPSE DROPDOWN -->
+        <div class="ctpl-mobile-nav-row">
 
-        @if (menu.children.length > 0) {
 
-          <button
-            type="button"
-            class="ctpl-mobile-dropdown-btn"
-            [class.open]="activeMenu === menu.path"
-            [attr.aria-expanded]="activeMenu === menu.path"
-            [attr.aria-label]="
-              'Toggle ' + menu.name + ' submenu'
-            "
-            (click)="toggleMenu(menu.path, $event)"
+          <!-- MAIN PAGE LINK -->
+
+          <a
+            [routerLink]="menu.path"
+            routerLinkActive="active"
+            (click)="closeNavigation()"
+            class="ctpl-mobile-nav-link"
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+            {{ menu.name }}
+          </a>
+
+
+          <!-- EXPAND / COLLAPSE DROPDOWN -->
+
+          @if (menu.children.length > 0) {
+
+            <button
+              type="button"
+              class="ctpl-mobile-dropdown-btn"
+              [class.open]="activeMenu === menu.path"
+              [attr.aria-expanded]="activeMenu === menu.path"
+              [attr.aria-label]="
+                'Toggle ' + menu.name + ' submenu'
+              "
+              (click)="toggleMenu(menu.path, $event)"
             >
-              <path d="M6 9L12 15L18 9"/>
-            </svg>
-          </button>
 
-        }
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
 
-      </div>
+                <path d="M6 9L12 15L18 9"/>
 
-      <!-- CHILD PAGES -->
+              </svg>
 
-      @if (
-        menu.children.length > 0 &&
-        activeMenu === menu.path
-      ) {
-
-        <div class="ctpl-mobile-submenu">
-
-          @for (child of menu.children; track child.path) {
-
-            <a
-              [routerLink]="child.path"
-              routerLinkActive="active"
-              (click)="closeNavigation()"
-              class="ctpl-mobile-submenu-link"
-            >
-              <span class="ctpl-mobile-submenu-dot"></span>
-              {{ child.name }}
-            </a>
+            </button>
 
           }
 
         </div>
 
-      }
 
-    </div>
+        <!-- ======================================
+             MOBILE CHILD PAGE LINKS
+        ======================================= -->
 
-  }
+        @if (
+          menu.children.length > 0 &&
+          activeMenu === menu.path
+        ) {
+
+          <div class="ctpl-mobile-submenu">
+
+            @for (child of menu.children; track child.path) {
+
+              <a
+                [routerLink]="child.path"
+                routerLinkActive="active"
+                (click)="closeNavigation()"
+                class="ctpl-mobile-submenu-link"
+              >
+
+                <span class="ctpl-mobile-submenu-dot"></span>
+
+                {{ child.name }}
+
+              </a>
+
+            }
+
+          </div>
+
+        }
+
+      </div>
+
+    }
 
 
-  <!-- LOGIN -->
+    <!-- ==========================================
+         03.3 MOBILE INTRA LOGIN BUTTON
 
-  <a
-    href="https://intra.containe.in"
-    class="ctpl-mobile-login"
-    (click)="closeNavigation()"
-  >
-    LOGIN
-    <span aria-hidden="true">↗</span>
-  </a>
+         SAME URL AS DESKTOP LOGIN
+    =========================================== -->
 
-</nav>
+    <a
+      href="https://dev.intra.containe.in/login"
+      class="ctpl-mobile-login"
+      target="_blank"
+      rel="noopener noreferrer"
+      (click)="closeNavigation()"
+    >
 
-  <!-- ============================================
-       03. MEGA DROPDOWN MENU
-  ============================================= -->
+      LOGIN
+
+      <span aria-hidden="true">↗</span>
+
+    </a>
+
+  </nav>
+
+
+  <!-- ==================================================
+       04. DESKTOP MEGA DROPDOWN MENU
+  =================================================== -->
 
   @for (menu of menus; track menu.path) {
 
@@ -407,34 +414,28 @@
 
 
         <!-- ======================================
-             03.1 MEGA MENU HEADING
+             04.1 MEGA MENU HEADING
         ======================================= -->
 
         <div class="mega-heading">
 
           <span class="eyebrow">
-
             CTPL / EXPLORE
-
           </span>
 
           <h2>
-
             {{ menu.name }}
-
           </h2>
 
           <p>
-
             Explore our {{ menu.name.toLowerCase() }}.
-
           </p>
 
         </div>
 
 
         <!-- ======================================
-             03.2 MEGA MENU CARDS
+             04.2 MEGA MENU CARDS
         ======================================= -->
 
         <div class="mega-grid">
@@ -451,9 +452,7 @@
               <!-- MENU ICON -->
 
               <div class="menu-icon">
-
                 ◈
-
               </div>
 
 
@@ -462,15 +461,11 @@
               <div class="menu-content">
 
                 <h3>
-
                   {{ child.name }}
-
                 </h3>
 
                 <p>
-
                   Explore {{ child.name }} and learn more.
-
                 </p>
 
               </div>
@@ -479,9 +474,7 @@
               <!-- MENU ARROW -->
 
               <span class="menu-arrow">
-
                 ↗
-
               </span>
 
             </a>
@@ -500,7 +493,7 @@
 
 
 <!-- ==================================================
-     04. DYNAMIC PAGE CONTENT
+     05. DYNAMIC PAGE CONTENT
 =================================================== -->
 
 <main class="main-content">
@@ -511,26 +504,20 @@
 
 
 <!-- ==================================================
-     GLOBAL SPECIAL OFFERS ADVERTISEMENT
+     06. GLOBAL SPECIAL OFFERS ADVERTISEMENT
 
-     Automatic Popup:
-     Homepage Only
+     Automatic Popup: Homepage Only
+     Manual Popup: Available on All Website Pages
+     Closing Animation: Golden Particle Dissolve
 
-     Manual Popup:
-     Available on All Website Pages
-
-     Closing Animation:
-     Golden Particle Dissolve
-
-     This component must remain outside router-outlet
-     to support global advertisement functionality.
+     Keep this component outside router-outlet.
 =================================================== -->
 
 <app-advertisement-popup></app-advertisement-popup>
 
 
 <!-- ==================================================
-     05. CTPL FOOTER
+     07. CTPL GLOBAL FOOTER
 =================================================== -->
 
 <footer class="main-footer">
@@ -541,7 +528,7 @@
 
 
       <!-- ========================================
-           05.1 COMPANY BRAND
+           07.1 COMPANY BRAND
       ========================================= -->
 
       <div class="footer-brand">
@@ -563,99 +550,65 @@
         <!-- COMPANY NAME -->
 
         <h3>
-
           Containe Technologies Limited
-
         </h3>
 
 
         <!-- COMPANY DESCRIPTION -->
 
         <p>
-
           Technology for connected mobility and
           intelligent transportation.
-
         </p>
 
 
         <!-- COMPANY TAGLINE -->
 
         <p class="footer-tagline">
-
           Building a safer, smarter future.
-
         </p>
 
       </div>
 
 
       <!-- ========================================
-           05.2 QUICK LINKS
+           07.2 QUICK LINKS
       ========================================= -->
 
       <div class="footer-column">
 
-        <h4>
-
-          Quick Links
-
-        </h4>
+        <h4>Quick Links</h4>
 
         <ul>
 
           <li>
-
             <a routerLink="/page/about">
-
               About Us
-
             </a>
-
           </li>
 
-
           <li>
-
             <a routerLink="/products">
-
               Products
-
             </a>
-
           </li>
 
-
           <li>
-
             <a routerLink="/services">
-
               Services
-
             </a>
-
           </li>
 
-
           <li>
-
             <a routerLink="/careers">
-
               Careers
-
             </a>
-
           </li>
 
-
           <li>
-
             <a routerLink="/blogs">
-
               Blogs
-
             </a>
-
           </li>
 
         </ul>
@@ -664,60 +617,37 @@
 
 
       <!-- ========================================
-           05.3 RESOURCES
+           07.3 RESOURCES
       ========================================= -->
 
       <div class="footer-column">
 
-        <h4>
-
-          Resources
-
-        </h4>
+        <h4>Resources</h4>
 
         <ul>
 
           <li>
-
             <a routerLink="/page/corporate-information">
-
               Investors
-
             </a>
-
           </li>
 
-
           <li>
-
             <a routerLink="/page/dealer-enquiry">
-
               Dealer Centre
-
             </a>
-
           </li>
 
-
           <li>
-
             <a routerLink="/page/customer-centre">
-
               Customer Centre
-
             </a>
-
           </li>
 
-
           <li>
-
             <a routerLink="/page/approvals-sop">
-
               Approvals &amp; SOP
-
             </a>
-
           </li>
 
         </ul>
@@ -726,21 +656,15 @@
 
 
       <!-- ========================================
-           05.4 CONTACT DETAILS
+           07.4 CONTACT DETAILS
       ========================================= -->
 
       <div class="footer-column footer-contact">
 
-        <h4>
-
-          Contact Us
-
-        </h4>
+        <h4>Contact Us</h4>
 
 
-        <!-- ======================================
-             CLICKABLE CTPL OFFICE LOCATION
-        ======================================= -->
+        <!-- CLICKABLE OFFICE LOCATION -->
 
         <address>
 
@@ -768,9 +692,7 @@
             Telangana - 500076, India.
 
 
-            <!-- ==================================
-                 GOOGLE MAPS LINK
-            =================================== -->
+            <!-- GOOGLE MAPS LINK -->
 
             <span class="ctpl-footer-map-link">
 
@@ -807,9 +729,7 @@
         </address>
 
 
-        <!-- ======================================
-             CONTACT BUTTON
-        ======================================= -->
+        <!-- CONTACT CTPL BUTTON -->
 
         <a
           routerLink="/page/customer-centre"
@@ -818,11 +738,7 @@
 
           Contact CTPL
 
-          <span>
-
-            ↗
-
-          </span>
+          <span>↗</span>
 
         </a>
 
@@ -832,23 +748,15 @@
 
 
     <!-- ==========================================
-         05.5 COPYRIGHT AND BACK TO TOP
+         07.5 COPYRIGHT AND BACK TO TOP
     =========================================== -->
 
     <div class="footer-bottom">
 
-
-      <!-- COPYRIGHT INFORMATION -->
-
       <p>
-
         © {{ currentYear }} Containe Technologies Limited.
         All Rights Reserved.
-
       </p>
-
-
-      <!-- BACK TO TOP BUTTON -->
 
       <button
         type="button"
@@ -856,11 +764,7 @@
         (click)="scrollToTop()"
       >
 
-        <span>
-
-          ↑
-
-        </span>
+        <span>↑</span>
 
         Back to Top
 
@@ -874,14 +778,14 @@
 
 
 <!-- ==================================================
-     06. CTPL FLOATING WHATSAPP
+     08. CTPL FLOATING WHATSAPP
 =================================================== -->
 
 <div class="ctpl-whatsapp-container">
 
 
   <!-- ============================================
-       06.1 WHATSAPP CONTACT POPUP
+       08.1 WHATSAPP CONTACT POPUP
   ============================================= -->
 
   @if (whatsappPopupOpen) {
@@ -889,48 +793,28 @@
     <div class="ctpl-whatsapp-popup">
 
 
-      <!-- ========================================
-           WHATSAPP POPUP HEADER
-      ========================================= -->
+      <!-- WHATSAPP POPUP HEADER -->
 
       <div class="ctpl-whatsapp-header">
 
         <div class="ctpl-whatsapp-heading">
 
-
-          <!-- CONTACT HEADER ICON -->
-
           <span class="ctpl-whatsapp-heading-icon">
-
             ☎
-
           </span>
-
-
-          <!-- CONTACT HEADER TEXT -->
 
           <div>
 
-            <h3>
+            <h3>Chat with CTPL</h3>
 
-              Chat with CTPL
-
-            </h3>
-
-            <p>
-
-              Select a department to start chatting
-
-            </p>
+            <p>Select a department to start chatting</p>
 
           </div>
 
         </div>
 
 
-        <!-- ======================================
-             CLOSE WHATSAPP POPUP
-        ======================================= -->
+        <!-- CLOSE WHATSAPP POPUP -->
 
         <button
           type="button"
@@ -938,16 +822,14 @@
           (click)="closeWhatsappPopup()"
           aria-label="Close WhatsApp contacts"
         >
-
           ×
-
         </button>
 
       </div>
 
 
       <!-- ========================================
-           06.2 SALES AND GENERAL ENQUIRIES
+           08.2 SALES AND GENERAL ENQUIRIES
       ========================================= -->
 
       <a
@@ -958,48 +840,31 @@
         (click)="closeWhatsappPopup()"
       >
 
-
-        <!-- CONTACT ICON -->
-
         <span class="ctpl-whatsapp-contact-icon">
-
           💬
-
         </span>
-
-
-        <!-- CONTACT INFORMATION -->
 
         <span class="ctpl-whatsapp-contact-info">
 
           <strong>
-
             Sales &amp; General Enquiries
-
           </strong>
 
           <small>
-
             +91 9701841216
-
           </small>
 
         </span>
 
-
-        <!-- CONTACT ARROW -->
-
         <span class="ctpl-whatsapp-contact-arrow">
-
           ↗
-
         </span>
 
       </a>
 
 
       <!-- ========================================
-           06.3 ACTIVATION AND RENEWAL
+           08.3 ACTIVATION AND RENEWAL
       ========================================= -->
 
       <a
@@ -1010,48 +875,31 @@
         (click)="closeWhatsappPopup()"
       >
 
-
-        <!-- CONTACT ICON -->
-
         <span class="ctpl-whatsapp-contact-icon">
-
           💬
-
         </span>
-
-
-        <!-- CONTACT INFORMATION -->
 
         <span class="ctpl-whatsapp-contact-info">
 
           <strong>
-
             Activation &amp; Renewal Enquiries
-
           </strong>
 
           <small>
-
             +91 9100777440
-
           </small>
 
         </span>
 
-
-        <!-- CONTACT ARROW -->
-
         <span class="ctpl-whatsapp-contact-arrow">
-
           ↗
-
         </span>
 
       </a>
 
 
       <!-- ========================================
-           06.4 CUSTOMER SUPPORT
+           08.4 CUSTOMER SUPPORT
       ========================================= -->
 
       <a
@@ -1062,41 +910,24 @@
         (click)="closeWhatsappPopup()"
       >
 
-
-        <!-- CONTACT ICON -->
-
         <span class="ctpl-whatsapp-contact-icon">
-
           💬
-
         </span>
-
-
-        <!-- CONTACT INFORMATION -->
 
         <span class="ctpl-whatsapp-contact-info">
 
           <strong>
-
             Customer Support / Device Issues
-
           </strong>
 
           <small>
-
             +91 9100830636
-
           </small>
 
         </span>
 
-
-        <!-- CONTACT ARROW -->
-
         <span class="ctpl-whatsapp-contact-arrow">
-
           ↗
-
         </span>
 
       </a>
@@ -1107,7 +938,7 @@
 
 
   <!-- ============================================
-       06.5 FLOATING WHATSAPP BUTTON
+       08.5 FLOATING WHATSAPP BUTTON
   ============================================= -->
 
   <button
@@ -1115,17 +946,17 @@
     class="ctpl-whatsapp-float"
     (click)="toggleWhatsappPopup()"
     [attr.aria-expanded]="whatsappPopupOpen"
-    [attr.aria-label]="whatsappPopupOpen
-      ? 'Close WhatsApp contacts'
-      : 'Open CTPL WhatsApp contacts'"
+    [attr.aria-label]="
+      whatsappPopupOpen
+        ? 'Close WhatsApp contacts'
+        : 'Open CTPL WhatsApp contacts'
+    "
   >
 
     @if (whatsappPopupOpen) {
 
 
-      <!-- ======================================
-           CLOSE ICON — WHEN POPUP IS OPEN
-      ======================================= -->
+      <!-- CLOSE ICON -->
 
       <svg
         class="whatsapp-close-icon"
@@ -1144,9 +975,7 @@
     } @else {
 
 
-      <!-- ======================================
-           WHATSAPP LOGO — WHEN POPUP IS CLOSED
-      ======================================= -->
+      <!-- WHATSAPP BRAND ICON -->
 
       <svg
         class="whatsapp-brand-icon"
