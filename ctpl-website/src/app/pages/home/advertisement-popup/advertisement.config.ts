@@ -1,4 +1,3 @@
-
 /* ======================================================
    CTPL ADVERTISEMENT CONFIGURATION
 ====================================================== */
@@ -47,28 +46,27 @@ export const ADVERTISEMENT_SETTINGS = {
   campaignId: 'ctpl-december-2026-v1',
 
 
-  // Initial popup appearance delay after homepage loading.
-  // 4000 = 4 seconds.
+  // Initial popup appearance delay.
+  // Starts after intro animation completes.
 
   popupDelay: 4000,
 
 
-  // Automatic popup visibility duration.
-  // After 3 seconds, popup spins and flies to Special Offers.
+  // Original automatic popup duration setting.
 
   autoPopupDuration: 3000,
 
 
-  // Animation duration for popup flying away.
+  // Original fly animation duration setting.
 
   flyAnimationDuration: 900,
 
 
   // Campaign validity in Indian Standard Time.
 
-  validUntil: '2026-12-10T23:59:59.999+05:30',
+  validUntil: '2026-12-31T23:59:59.999+05:30',
 
-  validityText: 'Valid till 10 December 2026',
+  validityText: 'Valid till 31 December 2026',
 
 
   // Original company logo.
@@ -79,7 +77,6 @@ export const ADVERTISEMENT_SETTINGS = {
   // Quotation enquiry page.
 
   enquiryRoute: '/page/dealer-enquiry'
-
 
 };
 
