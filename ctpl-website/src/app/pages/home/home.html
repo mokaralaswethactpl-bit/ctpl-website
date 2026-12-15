@@ -105,36 +105,186 @@
 
       <!-- Company Information -->
 
-      <div class="experience-info">
+      <!-- Company Information -->
 
-        <h2>
-          Recognized for technology and reliability
-        </h2>
+<div class="experience-info">
 
-        <p>
-          Vehicle safety, connected mobility and smart
-          IoT solutions.
-        </p>
+  <h2>
+    Recognized for technology and reliability
+  </h2>
+
+  <p>
+    Vehicle safety, connected mobility and smart
+    IoT solutions.
+  </p>
+
+  <!-- BSE TYPEWRITER ANIMATION -->
+
+ <div class="bse-recognition">
+
+  <span class="bse-accessible-text">
+    BSE Public SME Listed Company
+  </span>
+
+  <span class="bse-typing-visual" aria-hidden="true">
+
+    <span class="bse-emoji">📈</span>
+
+    <span class="bse-typed-text">{{ bseTypedText() }}</span>
+
+    @if (bseTypingActive()) {
+      <span class="bse-typing-cursor"></span>
+    }
+
+  </span>
+
+</div>
+
+</div>
+
+      <!-- ==========================================
+     AUTOMATIC CERTIFICATION SLIDER & DROPDOWN
+=========================================== -->
+
+<div class="experience-highlights">
+
+  <details class="certificate-dropdown">
+
+    <summary
+      class="certificate-slider"
+      aria-label="View all certifications"
+    >
+
+      <i
+        class="certificate-icon"
+        aria-hidden="true"
+      >
+        ✦
+      </i>
+
+      <!-- AUTOMATIC VERTICAL SLIDER -->
+
+      <div class="certificate-viewport">
+
+        <div class="certificate-track">
+
+          <div class="certificate-item">
+            ISO 9001:2015
+          </div>
+
+          <div class="certificate-item">
+            ISO/IEC 20000-1:2018
+          </div>
+
+          <div class="certificate-item">
+            Applicable Legal/Assessment Criteria
+          </div>
+
+          <div class="certificate-item">
+            SOC 2 Type II
+          </div>
+
+          <div class="certificate-item">
+            ISO/IEC 27001:2022
+          </div>
+
+          <!-- SEAMLESS ANIMATION LOOP -->
+
+          <div
+            class="certificate-item"
+            aria-hidden="true"
+          >
+            ISO 9001:2015
+          </div>
+
+        </div>
 
       </div>
 
+      <!-- DROPDOWN ARROW -->
 
-      <!-- Certifications -->
+      <svg
+        class="certificate-arrow"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M6 9L12 15L18 9"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
 
-      <div class="experience-highlights">
+    </summary>
 
-        <span>
-          <i aria-hidden="true">✦</i>
-          ISO 9001:2015 Certified
-        </span>
 
-        <span>
-          <i aria-hidden="true">◎</i>
-          IoT + M2M
-        </span>
+    <!-- CERTIFICATION DROPDOWN MENU -->
+
+    <div class="certificate-menu">
+
+      <div class="certificate-menu-heading">
+        CERTIFICATIONS &amp; COMPLIANCE
+      </div>
+
+      <div class="certificate-option">
+
+        <i aria-hidden="true">✓</i>
+
+        <div>ISO 9001:2015</div>
 
       </div>
 
+      <div class="certificate-option">
+
+        <i aria-hidden="true">✓</i>
+
+        <div>ISO/IEC 20000-1:2018</div>
+
+      </div>
+
+      <div class="certificate-option">
+
+        <i aria-hidden="true">✓</i>
+
+        <div>Applicable Legal/Assessment Criteria</div>
+
+      </div>
+
+      <div class="certificate-option">
+
+        <i aria-hidden="true">✓</i>
+
+        <div>SOC 2 Type II</div>
+
+      </div>
+
+      <div class="certificate-option">
+
+        <i aria-hidden="true">✓</i>
+
+        <div>ISO/IEC 27001:2022</div>
+
+      </div>
+
+    </div>
+
+  </details>
+
+
+  <!-- EXISTING IOT & M2M LABEL -->
+
+  <span class="experience-iot">
+
+    <i aria-hidden="true">◎</i>
+
+    IoT + M2M
+
+  </span>
+
+</div>
 
       <!-- About Navigation -->
 
@@ -154,6 +304,1555 @@
 
 </section>
 
+
+<!-- ==================================================
+     CTPL MARKET PRESENCE
+     TITANIUM GLASS — TWIN PLATFORMS
+     DYNAMIC CITY & LOCATION SLIDERS
+=================================================== -->
+
+<section
+  class="market-presence-home"
+  id="ctpl-market-presence"
+  #marketPresence
+>
+
+  <div class="mp-shell">
+
+    <!-- ==========================================
+         SECTION HEADING
+    =========================================== -->
+
+    <header class="mp-header">
+
+      <div class="mp-eyebrow">
+        CTPL MARKET PRESENCE
+      </div>
+
+      <h2>
+        Beyond <span>Boundaries.</span>
+      </h2>
+
+      <p>
+        Enlisted / Approved in · Connecting India to the world.
+      </p>
+
+    </header>
+
+
+    <!-- ==========================================
+         MAIN THREE COLUMN LAYOUT
+    =========================================== -->
+
+    <div class="mp-layout">
+
+
+      <!-- ========================================
+           01. DOMESTIC PRESENCE
+      ========================================= -->
+
+      <div class="mp-stat">
+
+        <small>DOMESTIC PRESENCE</small>
+
+        <strong>20+</strong>
+
+        <b>States</b>
+
+        <small>Across India</small>
+
+
+        <!-- AUTOMATIC STATES SLIDER -->
+
+        <div
+          class="mp-slider"
+          role="group"
+          aria-label="States slideshow"
+        >
+
+          <div class="mp-window">
+
+            <div
+              class="mp-track"
+              data-mp-states-track
+            >
+
+              @for (name of marketStates; track name) {
+
+                <div class="mp-slide">
+
+                  <!-- Location Icon -->
+
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#9970D6"
+                    stroke-width="1.6"
+                    aria-hidden="true"
+                  >
+
+                    <path
+                      d="M12 22S4 14 4 9
+                         A8 8 0 0 1 20 9
+                         C20 14 12 22 12 22Z"
+                    />
+
+                    <circle
+                      cx="12"
+                      cy="9"
+                      r="3"
+                    />
+
+                  </svg>
+
+                  <span>{{ name }}</span>
+
+                </div>
+
+              }
+
+            </div>
+
+          </div>
+
+
+          <!-- STATES SLIDER NAVIGATION -->
+
+          <div class="mp-nav">
+
+            <button
+              type="button"
+              data-mp-states-prev
+              aria-label="Previous state"
+            >
+              ‹
+            </button>
+
+            <span data-mp-states-count>
+              01 / 20
+            </span>
+
+            <button
+              type="button"
+              data-mp-states-next
+              aria-label="Next state"
+            >
+              ›
+            </button>
+
+          </div>
+
+
+          <!-- STATES SLIDER PROGRESS -->
+
+          <div class="mp-progress">
+
+            <i data-mp-states-progress></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ========================================
+           02. CENTRAL ANIMATED VISUAL
+      ========================================= -->
+
+      <div class="mp-visual">
+
+        <svg
+          class="mp-svg"
+          viewBox="0 0 460 485"
+          role="img"
+          aria-label="Floating Earth, changing miniature cities, CTPL truck and aircraft"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+
+
+          <!-- ====================================
+               SVG GRADIENT DEFINITIONS
+          ===================================== -->
+
+          <defs>
+
+
+            <!-- EARTH GRADIENT -->
+
+            <radialGradient
+              id="ctsEarth"
+              cx="25%"
+              cy="18%"
+              r="85%"
+            >
+
+              <stop stop-color="#F6EFFF"/>
+
+              <stop
+                offset=".4"
+                stop-color="#BFA3E9"
+              />
+
+              <stop
+                offset=".8"
+                stop-color="#9871D1"
+              />
+
+              <stop
+                offset="1"
+                stop-color="#654099"
+              />
+
+            </radialGradient>
+
+
+            <!-- GLOBE GLASS REFLECTION -->
+
+            <radialGradient
+              id="ctsGloss"
+              cx="25%"
+              cy="15%"
+              r="85%"
+            >
+
+              <stop
+                stop-color="#FFFFFF"
+                stop-opacity=".4"
+              />
+
+              <stop
+                offset=".6"
+                stop-color="#FFFFFF"
+                stop-opacity="0"
+              />
+
+            </radialGradient>
+
+
+            <!-- TITANIUM PLATFORM -->
+
+            <linearGradient
+              id="ctsBase"
+              x2="0%"
+              y2="100%"
+            >
+
+              <stop stop-color="#FFFFFF"/>
+
+              <stop
+                offset=".5"
+                stop-color="#E4D8F3"
+              />
+
+              <stop
+                offset="1"
+                stop-color="#B398D8"
+              />
+
+            </linearGradient>
+
+
+            <!-- CITY ROAD -->
+
+            <linearGradient
+              id="ctsRoad"
+              x2="0%"
+              y2="100%"
+            >
+
+              <stop stop-color="#8875A4"/>
+
+              <stop
+                offset="1"
+                stop-color="#65517F"
+              />
+
+            </linearGradient>
+
+
+            <!-- TRUCK CARGO CONTAINER -->
+
+            <linearGradient
+              id="ctsCargo"
+              x2="0%"
+              y2="100%"
+            >
+
+              <stop stop-color="#FFFFFF"/>
+
+              <stop
+                offset=".6"
+                stop-color="#F1E9FC"
+              />
+
+              <stop
+                offset="1"
+                stop-color="#CBB4E9"
+              />
+
+            </linearGradient>
+
+
+            <!-- TRUCK DRIVER CABIN -->
+
+            <linearGradient
+              id="ctsCab"
+              x2="0%"
+              y2="100%"
+            >
+
+              <stop stop-color="#B99BF7"/>
+
+              <stop
+                offset=".45"
+                stop-color="#7C3AED"
+              />
+
+              <stop
+                offset="1"
+                stop-color="#45157C"
+              />
+
+            </linearGradient>
+
+
+            <!-- TRUCK WINDOW GLASS -->
+
+            <linearGradient
+              id="ctsGlass"
+              x2="0%"
+              y2="100%"
+            >
+
+              <stop stop-color="#B6C9EE"/>
+
+              <stop
+                offset="1"
+                stop-color="#2B2444"
+              />
+
+            </linearGradient>
+
+
+            <!-- METALLIC PURPLE AIRCRAFT -->
+
+            <linearGradient
+              id="ctsFlight"
+              x2="0%"
+              y2="100%"
+            >
+
+              <stop stop-color="#D8C4FF"/>
+
+              <stop
+                offset=".4"
+                stop-color="#8B5CF6"
+              />
+
+              <stop
+                offset="1"
+                stop-color="#4C1D95"
+              />
+
+            </linearGradient>
+
+
+            <!-- GLOBE CLIPPING AREA -->
+
+            <clipPath id="ctsEarthClip">
+
+              <circle
+                cx="230"
+                cy="181"
+                r="100"
+              />
+
+            </clipPath>
+
+
+            <!-- TRUCK CLIPPING AREA -->
+
+            <clipPath id="ctsTruckClip">
+
+              <rect
+                x="34"
+                y="290"
+                width="392"
+                height="112"
+              />
+
+            </clipPath>
+
+
+            <!-- GLOBE SHADOW -->
+
+            <filter
+              id="ctsShadow"
+              x="-30%"
+              y="-30%"
+              width="160%"
+              height="170%"
+            >
+
+              <feDropShadow
+                dx="0"
+                dy="5"
+                stdDeviation="5"
+                flood-color="#654099"
+                flood-opacity=".2"
+              />
+
+            </filter>
+
+
+            <!-- VEHICLE SHADOW -->
+
+            <filter
+              id="ctsVehicle"
+              x="-50%"
+              y="-50%"
+              width="200%"
+              height="200%"
+            >
+
+              <feDropShadow
+                dx="0"
+                dy="2"
+                stdDeviation="2"
+                flood-color="#625078"
+                flood-opacity=".25"
+              />
+
+            </filter>
+
+          </defs>
+
+
+          <!-- ====================================
+               03. INTERNATIONAL FLIGHT ORBIT
+          ===================================== -->
+
+          <ellipse
+            cx="230"
+            cy="112"
+            rx="184"
+            ry="55"
+            fill="none"
+            stroke="#C09A47"
+            stroke-width="1.5"
+            stroke-dasharray="3 6"
+          />
+
+
+          <!-- ====================================
+               04. UPPER TITANIUM PLATFORM
+          ===================================== -->
+
+          <!-- Platform Shadow -->
+
+          <ellipse
+            cx="230"
+            cy="284"
+            rx="110"
+            ry="17"
+            fill="#C6B0E3"
+            opacity=".35"
+          />
+
+
+          <!-- Platform Side Surface -->
+
+          <path
+            d="M120 278V288
+               A110 17 0 0 0 340 288
+               V278"
+            fill="url(#ctsBase)"
+            stroke="#C7B4E5"
+          />
+
+
+          <!-- Platform Top Surface -->
+
+          <ellipse
+            cx="230"
+            cy="278"
+            rx="110"
+            ry="17"
+            fill="#FCF8FF"
+            stroke="#D7C5EF"
+          />
+
+
+          <!-- Inner Platform Ring -->
+
+          <ellipse
+            cx="230"
+            cy="278"
+            rx="78"
+            ry="10"
+            fill="#E7D9FA"
+            stroke="#FFFFFF"
+          />
+
+
+          <!-- ====================================
+               05. FLOATING EARTH
+          ===================================== -->
+
+          <g class="mp-float">
+
+
+            <!-- Outer Globe Border -->
+
+            <circle
+              cx="230"
+              cy="181"
+              r="104"
+              fill="#E7D8FA"
+            />
+
+
+            <!-- Main Globe -->
+
+            <circle
+              cx="230"
+              cy="181"
+              r="100"
+              fill="url(#ctsEarth)"
+              stroke="#FFFFFF"
+              stroke-width="2"
+              filter="url(#ctsShadow)"
+            />
+
+
+            <!-- World Map -->
+
+            <g clip-path="url(#ctsEarthClip)">
+
+              <g
+                data-market-map
+                class="mp-map"
+                fill="#F2E7FF"
+                fill-opacity=".55"
+                stroke="#EEE3FC"
+                stroke-width=".6"
+              >
+
+                <!-- Continents -->
+
+                <path
+                  d="M125 139
+                     L154 100
+                     187 112
+                     203 102
+                     214 138
+                     188 162
+                     172 182
+                     146 164Z
+
+                     M164 191
+                     L195 186
+                     215 213
+                     192 251
+                     178 275
+                     167 245Z
+
+                     M225 131
+                     L255 102
+                     291 109
+                     338 136
+                     313 161
+                     283 164
+                     267 195
+                     250 167
+                     230 155Z
+
+                     M230 171
+                     L261 168
+                     281 196
+                     258 235
+                     239 257Z
+
+                     M290 246
+                     L317 234
+                     339 259
+                     317 271Z"
+                />
+
+
+                <!-- Vertical Globe Grid -->
+
+                <g
+                  fill="none"
+                  stroke="#FFFFFF"
+                  stroke-opacity=".5"
+                >
+
+                  <ellipse
+                    cx="230"
+                    cy="181"
+                    rx="72"
+                    ry="100"
+                  />
+
+                  <ellipse
+                    cx="230"
+                    cy="181"
+                    rx="34"
+                    ry="100"
+                  />
+
+                  <path d="M230 81V281"/>
+
+                </g>
+
+              </g>
+
+
+              <!-- Horizontal Globe Grid -->
+
+              <g
+                fill="none"
+                stroke="#FFFFFF"
+                stroke-opacity=".6"
+                stroke-width=".8"
+              >
+
+                <ellipse
+                  cx="230"
+                  cy="181"
+                  rx="100"
+                  ry="63"
+                />
+
+                <ellipse
+                  cx="230"
+                  cy="181"
+                  rx="100"
+                  ry="30"
+                />
+
+                <path d="M130 181H330"/>
+
+              </g>
+
+
+              <!-- Glossy Globe Reflection -->
+
+              <circle
+                cx="230"
+                cy="181"
+                r="100"
+                fill="url(#ctsGloss)"
+              />
+
+            </g>
+
+
+            <!-- ==================================
+                 ACTIVE STATE POPUP
+            =================================== -->
+
+            <rect
+              x="156"
+              y="150"
+              width="148"
+              height="39"
+              rx="7"
+              fill="#FFFFFF"
+              stroke="#D9C9EE"
+            />
+
+
+            <text
+              x="230"
+              y="163"
+              text-anchor="middle"
+              font-size="7"
+              letter-spacing="1.2"
+              fill="#9274B7"
+            >
+              DOMESTIC LOCATION
+            </text>
+
+
+            <!-- Dynamic State Name -->
+
+            <text
+              data-market-state
+              x="230"
+              y="179"
+              text-anchor="middle"
+              font-size="12"
+              font-weight="bold"
+              fill="#4C1D95"
+            >
+              Andhra Pradesh
+            </text>
+
+
+            <!-- Location Pin -->
+
+            <path
+              d="M230 220
+                 Q213 198 230 198
+                 Q247 198 230 220Z"
+              fill="#7C3AED"
+              stroke="#FFFFFF"
+            />
+
+            <circle
+              cx="230"
+              cy="205"
+              r="3"
+              fill="#FFFFFF"
+            />
+
+          </g>
+
+
+          <!-- ====================================
+               06. GOLDEN AIRCRAFT TRAIL
+          ===================================== -->
+
+          <path
+            data-market-trail
+            fill="none"
+            stroke="#C09A47"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+
+
+          <!-- INTERNATIONAL DESTINATION LABELS -->
+
+          <g data-market-labels></g>
+
+
+          <!-- ====================================
+               07. PREMIUM AIRCRAFT
+          ===================================== -->
+
+          <g
+            data-market-plane
+            transform="translate(230 57)"
+          >
+
+            <g transform="scale(.72)">
+
+
+              <!-- Aircraft Wings -->
+
+              <path
+                d="M8 -4
+                   L-9 -24
+                   H-15
+                   L-8 -4Z
+
+                   M8 4
+                   L-9 24
+                   H-15
+                   L-8 4Z"
+                fill="url(#ctsFlight)"
+                stroke="#6841AE"
+                stroke-width=".8"
+              />
+
+
+              <!-- Aircraft Tail -->
+
+              <path
+                d="M-20 -3
+                   L-29 -11
+                   H-33
+                   L-28 -1Z
+
+                   M-20 3
+                   L-29 11
+                   H-33
+                   L-28 1Z"
+                fill="#6D28D9"
+              />
+
+
+              <!-- Left Engine -->
+
+              <rect
+                x="-7"
+                y="-13"
+                width="15"
+                height="6"
+                rx="3"
+                fill="#5B21B6"
+                stroke="#CCB3F4"
+              />
+
+
+              <!-- Right Engine -->
+
+              <rect
+                x="-7"
+                y="7"
+                width="15"
+                height="6"
+                rx="3"
+                fill="#5B21B6"
+                stroke="#CCB3F4"
+              />
+
+
+              <!-- Aircraft Main Body -->
+
+              <path
+                d="M31 0
+                   Q26 -5 16 -5
+                   H-16
+                   Q-24 -4 -32 0
+                   Q-24 4 -16 5
+                   H16
+                   Q26 5 31 0Z"
+                fill="url(#ctsFlight)"
+                stroke="#6841AE"
+                stroke-width=".8"
+              />
+
+
+              <!-- Cockpit -->
+
+              <path
+                d="M20 -3
+                   Q27 0 20 3
+                   L22 0Z"
+                fill="#302044"
+              />
+
+
+              <!-- Aircraft Body Reflection -->
+
+              <path
+                d="M-20 0H17"
+                stroke="#F4EAFF"
+                stroke-width="1.4"
+              />
+
+
+              <!-- Aircraft Navigation Lights -->
+
+              <circle
+                cx="-12"
+                cy="-23"
+                r="1.5"
+                fill="#FCA5A5"
+              />
+
+              <circle
+                cx="-12"
+                cy="23"
+                r="1.5"
+                fill="#86EFAC"
+              />
+
+            </g>
+
+          </g>
+
+
+          <!-- ====================================
+               08. LOWER TITANIUM CITY PLATFORM
+          ===================================== -->
+
+
+          <!-- Lower Platform Shadow -->
+
+          <ellipse
+            cx="230"
+            cy="428"
+            rx="193"
+            ry="18"
+            fill="#CBB6E7"
+            opacity=".35"
+          />
+
+
+          <!-- Lower Platform Side -->
+
+          <path
+            d="M28 385
+               V402
+               Q28 420 230 426
+               Q432 420 432 402
+               V385"
+            fill="url(#ctsBase)"
+            stroke="#C4ACDF"
+          />
+
+
+          <!-- Lower Platform Top -->
+
+          <ellipse
+            cx="230"
+            cy="385"
+            rx="202"
+            ry="28"
+            fill="#F8F3FF"
+            stroke="#D6C4ED"
+          />
+
+
+          <!-- ====================================
+               09. DYNAMIC CITY BUILDINGS
+
+               Both layers are generated through
+               home.ts for smooth transitions.
+          ===================================== -->
+
+          <g
+            data-mp-city-a
+            class="mp-city-layer"
+            opacity="1"
+          ></g>
+
+          <g
+            data-mp-city-b
+            class="mp-city-layer"
+            opacity="0"
+          ></g>
+
+
+          <!-- City Footpath -->
+
+          <rect
+            x="35"
+            y="365"
+            width="390"
+            height="8"
+            rx="3"
+            fill="#E7DCED"
+          />
+
+
+          <!-- ====================================
+               10. STRAIGHT CITY ROAD
+          ===================================== -->
+
+          <rect
+            x="34"
+            y="373"
+            width="392"
+            height="28"
+            rx="4"
+            fill="url(#ctsRoad)"
+          />
+
+
+          <!-- Road Boundaries -->
+
+          <path
+            d="M35 376H425
+               M35 398H425"
+            stroke="#E8DFF3"
+            stroke-width=".8"
+          />
+
+
+          <!-- Road Centre Marking -->
+
+          <path
+            d="M35 387H425"
+            stroke="#FFFFFF"
+            stroke-width="1.5"
+            stroke-dasharray="9 10"
+          />
+
+
+          <!-- ====================================
+               11. PREMIUM CTPL TRUCK
+          ===================================== -->
+
+          <g clip-path="url(#ctsTruckClip)">
+
+            <g
+              data-market-truck
+              transform="translate(120 391)"
+              filter="url(#ctsVehicle)"
+            >
+
+              <g transform="scale(.86) translate(0 -18)">
+
+
+                <!-- Truck Shadow -->
+
+                <ellipse
+                  cx="0"
+                  cy="15"
+                  rx="38"
+                  ry="3.5"
+                  fill="#38234E"
+                  opacity=".18"
+                />
+
+
+                <!-- Cargo Container -->
+
+                <rect
+                  x="-38"
+                  y="-16"
+                  width="49"
+                  height="27"
+                  rx="2.5"
+                  fill="url(#ctsCargo)"
+                  stroke="#9276B8"
+                  stroke-width=".8"
+                />
+
+
+                <!-- Container Top Surface -->
+
+                <path
+                  d="M-37 -15
+                     L-32 -20
+                     H13
+                     L10 -15Z"
+                  fill="#FFFFFF"
+                  stroke="#CBBBE5"
+                  stroke-width=".6"
+                />
+
+
+                <!-- Container Bottom Purple Strip -->
+
+                <path
+                  d="M-38 6H11V10H-38Z"
+                  fill="#4C1D95"
+                />
+
+
+                <!-- Container Upper Purple Strip -->
+
+                <path
+                  d="M-38 -13H11"
+                  stroke="#7C3AED"
+                  stroke-width="1.2"
+                />
+
+
+                <!-- Container Vertical Detailing -->
+
+                <path
+                  d="M-33 -11V5
+                     M-28 -11V5
+                     M-23 -11V5
+                     M-18 -11V5
+                     M-13 -11V5
+                     M-8 -11V5
+                     M-3 -11V5
+                     M2 -11V5
+                     M7 -11V5"
+                  stroke="#CAB9E0"
+                  stroke-width=".35"
+                />
+
+
+                <!-- Metallic Container Reflection -->
+
+                <path
+                  d="M-36 5
+                     L-23 -12
+                     H-12
+                     L-26 5Z"
+                  fill="#A78BFA"
+                  opacity=".25"
+                />
+
+
+                <!-- =================================
+                     CTPL TRUCK BRANDING
+                ================================== -->
+
+                <g data-market-brand>
+
+                  <rect
+                    x="-32"
+                    y="-10"
+                    width="37"
+                    height="14"
+                    rx="2"
+                    fill="#FFFFFF"
+                    opacity=".9"
+                  />
+
+                  <text
+                    x="-13.5"
+                    y="-.5"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="900"
+                    font-style="italic"
+                    fill="#4C1D95"
+                  >
+                    CTPL
+                  </text>
+
+                  <text
+                    x="-13.5"
+                    y="3"
+                    text-anchor="middle"
+                    font-size="2.8"
+                    font-weight="bold"
+                    fill="#6D28D9"
+                  >
+                    CONTAINE TECHNOLOGIES
+                  </text>
+
+                </g>
+
+
+                <!-- Truck Chassis -->
+
+                <rect
+                  x="9"
+                  y="6"
+                  width="27"
+                  height="6"
+                  rx="1"
+                  fill="#29183E"
+                />
+
+
+                <!-- Driver Cabin -->
+
+                <path
+                  d="M13 -9
+                     L17 -17
+                     H27
+                     Q31 -17 32 -12
+                     L37 -1
+                     38 11
+                     H13Z"
+                  fill="url(#ctsCab)"
+                  stroke="#4C1D95"
+                  stroke-width=".8"
+                />
+
+
+                <!-- Driver Cabin Window -->
+
+                <path
+                  d="M17 -14
+                     L27 -14
+                     32 -5
+                     H17Z"
+                  fill="url(#ctsGlass)"
+                  stroke="#C4B5FD"
+                  stroke-width=".6"
+                />
+
+
+                <!-- Front Window -->
+
+                <path
+                  d="M33 -5
+                     L37 -1
+                     V4
+                     H33Z"
+                  fill="#392452"
+                />
+
+
+                <!-- Driver Door -->
+
+                <path
+                  d="M19 -3
+                     V7
+                     H30
+                     V-3"
+                  stroke="#53259E"
+                  stroke-width=".65"
+                  fill="none"
+                />
+
+
+                <!-- Driver Door Handle -->
+
+                <rect
+                  x="20"
+                  y="-1"
+                  width="4"
+                  height="1"
+                  rx=".5"
+                  fill="#E4D5FC"
+                />
+
+
+                <!-- Cabin Decorative Line -->
+
+                <path
+                  d="M15 6H37"
+                  stroke="#C4B5FD"
+                />
+
+
+                <!-- Front Headlight -->
+
+                <rect
+                  x="34"
+                  y="5"
+                  width="5"
+                  height="3"
+                  rx=".6"
+                  fill="#FFF5CB"
+                />
+
+
+                <!-- Front Bumper -->
+
+                <rect
+                  x="34"
+                  y="9"
+                  width="5"
+                  height="2"
+                  rx=".5"
+                  fill="#C9B8E1"
+                />
+
+
+                <!-- Rear Light -->
+
+                <rect
+                  x="-39"
+                  y="6"
+                  width="2"
+                  height="3"
+                  fill="#DC5270"
+                />
+
+
+                <!-- Lower Chassis Line -->
+
+                <path
+                  d="M-38 11H36"
+                  stroke="#372744"
+                  stroke-width="2.5"
+                />
+
+
+                <!-- =================================
+                     TRUCK WHEELS
+                ================================== -->
+
+                <g
+                  fill="#21172B"
+                  stroke="#51415F"
+                  stroke-width=".7"
+                >
+
+                  <circle
+                    cx="-28"
+                    cy="12"
+                    r="5.4"
+                  />
+
+                  <circle
+                    cx="-16"
+                    cy="12"
+                    r="5.4"
+                  />
+
+                  <circle
+                    cx="26"
+                    cy="12"
+                    r="5.4"
+                  />
+
+                </g>
+
+
+                <!-- Rear Wheel 01 -->
+
+                <g class="market-home-wheel">
+
+                  <circle
+                    cx="-28"
+                    cy="12"
+                    r="2.8"
+                    fill="#D5CEDD"
+                  />
+
+                  <path
+                    d="M-30 12H-26
+                       M-28 10V14"
+                    stroke="#6E607C"
+                    stroke-width=".8"
+                  />
+
+                </g>
+
+
+                <!-- Rear Wheel 02 -->
+
+                <g class="market-home-wheel">
+
+                  <circle
+                    cx="-16"
+                    cy="12"
+                    r="2.8"
+                    fill="#D5CEDD"
+                  />
+
+                  <path
+                    d="M-18 12H-14
+                       M-16 10V14"
+                    stroke="#6E607C"
+                    stroke-width=".8"
+                  />
+
+                </g>
+
+
+                <!-- Front Wheel -->
+
+                <g class="market-home-wheel">
+
+                  <circle
+                    cx="26"
+                    cy="12"
+                    r="2.8"
+                    fill="#D5CEDD"
+                  />
+
+                  <path
+                    d="M24 12H28
+                       M26 10V14"
+                    stroke="#6E607C"
+                    stroke-width=".8"
+                  />
+
+                </g>
+
+              </g>
+
+            </g>
+
+          </g>
+
+
+          <!-- ====================================
+               12. ACTIVE CITY NETWORK LABEL
+          ===================================== -->
+
+          <text
+            data-mp-city-name
+            x="230"
+            y="414"
+            text-anchor="middle"
+            font-size="8"
+            letter-spacing="1.6"
+            fill="#674794"
+            font-weight="bold"
+          >
+            ANDHRA PRADESH · CITY NETWORK
+          </text>
+
+
+          <!-- ====================================
+               13. ACTIVE INTERNATIONAL MARKET
+          ===================================== -->
+
+          <!-- Market Label Background -->
+
+          <rect
+            x="144"
+            y="445"
+            width="172"
+            height="24"
+            rx="12"
+            fill="#FFFFFF"
+            stroke="#D7C5EF"
+          />
+
+
+          <!-- Golden Indicator -->
+
+          <circle
+            cx="156"
+            cy="457"
+            r="2.8"
+            fill="#C09A47"
+          />
+
+
+          <!-- Dynamic International Market -->
+
+          <text
+            data-mp-market
+            x="235"
+            y="461"
+            text-anchor="middle"
+            font-size="10"
+            fill="#8B6B2E"
+          >
+            International · Europe
+          </text>
+
+        </svg>
+
+      </div>
+
+
+      <!-- ========================================
+           14. INTERNATIONAL PRESENCE
+      ========================================= -->
+
+      <div class="mp-stat">
+
+        <small>GLOBAL PRESENCE</small>
+
+        <strong>5+</strong>
+
+        <b>Countries</b>
+
+        <small>Across the Globe</small>
+
+
+        <!-- AUTOMATIC COUNTRIES SLIDER -->
+
+        <div
+          class="mp-slider"
+          role="group"
+          aria-label="Countries slideshow"
+        >
+
+          <div class="mp-window">
+
+            <div
+              class="mp-track"
+              data-mp-countries-track
+            >
+
+              @for (name of marketCountries; track name) {
+
+                <div class="mp-slide">
+
+
+                  <!-- International Globe Icon -->
+
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#9970D6"
+                    stroke-width="1.6"
+                    aria-hidden="true"
+                  >
+
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="9"
+                    />
+
+                    <ellipse
+                      cx="12"
+                      cy="12"
+                      rx="4"
+                      ry="9"
+                    />
+
+                    <path
+                      d="M3 12H21
+                         M5 7H19
+                         M5 17H19"
+                    />
+
+                  </svg>
+
+
+                  <!-- Country Name -->
+
+                  <span>{{ name }}</span>
+
+                </div>
+
+              }
+
+            </div>
+
+          </div>
+
+
+          <!-- COUNTRIES SLIDER NAVIGATION -->
+
+          <div class="mp-nav">
+
+            <button
+              type="button"
+              data-mp-countries-prev
+              aria-label="Previous international destination"
+            >
+              ‹
+            </button>
+
+            <span data-mp-countries-count>
+              01 / 05
+            </span>
+
+            <button
+              type="button"
+              data-mp-countries-next
+              aria-label="Next international destination"
+            >
+              ›
+            </button>
+
+          </div>
+
+
+          <!-- COUNTRIES SLIDER PROGRESS -->
+
+          <div class="mp-progress">
+
+            <i data-mp-countries-progress></i>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         15. NETWORK LEGEND
+    =========================================== -->
+
+    <div class="mp-legend">
+
+      <span>
+
+        <i></i>
+
+        National road network
+
+      </span>
+
+      <span>
+
+        <i></i>
+
+        International air network
+
+      </span>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ==================================================
+     END — TITANIUM GLASS MARKET PRESENCE
+=================================================== -->
 
 <!-- ==================================================
      03. PRODUCT PORTFOLIO
@@ -1279,6 +2978,8 @@
   </div>
 
 </section>
+
+
 
 
 <!-- ==================================================

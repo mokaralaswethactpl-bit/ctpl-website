@@ -7173,3 +7173,2822 @@ section.stat-strip .experience-about:hover {
   font-weight: 800;
   letter-spacing: 0.8px;
 }
+
+/* ======================================================
+   14. BSE PUBLIC SME LISTED COMPANY
+   FAST TYPEWRITER ANIMATION
+====================================================== */
+
+.experience-info .bse-recognition {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 24px;
+
+  margin-top: 10px;
+  padding: 0;
+
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 16px;
+  font-weight: 700 !important;
+
+  line-height: 1.5;
+  letter-spacing: 0;
+
+  color: #7C3AED;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+
+/* TYPEWRITER TEXT */
+
+.bse-typing-visual {
+  display: block;
+}
+
+.bse-typed-text {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: 700 !important;
+  color: inherit !important;
+}
+
+
+/* BLINKING CURSOR */
+
+.bse-typing-cursor {
+  display: inline-block;
+
+  width: 2px;
+  height: 16px;
+
+  margin-left: 2px;
+
+  vertical-align: -2px;
+
+  background: #7C3AED;
+
+  animation: ctplBseCursorBlink .6s step-end infinite;
+}
+
+
+/* CURSOR KEYFRAMES */
+
+@keyframes ctplBseCursorBlink {
+
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+}
+
+
+/* ACCESSIBILITY TEXT */
+
+.bse-accessible-text {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 1050px) {
+
+  .experience-info .bse-recognition {
+    font-size: 15px;
+  }
+
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 767px) {
+
+  .experience-info .bse-recognition {
+    font-size: 14px;
+
+    min-height: 42px;
+    margin-top: 8px;
+  }
+
+  .bse-typing-cursor {
+    height: 14px;
+  }
+
+}
+
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 380px) {
+
+  .experience-info .bse-recognition {
+    font-size: 13px;
+  }
+
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bse-typing-cursor {
+    display: none;
+    animation: none;
+  }
+
+}
+
+.bse-emoji {
+  display: inline-block;
+  font-size: 18px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+@media (max-width: 767px) {
+  .bse-emoji {
+    font-size: 16px;
+    margin-right: 4px;
+  }
+}
+
+/* ======================================================
+   END — BSE TYPEWRITER ANIMATION
+====================================================== */
+
+/* =========================================================
+   CTPL MARKET PRESENCE
+   TITANIUM GLASS — TWIN PLATFORMS
+
+   Primary Colour: #7C3AED
+   Theme: Premium Titanium Glass
+   Mode: Light
+
+   01. Section Container
+   02. Section Heading
+   03. Three Column Layout
+   04. Domestic & International Cards
+   05. Floating Earth
+   06. Dynamic City Buildings
+   07. Vehicle Animations
+   08. Location Sliders
+   09. Slider Navigation
+   10. Progress Indicators
+   11. Network Legend
+   12. Responsive Design
+   13. Accessibility
+========================================================= */
+
+.market-presence-home {
+
+  --mp-primary: #7C3AED;
+  --mp-primary-dark: #4C1D95;
+  --mp-heading: #241438;
+  --mp-text: #665D78;
+  --mp-border: #E4D7F4;
+  --mp-gold: #C09A47;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+
+  padding: 12px 24px 40px;
+
+  background: #FAF8FF;
+
+  color: var(--mp-heading);
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  text-align: center;
+
+  color-scheme: light;
+
+  box-sizing: border-box;
+
+
+  *,
+  *::before,
+  *::after {
+
+    box-sizing: border-box;
+
+  }
+
+
+  /* =====================================================
+     01. MAIN TITANIUM GLASS CONTAINER
+  ===================================================== */
+
+  .mp-shell {
+
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    max-width: 1320px;
+
+    margin: 0 auto;
+
+    padding: 32px 38px 26px;
+
+    background: radial-gradient(
+      ellipse at 50% 55%,
+      #E5D6FA 0%,
+      #F8F4FF 62%,
+      #FFFFFF 100%
+    );
+
+    border: 1px solid #E4D7F4;
+
+    border-radius: 22px;
+
+    box-shadow:
+      0 18px 45px rgba(91, 48, 145, .055),
+      inset 0 1px 0 rgba(255, 255, 255, .95);
+
+    overflow: hidden;
+
+  }
+
+
+  /* =====================================================
+     02. SECTION HEADING
+  ===================================================== */
+
+  .mp-header {
+
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+
+    margin: 0 auto 8px;
+
+    text-align: center;
+
+  }
+
+
+  /* EYEBROW */
+
+  .mp-eyebrow {
+
+    display: block;
+
+    margin: 0 0 12px;
+
+    color: #7950B5;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    letter-spacing: 2.5px;
+
+    text-transform: uppercase;
+
+  }
+
+
+  /* MAIN HEADING */
+
+  .mp-header h2 {
+
+    display: block;
+
+    margin: 14px 0 9px;
+
+    color: #241438;
+
+    font-size: clamp(30px, 4.2vw, 52px);
+
+    font-weight: 900;
+
+    line-height: 1.08;
+
+    letter-spacing: -2px;
+
+  }
+
+
+  .mp-header h2 span {
+
+    display: inline;
+
+    color: #7C3AED;
+
+    font-weight: inherit;
+
+    font-style: normal;
+
+  }
+
+
+  /* SECTION SUBTITLE */
+
+  .mp-header p {
+
+    max-width: 680px;
+
+    margin: 0 auto;
+
+    color: #665D78;
+
+    font-size: 12px;
+
+    font-weight: 400;
+
+    line-height: 1.6;
+
+  }
+
+
+  /* =====================================================
+     03. THREE COLUMN LAYOUT
+
+     LEFT   : DOMESTIC PRESENCE
+     CENTER : GLOBE & CITY
+     RIGHT  : GLOBAL PRESENCE
+  ===================================================== */
+
+  .mp-layout {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 23fr)
+      minmax(0, 54fr)
+      minmax(0, 23fr);
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0;
+
+    width: 100%;
+
+    margin: 0 auto;
+
+  }
+
+
+  /* =====================================================
+     04. DOMESTIC & INTERNATIONAL STATISTIC CARDS
+  ===================================================== */
+
+  .mp-stat {
+
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    justify-self: center;
+
+    width: 100%;
+
+    max-width: 250px;
+
+    min-width: 0;
+
+    padding: 24px 14px 16px;
+
+    background: rgba(255, 255, 255, .79);
+
+    border: 1px solid #FFFFFF;
+
+    border-radius: 15px;
+
+    box-shadow:
+      0 12px 25px rgba(98, 58, 155, .075),
+      inset 0 1px 0 rgba(255, 255, 255, .95);
+
+    -webkit-backdrop-filter: blur(14px);
+
+    backdrop-filter: blur(14px);
+
+  }
+
+
+  /* STATISTIC CARD LABEL */
+
+  .mp-stat > small {
+
+    display: block;
+
+    margin: 0;
+
+    color: #665D78;
+
+    font-size: 11px;
+
+    font-weight: 400;
+
+    line-height: 1.5;
+
+  }
+
+
+  .mp-stat > small:first-child {
+
+    color: #7950B5;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+  }
+
+
+  /* 20+ AND 5+ NUMBERS */
+
+  .mp-stat > strong {
+
+    display: block;
+
+    margin: 12px 0 7px;
+
+    color: #7C3AED;
+
+    font-size: clamp(40px, 5vw, 64px);
+
+    font-weight: 900;
+
+    line-height: 1;
+
+    letter-spacing: -3px;
+
+    font-variant-numeric: tabular-nums;
+
+  }
+
+
+  /* STATES AND COUNTRIES TEXT */
+
+  .mp-stat > b {
+
+    display: block;
+
+    margin: 5px 0;
+
+    color: #241438;
+
+    font-size: 17px;
+
+    font-weight: 750;
+
+    line-height: 1.4;
+
+  }
+
+
+  /* =====================================================
+     05. CENTRAL FLOATING EARTH VISUAL
+  ===================================================== */
+
+  .mp-visual {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    max-width: 540px;
+
+    min-width: 0;
+
+    margin: 0 auto;
+
+    overflow: visible;
+
+  }
+
+
+  /* MAIN SVG */
+
+  .mp-svg {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    height: auto;
+
+    overflow: visible;
+
+    flex-shrink: 0;
+
+    shape-rendering: geometricPrecision;
+
+    text-rendering: optimizeLegibility;
+
+  }
+
+
+  /* SVG TEXT */
+
+  .mp-svg text {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    user-select: none;
+
+    -webkit-user-select: none;
+
+  }
+
+
+  /* GLOBE ROTATES WHEN STATE CHANGES */
+
+  .mp-map,
+  [data-market-map] {
+
+    transition:
+      transform .85s cubic-bezier(
+        .22,
+        1,
+        .36,
+        1
+      );
+
+    will-change: transform;
+
+  }
+
+
+  /* FLOATING EARTH ANIMATION */
+
+  .mp-float {
+
+    animation:
+      mpFloat
+      6s
+      ease-in-out
+      infinite;
+
+    will-change: transform;
+
+  }
+
+
+  /* STATE NAME */
+
+  [data-market-state] {
+
+    font-weight: 700;
+
+    pointer-events: none;
+
+  }
+
+
+  /* INTERNATIONAL DESTINATION LABELS */
+
+  [data-market-labels] {
+
+    visibility: visible;
+
+    opacity: 1;
+
+    pointer-events: none;
+
+  }
+
+
+  [data-market-labels] rect {
+
+    transition:
+      fill .3s ease,
+      stroke .3s ease;
+
+  }
+
+
+  [data-market-labels] circle {
+
+    transition:
+      r .3s ease,
+      fill .3s ease;
+
+  }
+
+
+  /* =====================================================
+     06. DYNAMIC STATE CITY BUILDINGS
+  ===================================================== */
+
+  .mp-city-layer {
+
+    transition: opacity .6s ease;
+
+    pointer-events: none;
+
+    will-change: opacity;
+
+  }
+
+
+  [data-mp-city-a],
+  [data-mp-city-b] {
+
+    transform-origin: center;
+
+  }
+
+
+  /* ACTIVE CITY NETWORK TEXT */
+
+  [data-mp-city-name] {
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.6px;
+
+    fill: #674794;
+
+  }
+
+
+  /* =====================================================
+     07. PREMIUM CTPL TRUCK ANIMATION
+  ===================================================== */
+
+  [data-market-truck] {
+
+    pointer-events: none;
+
+    will-change: transform;
+
+  }
+
+
+  [data-market-brand] {
+
+    pointer-events: none;
+
+  }
+
+
+  /* TRUCK WHEEL ROTATION */
+
+  .market-home-wheel {
+
+    transform-box: fill-box;
+
+    transform-origin: center;
+
+    animation:
+      mpWheel
+      .65s
+      linear
+      infinite;
+
+  }
+
+
+  /* =====================================================
+     08. INTERNATIONAL AIRCRAFT ANIMATION
+  ===================================================== */
+
+  [data-market-plane] {
+
+    pointer-events: none;
+
+    will-change: transform;
+
+  }
+
+
+  /* GOLDEN FLIGHT TRAIL */
+
+  [data-market-trail] {
+
+    fill: none;
+
+    stroke: #C09A47;
+
+    stroke-width: 2.2;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    pointer-events: none;
+
+  }
+
+
+  /* ACTIVE INTERNATIONAL MARKET */
+
+  [data-mp-market] {
+
+    fill: #8B6B2E;
+
+    font-size: 10px;
+
+    font-weight: 400;
+
+  }
+
+
+  /* =====================================================
+     09. DOMESTIC & INTERNATIONAL LOCATION SLIDERS
+  ===================================================== */
+
+  .mp-slider {
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    min-width: 0;
+
+    margin-top: 18px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid #E8DDF5;
+
+  }
+
+
+  /* SLIDER VIEWPORT */
+
+  .mp-window {
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    height: 72px;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+      145deg,
+      #FFFFFF 0%,
+      #F7F0FE 55%,
+      #F1E9FC 100%
+    );
+
+    border: 1px solid #DBC9EF;
+
+    border-radius: 9px;
+
+    box-shadow:
+      inset 0 1px 0 #FFFFFF;
+
+  }
+
+
+  /* SLIDER MOVEMENT TRACK */
+
+  .mp-track {
+
+    display: flex;
+
+    flex-direction: row;
+
+    flex-wrap: nowrap;
+
+    align-items: stretch;
+
+    width: 100%;
+
+    height: 100%;
+
+    min-width: 0;
+
+    transform: translateX(0);
+
+    transition:
+      transform .65s cubic-bezier(
+        .22,
+        1,
+        .36,
+        1
+      );
+
+    will-change: transform;
+
+  }
+
+
+  /* INDIVIDUAL SLIDE */
+
+  .mp-slide {
+
+    position: relative;
+
+    display: flex;
+
+    flex: 0 0 100%;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    width: 100%;
+
+    min-width: 0;
+
+    max-width: 100%;
+
+    height: 100%;
+
+    padding: 7px 6px;
+
+    text-align: center;
+
+    overflow: hidden;
+
+  }
+
+
+  /* STATE & COUNTRY SLIDE ICONS */
+
+  .mp-slide svg {
+
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 19px;
+
+    height: 19px;
+
+    color: #9970D6;
+
+    overflow: visible;
+
+  }
+
+
+  /* STATE & COUNTRY NAME */
+
+  .mp-slide span {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin: 0;
+
+    color: #5B21B6;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    text-align: center;
+
+    overflow-wrap: break-word;
+
+  }
+
+
+  /* =====================================================
+     10. SLIDER NAVIGATION BUTTONS
+  ===================================================== */
+
+  .mp-nav {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    width: 100%;
+
+    margin-top: 10px;
+
+  }
+
+
+  /* PREVIOUS AND NEXT BUTTONS */
+
+  .mp-nav button {
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    display: grid;
+
+    place-items: center;
+
+    flex: 0 0 29px;
+
+    width: 29px;
+
+    height: 29px;
+
+    min-width: 29px;
+
+    min-height: 29px;
+
+    margin: 0;
+
+    padding: 0 0 3px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #E0D3F1;
+
+    border-radius: 50%;
+
+    color: #7950B5;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 24px;
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    box-shadow:
+      0 3px 8px rgba(98, 58, 155, .045);
+
+    transition:
+      background .25s ease,
+      color .25s ease,
+      border-color .25s ease,
+      box-shadow .25s ease,
+      transform .25s ease;
+
+  }
+
+
+  /* NAVIGATION HOVER */
+
+  .mp-nav button:hover {
+
+    background: #7C3AED;
+
+    border-color: #7C3AED;
+
+    color: #FFFFFF;
+
+    box-shadow:
+      0 5px 12px rgba(124, 58, 237, .20);
+
+    transform: translateY(-1px);
+
+  }
+
+
+  /* NAVIGATION ACTIVE */
+
+  .mp-nav button:active {
+
+    transform: scale(.94);
+
+  }
+
+
+  /* KEYBOARD NAVIGATION */
+
+  .mp-nav button:focus-visible {
+
+    outline: 2px solid #7C3AED;
+
+    outline-offset: 3px;
+
+  }
+
+
+  .mp-nav button svg {
+
+    display: block;
+
+    width: 13px;
+
+    height: 13px;
+
+    stroke: currentColor;
+
+  }
+
+
+  /* =====================================================
+     11. SLIDE COUNTERS
+
+     STATES    : 01 / 20
+     COUNTRIES : 01 / 05
+  ===================================================== */
+
+  .mp-nav > span {
+
+    display: block;
+
+    flex: 1;
+
+    color: #7950B5;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    line-height: 1.2;
+
+    letter-spacing: .3px;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+
+  }
+
+
+  /* =====================================================
+     12. SLIDER PROGRESS INDICATORS
+  ===================================================== */
+
+  .mp-progress {
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    height: 2px;
+
+    margin-top: 12px;
+
+    background: #E5D8F5;
+
+    border-radius: 4px;
+
+    overflow: hidden;
+
+  }
+
+
+  /* PROGRESS FILL */
+
+  .mp-progress i {
+
+    display: block;
+
+    width: 0;
+
+    height: 100%;
+
+    background: linear-gradient(
+      90deg,
+      #C4A5ED,
+      #9C74DC,
+      #7C3AED
+    );
+
+    border-radius: 4px;
+
+    transition: none;
+
+  }
+
+
+  /* =====================================================
+     13. NETWORK LEGEND
+  ===================================================== */
+
+  .mp-legend {
+
+    position: relative;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px 24px;
+
+    width: 100%;
+
+    margin: 4px auto 0;
+
+    color: #665D78;
+
+    font-size: 11px;
+
+    font-weight: 400;
+
+    line-height: 1.5;
+
+  }
+
+
+  /* LEGEND ITEMS */
+
+  .mp-legend span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    white-space: nowrap;
+
+  }
+
+
+  /* DOMESTIC ROAD NETWORK INDICATOR */
+
+  .mp-legend i {
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    width: 22px;
+
+    height: 3px;
+
+    background: #9876C9;
+
+    border-radius: 5px;
+
+  }
+
+
+  /* INTERNATIONAL AIR NETWORK INDICATOR */
+
+  .mp-legend span + span i {
+
+    background: #C09A47;
+
+  }
+
+
+  /* =====================================================
+     14. OFFSCREEN PERFORMANCE OPTIMIZATION
+
+     TypeScript automatically adds this class when
+     the Market Presence section leaves the viewport.
+  ===================================================== */
+
+  &.market-home-offscreen {
+
+    .mp-float,
+    .market-home-wheel {
+
+      animation-play-state: paused;
+
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   15. ANIMATION KEYFRAMES
+========================================================= */
+
+
+/* FLOATING EARTH */
+
+@keyframes mpFloat {
+
+  0%,
+  100% {
+
+    transform: translateY(0);
+
+  }
+
+  50% {
+
+    transform: translateY(-5px);
+
+  }
+
+}
+
+
+/* CTPL TRUCK WHEEL ROTATION */
+
+@keyframes mpWheel {
+
+  from {
+
+    transform: rotate(0deg);
+
+  }
+
+  to {
+
+    transform: rotate(360deg);
+
+  }
+
+}
+
+
+/* =========================================================
+   16. LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1440px) {
+
+  .market-presence-home {
+
+    .mp-shell {
+
+      padding: 36px 48px 30px;
+
+    }
+
+    .mp-stat {
+
+      max-width: 250px;
+
+      padding: 26px 16px 18px;
+
+    }
+
+    .mp-visual {
+
+      max-width: 540px;
+
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   17. SMALL DESKTOP & LAPTOP
+========================================================= */
+
+@media (max-width: 1200px) {
+
+  .market-presence-home {
+
+    padding: 12px 22px 36px;
+
+
+    .mp-shell {
+
+      padding: 28px 24px 24px;
+
+    }
+
+
+    .mp-stat {
+
+      padding: 22px 12px 14px;
+
+    }
+
+
+    .mp-stat > strong {
+
+      font-size: clamp(40px, 5vw, 60px);
+
+    }
+
+
+    .mp-visual {
+
+      max-width: 510px;
+
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   18. TABLET RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .market-presence-home {
+
+    padding: 10px 16px 30px;
+
+
+    .mp-shell {
+
+      padding: 26px 16px 22px;
+
+      border-radius: 20px;
+
+    }
+
+
+    .mp-layout {
+
+      grid-template-columns:
+        minmax(0, 24fr)
+        minmax(0, 52fr)
+        minmax(0, 24fr);
+
+    }
+
+
+    .mp-header h2 {
+
+      font-size: clamp(29px, 4.8vw, 44px);
+
+      letter-spacing: -1.5px;
+
+    }
+
+
+    .mp-stat {
+
+      padding: 18px 9px 12px;
+
+      border-radius: 13px;
+
+    }
+
+
+    .mp-stat > strong {
+
+      font-size: 46px;
+
+    }
+
+
+    .mp-stat > b {
+
+      font-size: 15px;
+
+    }
+
+
+    .mp-stat > small {
+
+      font-size: 10px;
+
+    }
+
+
+    .mp-stat > small:first-child {
+
+      font-size: 9px;
+
+      letter-spacing: .5px;
+
+    }
+
+
+    .mp-slider {
+
+      margin-top: 14px;
+
+      padding-top: 11px;
+
+    }
+
+
+    .mp-window {
+
+      height: 64px;
+
+    }
+
+
+    .mp-slide span {
+
+      font-size: 11px;
+
+    }
+
+
+    .mp-nav button {
+
+      flex-basis: 26px;
+
+      width: 26px;
+
+      height: 26px;
+
+      min-width: 26px;
+
+      min-height: 26px;
+
+      font-size: 22px;
+
+    }
+
+
+    .mp-nav > span {
+
+      font-size: 9px;
+
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   19. MOBILE & SMALL TABLET
+
+   Globe appears first.
+   States and Countries cards appear below.
+========================================================= */
+
+@media (max-width: 650px) {
+
+  .market-presence-home {
+
+    padding: 10px 12px 28px;
+
+
+    .mp-shell {
+
+      padding: 24px 12px 20px;
+
+      border-radius: 18px;
+
+    }
+
+
+    .mp-header {
+
+      margin-bottom: 6px;
+
+    }
+
+
+    .mp-eyebrow {
+
+      font-size: 9px;
+
+      letter-spacing: 1.8px;
+
+    }
+
+
+    .mp-header h2 {
+
+      margin: 12px 0 10px;
+
+      font-size: clamp(28px, 6.5vw, 39px);
+
+      letter-spacing: -1.5px;
+
+      line-height: 1.15;
+
+    }
+
+
+    .mp-header p {
+
+      max-width: 340px;
+
+      padding: 0 6px;
+
+      font-size: 11px;
+
+      line-height: 1.6;
+
+    }
+
+
+    /* TWO COLUMN MOBILE LAYOUT */
+
+    .mp-layout {
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      align-items: stretch;
+
+      gap: 12px;
+
+    }
+
+
+    /* GLOBE ABOVE BOTH STATISTIC CARDS */
+
+    .mp-visual {
+
+      grid-column: 1 / 3;
+
+      grid-row: 1;
+
+      width: 100%;
+
+      max-width: 460px;
+
+      margin: 0 auto;
+
+    }
+
+
+    /* DOMESTIC AND GLOBAL CARDS */
+
+    .mp-stat {
+
+      width: 100%;
+
+      max-width: none;
+
+      height: 100%;
+
+      padding: 18px 10px 13px;
+
+      border-radius: 13px;
+
+    }
+
+
+    .mp-stat > strong {
+
+      font-size: clamp(40px, 10vw, 56px);
+
+      letter-spacing: -2px;
+
+    }
+
+
+    .mp-stat > b {
+
+      font-size: 15px;
+
+    }
+
+
+    .mp-stat > small:first-child {
+
+      font-size: 9px;
+
+      letter-spacing: .6px;
+
+    }
+
+
+    .mp-slider {
+
+      width: 100%;
+
+      margin-top: 14px;
+
+      padding-top: 11px;
+
+    }
+
+
+    .mp-window {
+
+      height: 67px;
+
+    }
+
+
+    .mp-slide span {
+
+      font-size: 11px;
+
+    }
+
+
+    .mp-nav button {
+
+      flex-basis: 32px;
+
+      width: 32px;
+
+      height: 32px;
+
+      min-width: 32px;
+
+      min-height: 32px;
+
+      font-size: 24px;
+
+    }
+
+
+    .mp-legend {
+
+      margin-top: 20px;
+
+      gap: 10px 16px;
+
+      font-size: 10px;
+
+    }
+
+
+    .mp-legend i {
+
+      width: 17px;
+
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   20. SMALL MOBILE DEVICES
+========================================================= */
+
+@media (max-width: 380px) {
+
+  .market-presence-home {
+
+    padding: 8px 8px 22px;
+
+
+    .mp-shell {
+
+      padding: 20px 10px 18px;
+
+      border-radius: 15px;
+
+    }
+
+
+    .mp-layout {
+
+      gap: 8px;
+
+    }
+
+
+    .mp-header h2 {
+
+      font-size: 27px;
+
+      letter-spacing: -1.2px;
+
+    }
+
+
+    .mp-stat {
+
+      padding: 14px 7px 11px;
+
+    }
+
+
+    .mp-stat > strong {
+
+      font-size: 40px;
+
+    }
+
+
+    .mp-stat > b {
+
+      font-size: 14px;
+
+    }
+
+
+    .mp-stat > small:first-child {
+
+      font-size: 8px;
+
+      letter-spacing: .4px;
+
+    }
+
+
+    .mp-slide span {
+
+      font-size: 10px;
+
+    }
+
+
+    .mp-nav {
+
+      gap: 4px;
+
+    }
+
+
+    .mp-nav button {
+
+      flex-basis: 27px;
+
+      width: 27px;
+
+      height: 27px;
+
+      min-width: 27px;
+
+      min-height: 27px;
+
+      font-size: 21px;
+
+    }
+
+
+    .mp-legend {
+
+      gap: 8px 12px;
+
+      font-size: 9px;
+
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   21. LIGHT MODE CONSISTENCY
+
+   Retain the approved Titanium Glass appearance
+   regardless of the device's system colour preference.
+========================================================= */
+
+@media (prefers-color-scheme: dark) {
+
+  .market-presence-home {
+
+    color-scheme: light;
+
+    background: #FAF8FF;
+
+
+    .mp-shell {
+
+      background: radial-gradient(
+        ellipse at 50% 55%,
+        #E5D6FA 0%,
+        #F8F4FF 62%,
+        #FFFFFF 100%
+      );
+
+      border-color: #E4D7F4;
+
+    }
+
+
+    .mp-header h2 {
+
+      color: #241438;
+
+    }
+
+
+    .mp-header h2 span {
+
+      color: #7C3AED;
+
+    }
+
+
+    .mp-stat {
+
+      background: rgba(255, 255, 255, .79);
+
+      border-color: #FFFFFF;
+
+    }
+
+
+    .mp-stat > strong {
+
+      color: #7C3AED;
+
+    }
+
+
+    .mp-stat > b {
+
+      color: #241438;
+
+    }
+
+
+    .mp-stat > small,
+    .mp-header p,
+    .mp-legend {
+
+      color: #665D78;
+
+    }
+
+
+    .mp-window {
+
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #F1E9FC
+      );
+
+      border-color: #DBC9EF;
+
+    }
+
+
+    .mp-slide span {
+
+      color: #5B21B6;
+
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   22. ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .market-presence-home {
+
+    .mp-float,
+    .market-home-wheel {
+
+      animation: none !important;
+
+    }
+
+
+    .mp-map,
+    [data-market-map],
+    .mp-city-layer,
+    .mp-track,
+    .mp-progress i,
+    .mp-nav button,
+    [data-market-labels] rect,
+    [data-market-labels] circle {
+
+      transition: none !important;
+
+    }
+
+
+    .mp-nav button:hover,
+    .mp-nav button:active {
+
+      transform: none;
+
+    }
+
+  }
+
+}
+
+/* =========================================================
+   MARKET PRESENCE — FULL WIDTH FIX
+========================================================= */
+
+.market-presence-home {
+
+  width: 100%;
+  max-width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  .mp-shell {
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 35px 5% 30px;
+
+    border: none;
+    border-radius: 0;
+
+    box-shadow: none;
+
+  }
+
+  .mp-layout {
+
+    width: 100%;
+    max-width: none;
+
+    grid-template-columns:
+      minmax(0, 25fr)
+      minmax(0, 50fr)
+      minmax(0, 25fr);
+
+  }
+
+  .mp-visual {
+
+    width: 100%;
+    max-width: 600px;
+
+  }
+
+  .mp-stat {
+
+    width: 100%;
+    max-width: 280px;
+
+  }
+
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+
+  .market-presence-home {
+
+    padding: 0;
+
+    .mp-shell {
+
+      padding: 25px 15px;
+      border-radius: 0;
+
+    }
+
+    .mp-layout {
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 12px;
+
+    }
+
+    .mp-visual {
+
+      grid-column: 1 / -1;
+      max-width: 460px;
+
+    }
+
+    .mp-stat {
+
+      max-width: none;
+
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   END — CTPL MARKET PRESENCE
+   TITANIUM GLASS — TWIN PLATFORMS
+========================================================= */
+
+/* =========================================================
+   CTPL EXPERIENCE SECTION
+   AUTOMATIC VERTICAL CERTIFICATION SLIDER
+========================================================= */
+
+section.stat-strip {
+
+  /* EXISTING HORIZONTAL CERTIFICATION AREA */
+
+  .experience-highlights {
+
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    gap: 18px;
+
+    flex-shrink: 0;
+
+  }
+
+
+  /* =====================================================
+     CERTIFICATE SLIDER CONTAINER
+  ===================================================== */
+
+  .certificate-slider {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    width: 225px;
+
+    min-width: 0;
+
+    flex-shrink: 0;
+
+  }
+
+
+  /* CERTIFICATION ICON */
+
+  .certificate-icon {
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    color: #7C3AED;
+
+    font-size: 15px;
+
+    font-style: normal;
+
+    line-height: 1;
+
+  }
+
+
+  /* =====================================================
+     SLIDER VIEWPORT
+
+     Only one certificate is visible at a time.
+  ===================================================== */
+
+  .certificate-viewport {
+
+    position: relative;
+
+    flex: 1;
+
+    min-width: 0;
+
+    height: 36px;
+
+    overflow: hidden;
+
+  }
+
+
+  /* =====================================================
+     VERTICAL SLIDING TRACK
+  ===================================================== */
+
+  .certificate-track {
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    animation:
+      ctplCertificateScroll
+      7s
+      infinite;
+
+    will-change: transform;
+
+  }
+
+
+  /* =====================================================
+     INDIVIDUAL CERTIFICATE
+  ===================================================== */
+
+  .certificate-item {
+
+    display: flex;
+
+    align-items: center;
+
+    flex: 0 0 36px;
+
+    width: 100%;
+
+    height: 36px;
+
+    min-height: 36px;
+
+    margin: 0;
+
+    padding: 0;
+
+    color: #574E67;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    white-space: normal;
+
+    overflow-wrap: break-word;
+
+  }
+
+
+  /* =====================================================
+     EXISTING IOT & M2M
+  ===================================================== */
+
+  .experience-iot {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    flex-shrink: 0;
+
+    color: #574E67;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+  }
+
+
+  /* PAUSE ON HOVER */
+
+  .certificate-slider:hover .certificate-track {
+
+    animation-play-state: paused;
+
+  }
+
+}
+
+
+/* =========================================================
+   AUTOMATIC VERTICAL SCROLL ANIMATION
+
+   Each certificate remains visible before smoothly
+   moving upward to the next certificate.
+========================================================= */
+
+@keyframes ctplCertificateScroll {
+
+  /* CERTIFICATE 01 */
+
+  0%,
+  16% {
+
+    transform: translateY(0);
+
+  }
+
+
+  /* CERTIFICATE 02 */
+
+  20%,
+  36% {
+
+    transform: translateY(-36px);
+
+  }
+
+
+  /* CERTIFICATE 03 */
+
+  40%,
+  56% {
+
+    transform: translateY(-72px);
+
+  }
+
+
+  /* CERTIFICATE 04 */
+
+  60%,
+  76% {
+
+    transform: translateY(-108px);
+
+  }
+
+
+  /* CERTIFICATE 05 */
+
+  80%,
+  96% {
+
+    transform: translateY(-144px);
+
+  }
+
+
+  /* SEAMLESS RETURN TO FIRST CERTIFICATE */
+
+  100% {
+
+    transform: translateY(-180px);
+
+  }
+
+}
+
+
+/* =========================================================
+   LAPTOP & TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+
+  section.stat-strip {
+
+    .certificate-slider {
+
+      width: 200px;
+
+    }
+
+    .experience-highlights {
+
+      gap: 12px;
+
+    }
+
+    .experience-glass-card {
+
+      flex-wrap: wrap;
+
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 650px) {
+
+  section.stat-strip {
+
+    .experience-highlights {
+
+      display: flex !important;
+
+      flex-direction: row !important;
+
+      flex-wrap: wrap;
+
+      align-items: center;
+
+      gap: 15px;
+
+      width: 100%;
+
+    }
+
+    .certificate-slider {
+
+      width: 100%;
+
+      max-width: 240px;
+
+    }
+
+    .certificate-item {
+
+      font-size: 12px;
+
+    }
+
+    .experience-iot {
+
+      font-size: 11px;
+
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  section.stat-strip {
+
+    .certificate-track {
+
+      animation: none;
+
+      transform: none;
+
+    }
+
+    .certificate-viewport {
+
+      height: auto;
+
+      overflow: visible;
+
+    }
+
+    .certificate-item[aria-hidden="true"] {
+
+      display: none;
+
+    }
+
+  }
+
+}
+
+/* =========================================================
+   CTPL CERTIFICATION DROPDOWN
+   PREMIUM VIOLET GLASS DESIGN
+========================================================= */
+
+section.stat-strip {
+
+  position: relative;
+  z-index: 5;
+
+  /* PREVENT DROPDOWN FROM BEING CLIPPED */
+
+  .experience-glass-card {
+
+    overflow: visible !important;
+
+  }
+
+  .experience-shine {
+
+    border-radius: 18px 18px 0 0;
+
+  }
+
+
+  /* DROPDOWN CONTAINER */
+
+  .certificate-dropdown {
+
+    position: relative;
+
+    width: 245px;
+
+    min-width: 0;
+
+    flex-shrink: 0;
+
+  }
+
+
+  /* SLIDER TRIGGER */
+
+  .certificate-slider {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    width: 100%;
+
+    min-width: 0;
+
+    cursor: pointer;
+
+    list-style: none;
+
+    user-select: none;
+
+    border-radius: 6px;
+
+  }
+
+
+  /* REMOVE DEFAULT DROPDOWN ARROW */
+
+  .certificate-slider::-webkit-details-marker {
+
+    display: none;
+
+  }
+
+  .certificate-slider::marker {
+
+    content: '';
+
+  }
+
+
+  /* KEYBOARD ACCESSIBILITY */
+
+  .certificate-slider:focus-visible {
+
+    outline: 2px solid #7C3AED;
+
+    outline-offset: 5px;
+
+  }
+
+
+  /* FAST CERTIFICATION ANIMATION */
+
+  .certificate-track {
+
+    animation:
+      ctplCertificateScroll
+      7.5s
+      ease-in-out
+      infinite;
+
+  }
+
+
+  /* CUSTOM DROPDOWN ARROW */
+
+  .certificate-arrow {
+
+    display: block;
+
+    width: 14px;
+
+    height: 14px;
+
+    flex-shrink: 0;
+
+    color: #7C3AED;
+
+    transition: transform .25s ease;
+
+  }
+
+
+  /* ROTATE ARROW WHEN DROPDOWN OPENS */
+
+  .certificate-dropdown[open] .certificate-arrow {
+
+    transform: rotate(180deg);
+
+  }
+
+
+  /* PAUSE SLIDER WHEN DROPDOWN IS OPEN */
+
+  .certificate-dropdown[open] .certificate-track,
+  .certificate-slider:hover .certificate-track {
+
+    animation-play-state: paused;
+
+  }
+
+
+  /* =====================================================
+     PREMIUM GLASS DROPDOWN MENU
+  ===================================================== */
+
+  .certificate-menu {
+
+    position: absolute;
+
+    top: calc(100% + 12px);
+
+    right: 0;
+
+    z-index: 100;
+
+    width: 310px;
+
+    padding: 10px;
+
+    background: linear-gradient(
+      145deg,
+      #FFFFFF,
+      #FAF7FF
+    );
+
+    border: 1px solid #E4D7F4;
+
+    border-radius: 14px;
+
+    box-shadow:
+      0 15px 40px rgba(76, 29, 149, .16),
+      inset 0 1px 0 #FFFFFF;
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+  }
+
+
+  /* DROPDOWN OPEN ANIMATION */
+
+  .certificate-dropdown[open] .certificate-menu {
+
+    animation:
+      certificateDropdownOpen
+      .25s ease-out both;
+
+  }
+
+
+  /* DROPDOWN HEADING */
+
+  .certificate-menu-heading {
+
+    padding: 10px 10px 12px;
+
+    margin-bottom: 5px;
+
+    border-bottom: 1px solid #E9DDFB;
+
+    color: #7950B5;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+  }
+
+
+  /* INDIVIDUAL CERTIFICATE ROW */
+
+  .certificate-option {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 11px 10px;
+
+    border-radius: 8px;
+
+    color: #574E67;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    white-space: normal;
+
+    transition:
+      background .2s ease,
+      color .2s ease;
+
+  }
+
+
+  /* CERTIFICATION CHECK ICON */
+
+  .certificate-option i {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 22px;
+
+    height: 22px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #F0E7FF;
+
+    color: #7C3AED;
+
+    font-size: 12px;
+
+    font-style: normal;
+
+    font-weight: 700;
+
+  }
+
+
+  /* CERTIFICATE HOVER */
+
+  .certificate-option:hover {
+
+    background: #F1E8FC;
+
+    color: #5B21B6;
+
+  }
+
+}
+
+
+/* =========================================================
+   DROPDOWN ENTRY ANIMATION
+========================================================= */
+
+@keyframes certificateDropdownOpen {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(-8px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1200px) {
+
+  section.stat-strip {
+
+    .certificate-dropdown {
+
+      width: 220px;
+
+    }
+
+  }
+
+}
+
+
+@media (max-width: 650px) {
+
+  section.stat-strip {
+
+    .certificate-dropdown {
+
+      width: 100%;
+
+      max-width: 260px;
+
+    }
+
+    .certificate-menu {
+
+      right: auto;
+
+      left: 0;
+
+      width: min(310px, calc(100vw - 76px));
+
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  section.stat-strip {
+
+    .certificate-track,
+    .certificate-menu {
+
+      animation: none !important;
+
+    }
+
+    .certificate-viewport {
+
+      height: 36px;
+
+      overflow: hidden;
+
+    }
+
+    .certificate-arrow {
+
+      transition: none;
+
+    }
+
+  }
+
+}
+
+/* END — CERTIFICATION DROPDOWN */
+
+/* END — CTPL CERTIFICATION SLIDER */
+

@@ -1,0 +1,154 @@
+<section #section class="market-presence">
+  <div class="presence-panel">
+    <div class="presence-content">
+      <div class="eyebrow">CTPL MARKET PRESENCE</div>
+
+      <h2>Beyond <span>Boundaries.</span></h2>
+      <p class="subtitle">Enlisted / Approved in</p>
+
+      <div class="statistics">
+        <div class="stat">
+          <strong>{{ stateCount() }}+</strong>
+          <p>States in India</p>
+        </div>
+        <div class="divider"></div>
+        <div class="stat">
+          <strong>{{ countryCount() }}+</strong>
+          <p>Countries<br>Across the Globe</p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <i></i> Connecting India to the world.
+      </div>
+
+      <button class="motion-button" type="button"
+        (click)="toggleMotion()" [hidden]="reducedMotion()">
+        {{ paused() ? 'Resume animation' : 'Pause animation' }}
+      </button>
+    </div>
+
+    <div class="presence-visual">
+      <svg viewBox="-50 -30 500 460" class="globe"
+        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+        <defs>
+          <radialGradient id="mpEarth" cx="28%" cy="20%" r="85%">
+            <stop stop-color="#fff"/>
+            <stop offset=".45" stop-color="#e1d2f7"/>
+            <stop offset="1" stop-color="#9e78d1"/>
+          </radialGradient>
+          <radialGradient id="mpAura">
+            <stop stop-color="#c4a6f3" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#c4a6f3" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="mpCargo" x2="0%" y2="100%">
+            <stop stop-color="#fff"/>
+            <stop offset="1" stop-color="#ded8e8"/>
+          </linearGradient>
+          <clipPath id="mpClip">
+            <circle cx="200" cy="200" r="110"/>
+          </clipPath>
+        </defs>
+
+        <!-- Globe -->
+        <circle cx="200" cy="200" r="200" fill="url(#mpAura)"/>
+        <circle cx="200" cy="200" r="110"
+          fill="url(#mpEarth)" stroke="#fff" stroke-width="2"/>
+
+        <g #geography clip-path="url(#mpClip)"></g>
+
+        <!-- Highway -->
+        <circle cx="200" cy="200" r="133" fill="none"
+          stroke="#b9a7d0" stroke-width="25"/>
+        <circle cx="200" cy="200" r="133" fill="none"
+          stroke="#d5c8e6" stroke-width="21"/>
+        <circle cx="200" cy="200" r="133" fill="none"
+          stroke="#fff" stroke-width="1.6" stroke-dasharray="8 7"/>
+
+        <!-- Flight circle -->
+        <circle cx="200" cy="200" r="177" fill="none"
+          stroke="#bf9b55" stroke-width="1.3" stroke-dasharray="3 7"/>
+        <circle #flightTrail cx="200" cy="200" r="177"
+          fill="none" stroke="#d2a748" stroke-width="2.8"
+          stroke-linecap="round" stroke-dasharray="100 1012"/>
+
+        <g #roadMarkers></g>
+
+        <!-- State popup -->
+        <g #popup class="state-popup">
+          <circle class="ripple" cx="200" cy="215" r="6"/>
+          <path d="M200 220 C192 210 190 205 190 200
+            A10 10 0 0 1 210 200 C210 205 208 210 200 220Z"
+            fill="#7c3aed" stroke="white" stroke-width="1.8"/>
+          <circle cx="200" cy="200" r="3.4" fill="white"/>
+          <rect x="125" y="148" width="150" height="39"
+            rx="7" fill="white" stroke="#c4a8ed"/>
+          <path d="M194 186L200 194L206 186" fill="white"/>
+          <text x="200" y="160" text-anchor="middle"
+            font-size="7" font-weight="700" letter-spacing="1"
+            fill="#8b75aa">INDIAN STATE</text>
+          <text #stateName x="200" y="176" text-anchor="middle"
+            font-size="12" font-weight="700"
+            fill="#51218d">Telangana</text>
+        </g>
+
+        <!-- CTPL Truck -->
+        <g #truck class="vehicle">
+          <g transform="scale(.65)">
+            <rect x="-34" y="-18" width="47" height="27"
+              rx="2" fill="url(#mpCargo)" stroke="#b6adca"/>
+            <path d="M-34 -18L-27 -24H18L13 -18Z" fill="#faf5ff"/>
+            <path d="M-30 -13H9" stroke="#7c3aed" stroke-width="2"/>
+            <text x="-10" y="2" font-size="12" font-weight="900"
+              font-style="italic" text-anchor="middle"
+              fill="#6d28d9">CTPL</text>
+            <path d="M13 -14H26L36 -1V9H13Z" fill="#7c3aed"/>
+            <path d="M17 -11H25L32 -2H17Z" fill="#d8e6f7"/>
+            <rect x="32" y="1" width="4" height="3" fill="#ffedbb"/>
+            <path d="M-34 9H36" stroke="#342a45" stroke-width="3"/>
+            <g fill="#251d31">
+              <circle cx="-24" cy="10" r="6"/>
+              <circle cx="-9" cy="10" r="6"/>
+              <circle cx="25" cy="10" r="6"/>
+            </g>
+            <g fill="#bfb6d2">
+              <circle cx="-24" cy="10" r="2.8"/>
+              <circle cx="-9" cy="10" r="2.8"/>
+              <circle cx="25" cy="10" r="2.8"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- Aeroplane -->
+        <g #plane class="vehicle">
+          <g transform="scale(.68)" stroke="#b29aca" stroke-width=".8">
+            <path d="M-13 0L-22 -27L-13 -29L7 -5
+              L7 5L-13 29L-22 27Z" fill="#eee7f8"/>
+            <path d="M-27 -2L-35 -13L-29 -14L-15 -3
+              L-15 3L-29 14L-35 13L-27 2Z" fill="#a78bfa"/>
+            <rect x="-12" y="-19" width="14" height="6"
+              rx="3" fill="#eee8f8"/>
+            <rect x="-12" y="13" width="14" height="6"
+              rx="3" fill="#eee8f8"/>
+            <path d="M-35 0Q-30 -4 -20 -4H17Q29 -4 34 0
+              Q29 4 17 4H-20Q-30 4 -35 0Z" fill="white"/>
+            <path d="M24 -2.8L29 0L24 2.8" fill="#503477"/>
+            <path d="M-22 -3H14" stroke="#7c3aed" stroke-width="1.4"/>
+            <circle class="air-light" cx="-15" cy="-28"
+              r="1.8" fill="#ef7186"/>
+            <circle class="air-light" cx="-15" cy="28"
+              r="1.8" fill="#35b68a"/>
+          </g>
+        </g>
+
+        <g #countryLabels></g>
+      </svg>
+
+      <div class="legend">
+        <span><i class="road-key"></i>National road network</span>
+        <span><i class="flight-key"></i>International air network</span>
+      </div>
+    </div>
+  </div>
+</section>
