@@ -71,7 +71,7 @@ export class DealerCentreComponent {
       title: 'RFC / Service Centres',
       description:
         'Find information about authorized service centres, dealer support and technical assistance resources.',
-      route: '/page/rfc-service-centres',
+      route: '/page/rfc',
       icon: '🛠️'
     }
 

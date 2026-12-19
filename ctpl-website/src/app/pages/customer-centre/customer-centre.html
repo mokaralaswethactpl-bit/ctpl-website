@@ -526,46 +526,74 @@
       </div>
 
 
-      
-
-<!-- SUBMIT BUTTON -->
+      <!-- SUBMIT BUTTON -->
 
 <button
   class="cc-submit"
   type="submit"
   [disabled]="isSubmitting"
+  [attr.aria-busy]="isSubmitting"
 >
-  {{ isSubmitting ? 'Sending...' : 'Submit' }}
+
+  @if (isSubmitting) {
+
+    <span class="cc-submit-spinner"></span>
+
+    Sending Enquiry...
+
+  } @else {
+
+    Submit Enquiry
+
+  }
+
 </button>
 
-<!-- FORM STATUS MESSAGE -->
+<!-- SUCCESS AND ERROR NOTIFICATION -->
 
 @if (formNotice) {
-  <p
-    class="cc-form-notice"
+
+  <div
+    class="cc-form-feedback"
+    [class.cc-success]="isSuccess"
+    [class.cc-error]="!isSuccess"
     role="status"
     aria-live="polite"
   >
-    {{ formNotice }}
-  </p>
-}
 
+    <div class="cc-feedback-icon">
 
+      @if (isSuccess) {
 
-      <!-- FORM NOTICE -->
+        &#10003;
 
-      @if (formNotice) {
+      } @else {
 
-        <p
-          class="cc-form-notice"
-          role="status"
-        >
-          {{ formNotice }}
-        </p>
+        !
 
       }
 
-    </form>
+    </div>
+
+    <div class="cc-feedback-content">
+
+      <h4>
+        {{
+          isSuccess
+            ? 'Enquiry Submitted Successfully!'
+            : 'Please Check Your Submission'
+        }}
+      </h4>
+
+      <p>{{ formNotice }}</p>
+
+    </div>
+
+  </div>
+
+}
+
+</form>
 
   </div>
 
@@ -583,15 +611,13 @@
     <div class="cc-map-shell">
 
       <!-- MAP -->
-      <iframe
-        title="CTPL Corporate Office - Hyderabad Map"
-        [src]="mapUrl"
-        width="100%"
-        height="430"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen
-      ></iframe>
+     <iframe
+  title="CTPL Corporate Office - India Map"
+  src="https://maps.google.com/maps?q=Containe%20Technologies%20Limited%20Mallapur%20Hyderabad%20India&t=m&z=5&output=embed"
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade"
+  tabindex="-1"
+></iframe>
 
       <!-- FLOATING GLASS INFO CARD -->
       <div class="cc-map-info-card">

@@ -1040,33 +1040,19 @@
 ====================================================== */
 
 .limits-kraft-lid {
-
   position: absolute;
   z-index: 4;
 
   left: 50%;
-
-  bottom: calc(
-    var(--kraft-floor) +
-    var(--kraft-box-height) -
-    var(--kraft-lid-height)
-  );
+  bottom: calc(var(--kraft-floor) - 6px);
 
   width: var(--kraft-box-width);
   height: var(--kraft-lid-height);
 
-
-  /* FINAL RESTING POSITION */
-
   transform:
-    translate(
-      -122%,
-      calc(
-        var(--kraft-box-height) - var(--kraft-lid-height)
-      )
-    )
+    translateX(-135%)
     rotate(-12deg)
-    scale(.68);
+    scale(.55);
 
   transform-origin: center;
 
@@ -1076,9 +1062,6 @@
 
   pointer-events: none;
 
-
-  /* AUTOMATIC LID OPENING */
-
   animation:
     limitsKraftLidFall
     var(--kraft-lid-duration)
@@ -1086,7 +1069,6 @@
     var(--kraft-animation-delay)
     1
     both;
-
 }
 
 
@@ -1206,81 +1188,72 @@
 
 @keyframes limitsKraftLidFall {
 
-
-  /* CLOSED BOX */
-
-  0%,
-  12% {
+  0%, 12% {
+    bottom: calc(
+      var(--kraft-floor) +
+      var(--kraft-box-height) -
+      var(--kraft-lid-height)
+    );
 
     transform:
       translate(-50%, 0)
       rotate(0deg)
       scale(1);
-
   }
 
-
-  /* LID LIFTS UPWARD */
-
   35% {
+    bottom: calc(
+      var(--kraft-floor) +
+      var(--kraft-box-height) -
+      var(--kraft-lid-height)
+    );
 
     transform:
       translate(-50%, -90px)
       rotate(5deg)
       scale(1);
-
   }
 
-
-  /* LID DETACHES AND ROTATES */
-
   60% {
+    bottom: calc(
+      var(--kraft-floor) +
+      var(--kraft-box-height) -
+      var(--kraft-lid-height)
+    );
 
     transform:
       translate(-122%, -25px)
       rotate(-45deg)
       scale(.85);
-
   }
-
-
-  /* LID FALLS TO THE LEFT */
 
   82% {
+    bottom: calc(var(--kraft-floor) - 6px);
 
     transform:
-      translate(-122%, 270%)
+      translateX(-135%)
       rotate(-20deg)
-      scale(.68);
-
+      scale(.55);
   }
-
-
-  /* SMALL LANDING BOUNCE */
 
   92% {
+    bottom: calc(var(--kraft-floor) + 4px);
 
     transform:
-      translate(-122%, 220%)
+      translateX(-135%)
       rotate(-9deg)
-      scale(.68);
-
+      scale(.55);
   }
-
-
-  /* FINAL RESTING POSITION */
 
   100% {
+    bottom: calc(var(--kraft-floor) - 6px);
 
     transform:
-      translate(-122%, 270%)
+      translateX(-135%)
       rotate(-12deg)
-      scale(.68);
-
+      scale(.55);
   }
-
 }
-
 
 /* ======================================================
    21. PRODUCT RISING ANIMATION
@@ -3155,17 +3128,16 @@
 
   }
 
-  .limits-kraft-lid {
+ .limits-kraft-lid {
+  animation: none !important;
 
-    animation: none !important;
+  bottom: calc(var(--kraft-floor) - 6px);
 
-    transform:
-      translate(-122%, 270%)
-      rotate(-12deg)
-      scale(.68) !important;
-
-  }
-
+  transform:
+    translateX(-135%)
+    rotate(-12deg)
+    scale(.55) !important;
+}
 
   /* DISABLE OTHER MOTION EFFECTS */
 
@@ -3207,6 +3179,553 @@
 
     transform: skewX(-35deg);
 
+  }
+
+}
+
+/* ======================================================
+   LIMITS EPI — TECHNOLOGY, INDUSTRIES & ROAD SAFETY
+====================================================== */
+
+
+/* ======================================================
+   01. TECHNOLOGY & CAPABILITIES
+====================================================== */
+
+.limits-capabilities {
+  position: relative;
+
+  width: 100%;
+  padding: 75px 0;
+
+  background: #ffffff;
+
+  box-sizing: border-box;
+}
+
+
+/* ======================================================
+   02. TECHNOLOGY & INDUSTRY CARD GRID
+====================================================== */
+
+.limits-capabilities .limits-card-grid,
+.limits-industries .limits-card-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 24px;
+
+  width: 100%;
+}
+
+.limits-capabilities .limits-card,
+.limits-industries .limits-card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 260px;
+
+  padding: 26px;
+
+  box-sizing: border-box;
+
+  h3 {
+    margin: 12px 0;
+
+    color: var(--limits-card-heading);
+
+    font-size: 18px;
+    font-weight: 750;
+
+    line-height: 1.4;
+    letter-spacing: -.4px;
+  }
+
+  p {
+    margin: 0 0 24px;
+
+    color: var(--limits-card-text);
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    overflow-wrap: break-word;
+  }
+
+  .limits-card-line {
+    margin-top: auto;
+  }
+}
+
+
+/* ======================================================
+   03. CARD NUMBER AND ICON
+====================================================== */
+
+.limits-capabilities .limits-card-number,
+.limits-industries .limits-card-number {
+  position: absolute;
+
+  top: 26px;
+  right: 26px;
+
+  color: var(--limits-accent);
+
+  font-size: 13px;
+  font-weight: 750;
+
+  line-height: 1.5;
+  letter-spacing: 1px;
+}
+
+.limits-capabilities .limits-card-icon,
+.limits-industries .limits-card-icon {
+  width: 52px;
+  height: 52px;
+
+  margin-bottom: 12px;
+
+  border-radius: 12px;
+}
+
+.limits-card-icon .material-symbols-outlined,
+.limits-icon .material-symbols-outlined {
+  font-family: 'Material Symbols Outlined' !important;
+
+  font-size: 27px;
+  font-weight: normal !important;
+  font-style: normal;
+
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+
+  white-space: nowrap;
+
+  font-feature-settings: 'liga';
+
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ======================================================
+   04. INDUSTRY APPLICATIONS
+====================================================== */
+
+.limits-industries {
+  position: relative;
+
+  width: 100%;
+  padding: 75px 0;
+
+  background: var(--limits-section-bg);
+
+  border-top: 1px solid var(--limits-border);
+  border-bottom: 1px solid var(--limits-border);
+
+  box-sizing: border-box;
+}
+
+.limits-industries .limits-card {
+  min-height: 250px;
+}
+
+
+/* ======================================================
+   05. ROAD SAFETY SECTION
+====================================================== */
+
+.limits-road-safety {
+  position: relative;
+
+  width: 100%;
+
+  padding: 80px 0;
+
+  background: #ffffff;
+
+  box-sizing: border-box;
+}
+
+.limits-safety-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, .85fr);
+
+  align-items: center;
+
+  gap: 70px;
+}
+
+.limits-safety-grid .limits-heading {
+  margin-bottom: 0;
+}
+
+.limits-safety-grid .limits-heading p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.limits-safety-grid .limits-heading p + p {
+  margin-top: 18px;
+}
+
+
+/* ======================================================
+   06. ELECTRONIC SPEED CONTROL DIAGRAM
+====================================================== */
+
+.limits-safety-diagram {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+
+  padding: 32px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #f8f4ff 45%,
+    #eee5fc
+  );
+
+  border: 1px solid #e1d2f5;
+  border-radius: 24px;
+
+  box-shadow:
+    0 14px 35px rgba(73, 49, 103, .09);
+
+  box-sizing: border-box;
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    top: -30%;
+    right: -15%;
+
+    width: 35%;
+    height: 160%;
+
+    background: rgba(255, 255, 255, .35);
+
+    border-left:
+      1px solid rgba(255, 255, 255, .8);
+
+    transform: skewX(-30deg);
+
+    pointer-events: none;
+  }
+}
+
+.limits-diagram-flow {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  width: 100%;
+}
+
+
+/* ======================================================
+   07. DIAGRAM NODES
+====================================================== */
+
+.limits-diagram-node {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  width: min(100%, 270px);
+
+  padding: 18px;
+
+  background: rgba(255, 255, 255, .85);
+
+  border: 1px solid #e4d9f7;
+  border-radius: 14px;
+
+  box-shadow:
+    0 5px 16px rgba(79, 46, 123, .06);
+
+  text-align: center;
+
+  box-sizing: border-box;
+
+  .material-symbols-outlined {
+    color: var(--limits-accent);
+    font-size: 30px;
+  }
+
+  strong {
+    color: var(--limits-heading);
+
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+  }
+
+  small {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+  }
+}
+
+
+/* ======================================================
+   08. LIMITS EPI PRIMARY NODE
+====================================================== */
+
+.limits-diagram-primary {
+  background: linear-gradient(
+    135deg,
+    #6d28d9,
+    #7c3aed,
+    #9b70f2
+  );
+
+  color: #ffffff;
+
+  border-color: #8b5cf6;
+
+  box-shadow:
+    0 8px 22px rgba(124, 58, 237, .24);
+
+  .material-symbols-outlined,
+  strong,
+  small {
+    color: #ffffff;
+  }
+}
+
+
+/* ======================================================
+   09. DIAGRAM CONNECTORS
+====================================================== */
+
+.limits-diagram-connector {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 30px;
+
+  color: var(--limits-accent);
+
+  font-size: 22px;
+  font-weight: 600;
+}
+
+
+/* ======================================================
+   10. SAFE SPEED RESULT
+====================================================== */
+
+.limits-diagram-result {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  width: 100%;
+
+  padding: 18px;
+
+  background: #ffffff;
+
+  border: 1px solid #d8c7f5;
+  border-radius: 12px;
+
+  text-align: center;
+
+  box-sizing: border-box;
+
+  .material-symbols-outlined {
+    color: var(--limits-accent);
+    font-size: 26px;
+  }
+
+  strong {
+    color: var(--limits-heading);
+
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1px;
+  }
+}
+
+
+/* ======================================================
+   11. MATERIAL SYMBOLS
+====================================================== */
+
+.limits-safety-diagram .material-symbols-outlined {
+  font-family: 'Material Symbols Outlined' !important;
+
+  font-weight: normal !important;
+  font-style: normal;
+
+  line-height: 1;
+  letter-spacing: normal;
+
+  text-transform: none;
+  white-space: nowrap;
+
+  font-feature-settings: 'liga';
+
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ======================================================
+   12. LARGE TABLET RESPONSIVE
+====================================================== */
+
+@media (max-width: 1200px) {
+
+  .limits-capabilities .limits-card-grid,
+  .limits-industries .limits-card-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+  }
+
+  .limits-capabilities .limits-card,
+  .limits-industries .limits-card {
+    padding: 22px;
+  }
+
+  .limits-safety-grid {
+    gap: 40px;
+  }
+
+}
+
+
+/* ======================================================
+   13. TABLET RESPONSIVE
+====================================================== */
+
+@media (max-width: 900px) {
+
+  .limits-capabilities .limits-card-grid,
+  .limits-industries .limits-card-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .limits-capabilities,
+  .limits-industries,
+  .limits-road-safety {
+    padding: 55px 0;
+  }
+
+  .limits-safety-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .limits-safety-diagram {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+}
+
+
+/* ======================================================
+   14. MOBILE RESPONSIVE
+====================================================== */
+
+@media (max-width: 600px) {
+
+  .limits-capabilities .limits-card-grid,
+  .limits-industries .limits-card-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .limits-capabilities .limits-card,
+  .limits-industries .limits-card {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .limits-capabilities .limits-card h3,
+  .limits-industries .limits-card h3 {
+    font-size: 17px;
+  }
+
+  .limits-capabilities,
+  .limits-industries,
+  .limits-road-safety {
+    padding: 40px 0;
+  }
+
+  .limits-safety-diagram {
+    padding: 22px 16px;
+    border-radius: 18px;
+  }
+
+  .limits-diagram-node {
+    width: 100%;
+    max-width: 250px;
+    padding: 15px;
+  }
+
+  .limits-diagram-result {
+    padding: 14px;
+  }
+
+  .limits-image-label {
+    flex-wrap: wrap;
+    line-height: 1.6;
+  }
+
+}
+
+
+/* ======================================================
+   15. REDUCED MOTION
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .limits-capabilities .limits-card,
+  .limits-industries .limits-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .limits-capabilities .limits-card:hover,
+  .limits-industries .limits-card:hover {
+    transform: none !important;
   }
 
 }

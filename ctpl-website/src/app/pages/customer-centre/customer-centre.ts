@@ -1,5 +1,9 @@
+import {
+  Component,
+  inject,
+  ChangeDetectorRef
+} from '@angular/core';
 
-import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import {
@@ -25,23 +29,17 @@ import {
 })
 export class CustomerCentreComponent {
 
-  /* ==========================================
-     SERVICES
-  ========================================== */
-
   private fb = inject(FormBuilder);
   private sanitizer = inject(DomSanitizer);
+  private cdr = inject(ChangeDetectorRef);
 
-  /* ==========================================
-     FORM STATE
-  ========================================== */
+  /* FORM STATE */
 
   formNotice = '';
   isSubmitting = false;
+  isSuccess = false;
 
-  /* ==========================================
-     GOOGLE MAP
-  ========================================== */
+  /* GOOGLE MAP */
 
   readonly mapUrl: SafeResourceUrl =
     this.sanitizer.bypassSecurityTrustResourceUrl(
@@ -49,12 +47,10 @@ export class CustomerCentreComponent {
       encodeURIComponent(
         '3-13-142 Gokul Nagar Mallapur Hyderabad Telangana 500076 India'
       ) +
-      '&z=11&output=embed'
+      '&z=5&output=embed'
     );
 
-  /* ==========================================
-     CONTACT FORM
-  ========================================== */
+  /* CONTACT FORM */
 
   contactForm = this.fb.nonNullable.group({
 
@@ -91,9 +87,7 @@ export class CustomerCentreComponent {
 
   });
 
-  /* ==========================================
-     FIELD VALIDATION
-  ========================================== */
+  /* FIELD VALIDATION */
 
   showError(field: string): boolean {
 
@@ -102,99 +96,133 @@ export class CustomerCentreComponent {
     return !!control &&
       control.invalid &&
       (control.touched || control.dirty);
-
   }
 
-  /* ==========================================
-     SEND ENQUIRY TO CTPL EMAIL
-  ========================================== */
+  /* SEND CUSTOMER ENQUIRY */
 
- 
-async submitContact(): Promise<void> {
+  async submitContact(): Promise<void> {
 
-  if (this.isSubmitting) {
-    return;
-  }
-
-  this.formNotice = '';
-
-  if (this.contactForm.invalid) {
-    this.contactForm.markAllAsTouched();
-
-    this.formNotice =
-      'Please complete all required fields correctly.';
-
-    return;
-  }
-
-  this.isSubmitting = true;
-
-  const data = this.contactForm.getRawValue();
-
-  try {
-
-    const response = await fetch(
-      'https://formsubmit.co/ajax/info@containe.in',
-      {
-        method: 'POST',
-
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-
-        body: JSON.stringify({
-          name: data.name.trim(),
-          phone: data.phone.trim(),
-          email: data.email.trim(),
-          enquiry_type: data.enquiryType,
-          message: data.message.trim(),
-          _subject: 'New Customer Enquiry - CTPL Website',
-          _template: 'table'
-        })
-      }
-    );
-
-    const result: {
-      success?: boolean | string;
-      message?: string;
-    } = await response.json();
-
-    console.log('FormSubmit response:', {
-      status: response.status,
-      result
-    });
-
-    if (
-      !response.ok ||
-      (result.success !== true &&
-       result.success !== 'true')
-    ) {
-      throw new Error(
-        result.message ||
-        'Submission failed. HTTP ' + response.status
-      );
+    if (this.isSubmitting) {
+      return;
     }
 
-    this.formNotice =
-      'Your enquiry has been submitted successfully. ' +
-      'Thank you for contacting CTPL.';
+    this.formNotice = '';
+    this.isSuccess = false;
 
-    this.contactForm.reset();
+    if (this.contactForm.invalid) {
 
-  } catch (error) {
+      this.contactForm.markAllAsTouched();
 
-    console.error('CTPL FormSubmit error:', error);
+      this.formNotice =
+        'Please complete all required fields correctly.';
 
-    this.formNotice =
-      'Unable to submit your enquiry. ' +
-      'Please try again or email info@containe.in.';
+      this.cdr.markForCheck();
 
-  } finally {
+      return;
+    }
 
-    this.isSubmitting = false;
+    this.isSubmitting = true;
 
+    this.cdr.markForCheck();
+
+    const data = this.contactForm.getRawValue();
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(() => {
+      controller.abort();
+    }, 20000);
+
+    try {
+
+      const response = await fetch(
+        'https://formsubmit.co/ajax/info@containe.in',
+        {
+          method: 'POST',
+
+          signal: controller.signal,
+
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+
+          body: JSON.stringify({
+
+            name: data.name.trim(),
+
+            phone: data.phone.trim(),
+
+            email: data.email.trim(),
+
+            enquiry_type: data.enquiryType,
+
+            message: data.message.trim(),
+
+            _subject:
+              'New Customer Enquiry - CTPL Website',
+
+            _template: 'table'
+
+          })
+        }
+      );
+
+      const result: {
+        success?: boolean | string;
+        message?: string;
+      } = await response.json();
+
+      if (
+        !response.ok ||
+        (
+          result.success !== true &&
+          result.success !== 'true'
+        )
+      ) {
+        throw new Error(
+          result.message || 'Submission failed'
+        );
+      }
+
+      /* SUCCESS */
+
+      this.isSuccess = true;
+
+      this.formNotice =
+        'Thank you for contacting CTPL. ' +
+        'Our team will get in touch with you shortly.';
+
+      this.contactForm.reset();
+
+    } catch (error) {
+
+      this.isSuccess = false;
+
+      if (controller.signal.aborted) {
+
+        this.formNotice =
+          'We could not confirm your submission. ' +
+          'Please contact info@containe.in before submitting again.';
+
+      } else {
+
+        this.formNotice =
+          'Unable to confirm your enquiry submission. ' +
+          'Please contact info@containe.in for assistance.';
+
+      }
+
+      console.error('Contact form error:', error);
+
+    } finally {
+
+      clearTimeout(timeout);
+
+      this.isSubmitting = false;
+
+      this.cdr.markForCheck();
+
+    }
   }
-}
-
 }
